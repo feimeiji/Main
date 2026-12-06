@@ -343,6 +343,105 @@
       border-color: rgba(249, 115, 22, 0.5);
     }
 
+    /* Circular Portal Disc (Light White-Blue-Pink Continuous Gradient) */
+    @keyframes discGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .portal-disc {
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 24%, #fce7f3 50%, #dbeafe 76%, #fbcfe8 100%);
+      background-size: 300% 300%;
+      animation: discGradientFlow 7s ease-in-out infinite;
+      box-shadow:
+        0 20px 55px rgba(147, 197, 253, 0.35),
+        0 8px 28px rgba(244, 114, 182, 0.22),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .disc-quadrant {
+      transition: background-color 0.22s ease, transform 0.22s ease;
+      text-decoration: none;
+      color: #1e293b;
+    }
+    .disc-quadrant:hover {
+      background-color: rgba(255, 255, 255, 0.48);
+    }
+    .disc-quadrant:active {
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    @keyframes discFloatSway {
+      0%   { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      25%  { transform: translate3d(-6px, -9px, 0) rotate(-2.2deg); }
+      50%  { transform: translate3d(5px, 4px, 0) rotate(1.8deg); }
+      75%  { transform: translate3d(7px, -7px, 0) rotate(2.3deg); }
+      100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+    }
+
+    .floating-disc {
+      animation:
+        discGradientFlow 7s ease-in-out infinite,
+        discFloatSway var(--sway-dur, 5.6s) ease-in-out var(--sway-delay, 0s) infinite;
+      transition: box-shadow 0.25s ease, filter 0.25s ease;
+      text-decoration: none;
+      color: #1e293b;
+      will-change: transform;
+    }
+    @keyframes keywordFloat {
+      0%   { transform: translate3d(0px, 0px, 0) rotate(var(--r0, -2deg)); opacity: var(--op-min, 0.25); }
+      25%  { transform: translate3d(var(--dx1, 24px), var(--dy1, -28px), 0) rotate(var(--r1, 2deg)); opacity: var(--op-max, 0.5); }
+      50%  { transform: translate3d(var(--dx2, -18px), var(--dy2, -52px), 0) rotate(var(--r0, -2deg)); opacity: var(--op-min, 0.3); }
+      75%  { transform: translate3d(var(--dx3, 28px), var(--dy3, -22px), 0) rotate(var(--r1, 3deg)); opacity: var(--op-max, 0.48); }
+      100% { transform: translate3d(0px, 0px, 0) rotate(var(--r0, -2deg)); opacity: var(--op-min, 0.25); }
+    }
+
+    .floating-keyword {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(51, 65, 85, 0.72);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 14px rgba(148, 163, 184, 0.12);
+      animation: keywordFloat var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    html.dark .floating-keyword {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(226, 232, 240, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes lineFlowDash {
+      from { stroke-dashoffset: 48; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .disc-link-line {
+      stroke-dasharray: 6 6;
+      animation: lineFlowDash 1.8s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    .floating-disc:hover {
+      box-shadow:
+        0 24px 60px rgba(147, 197, 253, 0.5),
+        0 10px 34px rgba(244, 114, 182, 0.35),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.95);
+      filter: brightness(1.03);
+    }
+
     /* Edge Sidebar */
     .edge-sidebar {
       width: 300px;
@@ -536,6 +635,9 @@
         <div class="bloom-orb w-72 h-72 bg-sky-400/50 -top-10 -left-10"></div>
         <div class="bloom-orb w-80 h-80 bg-indigo-400/40 bottom-0 right-0"></div>
 
+        <!-- Floating Satire Keywords Background -->
+        <div id="floatingKeywordsBg" class="absolute inset-0 overflow-hidden pointer-events-none z-[1]" aria-hidden="true"></div>
+
         <!-- Pinned Page Content -->
         <section id="pinnedPageView" class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
           <!-- Fixed Page Badge -->
@@ -551,165 +653,100 @@
             点击下方任意按钮，即可直接前往对应的演示主页
           </p>
 
-          <!-- Two Main Buttons Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
-            <!-- Button 1: HUAWEI -->
+          <!-- Four Floating & Swaying Gradient Discs -->
+          <div id="discsStage" class="relative w-full max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 place-items-center py-4">
+            <svg id="discLinesSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="discLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.75"/>
+                  <stop offset="50%" stop-color="#f472b6" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75"/>
+                </linearGradient>
+                <filter id="discLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="discLinesGroup" filter="url(#discLineGlow)"></g>
+            </svg>
+            <!-- Disc 1: HUAWEI -->
             <a id="btnHuawei"
                href="https://feimeiji.github.io/HUAWEI/"
                target="_blank"
                rel="noopener noreferrer"
-               class="portal-card huawei p-6 flex flex-col justify-between min-h-[190px] group">
-              <div class="flex items-start justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-red-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 shrink-0">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-                    <path d="M12 7v5"/>
-                  </svg>
-                </div>
-                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400">
-                  入口 01
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </span>
+               style="--sway-dur: 5.2s; --sway-delay: -0.4s;"
+               class="portal-disc floating-disc relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center group">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-red-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 mb-2 transition-transform group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <path d="M12 7v5"/>
+                </svg>
               </div>
-
-              <div class="mt-6">
-                <h2 class="text-lg font-semibold mb-1 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-                  前往 HUAWEI 页面
-                </h2>
-                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
-                  https://feimeiji.github.io/HUAWEI/
-                </p>
-              </div>
-
-              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-rose-600 dark:text-rose-400">
-                <span>立即打开站点</span>
-                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  访问
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-              </div>
+              <span class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-rose-600 transition-colors">HUAWEI</span>
+              <span class="text-[11px] text-slate-600 mt-0.5">入口 01 ↗</span>
             </a>
 
-            <!-- Button 2: Apple -->
+            <!-- Disc 2: Apple -->
             <a id="btnApple"
                href="https://feimeiji.github.io/apple/"
                target="_blank"
                rel="noopener noreferrer"
-               class="portal-card apple p-6 flex flex-col justify-between min-h-[190px] group">
-              <div class="flex items-start justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a4 4 0 0 1 3 1.5"/>
-                    <path d="M18.5 11.5c.3 4-2.2 8.5-4.7 8.5-1.1 0-1.6-.7-2.8-.7s-1.8.7-2.8.7C5.7 20 3.5 15.5 4 11.5c.4-3 2.5-4.8 4.8-4.8 1.2 0 2.1.7 3.2.7 1.1 0 2-.7 3.3-.7 1.8 0 3 .9 3.2 4.8z"/>
-                  </svg>
-                </div>
-                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400">
-                  入口 02
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </span>
+               style="--sway-dur: 5.9s; --sway-delay: -1.8s;"
+               class="portal-disc floating-disc relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center group">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 mb-2 transition-transform group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a4 4 0 0 1 3 1.5"/>
+                  <path d="M18.5 11.5c.3 4-2.2 8.5-4.7 8.5-1.1 0-1.6-.7-2.8-.7s-1.8.7-2.8.7C5.7 20 3.5 15.5 4 11.5c.4-3 2.5-4.8 4.8-4.8 1.2 0 2.1.7 3.2.7 1.1 0 2-.7 3.3-.7 1.8 0 3 .9 3.2 4.8z"/>
+                </svg>
               </div>
-
-              <div class="mt-6">
-                <h2 class="text-lg font-semibold mb-1 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                  前往 Apple 页面
-                </h2>
-                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
-                  https://feimeiji.github.io/apple/
-                </p>
-              </div>
-
-              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-sky-600 dark:text-sky-400">
-                <span>立即打开站点</span>
-                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  访问
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-              </div>
+              <span class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-sky-700 transition-colors">Apple</span>
+              <span class="text-[11px] text-slate-600 mt-0.5">入口 02 ↗</span>
             </a>
 
-            <!-- Button 3: DJI -->
+            <!-- Disc 3: DJI -->
             <a id="btnDji"
                href="https://feimeiji.github.io/dji/"
                target="_blank"
                rel="noopener noreferrer"
-               class="portal-card dji p-6 flex flex-col justify-between min-h-[190px] group">
-              <div class="flex items-start justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-zinc-800 via-slate-700 to-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="2.5"/>
-                    <path d="M5 5l4.5 4.5M19 5l-4.5 4.5M5 19l4.5-4.5M19 19l-4.5-4.5"/>
-                    <circle cx="5" cy="5" r="2"/>
-                    <circle cx="19" cy="5" r="2"/>
-                    <circle cx="5" cy="19" r="2"/>
-                    <circle cx="19" cy="19" r="2"/>
-                  </svg>
-                </div>
-                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                  入口 03
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </span>
+               style="--sway-dur: 6.3s; --sway-delay: -3.1s;"
+               class="portal-disc floating-disc relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center group">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-zinc-800 via-slate-700 to-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20 mb-2 transition-transform group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M5 5l4.5 4.5M19 5l-4.5 4.5M5 19l4.5-4.5M19 19l-4.5-4.5"/>
+                  <circle cx="5" cy="5" r="2"/>
+                  <circle cx="19" cy="5" r="2"/>
+                  <circle cx="5" cy="19" r="2"/>
+                  <circle cx="19" cy="19" r="2"/>
+                </svg>
               </div>
-
-              <div class="mt-6">
-                <h2 class="text-lg font-semibold mb-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                  前往 DJI 页面
-                </h2>
-                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
-                  https://feimeiji.github.io/dji/
-                </p>
-              </div>
-
-              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-amber-600 dark:text-amber-400">
-                <span>立即打开站点</span>
-                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  访问
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-              </div>
+              <span class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-amber-700 transition-colors">DJI</span>
+              <span class="text-[11px] text-slate-600 mt-0.5">入口 03 ↗</span>
             </a>
 
-            <!-- Button 4: Xiaomi -->
+            <!-- Disc 4: Xiaomi with Blue Beta -->
             <a id="btnMi"
                href="https://feimeiji.github.io/mi/"
                target="_blank"
                rel="noopener noreferrer"
-               class="portal-card mi p-6 flex flex-col justify-between min-h-[190px] group">
-              <div class="flex items-start justify-between gap-2">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25 shrink-0">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 17V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/>
-                    <path d="M9 17v-5"/>
-                    <path d="M19 7v10"/>
-                  </svg>
-                </div>
-                <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500 text-white shadow-sm">
-                    Beta
-                  </span>
-                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400">
-                    入口 04
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </span>
-                </div>
+               style="--sway-dur: 5.5s; --sway-delay: -1.1s;"
+               class="portal-disc floating-disc relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center p-4 text-center group relative">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25 mb-2 transition-transform group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/>
+                  <path d="M9 17v-5"/>
+                  <path d="M19 7v10"/>
+                </svg>
               </div>
-
-              <div class="mt-6">
-                <h2 class="text-lg font-semibold mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                  前往小米页面
-                </h2>
-                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
-                  https://feimeiji.github.io/mi/
-                </p>
+              <div class="inline-flex items-center gap-1.5">
+                <span class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-orange-600 transition-colors">小米</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500 text-white shadow-sm">Beta</span>
               </div>
-
-              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-orange-600 dark:text-orange-400">
-                <span>立即打开站点</span>
-                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  访问
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </span>
-              </div>
+              <span class="text-[11px] text-slate-600 mt-0.5">入口 04 ↗</span>
             </a>
           </div>
 
@@ -1190,6 +1227,105 @@
       closeDevModalX.addEventListener("click", closeDevModal);
       devWelcomeModal.addEventListener("click", (e) => {
         if (e.target === devWelcomeModal) closeDevModal();
+      });
+
+      const discsStage = document.getElementById("discsStage");
+      const discLinesGroup = document.getElementById("discLinesGroup");
+      const discEls = [
+        document.getElementById("btnHuawei"),
+        document.getElementById("btnApple"),
+        document.getElementById("btnDji"),
+        document.getElementById("btnMi")
+      ];
+      const discPairs = [
+        [0, 1], [1, 2], [2, 3],
+        [0, 2], [1, 3], [0, 3]
+      ];
+      const svgNS = "http://www.w3.org/2000/svg";
+      const lineNodes = discPairs.map((_, idx) => {
+        const pathEl = document.createElementNS(svgNS, "path");
+        pathEl.setAttribute("fill", "none");
+        pathEl.setAttribute("stroke", "url(#discLineGrad)");
+        pathEl.setAttribute("stroke-width", idx < 3 ? "2.2" : "1.4");
+        pathEl.setAttribute("stroke-linecap", "round");
+        pathEl.setAttribute("opacity", idx < 3 ? "0.9" : "0.45");
+        pathEl.setAttribute("class", "disc-link-line");
+        pathEl.style.animationDelay = (-idx * 0.25) + "s";
+        discLinesGroup.appendChild(pathEl);
+        return pathEl;
+      });
+
+      let lineRafId = null;
+      function updateDiscLines(now) {
+        if (discsStage && !pinnedPageView.classList.contains("hidden")) {
+          const stageRect = discsStage.getBoundingClientRect();
+          if (stageRect.width > 0 && stageRect.height > 0) {
+            const centers = discEls.map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                x: r.left - stageRect.left + r.width / 2,
+                y: r.top - stageRect.top + r.height / 2
+              };
+            });
+            const t = (now || 0) * 0.002;
+            discPairs.forEach((pair, idx) => {
+              const a = centers[pair[0]];
+              const b = centers[pair[1]];
+              const mx = (a.x + b.x) / 2;
+              const my = (a.y + b.y) / 2;
+              const wave = Math.sin(t + idx * 1.1) * 14;
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const len = Math.hypot(dx, dy) || 1;
+              const nx = -dy / len;
+              const ny = dx / len;
+              const cx = mx + nx * wave;
+              const cy = my + ny * wave;
+              lineNodes[idx].setAttribute("d", `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+            });
+          }
+        }
+        lineRafId = requestAnimationFrame(updateDiscLines);
+      }
+      if (lineRafId) cancelAnimationFrame(lineRafId);
+      lineRafId = requestAnimationFrame(updateDiscLines);
+
+      const floatingKeywordsBg = document.getElementById("floatingKeywordsBg");
+      const keywordsData = [
+        { text: "遥遥领先", top: "8%", left: "6%", size: "13px", dur: "13s", delay: "-2s", dx1: "28px", dy1: "-22px", dx2: "-16px", dy2: "-44px", dx3: "22px", dy3: "-18px" },
+        { text: "Only Apple Can Do", top: "14%", left: "72%", size: "12px", dur: "16s", delay: "-5s", dx1: "-26px", dy1: "-20px", dx2: "18px", dy2: "-48px", dx3: "-20px", dy3: "-14px" },
+        { text: "重新定义", top: "24%", left: "16%", size: "14px", dur: "15s", delay: "-8s", dx1: "22px", dy1: "-30px", dx2: "-24px", dy2: "-52px", dx3: "16px", dy3: "-24px" },
+        { text: "干翻华为", top: "28%", left: "82%", size: "12px", dur: "12s", delay: "-3s", dx1: "-24px", dy1: "-26px", dx2: "14px", dy2: "-42px", dx3: "-18px", dy3: "-18px" },
+        { text: "DJI Care", top: "64%", left: "8%", size: "13px", dur: "14s", delay: "-6s", dx1: "30px", dy1: "-24px", dx2: "-12px", dy2: "-46px", dx3: "24px", dy3: "-20px" },
+        { text: "为了您的安全", top: "70%", left: "78%", size: "12px", dur: "17s", delay: "-1s", dx1: "-28px", dy1: "-22px", dx2: "20px", dy2: "-50px", dx3: "-16px", dy3: "-16px" },
+        { text: "环保不送充电器", top: "45%", left: "4%", size: "11px", dur: "18s", delay: "-9s", dx1: "20px", dy1: "-28px", dx2: "-18px", dy2: "-44px", dx3: "26px", dy3: "-18px" },
+        { text: "为发烧而生", top: "50%", left: "85%", size: "12px", dur: "15s", delay: "-4s", dx1: "-22px", dy1: "-32px", dx2: "16px", dy2: "-54px", dx3: "-24px", dy3: "-22px" },
+        { text: "Liquid Glass", top: "84%", left: "20%", size: "12px", dur: "16s", delay: "-7s", dx1: "24px", dy1: "-20px", dx2: "-20px", dy2: "-42px", dx3: "18px", dy3: "-16px" },
+        { text: "正在配置更新 99%", top: "86%", left: "64%", size: "11px", dur: "19s", delay: "-11s", dx1: "-20px", dy1: "-26px", dx2: "22px", dy2: "-46px", dx3: "-14px", dy3: "-18px" },
+        { text: "炸机包换", top: "12%", left: "42%", size: "11px", dur: "14s", delay: "-10s", dx1: "18px", dy1: "-24px", dx2: "-22px", dy2: "-40px", dx3: "14px", dy3: "-14px" },
+        { text: "下次一定", top: "78%", left: "44%", size: "12px", dur: "13s", delay: "-3.5s", dx1: "-18px", dy1: "-22px", dx2: "24px", dy2: "-44px", dx3: "-12px", dy3: "-16px" },
+        { text: "永远相信美好的事情", top: "36%", left: "66%", size: "11px", dur: "20s", delay: "-12s", dx1: "-26px", dy1: "-28px", dx2: "16px", dy2: "-50px", dx3: "-20px", dy3: "-20px" },
+        { text: "强行设为默认", top: "58%", left: "28%", size: "11px", dur: "17s", delay: "-5.5s", dx1: "22px", dy1: "-24px", dx2: "-16px", dy2: "-46px", dx3: "20px", dy3: "-16px" }
+      ];
+
+      keywordsData.forEach((item, idx) => {
+        const tag = document.createElement("span");
+        tag.className = "floating-keyword";
+        tag.textContent = item.text;
+        tag.style.top = item.top;
+        tag.style.left = item.left;
+        tag.style.fontSize = item.size;
+        tag.style.setProperty("--dur", item.dur);
+        tag.style.setProperty("--delay", item.delay);
+        tag.style.setProperty("--dx1", item.dx1);
+        tag.style.setProperty("--dy1", item.dy1);
+        tag.style.setProperty("--dx2", item.dx2);
+        tag.style.setProperty("--dy2", item.dy2);
+        tag.style.setProperty("--dx3", item.dx3);
+        tag.style.setProperty("--dy3", item.dy3);
+        tag.style.setProperty("--r0", (idx % 2 === 0 ? -3 : 2) + "deg");
+        tag.style.setProperty("--r1", (idx % 2 === 0 ? 3 : -3) + "deg");
+        floatingKeywordsBg.appendChild(tag);
       });
 
       updateView();
