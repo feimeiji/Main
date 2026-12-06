@@ -451,6 +451,11 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-1 shrink-0">
+        <button id="msAccountBtn" class="relative h-8 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer shrink-0" title="Microsoft 账户状态">
+          <span class="w-4 h-4 rounded-full bg-slate-400/40 flex items-center justify-center text-[10px]">👤</span>
+          <span class="hidden md:inline text-rose-600 dark:text-rose-400">未登录微软账户</span>
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping" title="危险：您还未被同步"></span>
+        </button>
         <button id="themeBtn" class="nav-icon-btn" title="切换浅色/深色外观" aria-label="切换外观">
           <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -489,6 +494,24 @@
         <span class="w-2 h-2 rounded-full bg-sky-500"></span>
         Apple 站点
       </a>
+    </div>
+
+    <!-- Edge Update Nag Banner -->
+    <div id="updateBanner" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs bg-amber-500/12 dark:bg-amber-400/10 border-b border-amber-500/25 text-[var(--text-primary)]">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 shrink-0">↻</span>
+        <span class="truncate sm:whitespace-normal">
+          <strong>Microsoft Edge 重大更新已就绪（第 47 次）</strong>：又把右键菜单加长了 2 倍，把设置藏进了新迷宫，并强行塞入了 3 个您不需要的 AI 按钮。
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="updateNowBtn" class="px-2.5 py-1 rounded-md bg-[var(--accent-blue)] text-white font-medium hover:opacity-90 transition cursor-pointer">
+          立即重启（哪怕您在写论文）
+        </button>
+        <button id="updateLaterBtn" class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer text-[var(--text-secondary)]">
+          推迟到开会/打团战时
+        </button>
+      </div>
     </div>
 
     <!-- Main Content Area -->
@@ -590,6 +613,22 @@
               </div>
             </a>
           </div>
+
+          <!-- Microsoft Account & System Satire Strip -->
+          <div class="mt-6 w-full grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <button id="defaultBrowserBtn" class="p-3 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] backdrop-blur-md text-left hover:border-[var(--accent-blue)] transition cursor-pointer">
+              <div class="font-medium text-[var(--text-primary)] mb-0.5">默认浏览器道德绑架</div>
+              <div class="text-[var(--text-secondary)]">检测到您昨天偷用 Chrome，Edge 非常伤心</div>
+            </button>
+            <button id="oneDriveBtn" class="p-3 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] backdrop-blur-md text-left hover:border-rose-500/60 transition cursor-pointer">
+              <div class="font-medium text-rose-600 dark:text-rose-400 mb-0.5">OneDrive 空间勒索 (148%)</div>
+              <div class="text-[var(--text-secondary)]">已擅自把您桌面搬上云端，不续费每天弹窗 8 次</div>
+            </button>
+            <button id="checkUpdateWidgetBtn" class="p-3 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] backdrop-blur-md text-left hover:border-amber-500/60 transition cursor-pointer">
+              <div class="font-medium text-[var(--text-primary)] mb-0.5">Windows 强制重启助手</div>
+              <div class="text-[var(--text-secondary)]">检测到文档未保存，正是重启更新的黄金时间！</div>
+            </button>
+          </div>
         </section>
 
         <!-- Secondary New Tab View (when user clicks + to open a new tab) -->
@@ -642,7 +681,55 @@
             <span class="text-sky-500">↗</span>
           </a>
         </div>
+
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs space-y-2 mt-auto">
+          <div class="font-medium text-amber-700 dark:text-amber-300">Microsoft 账户与广告中心</div>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            您已连续 120 秒未见到微软全屏挽留弹窗。我们深表歉意，点击下方立刻补发一次。
+          </p>
+          <button id="sidebarAccountBtn" class="w-full py-1.5 rounded-lg bg-[var(--accent-blue)] text-white font-medium hover:opacity-90 transition cursor-pointer">
+            查看账户弹窗
+          </button>
+        </div>
       </aside>
+    </div>
+
+    <!-- Microsoft Account Nag Modal -->
+    <div id="msAccountModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+      <div class="w-full max-w-md rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-left">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center font-bold text-sm shadow">M</div>
+            <div>
+              <h3 class="text-base font-semibold">最后一次真诚邀请您登录 Microsoft 账户</h3>
+              <p class="text-xs text-[var(--text-secondary)]">今天第 9 次询问 · 请不要让我们问第 10 次</p>
+            </div>
+          </div>
+          <button id="closeAccountModalBtn" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[var(--text-secondary)] cursor-pointer" aria-label="关闭">✕</button>
+        </div>
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          登录账户后，您将尊享：把 20GB 桌面文件强行塞进 5GB OneDrive 并立刻催费、每两周把默认搜索焊死回 Bing，以及每次开机用全屏蓝色页面对您进行“为了您的安全”道德绑架。
+        </p>
+        <div class="flex flex-col gap-2 pt-1">
+          <button id="acceptNagBtn" class="w-full py-2.5 rounded-xl bg-[var(--accent-blue)] text-white text-xs font-medium hover:opacity-90 transition cursor-pointer">
+            好的，我屈服了（现在登录并接收全部推送）
+          </button>
+          <button id="localAccountBtn" class="w-full py-1.5 rounded-xl text-[var(--text-secondary)] opacity-75 hover:opacity-100 text-[11px] hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer">
+            不，我喜欢孤立无援、数据随时丢失且没有 Bing 陪伴的生活
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulated Windows/Edge 99% Update Overlay -->
+    <div id="updateOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#0067c0] text-white p-6 text-center">
+      <div class="w-12 h-12 rounded-full border-4 border-white/25 border-t-white animate-spin mb-5"></div>
+      <h2 class="text-xl sm:text-2xl font-light mb-2">正在配置 Windows 与 Edge 更新</h2>
+      <p id="updateProgressText" class="text-sm text-white/85 mb-1">已完成 99% · 请勿关闭计算机（关了也会继续更新）</p>
+      <p class="text-xs text-white/70 max-w-md mb-8">正在把您刚卸载的快捷方式放回桌面，并将 PDF 默认打开方式从专业软件抢回 Edge…</p>
+      <button id="skipUpdateOverlayBtn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-medium transition cursor-pointer">
+        我就要点 HUAWEI / Apple，别拦着我（强制拔电源跳过）
+      </button>
     </div>
 
     <!-- Subtle Status Toast -->
@@ -881,6 +968,75 @@
       minBtn.addEventListener("click", () => showToast("窗口已最小化（模拟）"));
       maxBtn.addEventListener("click", () => showToast("已切换窗口视图（模拟）"));
       closeWinBtn.addEventListener("click", () => showToast("固定导航页保持常驻运行"));
+
+      const msAccountBtn = document.getElementById("msAccountBtn");
+      const msAccountModal = document.getElementById("msAccountModal");
+      const closeAccountModalBtn = document.getElementById("closeAccountModalBtn");
+      const acceptNagBtn = document.getElementById("acceptNagBtn");
+      const localAccountBtn = document.getElementById("localAccountBtn");
+      const sidebarAccountBtn = document.getElementById("sidebarAccountBtn");
+      const updateBanner = document.getElementById("updateBanner");
+      const updateNowBtn = document.getElementById("updateNowBtn");
+      const updateLaterBtn = document.getElementById("updateLaterBtn");
+      const updateOverlay = document.getElementById("updateOverlay");
+      const updateProgressText = document.getElementById("updateProgressText");
+      const skipUpdateOverlayBtn = document.getElementById("skipUpdateOverlayBtn");
+      const defaultBrowserBtn = document.getElementById("defaultBrowserBtn");
+      const oneDriveBtn = document.getElementById("oneDriveBtn");
+      const checkUpdateWidgetBtn = document.getElementById("checkUpdateWidgetBtn");
+
+      function openAccountModal() {
+        msAccountModal.classList.remove("hidden");
+        msAccountModal.classList.add("flex");
+      }
+      function closeAccountModal(msg) {
+        msAccountModal.classList.add("hidden");
+        msAccountModal.classList.remove("flex");
+        if (msg) showToast(msg);
+      }
+
+      msAccountBtn.addEventListener("click", openAccountModal);
+      sidebarAccountBtn.addEventListener("click", openAccountModal);
+      closeAccountModalBtn.addEventListener("click", () => closeAccountModal("已暂时关闭，稍后我们将再次询问"));
+      acceptNagBtn.addEventListener("click", () => closeAccountModal("开玩笑的，微软登录验证码还在全球环游中，先用着吧"));
+      localAccountBtn.addEventListener("click", () => closeAccountModal("已记录您的不配合，60 秒后我们将带着更大弹窗回来"));
+
+      const updateStages = [
+        "已完成 99% · 正在把您刚删掉的 Edge 桌面快捷方式放回来...",
+        "已完成 99.1% · 正在将 PDF 打开方式强行改回 Edge...",
+        "已完成 99.2% · 正在把搜索框塞满今日八卦热搜...",
+        "已完成 99.0%（进度倒退）· 请保持微笑，不要拔电源..."
+      ];
+      let updateStep = 0;
+      let updateTimer = null;
+      function startFakeUpdate() {
+        updateOverlay.classList.remove("hidden");
+        updateOverlay.classList.add("flex");
+        updateStep = 0;
+        updateProgressText.textContent = updateStages[0];
+        clearInterval(updateTimer);
+        updateTimer = setInterval(() => {
+          updateStep = (updateStep + 1) % updateStages.length;
+          updateProgressText.textContent = updateStages[updateStep];
+        }, 1200);
+      }
+      function stopFakeUpdate(msg) {
+        clearInterval(updateTimer);
+        updateOverlay.classList.add("hidden");
+        updateOverlay.classList.remove("flex");
+        if (msg) showToast(msg);
+      }
+
+      updateNowBtn.addEventListener("click", startFakeUpdate);
+      checkUpdateWidgetBtn.addEventListener("click", startFakeUpdate);
+      skipUpdateOverlayBtn.addEventListener("click", () => stopFakeUpdate("拔电源成功！但下次开机还会继续 99%"));
+      updateLaterBtn.addEventListener("click", () => {
+        updateBanner.classList.add("hidden");
+        showToast("已安排在您刚打完字没保存时自动重启");
+      });
+
+      defaultBrowserBtn.addEventListener("click", () => showToast("已为您生成 3 条‘为什么不试试 Edge’的深度反思"));
+      oneDriveBtn.addEventListener("click", () => showToast("温馨提示：删本地文件时，OneDrive 也会贴心地同步删掉哦"));
 
       updateView();
     })();
