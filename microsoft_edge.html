@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Edge - 固定导航页</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --mica-bg: linear-gradient(135deg, #eef4fb 0%, #e4ecf7 45%, #edf2fa 100%);
+      --frame-bg: rgba(243, 246, 251, 0.86);
+      --toolbar-bg: rgba(255, 255, 255, 0.88);
+      --tab-active: #ffffff;
+      --tab-hover: rgba(255, 255, 255, 0.55);
+      --address-bg: rgba(241, 244, 249, 0.95);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text-primary: #1b1f24;
+      --text-secondary: #5c6470;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --accent-blue: #0067c0;
+    }
+
+    html.dark {
+      --mica-bg: linear-gradient(135deg, #0f172a 0%, #162032 50%, #111827 100%);
+      --frame-bg: rgba(24, 28, 36, 0.9);
+      --toolbar-bg: rgba(36, 41, 51, 0.92);
+      --tab-active: #2c323d;
+      --tab-hover: rgba(255, 255, 255, 0.08);
+      --address-bg: rgba(24, 28, 36, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --card-bg: rgba(36, 42, 54, 0.68);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --accent-blue: #4cc2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--mica-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Edge Window Shell */
+    .edge-window {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Title & Tab Bar */
+    .edge-tabbar {
+      background: var(--frame-bg);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 8px 0 8px;
+      gap: 6px;
+      user-select: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tabs-scroll {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .edge-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+    }
+
+    .edge-tab:hover {
+      background: var(--tab-hover);
+      color: var(--text-primary);
+    }
+
+    .edge-tab.active {
+      background: var(--tab-active);
+      color: var(--text-primary);
+      font-weight: 500;
+      box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.04);
+      border-color: var(--border-subtle);
+    }
+
+    .edge-tab.pinned {
+      padding: 0 12px;
+      gap: 7px;
+    }
+
+    .pin-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .tab-close-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .tab-close-btn:hover {
+      background: rgba(128, 128, 128, 0.2);
+      opacity: 1;
+    }
+
+    .new-tab-btn {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .new-tab-btn:hover {
+      background: var(--tab-hover);
+      color: var(--text-primary);
+    }
+
+    /* Window Controls */
+    .win-controls {
+      display: flex;
+      align-items: center;
+      height: 34px;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .win-btn {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .win-btn:hover {
+      background: var(--tab-hover);
+      color: var(--text-primary);
+    }
+    .win-btn.close:hover {
+      background: #e81123;
+      color: #ffffff;
+    }
+
+    /* Navigation Toolbar */
+    .edge-toolbar {
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 20;
+    }
+
+    .nav-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, opacity 0.15s;
+      flex-shrink: 0;
+    }
+    .nav-icon-btn:hover:not(:disabled) {
+      background: rgba(128, 128, 128, 0.12);
+      color: var(--text-primary);
+    }
+    .nav-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .address-bar {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      background: var(--address-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .address-bar:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(0, 103, 192, 0.18);
+      background: var(--tab-active);
+    }
+
+    .address-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    /* Copilot / Edge Gradient Ring */
+    .copilot-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .copilot-btn:hover {
+      background: rgba(0, 120, 212, 0.12);
+      transform: scale(1.04);
+    }
+
+    /* Main Viewport */
+    .edge-viewport {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-canvas {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      padding: 28px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ambient Fluent Bloom Orbs */
+    .bloom-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+    html.dark .bloom-orb {
+      opacity: 0.28;
+    }
+
+    /* Portal Cards */
+    .portal-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    .portal-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .portal-card.huawei:hover {
+      border-color: rgba(207, 10, 44, 0.45);
+    }
+    .portal-card.apple:hover {
+      border-color: rgba(0, 103, 192, 0.45);
+    }
+
+    /* Edge Sidebar */
+    .edge-sidebar {
+      width: 300px;
+      max-width: 85vw;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid var(--border-subtle);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: margin-right 0.25s ease, opacity 0.2s ease;
+      z-index: 15;
+    }
+    .edge-sidebar.hidden-panel {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .edge-sidebar {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
+      }
+      .win-controls {
+        display: none;
+      }
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-refresh {
+      animation: spinOnce 0.55s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="edge-window" id="edgeWindow">
+    <!-- Edge Title & Tab Bar -->
+    <header class="edge-tabbar">
+      <div class="flex items-center gap-1.5 pb-1.5 pl-1 pr-1 shrink-0">
+        <!-- Edge Logo -->
+        <button id="edgeMenuBtn" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition" title="Microsoft Edge 菜单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="edgeG1" x1="2" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0C59A4"/>
+                <stop offset="55%" stop-color="#1490DF"/>
+                <stop offset="100%" stop-color="#38D399"/>
+              </linearGradient>
+            </defs>
+            <path d="M20.5 13.8c-.4 3.9-3.9 7.2-8.5 7.2-5 0-9-4-9-9 0-4.6 3.5-8.4 8-8.9 2.9-.3 5.7.9 7.4 3.1.5.6.1 1.5-.7 1.6-2 .2-3.8 1.5-4.3 3.4-.4 1.6.3 3.2 1.7 4 1.4.8 3.2.5 4.4-.5.5-.4 1.1-.1 1 .1z" fill="url(#edgeG1)"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs List -->
+      <div class="tabs-scroll" id="tabsContainer" role="tablist" aria-label="浏览器标签页"></div>
+
+      <button id="newTabBtn" class="new-tab-btn" title="新建标签页 (Ctrl+T)" aria-label="新建标签页">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+
+      <!-- Windows 11 Controls -->
+      <div class="win-controls">
+        <button class="win-btn" id="minBtn" title="最小化" aria-label="最小化">
+          <svg width="11" height="11" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="win-btn" id="maxBtn" title="最大化 / 还原" aria-label="最大化">
+          <svg width="10" height="10" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="win-btn close" id="closeWinBtn" title="关闭窗口" aria-label="关闭窗口">
+          <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation & Address Bar -->
+    <div class="edge-toolbar">
+      <div class="flex items-center gap-0.5 shrink-0">
+        <button id="backBtn" class="nav-icon-btn" title="后退" aria-label="后退" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="forwardBtn" class="nav-icon-btn" title="前进" aria-label="前进" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button id="refreshBtn" class="nav-icon-btn" title="刷新" aria-label="刷新">
+          <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+
+      <!-- Address Bar -->
+      <form id="addressForm" class="address-bar">
+        <span class="text-emerald-600 dark:text-emerald-400 shrink-0 flex items-center" title="已固定安全页面">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </span>
+        <input id="addressInput" class="address-input" type="text" value="edge://pinned-portal" aria-label="地址栏" spellcheck="false" />
+        <button type="button" id="starBtn" class="w-6 h-6 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition shrink-0" title="收藏此页">
+          <svg id="starIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="themeBtn" class="nav-icon-btn" title="切换浅色/深色外观" aria-label="切换外观">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="sidebarToggleBtn" class="copilot-btn" title="打开 Edge 侧边栏" aria-label="Edge 侧边栏">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="copilotGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="4" width="18" height="16" rx="4" stroke="url(#copilotGrad)" stroke-width="2"/>
+            <line x1="15" y1="4" x2="15" y2="20" stroke="url(#copilotGrad)" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Edge Favorites / Quick Links Bar -->
+    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs border-b border-[var(--border-subtle)] bg-[var(--toolbar-bg)]">
+      <span class="text-[var(--text-secondary)] flex items-center gap-1 mr-1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        固定书签:
+      </span>
+      <a href="https://feimeiji.github.io/HUAWEI/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition text-[var(--text-primary)]">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        HUAWEI 站点
+      </a>
+      <a href="https://feimeiji.github.io/apple/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition text-[var(--text-primary)]">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        Apple 站点
+      </a>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="edge-viewport">
+      <main class="page-canvas" id="pageCanvas">
+        <!-- Ambient Fluent Orbs -->
+        <div class="bloom-orb w-72 h-72 bg-sky-400/50 -top-10 -left-10"></div>
+        <div class="bloom-orb w-80 h-80 bg-indigo-400/40 bottom-0 right-0"></div>
+
+        <!-- Pinned Page Content -->
+        <section id="pinnedPageView" class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center">
+          <!-- Fixed Page Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 dark:bg-white/10 border border-[var(--border-subtle)] backdrop-blur-md shadow-sm mb-5 text-[var(--text-secondary)]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>已固定在 Microsoft Edge · 常驻快捷导航</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-2">
+            快捷站点导航
+          </h1>
+          <p class="text-sm text-[var(--text-secondary)] text-center mb-8 max-w-md">
+            点击下方任意按钮，即可直接前往对应的演示主页
+          </p>
+
+          <!-- Two Main Buttons Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full">
+            <!-- Button 1: HUAWEI -->
+            <a id="btnHuawei"
+               href="https://feimeiji.github.io/HUAWEI/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="portal-card huawei p-6 flex flex-col justify-between min-h-[190px] group">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-red-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                    <path d="M12 7v5"/>
+                  </svg>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                  入口 01
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </div>
+
+              <div class="mt-6">
+                <h2 class="text-lg font-semibold mb-1 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                  前往 HUAWEI 页面
+                </h2>
+                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
+                  https://feimeiji.github.io/HUAWEI/
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-rose-600 dark:text-rose-400">
+                <span>立即打开站点</span>
+                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  访问
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- Button 2: Apple -->
+            <a id="btnApple"
+               href="https://feimeiji.github.io/apple/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="portal-card apple p-6 flex flex-col justify-between min-h-[190px] group">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a4 4 0 0 1 3 1.5"/>
+                    <path d="M18.5 11.5c.3 4-2.2 8.5-4.7 8.5-1.1 0-1.6-.7-2.8-.7s-1.8.7-2.8.7C5.7 20 3.5 15.5 4 11.5c.4-3 2.5-4.8 4.8-4.8 1.2 0 2.1.7 3.2.7 1.1 0 2-.7 3.3-.7 1.8 0 3 .9 3.2 4.8z"/>
+                  </svg>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                  入口 02
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </div>
+
+              <div class="mt-6">
+                <h2 class="text-lg font-semibold mb-1 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  前往 Apple 页面
+                </h2>
+                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
+                  https://feimeiji.github.io/apple/
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-sky-600 dark:text-sky-400">
+                <span>立即打开站点</span>
+                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  访问
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Secondary New Tab View (when user clicks + to open a new tab) -->
+        <section id="newTabView" class="relative z-10 w-full max-w-xl mx-auto hidden flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h2 class="text-xl font-semibold mb-2">新建标签页</h2>
+          <p class="text-sm text-[var(--text-secondary)] mb-6">
+            左侧的「固定导航页」标签始终保持固定打开。你可以随时切换回去，或在这里快速访问两个目标站点。
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="returnPinnedBtn" class="px-4 py-2 rounded-xl bg-[var(--accent-blue)] text-white text-sm font-medium hover:opacity-90 transition cursor-pointer">
+              回到固定页面
+            </button>
+            <a href="https://feimeiji.github.io/HUAWEI/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/75 dark:bg-white/10 border border-[var(--border-subtle)] text-sm font-medium hover:opacity-90 transition">
+              打开 HUAWEI ↗
+            </a>
+            <a href="https://feimeiji.github.io/apple/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/75 dark:bg-white/10 border border-[var(--border-subtle)] text-sm font-medium hover:opacity-90 transition">
+              打开 Apple ↗
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- Collapsible Edge Sidebar -->
+      <aside id="edgeSidebar" class="edge-sidebar hidden-panel" aria-label="Edge 侧边栏">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold">Edge 侧边栏</span>
+          <button id="closeSidebarBtn" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[var(--text-secondary)]" aria-label="关闭侧边栏">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-white/60 dark:bg-white/5 border border-[var(--border-subtle)] text-xs space-y-2">
+          <div class="font-medium text-[var(--text-primary)]">固定标签页说明</div>
+          <p class="text-[var(--text-secondary)] leading-relaxed">
+            「固定导航页」已锁定为常驻标签，无法被意外关闭，方便随时一键跳转至 HUAWEI 与 Apple 页面。
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-medium text-[var(--text-secondary)]">快捷直达</div>
+          <a href="https://feimeiji.github.io/HUAWEI/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-[var(--border-subtle)] text-xs transition">
+            <span>HUAWEI 主页</span>
+            <span class="text-rose-500">↗</span>
+          </a>
+          <a href="https://feimeiji.github.io/apple/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-[var(--border-subtle)] text-xs transition">
+            <span>Apple 主页</span>
+            <span class="text-sky-500">↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="edgeToast" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900/90 dark:bg-white/90 text-white dark:text-slate-900 text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = [
+        { id: "pinned-portal", title: "固定导航页", url: "edge://pinned-portal", pinned: true }
+      ];
+      let activeTabId = "pinned-portal";
+      let historyStack = ["pinned-portal"];
+      let historyIndex = 0;
+      let tabCounter = 1;
+      let starred = false;
+
+      const tabsContainer = document.getElementById("tabsContainer");
+      const pinnedPageView = document.getElementById("pinnedPageView");
+      const newTabView = document.getElementById("newTabView");
+      const addressInput = document.getElementById("addressInput");
+      const backBtn = document.getElementById("backBtn");
+      const forwardBtn = document.getElementById("forwardBtn");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const refreshIcon = document.getElementById("refreshIcon");
+      const newTabBtn = document.getElementById("newTabBtn");
+      const returnPinnedBtn = document.getElementById("returnPinnedBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const themeIconSun = document.getElementById("themeIconSun");
+      const themeIconMoon = document.getElementById("themeIconMoon");
+      const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const edgeSidebar = document.getElementById("edgeSidebar");
+      const starBtn = document.getElementById("starBtn");
+      const starIcon = document.getElementById("starIcon");
+      const addressForm = document.getElementById("addressForm");
+      const edgeMenuBtn = document.getElementById("edgeMenuBtn");
+      const minBtn = document.getElementById("minBtn");
+      const maxBtn = document.getElementById("maxBtn");
+      const closeWinBtn = document.getElementById("closeWinBtn");
+      const edgeToast = document.getElementById("edgeToast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        edgeToast.textContent = msg;
+        edgeToast.classList.remove("opacity-0");
+        edgeToast.classList.add("opacity-100");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          edgeToast.classList.remove("opacity-100");
+          edgeToast.classList.add("opacity-0");
+        }, 2000);
+      }
+
+      function renderTabs() {
+        tabsContainer.innerHTML = "";
+        tabs.forEach((tab) => {
+          const el = document.createElement("div");
+          el.className = "edge-tab" + (tab.pinned ? " pinned" : "") + (tab.id === activeTabId ? " active" : "");
+          el.setAttribute("role", "tab");
+          el.setAttribute("aria-selected", tab.id === activeTabId ? "true" : "false");
+          el.title = tab.pinned ? "固定标签页：" + tab.title : tab.title;
+
+          if (tab.pinned) {
+            const dot = document.createElement("span");
+            dot.className = "pin-dot";
+            el.appendChild(dot);
+
+            const pinIcon = document.createElement("span");
+            pinIcon.className = "text-[var(--accent-blue)] flex items-center";
+            pinIcon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>';
+            el.appendChild(pinIcon);
+
+            const label = document.createElement("span");
+            label.textContent = tab.title;
+            el.appendChild(label);
+          } else {
+            const label = document.createElement("span");
+            label.className = "max-w-[120px] truncate";
+            label.textContent = tab.title;
+            el.appendChild(label);
+
+            const closeBtn = document.createElement("button");
+            closeBtn.className = "tab-close-btn";
+            closeBtn.type = "button";
+            closeBtn.setAttribute("aria-label", "关闭标签页");
+            closeBtn.innerHTML = '<svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+            closeBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              closeTab(tab.id);
+            });
+            el.appendChild(closeBtn);
+          }
+
+          el.addEventListener("click", () => switchTab(tab.id, true));
+          tabsContainer.appendChild(el);
+        });
+      }
+
+      function updateView() {
+        const current = tabs.find((t) => t.id === activeTabId) || tabs[0];
+        addressInput.value = current.url;
+        if (current.id === "pinned-portal") {
+          pinnedPageView.classList.remove("hidden");
+          pinnedPageView.classList.add("flex");
+          newTabView.classList.add("hidden");
+          newTabView.classList.remove("flex");
+        } else {
+          pinnedPageView.classList.add("hidden");
+          pinnedPageView.classList.remove("flex");
+          newTabView.classList.remove("hidden");
+          newTabView.classList.add("flex");
+        }
+        backBtn.disabled = historyIndex <= 0;
+        forwardBtn.disabled = historyIndex >= historyStack.length - 1;
+        renderTabs();
+      }
+
+      function switchTab(id, recordHistory) {
+        if (!tabs.some((t) => t.id === id)) return;
+        activeTabId = id;
+        if (recordHistory && historyStack[historyIndex] !== id) {
+          historyStack = historyStack.slice(0, historyIndex + 1);
+          historyStack.push(id);
+          historyIndex = historyStack.length - 1;
+        }
+        updateView();
+      }
+
+      function closeTab(id) {
+        const idx = tabs.findIndex((t) => t.id === id);
+        if (idx === -1 || tabs[idx].pinned) return;
+        tabs.splice(idx, 1);
+        if (activeTabId === id) {
+          const nextTab = tabs[Math.max(0, idx - 1)];
+          switchTab(nextTab.id, true);
+        } else {
+          renderTabs();
+        }
+      }
+
+      newTabBtn.addEventListener("click", () => {
+        tabCounter += 1;
+        const newId = "new-tab-" + tabCounter;
+        tabs.push({ id: newId, title: "新建标签页", url: "edge://newtab", pinned: false });
+        switchTab(newId, true);
+      });
+
+      returnPinnedBtn.addEventListener("click", () => {
+        switchTab("pinned-portal", true);
+      });
+
+      backBtn.addEventListener("click", () => {
+        if (historyIndex > 0) {
+          historyIndex -= 1;
+          activeTabId = historyStack[historyIndex];
+          if (!tabs.some((t) => t.id === activeTabId)) activeTabId = "pinned-portal";
+          updateView();
+        }
+      });
+
+      forwardBtn.addEventListener("click", () => {
+        if (historyIndex < historyStack.length - 1) {
+          historyIndex += 1;
+          activeTabId = historyStack[historyIndex];
+          if (!tabs.some((t) => t.id === activeTabId)) activeTabId = "pinned-portal";
+          updateView();
+        }
+      });
+
+      refreshBtn.addEventListener("click", () => {
+        refreshIcon.classList.remove("spin-refresh");
+        void refreshIcon.offsetWidth;
+        refreshIcon.classList.add("spin-refresh");
+        showToast("已刷新当前页面");
+      });
+
+      addressForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = addressInput.value.trim();
+        if (val.toLowerCase().includes("huawei")) {
+          window.open("https://feimeiji.github.io/HUAWEI/", "_blank", "noopener,noreferrer");
+        } else if (val.toLowerCase().includes("apple")) {
+          window.open("https://feimeiji.github.io/apple/", "_blank", "noopener,noreferrer");
+        } else {
+          switchTab("pinned-portal", true);
+          showToast("已回到固定导航页");
+        }
+      });
+
+      starBtn.addEventListener("click", () => {
+        starred = !starred;
+        if (starred) {
+          starIcon.setAttribute("fill", "#f59e0b");
+          starIcon.setAttribute("stroke", "#f59e0b");
+          showToast("已收藏当前固定页");
+        } else {
+          starIcon.setAttribute("fill", "none");
+          starIcon.setAttribute("stroke", "currentColor");
+          showToast("已取消收藏");
+        }
+      });
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark", isDark);
+        themeIconSun.classList.toggle("hidden", !isDark);
+        themeIconMoon.classList.toggle("hidden", isDark);
+        try {
+          localStorage.setItem("edge-portal-theme", isDark ? "dark" : "light");
+        } catch (err) {}
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = !document.documentElement.classList.contains("dark");
+        applyTheme(isDark);
+      });
+
+      try {
+        if (localStorage.getItem("edge-portal-theme") === "dark") {
+          applyTheme(true);
+        }
+      } catch (err) {}
+
+      sidebarToggleBtn.addEventListener("click", () => {
+        edgeSidebar.classList.toggle("hidden-panel");
+      });
+
+      closeSidebarBtn.addEventListener("click", () => {
+        edgeSidebar.classList.add("hidden-panel");
+      });
+
+      edgeMenuBtn.addEventListener("click", () => {
+        edgeSidebar.classList.toggle("hidden-panel");
+      });
+
+      minBtn.addEventListener("click", () => showToast("窗口已最小化（模拟）"));
+      maxBtn.addEventListener("click", () => showToast("已切换窗口视图（模拟）"));
+      closeWinBtn.addEventListener("click", () => showToast("固定导航页保持常驻运行"));
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>
