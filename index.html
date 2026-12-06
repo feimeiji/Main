@@ -339,6 +339,9 @@
     .portal-card.dji:hover {
       border-color: rgba(245, 158, 11, 0.5);
     }
+    .portal-card.mi:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+    }
 
     /* Edge Sidebar */
     .edge-sidebar {
@@ -501,6 +504,11 @@
         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
         DJI 站点
       </a>
+      <a href="https://feimeiji.github.io/mi/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition text-[var(--text-primary)]">
+        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+        小米站点
+        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-blue-500 text-white">Beta</span>
+      </a>
     </div>
 
     <!-- Edge Update Nag Banner -->
@@ -529,7 +537,7 @@
         <div class="bloom-orb w-80 h-80 bg-indigo-400/40 bottom-0 right-0"></div>
 
         <!-- Pinned Page Content -->
-        <section id="pinnedPageView" class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center">
+        <section id="pinnedPageView" class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
           <!-- Fixed Page Badge -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/70 dark:bg-white/10 border border-[var(--border-subtle)] backdrop-blur-md shadow-sm mb-5 text-[var(--text-secondary)]">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -544,7 +552,7 @@
           </p>
 
           <!-- Two Main Buttons Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
             <!-- Button 1: HUAWEI -->
             <a id="btnHuawei"
                href="https://feimeiji.github.io/HUAWEI/"
@@ -637,7 +645,7 @@
                     <circle cx="19" cy="19" r="2"/>
                   </svg>
                 </div>
-                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/12 text-amber-600 dark:text-amber-400">
+                <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   入口 03
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
@@ -653,6 +661,49 @@
               </div>
 
               <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-amber-600 dark:text-amber-400">
+                <span>立即打开站点</span>
+                <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  访问
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- Button 4: Xiaomi -->
+            <a id="btnMi"
+               href="https://feimeiji.github.io/mi/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="portal-card mi p-6 flex flex-col justify-between min-h-[190px] group">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25 shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 17V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/>
+                    <path d="M9 17v-5"/>
+                    <path d="M19 7v10"/>
+                  </svg>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500 text-white shadow-sm">
+                    Beta
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                    入口 04
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <h2 class="text-lg font-semibold mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                  前往小米页面
+                </h2>
+                <p class="text-xs text-[var(--text-secondary)] font-mono truncate">
+                  https://feimeiji.github.io/mi/
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-medium text-orange-600 dark:text-orange-400">
                 <span>立即打开站点</span>
                 <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   访问
@@ -701,6 +752,10 @@
             <a href="https://feimeiji.github.io/dji/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/75 dark:bg-white/10 border border-[var(--border-subtle)] text-sm font-medium hover:opacity-90 transition">
               打开 DJI ↗
             </a>
+            <a href="https://feimeiji.github.io/mi/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/75 dark:bg-white/10 border border-[var(--border-subtle)] text-sm font-medium hover:opacity-90 transition inline-flex items-center gap-1.5">
+              打开小米 ↗
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500 text-white">Beta</span>
+            </a>
           </div>
         </section>
       </main>
@@ -717,7 +772,7 @@
         <div class="p-3 rounded-xl bg-white/60 dark:bg-white/5 border border-[var(--border-subtle)] text-xs space-y-2">
           <div class="font-medium text-[var(--text-primary)]">固定标签页说明</div>
           <p class="text-[var(--text-secondary)] leading-relaxed">
-            「固定导航页」已锁定为常驻标签，无法被意外关闭，方便随时一键跳转至 HUAWEI、Apple 与 DJI 页面。
+            「固定导航页」已锁定为常驻标签，无法被意外关闭，方便随时一键跳转至 HUAWEI、Apple、DJI 与小米页面。
           </p>
         </div>
 
@@ -735,6 +790,10 @@
             <span>DJI 主页</span>
             <span class="text-amber-500">↗</span>
           </a>
+          <a href="https://feimeiji.github.io/mi/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-[var(--border-subtle)] text-xs transition">
+            <span class="inline-flex items-center gap-1.5">小米主页 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500 text-white">Beta</span></span>
+            <span class="text-orange-500">↗</span>
+          </a>
         </div>
 
         <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs space-y-2 mt-auto">
@@ -747,6 +806,27 @@
           </button>
         </div>
       </aside>
+    </div>
+
+    <!-- Developer Info Startup Modal -->
+    <div id="devWelcomeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+      <div class="w-full max-w-sm rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center relative">
+        <button id="closeDevModalX" class="absolute top-3 right-3 w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[var(--text-secondary)] cursor-pointer" aria-label="关闭弹窗">✕</button>
+        <div class="w-11 h-11 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-semibold text-[var(--text-primary)]">关于本页面</h3>
+          <p class="text-sm font-medium text-[var(--text-primary)]">
+            开发人员：Qiiovo（Asaki Minato），一圳
+          </p>
+        </div>
+        <button id="closeDevModalBtn" class="w-full py-2.5 rounded-xl bg-[var(--accent-blue)] text-white text-xs font-medium hover:opacity-90 transition cursor-pointer">
+          进入导航页
+        </button>
+      </div>
     </div>
 
     <!-- Microsoft Account Nag Modal -->
@@ -971,6 +1051,8 @@
           window.open("https://feimeiji.github.io/apple/", "_blank", "noopener,noreferrer");
         } else if (val.toLowerCase().includes("dji")) {
           window.open("https://feimeiji.github.io/dji/", "_blank", "noopener,noreferrer");
+        } else if (val.toLowerCase().includes("mi")) {
+          window.open("https://feimeiji.github.io/mi/", "_blank", "noopener,noreferrer");
         } else {
           switchTab("pinned-portal", true);
           showToast("已回到固定导航页");
@@ -1094,6 +1176,21 @@
 
       defaultBrowserBtn.addEventListener("click", () => showToast("已为您生成 3 条‘为什么不试试 Edge’的深度反思"));
       oneDriveBtn.addEventListener("click", () => showToast("温馨提示：删本地文件时，OneDrive 也会贴心地同步删掉哦"));
+
+      const devWelcomeModal = document.getElementById("devWelcomeModal");
+      const closeDevModalBtn = document.getElementById("closeDevModalBtn");
+      const closeDevModalX = document.getElementById("closeDevModalX");
+
+      function closeDevModal() {
+        devWelcomeModal.classList.add("hidden");
+        devWelcomeModal.classList.remove("flex");
+      }
+
+      closeDevModalBtn.addEventListener("click", closeDevModal);
+      closeDevModalX.addEventListener("click", closeDevModal);
+      devWelcomeModal.addEventListener("click", (e) => {
+        if (e.target === devWelcomeModal) closeDevModal();
+      });
 
       updateView();
     })();
