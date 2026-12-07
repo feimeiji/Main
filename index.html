@@ -574,6 +574,9 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-1 shrink-0">
+        <button id="regionSwitchBtn" class="h-8 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer shrink-0" title="切换地区">
+          <span id="currentRegionText">选择地区</span>
+        </button>
         <button id="msAccountBtn" class="relative h-8 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer shrink-0" title="Microsoft 账户状态">
           <span class="w-4 h-4 rounded-full bg-slate-400/40 flex items-center justify-center text-[10px]">👤</span>
           <span class="hidden md:inline text-rose-600 dark:text-rose-400">未登录微软账户</span>
@@ -977,8 +980,218 @@
       </aside>
     </div>
 
+    <!-- Full-Screen Region Selection Page (16 Asian Regions Sorted A-Z) -->
+    <div id="regionGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[60] flex flex-col items-center justify-start p-3 sm:p-6 overflow-y-auto">
+      <div class="w-full max-w-5xl my-auto rounded-3xl bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-4 sm:p-6 space-y-4 text-center">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            Microsoft Edge · 亚洲地区选择（全屏）
+          </div>
+          <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+            请选择您的地区以继续
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+            共 16 个亚洲地区 · 已按拼音首字母 A–Z 排序
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <button type="button" data-region="阿联酋（UAE）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">A</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwNzMyRiIvPgogIDxyZWN0IHk9IjIwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB5PSI0MDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMDAwMDAwIi8+CiAgPHJlY3Qgd2lkdGg9IjIyNSIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNGRjAwMDAiLz4KPC9zdmc+" alt="阿联酋旗帜" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              阿联酋（UAE）
+            </div>
+          </button>
+          <button type="button" data-region="巴基斯坦（Pakistan）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">B</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAxNDExQyIvPgogIDxyZWN0IHdpZHRoPSIyMjUiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iNTYyIiBjeT0iMzAwIiByPSIxNjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI2MDUiIGN5PSIyNjUiIHI9IjE0NSIgZmlsbD0iIzAxNDExQyIvPgogIDxwb2x5Z29uIHBvaW50cz0iNjI1LDE4MCA2MzgsMjIwIDY4MCwyMjAgNjQ2LDI0NSA2NTksMjg1IDYyNSwyNjAgNTkxLDI4NSA2MDQsMjQ1IDU3MCwyMjAgNjEyLDIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=" alt="巴基斯坦国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              巴基斯坦（Pakistan）
+            </div>
+          </button>
+          <button type="button" data-region="菲律宾（Philippines）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">F</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzAwMzhBOCIvPgogIDxyZWN0IHk9IjMwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNDRTExMjYiLz4KICA8cG9seWdvbiBwb2ludHM9IjAsMCA0MjAsMzAwIDAsNjAwIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMzAwIiByPSI1NSIgZmlsbD0iI0ZDRDExNiIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iNzAiIHI9IjE2IiBmaWxsPSIjRkNEMTE2Ii8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MzAiIHI9IjE2IiBmaWxsPSIjRkNEMTE2Ii8+CiAgPGNpcmNsZSBjeD0iMzU1IiBjeT0iMzAwIiByPSIxNiIgZmlsbD0iI0ZDRDExNiIvPgo8L3N2Zz4=" alt="菲律宾国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              菲律宾（Philippines）
+            </div>
+          </button>
+          <button type="button" data-region="韩国（South Korea）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">H</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMDApIj4KICAgIDxwYXRoIGQ9Ik0tMTUwLDAgQTE1MCwxNTAgMCAwLDEgMTUwLDAgQTc1LDc1IDAgMCwxIDAsMCBBNzUsNzUgMCAwLDAgLTE1MCwwIFoiIGZpbGw9IiNDRDJFM0EiLz4KICAgIDxwYXRoIGQ9Ik0xNTAsMCBBMTUwLDE1MCAwIDAsMSAtMTUwLDAgQTc1LDc1IDAgMCwxIDAsMCBBNzUsNzUgMCAwLDAgMTUwLDAgWiIgZmlsbD0iIzAwNDdBMCIvPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMzLjcpIHRyYW5zbGF0ZSgtMjM1LDApIiBmaWxsPSIjMDAwMDAwIj4KICAgICAgPHJlY3QgeD0iLTEyIiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz48cmVjdCB4PSItNDgiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEzMCIvPjxyZWN0IHg9Ii04NCIgeT0iLTY1IiB3aWR0aD0iMjQiIGhlaWdodD0iMTMwIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMzMuNykgdHJhbnNsYXRlKDIzNSwwKSIgZmlsbD0iIzAwMDAwMCI+CiAgICAgIDxyZWN0IHg9IjAiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iMCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+CiAgICAgIDxyZWN0IHg9IjM2IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPjxyZWN0IHg9IjM2IiB5PSI3IiB3aWR0aD0iMjQiIGhlaWdodD0iNTgiLz4KICAgICAgPHJlY3QgeD0iNzIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iNzIiIHk9IjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzMuNykgdHJhbnNsYXRlKDIzNSwwKSIgZmlsbD0iIzAwMDAwMCI+CiAgICAgIDxyZWN0IHg9IjAiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iMCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+CiAgICAgIDxyZWN0IHg9IjM2IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz4KICAgICAgPHJlY3QgeD0iNzIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iNzIiIHk9IjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzMuNykgdHJhbnNsYXRlKC0yMzUsMCkiIGZpbGw9IiMwMDAwMDAiPgogICAgICA8cmVjdCB4PSItMTIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEzMCIvPgogICAgICA8cmVjdCB4PSItNDgiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iLTQ4IiB5PSI3IiB3aWR0aD0iMjQiIGhlaWdodD0iNTgiLz4KICAgICAgPHJlY3QgeD0iLTg0IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt="韩国国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              韩国（South Korea）
+            </div>
+          </button>
+          <button type="button" data-region="柬埔寨（Cambodia）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">J</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAzMkVBMSIvPgogIDxyZWN0IHk9IjE1MCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFMDAwMjUiLz4KICA8ZyBmaWxsPSIjRkZGRkZGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTAsMzYwKSI+CiAgICA8cmVjdCB4PSItMTM1IiB5PSItMjIiIHdpZHRoPSIyNzAiIGhlaWdodD0iMjIiLz4KICAgIDxyZWN0IHg9Ii0xMDUiIHk9Ii01MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIyOCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSItNzUsLTUwIC01NSwtMTE1IC0zNSwtNTAiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iLTI1LC01MCAwLC0xNDUgMjUsLTUwIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjM1LC01MCA1NSwtMTE1IDc1LC01MCIvPgogIDwvZz4KPC9zdmc+" alt="柬埔寨国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              柬埔寨（Cambodia）
+            </div>
+          </button>
+          <button type="button" data-region="老挝（Laos）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">L</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0NFMTEyNiIvPgogIDxyZWN0IHk9IjE1MCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMwMDI4NjgiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIzMDAiIHI9IjEyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=" alt="老挝国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              老挝（Laos）
+            </div>
+          </button>
+          <button type="button" data-region="马来西亚（Malaysia）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">M</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxnIGZpbGw9IiNDQzAwMDEiPgogICAgPHJlY3QgeT0iMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPjxyZWN0IHk9Ijg2IiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzIi8+CiAgICA8cmVjdCB5PSIxNzEiIHdpZHRoPSI5MDAiIGhlaWdodD0iNDMiLz48cmVjdCB5PSIyNTciIHdpZHRoPSI5MDAiIGhlaWdodD0iNDMiLz4KICAgIDxyZWN0IHk9IjM0MyIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPjxyZWN0IHk9IjQyOSIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPgogICAgPHJlY3QgeT0iNTE0IiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzIi8+CiAgPC9nPgogIDxyZWN0IHdpZHRoPSI0NTAiIGhlaWdodD0iMzQzIiBmaWxsPSIjMDEwMDY2Ii8+CiAgPGNpcmNsZSBjeD0iMTg1IiBjeT0iMTcxIiByPSI5NSIgZmlsbD0iI0ZGQ0MwMCIvPgogIDxjaXJjbGUgY3g9IjIxNSIgY3k9IjE3MSIgcj0iODIiIGZpbGw9IiMwMTAwNjYiLz4KICA8cG9seWdvbiBwb2ludHM9IjMxNSw5NiAzMzAsMTQ0IDM3OCwxMjUgMzQ0LDE2NCAzOTAsMTg1IDM0MCwxOTIgMzY1LDIzNSAzMjIsMjA4IDMxNSwyNTYgMzA4LDIwOCAyNjUsMjM1IDI5MCwxOTIgMjQwLDE4NSAyODYsMTY0IDI1MiwxMjUgMzAwLDE0NCIgZmlsbD0iI0ZGQ0MwMCIvPgo8L3N2Zz4=" alt="马来西亚国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              马来西亚（Malaysia）
+            </div>
+          </button>
+          <button type="button" data-region="尼泊尔（Nepal）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">N</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0YxRjVGOSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMCw0MCkiPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLDAgMzgwLDIyMCAxNDAsMjIwIDQyMCw1MjAgMCw1MjAiIGZpbGw9IiNEQzE0M0MiIHN0cm9rZT0iIzAwMzg5MyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTE1IiBjeT0iMTU1IiByPSIzOCIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPGNpcmNsZSBjeD0iMTE1IiBjeT0iMzk1IiByPSI1MiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwvZz4KPC9zdmc+" alt="尼泊尔国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              尼泊尔（Nepal）
+            </div>
+          </button>
+          <button type="button" data-region="日本（Japan）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">R</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjMwMCIgcj0iMTgwIiBmaWxsPSIjQkMwMDJEIi8+Cjwvc3ZnPg==" alt="日本国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              日本（Japan）
+            </div>
+          </button>
+          <button type="button" data-region="台湾（Taiwan）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">T</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZFMDAwMCIvPgogIDxyZWN0IHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMDAwMDk1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI1LDE1MCkiPgogICAgPGcgZmlsbD0iI0ZGRkZGRiI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2Ii8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMCkiLz4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIwLC0xMTIgMTQsLTU2IC0xNCwtNTYiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAsLTExMiAxNCwtNTYgLTE0LC01NiIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxNTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNDApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMDApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMzApIi8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIHI9IjU0IiBmaWxsPSIjMDAwMDk1Ii8+CiAgICA8Y2lyY2xlIHI9IjQ0IiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9nPgo8L3N2Zz4=" alt="台湾旗帜" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              台湾（Taiwan）
+            </div>
+          </button>
+          <button type="button" data-region="泰国（Thailand）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">T</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0E1MTkzMSIvPgogIDxyZWN0IHk9IjEwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY1RjgiLz4KICA8cmVjdCB5PSIyMDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMkQyQTRBIi8+Cjwvc3ZnPg==" alt="泰国国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              泰国（Thailand）
+            </div>
+          </button>
+          <button type="button" data-region="新加坡（Singapore）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">X</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0VGMzM0MCIvPgogIDxyZWN0IHk9IjMwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIyMTUiIGN5PSIxNTAiIHI9IjEwNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjE1MCIgcj0iOTUiIGZpbGw9IiNFRjMzNDAiLz4KICA8ZyBmaWxsPSIjRkZGRkZGIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc1LDkyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzUsMTM1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTIsMjAyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzgsMjAyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTUsMTM1KSIvPgogIDwvZz4KPC9zdmc+" alt="新加坡国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              新加坡（Singapore）
+            </div>
+          </button>
+          <button type="button" data-region="越南（Vietnam）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Y</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0RBMjUxRCIvPgogIDxwb2x5Z29uIHBvaW50cz0iNDUwLDEyMCA0OTIsMjUwIDYyOCwyNTAgNTE4LDMzMCA1NjAsNDYwIDQ1MCwzODAgMzQwLDQ2MCAzODIsMzMwIDI3MiwyNTAgNDA4LDI1MCIgZmlsbD0iI0ZGRkYwMCIvPgo8L3N2Zz4=" alt="越南国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              越南（Vietnam）
+            </div>
+          </button>
+          <button type="button" data-region="中国澳门（Macau）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAwNzg1RSIvPgogIDxnIGZpbGw9IiNGRkRGMDAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwxNTApIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtNDIgMTEsLTEyIDQyLC0xMiAxNyw3IDI2LDM3IDAsMTkgLTI2LDM3IC0xNyw3IC00MiwtMTIgLTExLC0xMiIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTA1LDM0KSByb3RhdGUoLTI1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDUsMzQpIHJvdGF0ZSgyNSkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE4NSw5NSkgcm90YXRlKC00NSkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg1LDk1KSByb3RhdGUoNDUpIi8+CiAgPC9nPgogIDxnIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMzUpIj4KICAgIDxwYXRoIGQ9Ik0wLC0xMDUgQzMyLC02NSAzNCwtMTUgMCwyMCBDLTM0LC0xNSAtMzIsLTY1IDAsLTEwNSBaIi8+CiAgICA8cGF0aCBkPSJNLTEyLDE4IEMtNjIsLTggLTk4LC00OCAtMTA1LC04OCBDLTYyLC03MiAtMzIsLTM4IC0xMiwxOCBaIi8+CiAgICA8cGF0aCBkPSJNMTIsMTggQzYyLC04IDk4LC00OCAxMDUsLTg4IEM2MiwtNzIgMzIsLTM4IDEyLDE4IFoiLz4KICAgIDxwYXRoIGQ9Ik0tMTQwLDM2IFEwLDEyIDE0MCwzNiBMMTQwLDQ4IFEwLDI2IC0xNDAsNDggWiIvPgogICAgPHBhdGggZD0iTS0xMTgsNjIgUTAsNDQgMTE4LDYyIEwxMTgsNzQgUTAsNTYgLTExOCw3NCBaIi8+CiAgICA8cGF0aCBkPSJNLTkyLDg4IFEwLDc0IDkyLDg4IEw5Miw5OSBRMCw4NiAtOTIsOTkgWiIvPgogIDwvZz4KPC9zdmc+" alt="中国澳门区旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              中国澳门（Macau）
+            </div>
+          </button>
+          <button type="button" data-region="中国大陆（China）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0VFMUMyNSIvPgogIDxnIGZpbGw9IiNGRkZGMDAiPgogICAgPHBvbHlnb24gcG9pbnRzPSIxNTAsNzUgMTY4LDEzMCAyMjUsMTMwIDE3OSwxNjMgMTk2LDIxOCAxNTAsMTg1IDEwNCwyMTggMTIxLDE2MyA3NSwxMzAgMTMyLDEzMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA3LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC03LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAsNjApIHJvdGF0ZSgyMykiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNywtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNywtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYwLDEyMCkgcm90YXRlKDQ1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA3LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC03LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjAsMjEwKSByb3RhdGUoMCkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNywtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNywtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwLDI3MCkgcm90YXRlKDIwKSIvPgogIDwvZz4KPC9zdmc+" alt="中国国旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              中国大陆（China）
+            </div>
+          </button>
+          <button type="button" data-region="中国香港（Hong Kong）" class="region-option-btn group p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0RFMjkxMCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMDApIj4KICAgIDxnIGlkPSJwZXRhbCI+CiAgICAgIDxwYXRoIGQ9Ik0wLDAgQy0xOCwtNTUgLTQ4LC0xMTUgMCwtMTY1IEM0MiwtMTI1IDM0LC01NSAwLDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgICA8cGF0aCBkPSJNLTIsLTI1IEMtOCwtNjggLTEwLC0xMDUgMiwtMTMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNERTI5MTAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDQsLTEwMCAxNiwtMTAwIDYsLTkyIDEwLC04MCAwLC04OCAtMTAsLTgwIC02LC05MiAtMTYsLTEwMCAtNCwtMTAwIiBmaWxsPSIjREUyOTEwIiB0cmFuc2Zvcm09InNjYWxlKDAuODUpIi8+CiAgICA8L2c+CiAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+CiAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPgogICAgPHVzZSBocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiLz4KICAgIDx1c2UgaHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIi8+CiAgPC9nPgo8L3N2Zz4=" alt="中国香港区旗" class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
+              中国香港（Hong Kong）
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Default Account Login Page -->
+    <div id="loginGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[55] hidden flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
+      <div class="w-full max-w-md my-auto rounded-3xl bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-8 space-y-6 text-center">
+        <div class="space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">登录账户</h2>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)]">
+              为 <span class="px-2 py-0.5 rounded-full bg-blue-500 text-white font-semibold">Beta</span> 版
+            </span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)]">
+            当前仅支持使用默认账户直接登录
+          </p>
+        </div>
+
+        <!-- Single Default Account Card -->
+        <button id="defaultAccountLoginBtn" type="button" class="w-full p-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-semibold text-sm shrink-0">
+              默认
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[var(--text-primary)] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                默认账户（Default User）
+              </div>
+              <div class="text-xs text-[var(--text-secondary)] truncate">
+                default@edge-portal.local
+              </div>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-blue-500 text-white text-xs font-medium shrink-0 group-hover:bg-blue-600 transition-colors">
+            登录 →
+          </span>
+        </button>
+
+        <button id="backToRegionBtn" type="button" class="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 cursor-pointer">
+          ← 返回重新选择地区
+        </button>
+      </div>
+    </div>
+
     <!-- Developer Info Startup Modal -->
-    <div id="devWelcomeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div id="devWelcomeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
       <div class="w-full max-w-sm rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center relative">
         <button id="closeDevModalX" class="absolute top-3 right-3 w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[var(--text-secondary)] cursor-pointer" aria-label="关闭弹窗">✕</button>
         <div class="w-11 h-11 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md">
@@ -1353,6 +1566,51 @@
 
       defaultBrowserBtn.addEventListener("click", () => showToast("已为您生成 3 条‘为什么不试试 Edge’的深度反思"));
       oneDriveBtn.addEventListener("click", () => showToast("温馨提示：删本地文件时，OneDrive 也会贴心地同步删掉哦"));
+
+      const regionGateModal = document.getElementById("regionGateModal");
+      const loginGateModal = document.getElementById("loginGateModal");
+      const defaultAccountLoginBtn = document.getElementById("defaultAccountLoginBtn");
+      const backToRegionBtn = document.getElementById("backToRegionBtn");
+      const regionSwitchBtn = document.getElementById("regionSwitchBtn");
+      const currentRegionText = document.getElementById("currentRegionText");
+      const regionOptionBtns = document.querySelectorAll(".region-option-btn");
+      let hasLoggedInOnce = false;
+
+      function openRegionGate() {
+        regionGateModal.classList.remove("hidden");
+        regionGateModal.classList.add("flex");
+      }
+
+      regionOptionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const regionName = btn.getAttribute("data-region") || "中国香港（Hong Kong）";
+          currentRegionText.textContent = regionName;
+          regionGateModal.classList.add("hidden");
+          regionGateModal.classList.remove("flex");
+          if (!hasLoggedInOnce) {
+            loginGateModal.classList.remove("hidden");
+            loginGateModal.classList.add("flex");
+          } else {
+            showToast("已切换地区：" + regionName);
+          }
+        });
+      });
+
+      defaultAccountLoginBtn.addEventListener("click", () => {
+        hasLoggedInOnce = true;
+        loginGateModal.classList.add("hidden");
+        loginGateModal.classList.remove("flex");
+        devWelcomeModal.classList.remove("hidden");
+        devWelcomeModal.classList.add("flex");
+      });
+
+      backToRegionBtn.addEventListener("click", () => {
+        loginGateModal.classList.add("hidden");
+        loginGateModal.classList.remove("flex");
+        openRegionGate();
+      });
+
+      regionSwitchBtn.addEventListener("click", openRegionGate);
 
       const devWelcomeModal = document.getElementById("devWelcomeModal");
       const closeDevModalBtn = document.getElementById("closeDevModalBtn");
