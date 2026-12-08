@@ -579,7 +579,7 @@
         </button>
         <button id="msAccountBtn" class="relative h-8 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-medium bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition cursor-pointer shrink-0" title="Microsoft 账户状态">
           <span class="w-4 h-4 rounded-full bg-slate-400/40 flex items-center justify-center text-[10px]">👤</span>
-          <span class="hidden md:inline text-rose-600 dark:text-rose-400">未登录微软账户</span>
+          <span id="msAccountLabel" class="hidden md:inline text-rose-600 dark:text-rose-400">未登录微软账户</span>
           <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping" title="危险：您还未被同步"></span>
         </button>
         <button id="themeBtn" class="nav-icon-btn" title="切换浅色/深色外观" aria-label="切换外观">
@@ -1144,11 +1144,11 @@
       </div>
     </div>
 
-    <!-- Full-Screen Default Account Login Page -->
-    <div id="loginGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[55] hidden flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
-      <div class="w-full max-w-md my-auto rounded-3xl bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-8 space-y-6 text-center">
+    <!-- Full-Screen Supabase Auth & Default Account Login Page -->
+    <div id="loginGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[55] hidden flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
+      <div class="w-full max-w-md my-auto rounded-3xl bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-7 space-y-5 text-center">
         <div class="space-y-2">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 via-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
@@ -1160,14 +1160,61 @@
             </span>
           </div>
           <p class="text-xs text-[var(--text-secondary)]">
-            当前仅支持使用默认账户直接登录
+            支持 Supabase 邮箱登录 / 注册，或直接使用默认账户体验
           </p>
         </div>
 
-        <!-- Single Default Account Card -->
-        <button id="defaultAccountLoginBtn" type="button" class="w-full p-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
+        <!-- Login / Register Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-medium">
+          <button id="authTabLogin" type="button" class="py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer">
+            邮箱登录
+          </button>
+          <button id="authTabRegister" type="button" class="py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+            注册新账号
+          </button>
+        </div>
+
+        <!-- Supabase Email/Password Form -->
+        <form id="supabaseAuthForm" novalidate class="space-y-3 text-left">
+          <div>
+            <label for="authEmailInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">邮箱地址</label>
+            <input id="authEmailInput" type="email" required placeholder="name@example.com" class="w-full h-10 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 transition" />
+          </div>
+          <div>
+            <label for="authPasswordInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">密码（至少 6 位）</label>
+            <input id="authPasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full h-10 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 transition" />
+          </div>
+          <div id="authStatusMsg" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
+          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+            使用 Supabase 登录
+          </button>
+        </form>
+
+        <!-- Collapsible Supabase Project Config -->
+        <div class="text-left">
+          <button id="supabaseConfigToggle" type="button" class="w-full flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-1 cursor-pointer">
+            <span>⚙️ 配置 Supabase URL &amp; Anon Key</span>
+            <span id="supabaseConfigStatus" class="text-[11px] text-amber-600 dark:text-amber-400">未配置</span>
+          </button>
+          <div id="supabaseConfigPanel" class="hidden mt-2 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-2">
+            <input id="supabaseUrlInput" type="url" placeholder="https://your-project.supabase.co" class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-blue-500" />
+            <input id="supabaseKeyInput" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-blue-500" />
+            <button id="saveSupabaseConfigBtn" type="button" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition cursor-pointer">
+              保存 Supabase 配置
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex items-center py-0.5">
+          <div class="flex-grow border-t border-[var(--border-subtle)]"></div>
+          <span class="shrink mx-3 text-[11px] text-[var(--text-secondary)]">或免密快速进入</span>
+          <div class="flex-grow border-t border-[var(--border-subtle)]"></div>
+        </div>
+
+        <!-- Default Account Quick Login -->
+        <button id="defaultAccountLoginBtn" type="button" class="w-full p-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-semibold text-sm shrink-0">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-semibold text-xs shrink-0">
               默认
             </div>
             <div class="min-w-0">
@@ -1180,7 +1227,7 @@
             </div>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-blue-500 text-white text-xs font-medium shrink-0 group-hover:bg-blue-600 transition-colors">
-            登录 →
+            进入 →
           </span>
         </button>
 
@@ -1595,6 +1642,194 @@
           }
         });
       });
+
+      // 在部署到 GitHub Pages 时，也可以直接把你的 Supabase URL 和 Anon Key 填在下方常量中：
+      const DEFAULT_SUPABASE_URL = "https://huisjkfphwnjbothyzqo.supabase.co";
+      const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+
+      const authTabLogin = document.getElementById("authTabLogin");
+      const authTabRegister = document.getElementById("authTabRegister");
+      const supabaseAuthForm = document.getElementById("supabaseAuthForm");
+      const authEmailInput = document.getElementById("authEmailInput");
+      const authPasswordInput = document.getElementById("authPasswordInput");
+      const authSubmitBtn = document.getElementById("authSubmitBtn");
+      const authStatusMsg = document.getElementById("authStatusMsg");
+      const supabaseConfigToggle = document.getElementById("supabaseConfigToggle");
+      const supabaseConfigPanel = document.getElementById("supabaseConfigPanel");
+      const supabaseConfigStatus = document.getElementById("supabaseConfigStatus");
+      const supabaseUrlInput = document.getElementById("supabaseUrlInput");
+      const supabaseKeyInput = document.getElementById("supabaseKeyInput");
+      const saveSupabaseConfigBtn = document.getElementById("saveSupabaseConfigBtn");
+
+      let authMode = "login";
+      let supabaseClient = null;
+      let signedInEmail = null;
+
+      function getSavedSupabaseConfig() {
+        let url = DEFAULT_SUPABASE_URL;
+        let key = DEFAULT_SUPABASE_ANON_KEY;
+        try {
+          url = localStorage.getItem("edge_portal_sb_url") || url;
+          key = localStorage.getItem("edge_portal_sb_key") || key;
+        } catch (err) {}
+        return { url: url.trim(), key: key.trim() };
+      }
+
+      function initSupabaseClient() {
+        const { url, key } = getSavedSupabaseConfig();
+        supabaseUrlInput.value = url;
+        supabaseKeyInput.value = key;
+        if (url && url.startsWith("https://") && key) {
+          supabaseClient = { url: url.replace(/\/+$/, ""), key };
+          supabaseConfigStatus.textContent = "已连接";
+          supabaseConfigStatus.className = "text-[11px] text-emerald-600 dark:text-emerald-400";
+          return true;
+        }
+        supabaseClient = null;
+        supabaseConfigStatus.textContent = "未配置";
+        supabaseConfigStatus.className = "text-[11px] text-amber-600 dark:text-amber-400";
+        return false;
+      }
+
+      function setAuthStatus(msg, type) {
+        authStatusMsg.textContent = msg;
+        authStatusMsg.classList.remove("hidden", "bg-rose-500/10", "border-rose-500/30", "text-rose-600", "dark:text-rose-400", "bg-emerald-500/10", "border-emerald-500/30", "text-emerald-600", "dark:text-emerald-400");
+        if (type === "error") {
+          authStatusMsg.classList.add("bg-rose-500/10", "border-rose-500/30", "text-rose-600", "dark:text-rose-400");
+        } else {
+          authStatusMsg.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-600", "dark:text-emerald-400");
+        }
+      }
+
+      function updateAuthMode(mode) {
+        authMode = mode;
+        authStatusMsg.classList.add("hidden");
+        if (mode === "login") {
+          authTabLogin.className = "py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer";
+          authTabRegister.className = "py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
+          authSubmitBtn.textContent = "使用 Supabase 登录";
+        } else {
+          authTabRegister.className = "py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer";
+          authTabLogin.className = "py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
+          authSubmitBtn.textContent = "注册 Supabase 账号";
+        }
+      }
+
+      authTabLogin.addEventListener("click", () => updateAuthMode("login"));
+      authTabRegister.addEventListener("click", () => updateAuthMode("register"));
+
+      supabaseConfigToggle.addEventListener("click", () => {
+        supabaseConfigPanel.classList.toggle("hidden");
+      });
+
+      saveSupabaseConfigBtn.addEventListener("click", () => {
+        const url = supabaseUrlInput.value.trim();
+        const key = supabaseKeyInput.value.trim();
+        if (!url.toLowerCase().startsWith("https://") || !key) {
+          setAuthStatus("请填写有效的 https:// Supabase URL 和 Key", "error");
+          return;
+        }
+        try {
+          localStorage.setItem("edge_portal_sb_url", url);
+          localStorage.setItem("edge_portal_sb_key", key);
+        } catch (err) {}
+        if (initSupabaseClient()) {
+          supabaseConfigPanel.classList.add("hidden");
+          setAuthStatus("Supabase 配置已保存，现在可以登录或注册", "success");
+        } else {
+          setAuthStatus("Supabase 初始化失败，请检查 URL 与 Key 格式", "error");
+        }
+      });
+
+      function completeLogin(emailLabel) {
+        signedInEmail = emailLabel;
+        const accountLabelSpan = document.getElementById("msAccountLabel");
+        if (accountLabelSpan) {
+          accountLabelSpan.textContent = emailLabel;
+          accountLabelSpan.classList.remove("text-rose-600", "dark:text-rose-400");
+          accountLabelSpan.classList.add("text-emerald-600", "dark:text-emerald-400");
+        }
+        hasLoggedInOnce = true;
+        loginGateModal.classList.add("hidden");
+        loginGateModal.classList.remove("flex");
+        devWelcomeModal.classList.remove("hidden");
+        devWelcomeModal.classList.add("flex");
+      }
+
+      async function callSupabaseAuth(endpoint, payload) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+          const res = await fetch(supabaseClient.url + endpoint, {
+            method: "POST",
+            headers: {
+              "apikey": supabaseClient.key,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const errMsg = data.msg || data.error_description || data.error || ("HTTP " + res.status);
+            return { data: null, error: { message: errMsg } };
+          }
+          return { data, error: null };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      supabaseAuthForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!supabaseClient && !initSupabaseClient()) {
+          supabaseConfigPanel.classList.remove("hidden");
+          setAuthStatus("请先填写你的 Supabase Project URL 与 Key，或点击下方默认账户直接进入", "error");
+          return;
+        }
+        const email = authEmailInput.value.trim();
+        const password = authPasswordInput.value;
+        if (!email || !email.includes("@")) {
+          setAuthStatus("请输入有效的邮箱地址", "error");
+          authEmailInput.focus();
+          return;
+        }
+        if (!password || password.length < 6) {
+          setAuthStatus("请输入至少 6 位密码", "error");
+          authPasswordInput.focus();
+          return;
+        }
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = authMode === "login" ? "正在连接 Supabase 登录..." : "正在连接 Supabase 注册...";
+        setAuthStatus(authMode === "login" ? "正在向 Supabase 验证账号..." : "正在向 Supabase 提交注册...", "success");
+        try {
+          if (authMode === "login") {
+            const { data, error } = await callSupabaseAuth("/auth/v1/token?grant_type=password", { email, password });
+            if (error) {
+              setAuthStatus("登录失败：" + error.message, "error");
+            } else {
+              completeLogin((data && data.user && data.user.email) || email);
+            }
+          } else {
+            const { data, error } = await callSupabaseAuth("/auth/v1/signup", { email, password });
+            if (error) {
+              setAuthStatus("注册失败：" + error.message, "error");
+            } else if (data && data.access_token && data.user) {
+              completeLogin(data.user.email || email);
+            } else {
+              setAuthStatus("注册成功！请前往邮箱查收验证邮件后再登录（若后台关闭了邮箱验证可直接登录）", "success");
+            }
+          }
+        } catch (err) {
+          const reason = err && err.name === "AbortError" ? "请求超时（10秒），请检查网络" : (err && err.message ? err.message : "网络请求被拦截或不可达");
+          setAuthStatus("无法连接 Supabase：" + reason + "（可先用下方默认账户进入）", "error");
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = authMode === "login" ? "使用 Supabase 登录" : "注册 Supabase 账号";
+        }
+      });
+
+      initSupabaseClient();
 
       defaultAccountLoginBtn.addEventListener("click", () => {
         hasLoggedInOnce = true;
