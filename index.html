@@ -92,6 +92,39 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
+    .section-shell {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+    }
+    html.dark .section-shell {
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-mesh {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(239, 246, 255, 0.82) 52%, rgba(253, 242, 248, 0.84) 100%);
+    }
+    html.dark .hero-mesh {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(30, 27, 75, 0.72) 55%, rgba(49, 46, 129, 0.55) 100%);
+    }
+
+    .gradient-title {
+      background: linear-gradient(120deg, #0f172a 0%, #2563eb 55%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.dark .gradient-title {
+      background: linear-gradient(120deg, #f8fafc 0%, #60a5fa 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .parody-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 20px 42px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -173,7 +206,7 @@
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Left: Drawer Trigger + Brand + Current Page -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="drawerToggleBtn" type="button" class="h-10 px-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shrink-0" title="打开导览菜单" aria-label="打开导览菜单" aria-expanded="false">
+        <button id="drawerToggleBtn" type="button" class="h-10 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shrink-0" title="打开导览菜单" aria-label="打开导览菜单" aria-expanded="false">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -291,7 +324,7 @@
     <!-- ==================== HOME PAGE VIEW ==================== -->
     <div id="homePageView" class="space-y-6">
       <!-- Compact Top Welcome & Quick Launch Strip -->
-      <section class="glass-card rounded-[2rem] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
+      <section class="glass-card hero-mesh rounded-[2rem] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400">
             <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
@@ -299,7 +332,7 @@
             <span>·</span>
             <span>欢迎回来，<span id="heroUserName">游客</span></span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight gradient-title">
             创意恶搞站点与全能桌面工具台
           </h1>
           <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -327,7 +360,7 @@
         <!-- LEFT MAIN WORKSPACE (8/12) -->
         <div class="lg:col-span-8 space-y-6">
           <!-- Section 1: 恶搞网站 -->
-          <section id="sectionParody" class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <section id="sectionParody" class="section-shell rounded-[2rem] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-bold tracking-tight">恶搞网站</h2>
@@ -452,7 +485,7 @@
           </section>
 
           <!-- Section 2: 实用小工具 -->
-          <section id="sectionTools" class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <section id="sectionTools" class="section-shell rounded-[2rem] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-bold tracking-tight">实用小工具</h2>
@@ -543,7 +576,7 @@
           </div>
 
           <!-- Featured Channels -->
-          <div class="glass-card rounded-[2rem] p-5 space-y-3">
+          <div class="section-shell rounded-[2rem] p-5 space-y-3">
             <div class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] px-1">精选频道</div>
 
             <button id="moreGoGamesBtn" type="button" class="w-full glass-card parody-card rounded-3xl p-4 text-left flex items-center justify-between gap-3 cursor-pointer">
@@ -1350,14 +1383,54 @@
         </p>
       </div>
 
-      <!-- Login / Register Tabs -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium">
-        <button id="authTabLogin" type="button" class="py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer">
+      <!-- Login / Register / QR Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium">
+        <button id="authTabLogin" type="button" class="py-2 rounded-xl bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer">
           邮箱登录
         </button>
-        <button id="authTabRegister" type="button" class="py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button id="authTabRegister" type="button" class="py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
           注册新账号
         </button>
+        <button id="authTabQr" type="button" class="py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          扫码登录
+        </button>
+      </div>
+
+      <!-- QR Code Login Panel -->
+      <div id="qrLoginPanel" class="hidden space-y-3 text-center">
+        <div class="mx-auto w-44 h-44 rounded-2xl bg-white p-2.5 shadow-inner border border-slate-200 flex items-center justify-center relative overflow-hidden">
+          <div id="qrLoginBox" class="flex items-center justify-center"></div>
+          <div id="qrExpiredMask" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3">
+            <span class="text-xs font-semibold text-slate-700">二维码已过期</span>
+            <button id="qrMaskRefreshBtn" type="button" class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-medium cursor-pointer">点击刷新</button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div id="qrLoginStatusText" class="text-xs font-semibold text-blue-600 dark:text-blue-400">等待扫码中（有效期 <span id="qrExpireTimer">60</span>s）</div>
+          <div class="text-[11px] text-[var(--text-secondary)]">请使用手机扫描上方二维码并确认授权登录</div>
+        </div>
+
+        <button id="qrRefreshBtn" type="button" class="w-full py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">
+          刷新二维码
+        </button>
+
+        <div class="text-left">
+          <button id="qrSqlToggleBtn" type="button" class="w-full text-center text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer">
+            查看跨设备真扫码 Supabase 建表 SQL
+          </button>
+          <div id="qrSqlPanel" class="hidden mt-2 p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-1.5">
+            <pre id="qrSqlCode" class="text-[10px] font-mono text-[var(--text-secondary)] overflow-x-auto whitespace-pre-wrap leading-relaxed">create table if not exists qr_login_sessions (
+  id text primary key,
+  status text default 'pending',
+  user_email text,
+  expires_at timestamptz default (now() + interval '2 minutes')
+);
+alter table qr_login_sessions enable row level security;
+create policy "allow_all_qr" on qr_login_sessions for all using (true) with check (true);</pre>
+            <button id="copyQrSqlBtn" type="button" class="w-full py-1 rounded-lg bg-blue-600/15 text-blue-600 dark:text-blue-300 text-[11px] font-medium cursor-pointer">复制 SQL 语句</button>
+          </div>
+        </div>
       </div>
 
       <form id="supabaseAuthForm" novalidate class="space-y-3 text-left">
@@ -1490,6 +1563,23 @@
         <button id="doneAccountCenterBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
           完成
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile QR Scan Confirmation Modal -->
+  <div id="qrMobileConfirmModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">QR</div>
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold">扫码登录授权确认</h3>
+        <p class="text-xs text-[var(--text-secondary)]">正在为电脑端会话 <span id="qrMobileSessionIdLabel" class="font-mono"></span> 授权登录</p>
+      </div>
+      <input id="qrMobileEmailInput" type="email" placeholder="输入登录邮箱或昵称（默认：qr-user@webguys.local）" class="w-full h-10 px-3 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs outline-none focus:border-blue-500" />
+      <div id="qrMobileStatusMsg" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
+      <div class="flex gap-2">
+        <button id="qrMobileCancelBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">取消</button>
+        <button id="qrMobileApproveBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">确认授权登录</button>
       </div>
     </div>
   </div>
@@ -1775,22 +1865,185 @@
         }
       }
 
+      const authTabQr = document.getElementById("authTabQr");
+      const qrLoginPanel = document.getElementById("qrLoginPanel");
+      const qrLoginBox = document.getElementById("qrLoginBox");
+      const qrExpiredMask = document.getElementById("qrExpiredMask");
+      const qrLoginStatusText = document.getElementById("qrLoginStatusText");
+      const qrRefreshBtn = document.getElementById("qrRefreshBtn");
+      const qrMaskRefreshBtn = document.getElementById("qrMaskRefreshBtn");
+      const qrSqlToggleBtn = document.getElementById("qrSqlToggleBtn");
+      const qrSqlPanel = document.getElementById("qrSqlPanel");
+      const copyQrSqlBtn = document.getElementById("copyQrSqlBtn");
+
+      let qrSessionId = "";
+      let qrCountdownTimer = null;
+      let qrPollTimer = null;
+      let qrSecondsLeft = 60;
+
+      function stopQrTimers() {
+        if (qrCountdownTimer) { clearInterval(qrCountdownTimer); qrCountdownTimer = null; }
+        if (qrPollTimer) { clearInterval(qrPollTimer); qrPollTimer = null; }
+      }
+
+      async function createOrRefreshQrSession() {
+        stopQrTimers();
+        qrSessionId = "wg_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+        qrSecondsLeft = 60;
+        qrExpiredMask.classList.add("hidden");
+        qrLoginStatusText.innerHTML = `等待扫码中（有效期 <span id="qrExpireTimer">${qrSecondsLeft}</span>s）`;
+        qrLoginBox.innerHTML = "";
+        const baseUrl = window.location.href.split("?")[0].split("#")[0];
+        const scanUrl = `${baseUrl}?qr_session=${encodeURIComponent(qrSessionId)}`;
+        try {
+          new QRCode(qrLoginBox, {
+            text: scanUrl,
+            width: 152,
+            height: 152,
+            colorDark: "#0f172a",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (err) {
+          qrLoginBox.textContent = qrSessionId;
+        }
+
+        // Best-effort insert into Supabase qr_login_sessions if table exists
+        if (supabaseClient) {
+          try {
+            await fetch(`${supabaseClient.url}/rest/v1/qr_login_sessions`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "apikey": supabaseClient.key,
+                "Authorization": `Bearer ${supabaseClient.key}`,
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({ id: qrSessionId, status: "pending" })
+            });
+          } catch (_) {}
+        }
+
+        qrCountdownTimer = setInterval(() => {
+          qrSecondsLeft--;
+          const timerEl = document.getElementById("qrExpireTimer");
+          if (timerEl) timerEl.textContent = String(Math.max(0, qrSecondsLeft));
+          if (qrSecondsLeft <= 0) {
+            stopQrTimers();
+            qrExpiredMask.classList.remove("hidden");
+            qrLoginStatusText.textContent = "二维码已过期，请刷新";
+          }
+        }, 1000);
+
+        qrPollTimer = setInterval(async () => {
+          if (!supabaseClient || authMode !== "qr") return;
+          try {
+            const resp = await fetch(`${supabaseClient.url}/rest/v1/qr_login_sessions?id=eq.${encodeURIComponent(qrSessionId)}&select=status,user_email`, {
+              headers: {
+                "apikey": supabaseClient.key,
+                "Authorization": `Bearer ${supabaseClient.key}`
+              }
+            });
+            if (!resp.ok) return;
+            const rows = await resp.json();
+            if (Array.isArray(rows) && rows[0] && rows[0].status === "confirmed") {
+              stopQrTimers();
+              const email = rows[0].user_email || "qr-user@webguys.local";
+              qrLoginStatusText.textContent = "扫码成功！正在进入...";
+              completeLogin(email, null);
+              showToast("扫码登录成功");
+            }
+          } catch (_) {}
+        }, 2500);
+      }
+
       function updateAuthMode(mode) {
         authMode = mode;
         authStatusMsg.classList.add("hidden");
-        if (mode === "login") {
-          authTabLogin.className = "py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer";
-          authTabRegister.className = "py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
-          authSubmitBtn.textContent = "登录已有账户";
+        const activeTabCls = "py-2 rounded-xl bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer";
+        const idleTabCls = "py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
+        authTabLogin.className = mode === "login" ? activeTabCls : idleTabCls;
+        authTabRegister.className = mode === "register" ? activeTabCls : idleTabCls;
+        authTabQr.className = mode === "qr" ? activeTabCls : idleTabCls;
+
+        if (mode === "qr") {
+          supabaseAuthForm.classList.add("hidden");
+          qrLoginPanel.classList.remove("hidden");
+          createOrRefreshQrSession();
         } else {
-          authTabRegister.className = "py-2 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer";
-          authTabLogin.className = "py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
-          authSubmitBtn.textContent = "注册 Supabase 账号";
+          stopQrTimers();
+          qrLoginPanel.classList.add("hidden");
+          supabaseAuthForm.classList.remove("hidden");
+          authSubmitBtn.textContent = mode === "login" ? "登录已有账户" : "注册 Supabase 账号";
         }
       }
 
       authTabLogin.addEventListener("click", () => updateAuthMode("login"));
       authTabRegister.addEventListener("click", () => updateAuthMode("register"));
+      authTabQr.addEventListener("click", () => updateAuthMode("qr"));
+      qrRefreshBtn.addEventListener("click", createOrRefreshQrSession);
+      qrMaskRefreshBtn.addEventListener("click", createOrRefreshQrSession);
+      qrSqlToggleBtn.addEventListener("click", () => qrSqlPanel.classList.toggle("hidden"));
+      copyQrSqlBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("qrSqlCode").textContent);
+          showToast("已复制 Supabase 建表 SQL");
+        } catch (_) {}
+      });
+
+      // Handle ?qr_session=... when opened on mobile after scanning
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const mobileSessionId = urlParams.get("qr_session");
+        if (mobileSessionId) {
+          const qrMobileConfirmModal = document.getElementById("qrMobileConfirmModal");
+          const qrMobileSessionIdLabel = document.getElementById("qrMobileSessionIdLabel");
+          const qrMobileEmailInput = document.getElementById("qrMobileEmailInput");
+          const qrMobileStatusMsg = document.getElementById("qrMobileStatusMsg");
+          const qrMobileCancelBtn = document.getElementById("qrMobileCancelBtn");
+          const qrMobileApproveBtn = document.getElementById("qrMobileApproveBtn");
+
+          qrMobileSessionIdLabel.textContent = mobileSessionId;
+          qrMobileConfirmModal.classList.remove("hidden");
+          qrMobileConfirmModal.classList.add("flex");
+
+          qrMobileCancelBtn.addEventListener("click", () => {
+            qrMobileConfirmModal.classList.add("hidden");
+            qrMobileConfirmModal.classList.remove("flex");
+          });
+
+          qrMobileApproveBtn.addEventListener("click", async () => {
+            const emailVal = qrMobileEmailInput.value.trim() || "qr-user@webguys.local";
+            qrMobileApproveBtn.disabled = true;
+            qrMobileApproveBtn.textContent = "正在授权...";
+            let ok = false;
+            if (supabaseClient) {
+              try {
+                const resp = await fetch(`${supabaseClient.url}/rest/v1/qr_login_sessions?id=eq.${encodeURIComponent(mobileSessionId)}`, {
+                  method: "PATCH",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "apikey": supabaseClient.key,
+                    "Authorization": `Bearer ${supabaseClient.key}`
+                  },
+                  body: JSON.stringify({ status: "confirmed", user_email: emailVal })
+                });
+                ok = resp.ok;
+              } catch (_) {}
+            }
+            qrMobileStatusMsg.classList.remove("hidden");
+            if (ok) {
+              qrMobileStatusMsg.className = "text-xs px-3 py-2 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-300";
+              qrMobileStatusMsg.textContent = "授权成功！电脑端将在 2 秒内自动登录。";
+            } else {
+              qrMobileStatusMsg.className = "text-xs px-3 py-2 rounded-xl border bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300";
+              qrMobileStatusMsg.textContent = "未检测到 Supabase qr_login_sessions 表，请先执行扫码面板里的建表 SQL。";
+            }
+            qrMobileApproveBtn.disabled = false;
+            qrMobileApproveBtn.textContent = "确认授权登录";
+          });
+        }
+      } catch (_) {}
       supabaseConfigToggle.addEventListener("click", () => supabaseConfigPanel.classList.toggle("hidden"));
 
       saveSupabaseConfigBtn.addEventListener("click", () => {
