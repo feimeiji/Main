@@ -1572,15 +1572,36 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     <div class="w-full max-w-sm rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">QR</div>
       <div class="space-y-1">
-        <h3 class="text-lg font-bold">扫码登录授权确认</h3>
-        <p class="text-xs text-[var(--text-secondary)]">正在为电脑端会话 <span id="qrMobileSessionIdLabel" class="font-mono"></span> 授权登录</p>
+        <h3 class="text-lg font-bold">手机扫码登录授权</h3>
+        <p class="text-xs text-[var(--text-secondary)]">会话：<span id="qrMobileSessionIdLabel" class="font-mono"></span></p>
       </div>
-      <input id="qrMobileEmailInput" type="email" placeholder="输入登录邮箱或昵称（默认：qr-user@webguys.local）" class="w-full h-10 px-3 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs outline-none focus:border-blue-500" />
+
+      <!-- Case A: Phone already logged in -->
+      <div id="qrMobileLoggedInBox" class="hidden space-y-3">
+        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
+          <div class="text-emerald-700 dark:text-emerald-300 font-semibold">当前手机已登录账户</div>
+          <div id="qrMobileCurrentAccount" class="font-mono text-[var(--text-primary)] truncate"></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="qrMobileCancelBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">取消</button>
+          <button id="qrMobileApproveBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">确认授权电脑登录</button>
+        </div>
+      </div>
+
+      <!-- Case B: Phone not yet logged in -->
+      <form id="qrMobileLoginForm" novalidate class="hidden space-y-2.5 text-left">
+        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-700 dark:text-amber-300">
+          检测到手机端尚未登录，请先登录你的 Supabase 账户后再确认授权。
+        </div>
+        <input id="qrMobileLoginEmail" type="email" required placeholder="邮箱地址" class="w-full h-10 px-3 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs outline-none focus:border-blue-500" />
+        <input id="qrMobileLoginPwd" type="password" required minlength="6" placeholder="密码（至少 6 位）" class="w-full h-10 px-3 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs outline-none focus:border-blue-500" />
+        <div class="flex gap-2 pt-1">
+          <button id="qrMobileCancelBtn2" type="button" class="flex-1 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">取消</button>
+          <button id="qrMobileSignInBtn" type="submit" class="flex-1 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">登录并继续</button>
+        </div>
+      </form>
+
       <div id="qrMobileStatusMsg" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
-      <div class="flex gap-2">
-        <button id="qrMobileCancelBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">取消</button>
-        <button id="qrMobileApproveBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">确认授权登录</button>
-      </div>
     </div>
   </div>
 
@@ -1950,7 +1971,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               stopQrTimers();
               const email = rows[0].user_email || "qr-user@webguys.local";
               qrLoginStatusText.textContent = "扫码成功！正在进入...";
-              completeLogin(email, null);
+              completeLogin(email, null, "qr_verified");
               showToast("扫码登录成功");
             }
           } catch (_) {}
@@ -1998,22 +2019,80 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         if (mobileSessionId) {
           const qrMobileConfirmModal = document.getElementById("qrMobileConfirmModal");
           const qrMobileSessionIdLabel = document.getElementById("qrMobileSessionIdLabel");
-          const qrMobileEmailInput = document.getElementById("qrMobileEmailInput");
+          const qrMobileLoggedInBox = document.getElementById("qrMobileLoggedInBox");
+          const qrMobileCurrentAccount = document.getElementById("qrMobileCurrentAccount");
+          const qrMobileLoginForm = document.getElementById("qrMobileLoginForm");
+          const qrMobileLoginEmail = document.getElementById("qrMobileLoginEmail");
+          const qrMobileLoginPwd = document.getElementById("qrMobileLoginPwd");
+          const qrMobileSignInBtn = document.getElementById("qrMobileSignInBtn");
           const qrMobileStatusMsg = document.getElementById("qrMobileStatusMsg");
           const qrMobileCancelBtn = document.getElementById("qrMobileCancelBtn");
+          const qrMobileCancelBtn2 = document.getElementById("qrMobileCancelBtn2");
           const qrMobileApproveBtn = document.getElementById("qrMobileApproveBtn");
 
+          let mobileAuthedSession = null;
+          try {
+            const rawSess = localStorage.getItem("webguys_supabase_session");
+            if (rawSess) {
+              const parsed = JSON.parse(rawSess);
+              if (parsed && parsed.email && parsed.access_token) mobileAuthedSession = parsed;
+            }
+          } catch (_) {}
+
+          function syncMobileQrView() {
+            if (mobileAuthedSession && mobileAuthedSession.email) {
+              qrMobileLoggedInBox.classList.remove("hidden");
+              qrMobileLoginForm.classList.add("hidden");
+              qrMobileCurrentAccount.textContent = mobileAuthedSession.email;
+            } else {
+              qrMobileLoggedInBox.classList.add("hidden");
+              qrMobileLoginForm.classList.remove("hidden");
+            }
+          }
+
           qrMobileSessionIdLabel.textContent = mobileSessionId;
+          syncMobileQrView();
           qrMobileConfirmModal.classList.remove("hidden");
           qrMobileConfirmModal.classList.add("flex");
 
-          qrMobileCancelBtn.addEventListener("click", () => {
+          const closeMobileQr = () => {
             qrMobileConfirmModal.classList.add("hidden");
             qrMobileConfirmModal.classList.remove("flex");
+          };
+          qrMobileCancelBtn.addEventListener("click", closeMobileQr);
+          qrMobileCancelBtn2.addEventListener("click", closeMobileQr);
+
+          qrMobileLoginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = qrMobileLoginEmail.value.trim();
+            const password = qrMobileLoginPwd.value;
+            if (!email || !password || password.length < 6) {
+              qrMobileStatusMsg.classList.remove("hidden");
+              qrMobileStatusMsg.className = "text-xs px-3 py-2 rounded-xl border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400";
+              qrMobileStatusMsg.textContent = "请输入有效邮箱与至少 6 位密码";
+              return;
+            }
+            qrMobileSignInBtn.disabled = true;
+            qrMobileSignInBtn.textContent = "正在登录...";
+            try {
+              const { data, error } = await callSupabaseAuth("/auth/v1/token?grant_type=password", { email, password }, "POST");
+              if (error) throw new Error(error.message);
+              mobileAuthedSession = { email: data.user?.email || email, access_token: data.access_token };
+              try { localStorage.setItem("webguys_supabase_session", JSON.stringify(mobileAuthedSession)); } catch (_) {}
+              qrMobileStatusMsg.classList.add("hidden");
+              syncMobileQrView();
+            } catch (err) {
+              qrMobileStatusMsg.classList.remove("hidden");
+              qrMobileStatusMsg.className = "text-xs px-3 py-2 rounded-xl border bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400";
+              qrMobileStatusMsg.textContent = "登录失败：" + (err.message || "账号或密码错误");
+            } finally {
+              qrMobileSignInBtn.disabled = false;
+              qrMobileSignInBtn.textContent = "登录并继续";
+            }
           });
 
           qrMobileApproveBtn.addEventListener("click", async () => {
-            const emailVal = qrMobileEmailInput.value.trim() || "qr-user@webguys.local";
+            if (!mobileAuthedSession || !mobileAuthedSession.email) return;
             qrMobileApproveBtn.disabled = true;
             qrMobileApproveBtn.textContent = "正在授权...";
             let ok = false;
@@ -2026,7 +2105,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                     "apikey": supabaseClient.key,
                     "Authorization": `Bearer ${supabaseClient.key}`
                   },
-                  body: JSON.stringify({ status: "confirmed", user_email: emailVal })
+                  body: JSON.stringify({ status: "confirmed", user_email: mobileAuthedSession.email })
                 });
                 ok = resp.ok;
               } catch (_) {}
@@ -2040,7 +2119,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               qrMobileStatusMsg.textContent = "未检测到 Supabase qr_login_sessions 表，请先执行扫码面板里的建表 SQL。";
             }
             qrMobileApproveBtn.disabled = false;
-            qrMobileApproveBtn.textContent = "确认授权登录";
+            qrMobileApproveBtn.textContent = "确认授权电脑登录";
           });
         }
       } catch (_) {}
@@ -2078,6 +2157,11 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       function completeLogin(emailLabel, customName, token) {
         signedInEmail = emailLabel;
         supabaseAccessToken = token || null;
+        if (token && token !== "qr_verified") {
+          try {
+            localStorage.setItem("webguys_supabase_session", JSON.stringify({ email: emailLabel, access_token: token }));
+          } catch (_) {}
+        }
         let savedName = customName;
         if (!savedName) {
           try {
@@ -2301,6 +2385,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       logoutBtn.addEventListener("click", () => {
         supabaseAccessToken = null;
+        try { localStorage.removeItem("webguys_supabase_session"); } catch (_) {}
         closeAccountCenter();
         loginGateModal.classList.remove("hidden");
         loginGateModal.classList.add("flex");
