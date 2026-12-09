@@ -6,6 +6,7 @@
   <title>WebGuys恶搞之站</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
       --mica-bg: linear-gradient(135deg, #f8fbff 0%, #edf4ff 34%, #f4efff 68%, #fff0f6 100%);
@@ -236,6 +237,11 @@
         <button id="regionSwitchBtn" type="button" class="h-9 px-3 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer" title="切换地区">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="currentRegionText" class="hidden md:inline max-w-[120px] truncate">选择地区</span>
+        </button>
+
+        <button id="openCameraScannerBtn" type="button" class="h-9 px-3 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer" title="调用摄像头扫一扫授权登录">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <span class="hidden sm:inline">扫一扫</span>
         </button>
 
         <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
@@ -1605,6 +1611,48 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     </div>
   </div>
 
+  <!-- In-App Camera QR Scanner Modal -->
+  <div id="cameraScannerModal" class="fixed inset-0 z-[68] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-5 space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <div class="text-left">
+          <h3 class="text-base font-bold">摄像头扫码登录</h3>
+          <p class="text-[11px] text-[var(--text-secondary)]">对准电脑端「扫码登录」二维码即可授权</p>
+        </div>
+        <button id="closeCameraScannerBtn" type="button" class="w-8 h-8 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer" aria-label="关闭扫码">✕</button>
+      </div>
+
+      <div id="cameraPreviewWrap" class="relative w-full aspect-square rounded-3xl overflow-hidden bg-slate-950 border border-[var(--border-subtle)] flex items-center justify-center">
+        <video id="qrScannerVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div class="absolute inset-8 border-2 border-blue-400/80 rounded-2xl pointer-events-none shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]"></div>
+        <div id="cameraPlaceholderMsg" class="hidden absolute inset-0 bg-slate-900/90 text-slate-200 p-4 flex flex-col items-center justify-center gap-2 text-xs">
+          <span>未能打开摄像头（请允许权限或使用下方图片识别）</span>
+        </div>
+      </div>
+
+      <div id="scannedConfirmBox" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-2 text-left">
+        <div class="font-semibold text-emerald-700 dark:text-emerald-300">已识别登录二维码</div>
+        <div class="text-[11px] text-[var(--text-secondary)]">会话：<span id="scannedSessionIdText" class="font-mono"></span></div>
+        <div class="text-[11px] text-[var(--text-secondary)]">授权账户：<span id="scannedAccountText" class="font-mono text-[var(--text-primary)]"></span></div>
+        <button id="confirmScannedLoginBtn" type="button" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+          确认授权电脑端登录
+        </button>
+      </div>
+
+      <div id="cameraScannerStatus" class="text-xs text-[var(--text-secondary)]">正在启动摄像头...</div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <label for="qrImageFileInput" class="flex-1 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium text-center cursor-pointer transition">
+          从相册识别二维码
+        </label>
+        <input id="qrImageFileInput" type="file" accept="image/*" class="hidden" />
+        <button id="retryCameraBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium cursor-pointer transition">
+          重试相机
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="siteToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-900/90 dark:bg-white/90 text-white dark:text-slate-900 text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-[70]"></div>
 
@@ -1800,6 +1848,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         btn.addEventListener("click", () => {
           const regionName = btn.getAttribute("data-region") || "中国香港（Hong Kong）";
           currentRegionText.textContent = regionName;
+          try { localStorage.setItem("webguys_region", regionName); } catch (_) {}
           regionGateModal.classList.add("hidden");
           regionGateModal.classList.remove("flex");
           if (!hasLoggedInOnce) {
@@ -3998,6 +4047,210 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       renderCalendarGrid();
       renderCalDetail(calSelected.y, calSelected.m, calSelected.d);
+
+      // ==================== PERSIST & RESTORE LOGIN STATE ====================
+      try {
+        const savedRegion = localStorage.getItem("webguys_region");
+        if (savedRegion && currentRegionText) {
+          currentRegionText.textContent = savedRegion;
+        }
+        const rawSession = localStorage.getItem("webguys_supabase_session");
+        const urlHasQrSession = new URLSearchParams(window.location.search).has("qr_session");
+        if (rawSession && !urlHasQrSession) {
+          const sess = JSON.parse(rawSession);
+          if (sess && sess.email && sess.access_token) {
+            signedInEmail = sess.email;
+            supabaseAccessToken = sess.access_token;
+            let savedName = null;
+            try { savedName = localStorage.getItem("webguys_name_" + sess.email); } catch (_) {}
+            displayName = savedName || sess.email.split("@")[0];
+            hasLoggedInOnce = true;
+            syncAccountUI();
+            regionGateModal.classList.add("hidden");
+            regionGateModal.classList.remove("flex");
+            loginGateModal.classList.add("hidden");
+            loginGateModal.classList.remove("flex");
+          }
+        }
+      } catch (_) {}
+
+      // ==================== IN-APP CAMERA QR SCANNER (POST-LOGIN) ====================
+      const openCameraScannerBtn = document.getElementById("openCameraScannerBtn");
+      const cameraScannerModal = document.getElementById("cameraScannerModal");
+      const closeCameraScannerBtn = document.getElementById("closeCameraScannerBtn");
+      const qrScannerVideo = document.getElementById("qrScannerVideo");
+      const cameraPlaceholderMsg = document.getElementById("cameraPlaceholderMsg");
+      const cameraScannerStatus = document.getElementById("cameraScannerStatus");
+      const scannedConfirmBox = document.getElementById("scannedConfirmBox");
+      const scannedSessionIdText = document.getElementById("scannedSessionIdText");
+      const scannedAccountText = document.getElementById("scannedAccountText");
+      const confirmScannedLoginBtn = document.getElementById("confirmScannedLoginBtn");
+      const qrImageFileInput = document.getElementById("qrImageFileInput");
+      const retryCameraBtn = document.getElementById("retryCameraBtn");
+
+      let cameraStream = null;
+      let cameraScanTimer = null;
+      let pendingScannedSessionId = "";
+
+      function stopCameraScanner() {
+        if (cameraScanTimer) { clearInterval(cameraScanTimer); cameraScanTimer = null; }
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => t.stop());
+          cameraStream = null;
+        }
+        if (qrScannerVideo) qrScannerVideo.srcObject = null;
+      }
+
+      function extractQrSessionId(rawText) {
+        if (!rawText) return "";
+        try {
+          const u = new URL(rawText);
+          const s = u.searchParams.get("qr_session");
+          if (s) return s;
+        } catch (_) {}
+        if (rawText.startsWith("wg_")) return rawText.trim();
+        const m = rawText.match(/qr_session=([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : "";
+      }
+
+      function handleDecodedQr(rawText) {
+        const sid = extractQrSessionId(rawText);
+        if (!sid) {
+          cameraScannerStatus.textContent = "未识别到本站登录二维码，请对准电脑端扫码区";
+          return false;
+        }
+        stopCameraScanner();
+        pendingScannedSessionId = sid;
+        scannedSessionIdText.textContent = sid;
+        const isGuest = signedInEmail === "default@webguys.local" || !supabaseAccessToken;
+        scannedAccountText.textContent = isGuest ? "游客（需先登录邮箱账户）" : signedInEmail;
+        scannedConfirmBox.classList.remove("hidden");
+        cameraScannerStatus.textContent = isGuest ? "当前为游客模式，请先退出并用邮箱登录后再授权" : "扫描成功，请点击确认授权";
+        confirmScannedLoginBtn.disabled = isGuest;
+        return true;
+      }
+
+      async function startCameraScanner() {
+        stopCameraScanner();
+        scannedConfirmBox.classList.add("hidden");
+        cameraPlaceholderMsg.classList.add("hidden");
+        cameraScannerStatus.textContent = "正在请求摄像头权限...";
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          cameraPlaceholderMsg.classList.remove("hidden");
+          cameraScannerStatus.textContent = "当前环境不支持直接调用摄像头，可从相册选择二维码图片";
+          return;
+        }
+
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          qrScannerVideo.srcObject = cameraStream;
+          await qrScannerVideo.play();
+          cameraScannerStatus.textContent = "请将电脑端二维码放入框内...";
+
+          const offCanvas = document.createElement("canvas");
+          const offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
+          const detector = ("BarcodeDetector" in window) ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
+
+          cameraScanTimer = setInterval(async () => {
+            if (!qrScannerVideo || qrScannerVideo.readyState < 2) return;
+            try {
+              if (detector) {
+                const codes = await detector.detect(qrScannerVideo);
+                if (codes && codes.length > 0 && codes[0].rawValue) {
+                  handleDecodedQr(codes[0].rawValue);
+                  return;
+                }
+              }
+              if (typeof jsQR === "function") {
+                offCanvas.width = qrScannerVideo.videoWidth;
+                offCanvas.height = qrScannerVideo.videoHeight;
+                offCtx.drawImage(qrScannerVideo, 0, 0, offCanvas.width, offCanvas.height);
+                const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height);
+                const code = jsQR(imgData.data, imgData.width, imgData.height);
+                if (code && code.data) {
+                  handleDecodedQr(code.data);
+                }
+              }
+            } catch (_) {}
+          }, 220);
+        } catch (err) {
+          cameraPlaceholderMsg.classList.remove("hidden");
+          cameraScannerStatus.textContent = "无法打开摄像头：" + (err.message || "权限被拒绝");
+        }
+      }
+
+      openCameraScannerBtn.addEventListener("click", () => {
+        cameraScannerModal.classList.remove("hidden");
+        cameraScannerModal.classList.add("flex");
+        startCameraScanner();
+      });
+
+      function closeCameraModal() {
+        stopCameraScanner();
+        cameraScannerModal.classList.add("hidden");
+        cameraScannerModal.classList.remove("flex");
+      }
+
+      closeCameraScannerBtn.addEventListener("click", closeCameraModal);
+      cameraScannerModal.addEventListener("click", (e) => {
+        if (e.target === cameraScannerModal) closeCameraModal();
+      });
+      retryCameraBtn.addEventListener("click", startCameraScanner);
+
+      qrImageFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          if (typeof jsQR === "function") {
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const code = jsQR(imgData.data, imgData.width, imgData.height);
+            if (code && code.data) {
+              handleDecodedQr(code.data);
+            } else {
+              cameraScannerStatus.textContent = "未在该图片中识别到二维码";
+            }
+          }
+          URL.revokeObjectURL(img.src);
+        };
+        img.src = URL.createObjectURL(file);
+        e.target.value = "";
+      });
+
+      confirmScannedLoginBtn.addEventListener("click", async () => {
+        if (!pendingScannedSessionId || !supabaseClient) return;
+        confirmScannedLoginBtn.disabled = true;
+        confirmScannedLoginBtn.textContent = "正在授权...";
+        try {
+          const resp = await fetch(`${supabaseClient.url}/rest/v1/qr_login_sessions?id=eq.${encodeURIComponent(pendingScannedSessionId)}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": supabaseClient.key,
+              "Authorization": `Bearer ${supabaseClient.key}`
+            },
+            body: JSON.stringify({ status: "confirmed", user_email: signedInEmail })
+          });
+          if (resp.ok) {
+            cameraScannerStatus.textContent = "授权成功！电脑端将在 2 秒内自动登录。";
+            showToast("已授权电脑端登录");
+            setTimeout(closeCameraModal, 1200);
+          } else {
+            cameraScannerStatus.textContent = "授权失败，请确认已在 Supabase 执行 qr_login_sessions 建表 SQL";
+          }
+        } catch (err) {
+          cameraScannerStatus.textContent = "网络错误，无法连接 Supabase";
+        } finally {
+          confirmScannedLoginBtn.disabled = false;
+          confirmScannedLoginBtn.textContent = "确认授权电脑端登录";
+        }
+      });
     })();
   </script>
 </body>
