@@ -234,11 +234,6 @@
           ← 主页
         </button>
 
-        <button id="regionSwitchBtn" type="button" class="h-9 px-3 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer" title="切换地区">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span id="currentRegionText" class="hidden md:inline max-w-[120px] truncate">选择地区</span>
-        </button>
-
         <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="accountDisplayLabel" class="max-w-[110px] truncate">未登录</span>
@@ -287,6 +282,12 @@
             </button>
             <button id="navChemBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>化学式计算器</span>
+            </button>
+            <button id="navPhysicsBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>物理公式计算器</span>
+            </button>
+            <button id="navMathBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>初中数学计算器</span>
             </button>
             <button id="navSciCalcBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>科学计算器</span>
@@ -340,15 +341,30 @@
             左侧浏览原创恶搞站与实用工具，右侧查看每日一句、游戏榜单与每日歌单。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0 lg:max-w-[480px] lg:justify-end">
           <a href="#sectionParody" class="px-3.5 py-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-sm transition">
             恶搞网站 (8)
           </a>
-          <button id="heroGoQrBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
-            二维码
+          <button id="heroGoPhysicsBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            物理公式
+          </button>
+          <button id="heroGoMathBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            数学计算
+          </button>
+          <button id="heroGoSciCalcBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            科学计算
           </button>
           <button id="heroGoChemBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
             化学计算
+          </button>
+          <button id="heroGoQrBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            二维码
+          </button>
+          <button id="heroGoCalendarBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            万年历
+          </button>
+          <button id="heroGoNavPortalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
+            常用导航
           </button>
           <button id="heroGoGamesBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
             游戏榜 (600) →
@@ -492,7 +508,7 @@
                 <h2 class="text-base sm:text-lg font-bold tracking-tight">实用小工具</h2>
                 <p class="text-xs text-[var(--text-secondary)]">独立页面打开，即开即用</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] font-medium">5 款工具</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] font-medium">7 款工具</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-6 gap-3.5">
@@ -529,26 +545,48 @@
                 </div>
               </button>
 
-              <button id="homeGoNavPortalCardBtn" type="button" class="sm:col-span-3 glass-card parody-card rounded-3xl p-4 text-left flex items-center justify-between gap-3 cursor-pointer">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center text-xs font-bold shadow shrink-0">120</div>
-                  <div>
-                    <div class="text-sm font-semibold">基础网址导航（120 站）</div>
-                    <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">10 大分类常用网站检索</p>
-                  </div>
+              <button id="homeGoPhysicsCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-xs font-bold shadow">F=ma</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
                 </div>
-                <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+                <div>
+                  <div class="text-sm font-semibold">物理公式计算器</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">9 大模块 45+ 公制物理公式</p>
+                </div>
               </button>
 
-              <button id="homeGoCalendarCardBtn" type="button" class="sm:col-span-3 glass-card parody-card rounded-3xl p-4 text-left flex items-center justify-between gap-3 cursor-pointer">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center text-xs font-bold shadow shrink-0">历</div>
-                  <div>
-                    <div class="text-sm font-semibold">中国传统万年历</div>
-                    <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">公农历、二十四节气与节日</p>
-                  </div>
+              <button id="homeGoMathCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-xs font-bold shadow">Δ=b²</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
                 </div>
-                <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+                <div>
+                  <div class="text-sm font-semibold">初中数学计算器</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">方程、函数、几何、圆与统计</p>
+                </div>
+              </button>
+
+              <button id="homeGoNavPortalCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center text-xs font-bold shadow">120</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">基础网址导航</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">10 大分类 120 站常用检索</p>
+                </div>
+              </button>
+
+              <button id="homeGoCalendarCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center text-xs font-bold shadow">历</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">中国传统万年历</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">公农历、二十四节气与节日</p>
+                </div>
               </button>
             </div>
           </section>
@@ -1200,172 +1238,232 @@
       </div>
     </div>
 
-    <div id="regionGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[60] flex flex-col items-center justify-start p-3 sm:p-6 overflow-y-auto">
-      <div class="w-full max-w-5xl my-auto rounded-[2rem] bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-4 sm:p-6 space-y-4 text-center">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400">
-            WebGuys恶搞之站 · 亚洲地区选择
+    <!-- ==================== EXTRA PAGE: JUNIOR HIGH PHYSICS CALCULATOR ==================== -->
+    <div id="physicsPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-700 dark:text-sky-300 mb-2">
+            物理公式计算器（公制单位）
           </div>
-          <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
-            请选择您的地区以继续
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
-            共 16 个亚洲地区 · 已按拼音首字母 A–Z 排序
+          <h1 class="text-2xl sm:text-3xl font-bold">初中物理公式计算器</h1>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">先选知识模块与公式，再选择要求的物理量，自动生成已知量输入框与公制单位结果</p>
+        </div>
+        <button id="backHomeFromPhysicsBtn" type="button" class="px-4 py-2 rounded-2xl border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">选择计算公式</span>
+          <span class="text-xs text-[var(--text-secondary)] hidden sm:inline">先选知识模块，再选公式和要求的物理量</span>
+        </div>
+        <div id="phyCategoryRow" class="flex flex-wrap gap-2"></div>
+
+        <div id="phyExpandArea" class="hidden rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+          <div id="phyExpandTitle" class="text-xs font-semibold text-[var(--text-secondary)]">选择一个公式</div>
+          <div id="phyFormulaList" class="flex flex-wrap gap-2"></div>
+          <div id="phyTargetArea" class="hidden pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--text-secondary)]">选择要求的物理量</div>
+            <div id="phyTargetList" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 min-h-[380px]">
+        <div id="phyEmptyState" class="text-center py-14 px-4 space-y-3">
+          <div class="w-16 h-16 rounded-2xl mx-auto bg-sky-500/12 text-sky-600 dark:text-sky-300 flex items-center justify-center text-3xl font-bold">ƒ</div>
+          <h2 class="text-lg font-bold">从上方选择一个物理公式</h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
+            选择知识模块和公式后，再指定要求的物理量。计算器会自动生成所需输入框，并显示计算结果。
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <button type="button" data-region="阿联酋（UAE）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">A</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwNzMyRiIvPgogIDxyZWN0IHk9IjIwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB5PSI0MDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMDAwMDAwIi8+CiAgPHJlY3Qgd2lkdGg9IjIyNSIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNGRjAwMDAiLz4KPC9zdmc+" alt="阿联酋旗帜" class="w-full h-full object-cover" />
+        <div id="phyCalculator" class="hidden space-y-5">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <p id="phyFormulaCategory" class="text-[11px] font-bold tracking-widest text-sky-600 dark:text-sky-400 uppercase mb-1">PHYSICS FORMULA</p>
+              <h2 id="phyFormulaName" class="text-xl sm:text-2xl font-bold"></h2>
             </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              阿联酋（UAE）
+            <span id="phyTargetBadge" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-semibold"></span>
+          </div>
+
+          <div class="rounded-2xl bg-sky-500/8 border border-sky-500/20 p-5 text-center">
+            <div id="phyEquation" class="font-serif text-2xl sm:text-4xl font-bold text-blue-600 dark:text-blue-400 tracking-wide break-words"></div>
+          </div>
+
+          <p id="phyDescription" class="text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+          <div id="phyVariableNote" class="flex flex-wrap gap-2"></div>
+
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <h3 class="text-sm font-bold">输入已知数值</h3>
+            <span id="phyInputCount" class="text-xs text-[var(--text-secondary)]"></span>
+          </div>
+
+          <div id="phyInputGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <div class="rounded-2xl border border-dashed border-sky-500/40 bg-sky-500/8 p-4 sm:p-5 flex items-center justify-between gap-4" aria-live="polite">
+            <div class="min-w-0">
+              <div id="phyResultLabel" class="text-xs font-semibold text-[var(--text-secondary)] mb-1">计算结果</div>
+              <div id="phyResultArea" class="text-sm text-[var(--text-secondary)]">输入数值后，点击下方「开始计算」</div>
             </div>
-          </button>
-          <button type="button" data-region="巴基斯坦（Pakistan）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">B</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAxNDExQyIvPgogIDxyZWN0IHdpZHRoPSIyMjUiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iNTYyIiBjeT0iMzAwIiByPSIxNjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI2MDUiIGN5PSIyNjUiIHI9IjE0NSIgZmlsbD0iIzAxNDExQyIvPgogIDxwb2x5Z29uIHBvaW50cz0iNjI1LDE4MCA2MzgsMjIwIDY4MCwyMjAgNjQ2LDI0NSA2NTksMjg1IDYyNSwyNjAgNTkxLDI4NSA2MDQsMjQ1IDU3MCwyMjAgNjEyLDIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=" alt="巴基斯坦国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              巴基斯坦（Pakistan）
-            </div>
-          </button>
-          <button type="button" data-region="菲律宾（Philippines）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">F</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzAwMzhBOCIvPgogIDxyZWN0IHk9IjMwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNDRTExMjYiLz4KICA8cG9seWdvbiBwb2ludHM9IjAsMCA0MjAsMzAwIDAsNjAwIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMzAwIiByPSI1NSIgZmlsbD0iI0ZDRDExNiIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iNzAiIHI9IjE2IiBmaWxsPSIjRkNEMTE2Ii8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MzAiIHI9IjE2IiBmaWxsPSIjRkNEMTE2Ii8+CiAgPGNpcmNsZSBjeD0iMzU1IiBjeT0iMzAwIiByPSIxNiIgZmlsbD0iI0ZDRDExNiIvPgo8L3N2Zz4=" alt="菲律宾国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              菲律宾（Philippines）
-            </div>
-          </button>
-          <button type="button" data-region="韩国（South Korea）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">H</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMDApIj4KICAgIDxwYXRoIGQ9Ik0tMTUwLDAgQTE1MCwxNTAgMCAwLDEgMTUwLDAgQTc1LDc1IDAgMCwxIDAsMCBBNzUsNzUgMCAwLDAgLTE1MCwwIFoiIGZpbGw9IiNDRDJFM0EiLz4KICAgIDxwYXRoIGQ9Ik0xNTAsMCBBMTUwLDE1MCAwIDAsMSAtMTUwLDAgQTc1LDc1IDAgMCwxIDAsMCBBNzUsNzUgMCAwLDAgMTUwLDAgWiIgZmlsbD0iIzAwNDdBMCIvPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMzLjcpIHRyYW5zbGF0ZSgtMjM1LDApIiBmaWxsPSIjMDAwMDAwIj4KICAgICAgPHJlY3QgeD0iLTEyIiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz48cmVjdCB4PSItNDgiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEzMCIvPjxyZWN0IHg9Ii04NCIgeT0iLTY1IiB3aWR0aD0iMjQiIGhlaWdodD0iMTMwIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMzMuNykgdHJhbnNsYXRlKDIzNSwwKSIgZmlsbD0iIzAwMDAwMCI+CiAgICAgIDxyZWN0IHg9IjAiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iMCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+CiAgICAgIDxyZWN0IHg9IjM2IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPjxyZWN0IHg9IjM2IiB5PSI3IiB3aWR0aD0iMjQiIGhlaWdodD0iNTgiLz4KICAgICAgPHJlY3QgeD0iNzIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iNzIiIHk9IjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzMuNykgdHJhbnNsYXRlKDIzNSwwKSIgZmlsbD0iIzAwMDAwMCI+CiAgICAgIDxyZWN0IHg9IjAiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iMCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+CiAgICAgIDxyZWN0IHg9IjM2IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz4KICAgICAgPHJlY3QgeD0iNzIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iNzIiIHk9IjciIHdpZHRoPSIyNCIgaGVpZ2h0PSI1OCIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzMuNykgdHJhbnNsYXRlKC0yMzUsMCkiIGZpbGw9IiMwMDAwMDAiPgogICAgICA8cmVjdCB4PSItMTIiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEzMCIvPgogICAgICA8cmVjdCB4PSItNDgiIHk9Ii02NSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjU4Ii8+PHJlY3QgeD0iLTQ4IiB5PSI3IiB3aWR0aD0iMjQiIGhlaWdodD0iNTgiLz4KICAgICAgPHJlY3QgeD0iLTg0IiB5PSItNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMzAiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt="韩国国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              韩国（South Korea）
-            </div>
-          </button>
-          <button type="button" data-region="柬埔寨（Cambodia）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">J</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAzMkVBMSIvPgogIDxyZWN0IHk9IjE1MCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFMDAwMjUiLz4KICA8ZyBmaWxsPSIjRkZGRkZGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTAsMzYwKSI+CiAgICA8cmVjdCB4PSItMTM1IiB5PSItMjIiIHdpZHRoPSIyNzAiIGhlaWdodD0iMjIiLz4KICAgIDxyZWN0IHg9Ii0xMDUiIHk9Ii01MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIyOCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSItNzUsLTUwIC01NSwtMTE1IC0zNSwtNTAiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iLTI1LC01MCAwLC0xNDUgMjUsLTUwIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjM1LC01MCA1NSwtMTE1IDc1LC01MCIvPgogIDwvZz4KPC9zdmc+" alt="柬埔寨国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              柬埔寨（Cambodia）
-            </div>
-          </button>
-          <button type="button" data-region="老挝（Laos）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">L</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0NFMTEyNiIvPgogIDxyZWN0IHk9IjE1MCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMwMDI4NjgiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIzMDAiIHI9IjEyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=" alt="老挝国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              老挝（Laos）
-            </div>
-          </button>
-          <button type="button" data-region="马来西亚（Malaysia）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">M</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxnIGZpbGw9IiNDQzAwMDEiPgogICAgPHJlY3QgeT0iMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPjxyZWN0IHk9Ijg2IiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzIi8+CiAgICA8cmVjdCB5PSIxNzEiIHdpZHRoPSI5MDAiIGhlaWdodD0iNDMiLz48cmVjdCB5PSIyNTciIHdpZHRoPSI5MDAiIGhlaWdodD0iNDMiLz4KICAgIDxyZWN0IHk9IjM0MyIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPjxyZWN0IHk9IjQyOSIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MyIvPgogICAgPHJlY3QgeT0iNTE0IiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQzIi8+CiAgPC9nPgogIDxyZWN0IHdpZHRoPSI0NTAiIGhlaWdodD0iMzQzIiBmaWxsPSIjMDEwMDY2Ii8+CiAgPGNpcmNsZSBjeD0iMTg1IiBjeT0iMTcxIiByPSI5NSIgZmlsbD0iI0ZGQ0MwMCIvPgogIDxjaXJjbGUgY3g9IjIxNSIgY3k9IjE3MSIgcj0iODIiIGZpbGw9IiMwMTAwNjYiLz4KICA8cG9seWdvbiBwb2ludHM9IjMxNSw5NiAzMzAsMTQ0IDM3OCwxMjUgMzQ0LDE2NCAzOTAsMTg1IDM0MCwxOTIgMzY1LDIzNSAzMjIsMjA4IDMxNSwyNTYgMzA4LDIwOCAyNjUsMjM1IDI5MCwxOTIgMjQwLDE4NSAyODYsMTY0IDI1MiwxMjUgMzAwLDE0NCIgZmlsbD0iI0ZGQ0MwMCIvPgo8L3N2Zz4=" alt="马来西亚国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              马来西亚（Malaysia）
-            </div>
-          </button>
-          <button type="button" data-region="尼泊尔（Nepal）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">N</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0YxRjVGOSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMCw0MCkiPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLDAgMzgwLDIyMCAxNDAsMjIwIDQyMCw1MjAgMCw1MjAiIGZpbGw9IiNEQzE0M0MiIHN0cm9rZT0iIzAwMzg5MyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTE1IiBjeT0iMTU1IiByPSIzOCIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPGNpcmNsZSBjeD0iMTE1IiBjeT0iMzk1IiByPSI1MiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwvZz4KPC9zdmc+" alt="尼泊尔国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              尼泊尔（Nepal）
-            </div>
-          </button>
-          <button type="button" data-region="日本（Japan）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">R</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjMwMCIgcj0iMTgwIiBmaWxsPSIjQkMwMDJEIi8+Cjwvc3ZnPg==" alt="日本国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              日本（Japan）
-            </div>
-          </button>
-          <button type="button" data-region="台湾（台湾省）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">T</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0ZFMDAwMCIvPgogIDxyZWN0IHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMDAwMDk1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI1LDE1MCkiPgogICAgPGcgZmlsbD0iI0ZGRkZGRiI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2Ii8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMCkiLz4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIwLC0xMTIgMTQsLTU2IC0xNCwtNTYiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAsLTExMiAxNCwtNTYgLTE0LC01NiIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxNTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNDApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMDApIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDE0LC01NiAtMTQsLTU2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMzApIi8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIHI9IjU0IiBmaWxsPSIjMDAwMDk1Ii8+CiAgICA8Y2lyY2xlIHI9IjQ0IiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9nPgo8L3N2Zz4=" alt="台湾旗帜" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              台湾（台湾省）
-            </div>
-          </button>
-          <button type="button" data-region="泰国（Thailand）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">T</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0E1MTkzMSIvPgogIDxyZWN0IHk9IjEwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY1RjgiLz4KICA8cmVjdCB5PSIyMDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMkQyQTRBIi8+Cjwvc3ZnPg==" alt="泰国国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              泰国（Thailand）
-            </div>
-          </button>
-          <button type="button" data-region="新加坡（Singapore）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">X</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0VGMzM0MCIvPgogIDxyZWN0IHk9IjMwMCIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIyMTUiIGN5PSIxNTAiIHI9IjEwNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjE1MCIgcj0iOTUiIGZpbGw9IiNFRjMzNDAiLz4KICA8ZyBmaWxsPSIjRkZGRkZGIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc1LDkyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzUsMTM1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTIsMjAyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzgsMjAyKSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTUsMTM1KSIvPgogIDwvZz4KPC9zdmc+" alt="新加坡国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              新加坡（Singapore）
-            </div>
-          </button>
-          <button type="button" data-region="越南（Vietnam）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Y</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0RBMjUxRCIvPgogIDxwb2x5Z29uIHBvaW50cz0iNDUwLDEyMCA0OTIsMjUwIDYyOCwyNTAgNTE4LDMzMCA1NjAsNDYwIDQ1MCwzODAgMzQwLDQ2MCAzODIsMzMwIDI3MiwyNTAgNDA4LDI1MCIgZmlsbD0iI0ZGRkYwMCIvPgo8L3N2Zz4=" alt="越南国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              越南（Vietnam）
-            </div>
-          </button>
-          <button type="button" data-region="中国澳门（Macau）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzAwNzg1RSIvPgogIDxnIGZpbGw9IiNGRkRGMDAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwxNTApIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtNDIgMTEsLTEyIDQyLC0xMiAxNyw3IDI2LDM3IDAsMTkgLTI2LDM3IC0xNyw3IC00MiwtMTIgLTExLC0xMiIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTA1LDM0KSByb3RhdGUoLTI1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA2LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC02LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDUsMzQpIHJvdGF0ZSgyNSkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE4NSw5NSkgcm90YXRlKC00NSkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNiwtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNiwtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg1LDk1KSByb3RhdGUoNDUpIi8+CiAgPC9nPgogIDxnIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMzUpIj4KICAgIDxwYXRoIGQ9Ik0wLC0xMDUgQzMyLC02NSAzNCwtMTUgMCwyMCBDLTM0LC0xNSAtMzIsLTY1IDAsLTEwNSBaIi8+CiAgICA8cGF0aCBkPSJNLTEyLDE4IEMtNjIsLTggLTk4LC00OCAtMTA1LC04OCBDLTYyLC03MiAtMzIsLTM4IC0xMiwxOCBaIi8+CiAgICA8cGF0aCBkPSJNMTIsMTggQzYyLC04IDk4LC00OCAxMDUsLTg4IEM2MiwtNzIgMzIsLTM4IDEyLDE4IFoiLz4KICAgIDxwYXRoIGQ9Ik0tMTQwLDM2IFEwLDEyIDE0MCwzNiBMMTQwLDQ4IFEwLDI2IC0xNDAsNDggWiIvPgogICAgPHBhdGggZD0iTS0xMTgsNjIgUTAsNDQgMTE4LDYyIEwxMTgsNzQgUTAsNTYgLTExOCw3NCBaIi8+CiAgICA8cGF0aCBkPSJNLTkyLDg4IFEwLDc0IDkyLDg4IEw5Miw5OSBRMCw4NiAtOTIsOTkgWiIvPgogIDwvZz4KPC9zdmc+" alt="中国澳门区旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              中国澳门（Macau）
-            </div>
-          </button>
-          <button type="button" data-region="中国大陆（China）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0VFMUMyNSIvPgogIDxnIGZpbGw9IiNGRkZGMDAiPgogICAgPHBvbHlnb24gcG9pbnRzPSIxNTAsNzUgMTY4LDEzMCAyMjUsMTMwIDE3OSwxNjMgMTk2LDIxOCAxNTAsMTg1IDEwNCwyMTggMTIxLDE2MyA3NSwxMzAgMTMyLDEzMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA3LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC03LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAsNjApIHJvdGF0ZSgyMykiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNywtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNywtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYwLDEyMCkgcm90YXRlKDQ1KSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLC0yNCA3LC03IDI0LC03IDEwLDQgMTUsMjEgMCwxMSAtMTUsMjEgLTEwLDQgLTI0LC03IC03LC03IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjAsMjEwKSByb3RhdGUoMCkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMjQgNywtNyAyNCwtNyAxMCw0IDE1LDIxIDAsMTEgLTE1LDIxIC0xMCw0IC0yNCwtNyAtNywtNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwLDI3MCkgcm90YXRlKDIwKSIvPgogIDwvZz4KPC9zdmc+" alt="中国国旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              中国大陆（China）
-            </div>
-          </button>
-          <button type="button" data-region="中国香港（Hong Kong）" class="region-option-btn group p-2.5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer">
-            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden border border-black/10 dark:border-white/15 shadow-sm relative">
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold leading-none">Z</span>
-              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI0RFMjkxMCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwzMDApIj4KICAgIDxnIGlkPSJwZXRhbCI+CiAgICAgIDxwYXRoIGQ9Ik0wLDAgQy0xOCwtNTUgLTQ4LC0xMTUgMCwtMTY1IEM0MiwtMTI1IDM0LC01NSAwLDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgICA8cGF0aCBkPSJNLTIsLTI1IEMtOCwtNjggLTEwLC0xMDUgMiwtMTMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNERTI5MTAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCwtMTEyIDQsLTEwMCAxNiwtMTAwIDYsLTkyIDEwLC04MCAwLC04OCAtMTAsLTgwIC02LC05MiAtMTYsLTEwMCAtNCwtMTAwIiBmaWxsPSIjREUyOTEwIiB0cmFuc2Zvcm09InNjYWxlKDAuODUpIi8+CiAgICA8L2c+CiAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+CiAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPgogICAgPHVzZSBocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiLz4KICAgIDx1c2UgaHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIi8+CiAgPC9nPgo8L3N2Zz4=" alt="中国香港区旗" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] transition-colors truncate w-full">
-              中国香港（Hong Kong）
-            </div>
-          </button>
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center text-lg font-bold shrink-0">＝</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="phyCalculateBtn" type="button" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              开始计算
+            </button>
+            <button id="phyResetBtn" type="button" class="px-5 py-2.5 rounded-full border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+              清空数据
+            </button>
+            <span class="ml-auto text-[11px] text-[var(--text-secondary)]">仅供学习参考 · 计算前请确认单位统一</span>
+          </div>
+          <div id="phyErrorMsg" class="text-xs text-rose-500 min-h-[16px]" role="alert"></div>
         </div>
       </div>
     </div>
 
+    <!-- ==================== EXTRA PAGE: JUNIOR HIGH MATH CALCULATOR ==================== -->
+    <div id="mathPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-2">
+            初中数学计算器
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold">初中数学公式与方程计算器</h1>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">涵盖数与式、方程与不等式、函数图像、三角形与勾股、圆与扇形、坐标及概率统计</p>
+        </div>
+        <button id="backHomeFromMathBtn" type="button" class="px-4 py-2 rounded-2xl border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+          ← 返回主页
+        </button>
+      </div>
 
-  <!-- Full-Screen Supabase Auth & Default Account Login Page -->
-  <div id="loginGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[55] hidden flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">选择数学模块</span>
+          <span class="text-xs text-[var(--text-secondary)] hidden sm:inline">选定模块后点击对应题型即可计算</span>
+        </div>
+        <div id="mathCategoryRow" class="flex flex-wrap gap-2"></div>
+        <div id="mathTopicRow" class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]"></div>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <p id="mathTopicEyebrow" class="text-[11px] font-bold tracking-widest text-amber-600 dark:text-amber-400 uppercase mb-1">JUNIOR HIGH MATH</p>
+            <h2 id="mathTopicTitle" class="text-xl sm:text-2xl font-bold"></h2>
+          </div>
+          <span id="mathTopicFormula" class="px-3 py-1 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 text-xs font-mono font-semibold"></span>
+        </div>
+
+        <p id="mathTopicDesc" class="text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+
+        <div id="mathInputGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="mathCalcBtn" type="button" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            开始计算
+          </button>
+          <button id="mathResetBtn" type="button" class="px-5 py-2.5 rounded-full border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+            清空输入
+          </button>
+          <button id="mathDemoBtn" type="button" class="px-5 py-2.5 rounded-full border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+            填入示例
+          </button>
+        </div>
+
+        <div id="mathErrorMsg" class="text-xs text-rose-500 min-h-[16px]" role="alert"></div>
+
+        <div id="mathResultBox" class="rounded-2xl border border-dashed border-amber-500/40 bg-amber-500/8 p-4 sm:p-5 space-y-2.5" aria-live="polite">
+          <div class="text-xs font-semibold text-[var(--text-secondary)]">计算结果与解析步骤</div>
+          <div id="mathResultMain" class="text-sm text-[var(--text-secondary)]">填写参数后点击「开始计算」查看结果。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SITE FOOTER & CHANGELOG MODAL ==================== -->
+    <footer class="w-full max-w-6xl mx-auto px-4 pb-8 pt-4 mt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+      <div>WebGuys恶搞之站 · 开发人员：Qiiovo（Asaki Minato），一圳</div>
+      <div class="flex items-center gap-2">
+        <button id="openChangelogBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 font-medium transition cursor-pointer flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          <span>更新日志</span>
+        </button>
+      </div>
+    </footer>
+
+  <!-- Changelog Modal -->
+  <div id="changelogModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="changelogModalTitle">
+    <div class="w-full max-w-lg max-h-[82vh] flex flex-col rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="changelogModalTitle" class="text-base sm:text-lg font-bold text-[var(--text-primary)]">网站更新日志</h3>
+          <p class="text-[11px] text-[var(--text-secondary)]">记录 WebGuys恶搞之站 的功能迭代与优化</p>
+        </div>
+        <button id="closeChangelogBtn" type="button" class="w-8 h-8 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer" aria-label="关闭更新日志">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">v2.5</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">工具全量整合与流程精简</span>
+            <span class="ml-auto text-[11px] text-[var(--text-secondary)]">最新</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li>删除区域选择弹窗，打开网页直达「登录账户」（已登录用户自动保持登录态直达主页）。</li>
+            <li>新增<strong class="text-[var(--text-primary)]">初中数学计算器</strong>：覆盖方程与不等式、数与式、函数与图像、三角形与几何、圆与扇形、平面坐标、概率与统计 7 大模块 13 类题型，支持示例填充与分步解析。</li>
+            <li>集成<strong class="text-[var(--text-primary)]">初中物理公式计算器（公制单位）</strong>：涵盖 9 大模块 45+ 公式，已移除原页面「关于作者」弹窗。</li>
+            <li>首页顶部快捷栏补全全部工具一键入口，「实用小工具」扩充为 7 款工具，并在网页底部新增更新日志弹窗入口。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">v2.4</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">账户体系、扫码登录与持久化</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li>登录页支持「邮箱登录」「注册新账号」「扫码登录（Supabase 会话轮询）」及「游客登录（Guest）」，手机端扫码可直接读取当前已登录账号授权。</li>
+            <li>支持本地持久化登录状态，刷新页面无需重新登录；游客模式下自动隐藏修改名称与修改密码选项。</li>
+            <li>精简冗余的内置摄像头扫一扫组件，统一使用手机系统相机或浏览器扫码授权。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-[11px] font-bold">v2.3</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">海量内容库与实用工具扩展</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">游戏排行榜</strong>扩充至 600 款真实游戏（GTA 6 领衔，6 大类型与 5 大平台各百款）。</li>
+            <li><strong class="text-[var(--text-primary)]">每日歌曲推荐</strong>扩充至 850 首曲库，支持心情筛选、收藏与旋律试听。</li>
+            <li>新增科学计算器、基础网址导航（120 站）、中国传统万年历（1900–2100 公农历/节气/宜忌）及每日一句文案馆（Hitokoto API 同步）。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">v2.2</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">浅色渐变视觉与 Bento 布局重塑</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li>采用 12 栏非对称桌面布局、浅色柔和渐变背景、大圆角玻璃拟态卡片与顶部「导览」侧边抽屉菜单。</li>
+            <li>整合 8 个恶搞站点入口（HUAWEI、Apple、DJI、小米、三星、徐州老味菜、Claude、Telegram 注册）与二维码生成器、化学式计算器。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-[var(--border-subtle)] flex justify-end shrink-0">
+        <button id="confirmCloseChangelogBtn" type="button" class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+          知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[55] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
     <div class="w-full max-w-md my-auto rounded-[2rem] bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-7 space-y-5 text-center">
       <div class="space-y-2">
         <div class="w-12 h-12 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 via-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg">
@@ -1488,9 +1586,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         </span>
       </button>
 
-      <button id="backToRegionBtn" type="button" class="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 cursor-pointer">
-        ← 返回重新选择地区
-      </button>
     </div>
   </div>
 
@@ -1665,6 +1760,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       const navSciCalcBtn = document.getElementById("navSciCalcBtn");
       const navQuoteBtn = document.getElementById("navQuoteBtn");
       const navCalendarBtn = document.getElementById("navCalendarBtn");
+      const navPhysicsBtn = document.getElementById("navPhysicsBtn");
+      const navMathBtn = document.getElementById("navMathBtn");
 
       const pageViews = {
         home: document.getElementById("homePageView"),
@@ -1675,7 +1772,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         navportal: document.getElementById("navPortalPageView"),
         scicalc: document.getElementById("sciCalcPageView"),
         quote: document.getElementById("quotePageView"),
-        calendar: document.getElementById("calendarPageView")
+        calendar: document.getElementById("calendarPageView"),
+        physics: document.getElementById("physicsPageView"),
+        math: document.getElementById("mathPageView")
       };
       const navButtons = {
         home: navHomeBtn,
@@ -1686,7 +1785,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         navportal: navNavPortalBtn,
         scicalc: navSciCalcBtn,
         quote: navQuoteBtn,
-        calendar: navCalendarBtn
+        calendar: navCalendarBtn,
+        physics: navPhysicsBtn,
+        math: navMathBtn
       };
 
       const pageTitlesMap = {
@@ -1698,7 +1799,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         navportal: "常用导航 (120站)",
         scicalc: "科学计算器",
         calendar: "万年历",
-        quote: "每日一句"
+        quote: "每日一句",
+        physics: "物理公式计算器",
+        math: "初中数学计算器"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
       const quickHomeHeaderBtn = document.getElementById("quickHomeHeaderBtn");
@@ -1782,37 +1885,21 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       navCalendarBtn.addEventListener("click", () => switchPage("calendar"));
       document.getElementById("homeGoCalendarCardBtn").addEventListener("click", () => switchPage("calendar"));
       document.getElementById("backHomeFromCalendarBtn").addEventListener("click", () => switchPage("home"));
+      navPhysicsBtn.addEventListener("click", () => switchPage("physics"));
+      document.getElementById("homeGoPhysicsCardBtn").addEventListener("click", () => switchPage("physics"));
+      document.getElementById("backHomeFromPhysicsBtn").addEventListener("click", () => switchPage("home"));
+      navMathBtn.addEventListener("click", () => switchPage("math"));
+      document.getElementById("homeGoMathCardBtn").addEventListener("click", () => switchPage("math"));
+      document.getElementById("backHomeFromMathBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("heroGoPhysicsBtn").addEventListener("click", () => switchPage("physics"));
+      document.getElementById("heroGoMathBtn").addEventListener("click", () => switchPage("math"));
+      document.getElementById("heroGoSciCalcBtn").addEventListener("click", () => switchPage("scicalc"));
+      document.getElementById("heroGoCalendarBtn").addEventListener("click", () => switchPage("calendar"));
+      document.getElementById("heroGoNavPortalBtn").addEventListener("click", () => switchPage("navportal"));
       document.getElementById("brandHomeBtn").addEventListener("click", () => switchPage("home"));
       quickHomeHeaderBtn.addEventListener("click", () => switchPage("home"));
 
-      // ==================== REGION GATE ====================
-      const regionGateModal = document.getElementById("regionGateModal");
       const loginGateModal = document.getElementById("loginGateModal");
-      const regionSwitchBtn = document.getElementById("regionSwitchBtn");
-      const currentRegionText = document.getElementById("currentRegionText");
-      const regionOptionBtns = document.querySelectorAll(".region-option-btn");
-
-      function openRegionGate() {
-        regionGateModal.classList.remove("hidden");
-        regionGateModal.classList.add("flex");
-      }
-
-      regionOptionBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const regionName = btn.getAttribute("data-region") || "中国香港（Hong Kong）";
-          currentRegionText.textContent = regionName;
-          try { localStorage.setItem("webguys_region", regionName); } catch (_) {}
-          regionGateModal.classList.add("hidden");
-          regionGateModal.classList.remove("flex");
-          if (!hasLoggedInOnce) {
-            loginGateModal.classList.remove("hidden");
-            loginGateModal.classList.add("flex");
-          } else {
-            showToast("已切换地区：" + regionName);
-          }
-        });
-      });
-      regionSwitchBtn.addEventListener("click", openRegionGate);
 
       // ==================== DEV MODAL ====================
       const devWelcomeModal = document.getElementById("devWelcomeModal");
@@ -1850,7 +1937,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       const supabaseKeyInput = document.getElementById("supabaseKeyInput");
       const saveSupabaseConfigBtn = document.getElementById("saveSupabaseConfigBtn");
       const defaultAccountLoginBtn = document.getElementById("defaultAccountLoginBtn");
-      const backToRegionBtn = document.getElementById("backToRegionBtn");
 
       function getSavedSupabaseConfig() {
         let url = DEFAULT_SUPABASE_URL;
@@ -2263,12 +2349,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       defaultAccountLoginBtn.addEventListener("click", () => {
         completeLogin("default@webguys.local", null, null);
-      });
-
-      backToRegionBtn.addEventListener("click", () => {
-        loginGateModal.classList.add("hidden");
-        loginGateModal.classList.remove("flex");
-        openRegionGate();
       });
 
       initSupabaseClient();
@@ -4003,10 +4083,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       // ==================== PERSIST & RESTORE LOGIN STATE ====================
       try {
-        const savedRegion = localStorage.getItem("webguys_region");
-        if (savedRegion && currentRegionText) {
-          currentRegionText.textContent = savedRegion;
-        }
         const rawSession = localStorage.getItem("webguys_supabase_session");
         const urlHasQrSession = new URLSearchParams(window.location.search).has("qr_session");
         if (rawSession && !urlHasQrSession) {
@@ -4019,14 +4095,723 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             displayName = savedName || sess.email.split("@")[0];
             hasLoggedInOnce = true;
             syncAccountUI();
-            regionGateModal.classList.add("hidden");
-            regionGateModal.classList.remove("flex");
             loginGateModal.classList.add("hidden");
             loginGateModal.classList.remove("flex");
           }
         }
       } catch (_) {}
 
+
+      // ==================== JUNIOR HIGH PHYSICS FORMULA CALCULATOR ====================
+      (function initPhysicsCalculator() {
+        const V = (key, symbol, name, unit) => ({ key, symbol, name, unit });
+        const formula = (id, category, name, equation, vars, description, solve) => ({ id, category, name, equation, vars, description, solve });
+        const F = [];
+        F.push(formula('speed','运动','速度公式','v = s / t',[V('v','v','速度','m/s'),V('s','s','路程','m'),V('t','t','时间','s')],'速度表示物体运动的快慢。使用时注意路程、时间的单位要统一。',{v:x=>x.s/x.t,s:x=>x.v*x.t,t:x=>x.s/x.v}));
+        F.push(formula('avgSpeed','运动','平均速度','v平均 = s总 / t总',[V('v','v平均','平均速度','m/s'),V('s','s总','总路程','m'),V('t','t总','总时间','s')],'平均速度等于整个运动过程的总路程除以总时间。',{v:x=>x.s/x.t,s:x=>x.v*x.t,t:x=>x.s/x.v}));
+        F.push(formula('echo','运动','回声测距','s = v × t / 2',[V('s','s','人与障碍物的距离','m'),V('v','v','声音传播速度','m/s'),V('t','t','听到回声的总时间','s')],'声音从发出到接收到回声经历往返路程，因此单程距离要除以 2。',{s:x=>x.v*x.t/2,v:x=>2*x.s/x.t,t:x=>2*x.s/x.v}));
+        F.push(formula('density','质量与密度','密度公式','ρ = m / V',[V('rho','ρ','密度','kg/m³'),V('m','m','质量','kg'),V('V','V','体积','m³')],'密度表示单位体积物质的质量。常用换算：1 g/cm³ = 1000 kg/m³。',{rho:x=>x.m/x.V,m:x=>x.rho*x.V,V:x=>x.m/x.rho}));
+        F.push(formula('gravity','力与压强','重力公式','G = m × g',[V('G','G','重力','N'),V('m','m','质量','kg'),V('g','g','重力与质量的比值','N/kg')],'地球附近通常取 g = 9.8 N/kg；题目允许时也可取 10 N/kg。',{G:x=>x.m*x.g,m:x=>x.G/x.g,g:x=>x.G/x.m}));
+        F.push(formula('balance','力与压强','二力平衡','F₁ = F₂',[V('F1','F₁','第一个力','N'),V('F2','F₂','第二个力','N')],'物体处于静止或匀速直线运动状态，且只受两个平衡力时，两力大小相等、方向相反、作用在同一直线上。',{F1:x=>x.F2,F2:x=>x.F1}));
+        F.push(formula('pressure','力与压强','固体压强','p = F / S',[V('p','p','压强','Pa'),V('F','F','压力','N'),V('S','S','受力面积','m²')],'压强表示单位面积上受到的压力。受力面积必须使用 m²。',{p:x=>x.F/x.S,F:x=>x.p*x.S,S:x=>x.F/x.p}));
+        F.push(formula('liquidPressure','力与压强','液体压强','p = ρ × g × h',[V('p','p','液体压强','Pa'),V('rho','ρ','液体密度','kg/m³'),V('g','g','重力与质量的比值','N/kg'),V('h','h','液面下的竖直深度','m')],'液体内部压强与液体密度、重力与质量的比值、深度有关；h 是该点到液面的竖直距离。',{p:x=>x.rho*x.g*x.h,rho:x=>x.p/(x.g*x.h),g:x=>x.p/(x.rho*x.h),h:x=>x.p/(x.rho*x.g)}));
+        F.push(formula('pressureForce','力与压强','压力计算','F = p × S',[V('F','F','压力','N'),V('p','p','压强','Pa'),V('S','S','受力面积','m²')],'由压强公式变形得到。注意压力与受力面积要对应同一个接触面。',{F:x=>x.p*x.S,p:x=>x.F/x.S,S:x=>x.F/x.p}));
+        F.push(formula('archimedes','浮力','阿基米德原理','F浮 = ρ液 × g × V排',[V('Fb','F浮','浮力','N'),V('rho','ρ液','液体密度','kg/m³'),V('g','g','重力与质量的比值','N/kg'),V('V','V排','排开液体的体积','m³')],'物体受到的浮力等于它排开液体所受的重力。V排 是排开液体的体积。',{Fb:x=>x.rho*x.g*x.V,rho:x=>x.Fb/(x.g*x.V),g:x=>x.Fb/(x.rho*x.V),V:x=>x.Fb/(x.rho*x.g)}));
+        F.push(formula('weighing','浮力','称重法测浮力','F浮 = G − F示',[V('Fb','F浮','浮力','N'),V('G','G','物体在空气中的重力','N'),V('Fs','F示','浸入液体时测力计示数','N')],'用弹簧测力计测量时，物体浸入液体后示数减小，减小的数值就是浮力。',{Fb:x=>x.G-x.Fs,G:x=>x.Fb+x.Fs,Fs:x=>x.G-x.Fb}));
+        F.push(formula('float','浮力','漂浮或悬浮平衡','F浮 = G',[V('Fb','F浮','浮力','N'),V('G','G','重力','N')],'物体漂浮或悬浮并处于平衡状态时，浮力大小等于重力。',{Fb:x=>x.G,G:x=>x.Fb}));
+        F.push(formula('work','功与机械','功的计算','W = F × s',[V('W','W','功','J'),V('F','F','沿运动方向的力','N'),V('s','s','沿力方向移动的距离','m')],'当力的方向与物体移动方向相同时，功等于力与移动距离的乘积。',{W:x=>x.F*x.s,F:x=>x.W/x.s,s:x=>x.W/x.F}));
+        F.push(formula('power','功与机械','功率公式','P = W / t',[V('P','P','功率','W'),V('W','W','做的功','J'),V('t','t','做功时间','s')],'功率表示做功的快慢。1 W = 1 J/s。',{P:x=>x.W/x.t,W:x=>x.P*x.t,t:x=>x.W/x.P}));
+        F.push(formula('powerForceSpeed','功与机械','功率与速度','P = F × v',[V('P','P','功率','W'),V('F','F','沿运动方向的力','N'),V('v','v','速度','m/s')],'当力与运动方向相同时，功率等于力与速度的乘积。',{P:x=>x.F*x.v,F:x=>x.P/x.v,v:x=>x.P/x.F}));
+        F.push(formula('efficiency','功与机械','机械效率','η = W有 / W总 × 100%',[V('eta','η','机械效率','%'),V('Wu','W有','有用功','J'),V('Wt','W总','总功','J')],'机械效率是有用功与总功的比值，结果用百分数表示，通常小于 100%。',{eta:x=>x.Wu/x.Wt*100,Wu:x=>x.eta/100*x.Wt,Wt:x=>x.Wu/(x.eta/100)}));
+        F.push(formula('lever','功与机械','杠杆平衡条件','F₁ × L₁ = F₂ × L₂',[V('F1','F₁','动力','N'),V('L1','L₁','动力臂','m'),V('F2','F₂','阻力','N'),V('L2','L₂','阻力臂','m')],'杠杆平衡时，动力乘动力臂等于阻力乘阻力臂。力臂是支点到力的作用线的垂直距离。',{F1:x=>x.F2*x.L2/x.L1,L1:x=>x.F2*x.L2/x.F1,F2:x=>x.F1*x.L1/x.L2,L2:x=>x.F1*x.L1/x.F2}));
+        F.push(formula('pulleyForce','功与机械','理想滑轮组拉力','F = (G物 + G动) / n',[V('F','F','绳端拉力','N'),V('Go','G物','物体重力','N'),V('Gm','G动','动滑轮重力','N'),V('n','n','承担重物的绳子段数','段')],'理想滑轮组忽略绳重和摩擦时使用。n 为承担动滑轮与物体总重的绳段数。',{F:x=>(x.Go+x.Gm)/x.n,Go:x=>x.F*x.n-x.Gm,Gm:x=>x.F*x.n-x.Go,n:x=>(x.Go+x.Gm)/x.F}));
+        F.push(formula('ropeDistance','功与机械','滑轮组绳端移动距离','s绳 = n × h',[V('s','s绳','绳端移动距离','m'),V('n','n','承担重物的绳子段数','段'),V('h','h','物体上升高度','m')],'忽略绳子的弹性伸长，绳端移动距离等于物体上升高度的 n 倍。',{s:x=>x.n*x.h,n:x=>x.s/x.h,h:x=>x.s/x.n}));
+        F.push(formula('incline','功与机械','理想斜面','F × s = G × h',[V('F','F','沿斜面方向的力','N'),V('s','s','斜面长度','m'),V('G','G','物体重力','N'),V('h','h','斜面高度','m')],'理想斜面忽略摩擦时，沿斜面拉力做的功等于克服重力做的功。',{F:x=>x.G*x.h/x.s,s:x=>x.G*x.h/x.F,G:x=>x.F*x.s/x.h,h:x=>x.F*x.s/x.G}));
+        F.push(formula('specificHeat','热学','比热容与热量','Q = c × m × ΔT',[V('Q','Q','吸收或放出的热量','J'),V('c','c','比热容','J/(kg·℃)'),V('m','m','质量','kg'),V('dT','ΔT','温度变化量','℃')],'物体温度变化时吸收或放出的热量。ΔT 表示温度变化的大小；升温吸热、降温放热。',{Q:x=>x.c*x.m*x.dT,c:x=>x.Q/(x.m*x.dT),m:x=>x.Q/(x.c*x.dT),dT:x=>x.Q/(x.c*x.m)}));
+        F.push(formula('fuelMass','热学','燃料完全燃烧（质量）','Q = m × q',[V('Q','Q','燃烧放出的热量','J'),V('m','m','燃料质量','kg'),V('q','q','燃料热值','J/kg')],'燃料完全燃烧时，放出的热量等于燃料质量与热值的乘积。',{Q:x=>x.m*x.q,m:x=>x.Q/x.q,q:x=>x.Q/x.m}));
+        F.push(formula('fuelVolume','热学','燃料完全燃烧（体积）','Q = V × q',[V('Q','Q','燃烧放出的热量','J'),V('V','V','燃料体积','m³'),V('q','q','单位体积燃料热值','J/m³')],'题目给出单位体积燃料热值时使用，注意与 J/kg 的质量热值区分。',{Q:x=>x.V*x.q,V:x=>x.Q/x.q,q:x=>x.Q/x.V}));
+        F.push(formula('heatEfficiency','热学','热机效率','η = W有 / Q放 × 100%',[V('eta','η','热机效率','%'),V('Wu','W有','有用功','J'),V('Qf','Q放','燃料放出的热量','J')],'热机效率等于热机做出的有用功与燃料完全燃烧放出的热量之比。',{eta:x=>x.Wu/x.Qf*100,Wu:x=>x.eta/100*x.Qf,Qf:x=>x.Wu/(x.eta/100)}));
+        F.push(formula('heatBalance','热学','热平衡（不计热损失）','Q吸 = Q放',[V('Qa','Q吸','低温物体吸收的热量','J'),V('Qf','Q放','高温物体放出的热量','J')],'不考虑热量散失且达到热平衡时，低温物体吸收的热量等于高温物体放出的热量。',{Qa:x=>x.Qf,Qf:x=>x.Qa}));
+        F.push(formula('current','电学','电流定义式','I = Q / t',[V('I','I','电流','A'),V('Q','Q','通过导体横截面的电荷量','C'),V('t','t','时间','s')],'电流表示单位时间内通过导体横截面的电荷量。',{I:x=>x.Q/x.t,Q:x=>x.I*x.t,t:x=>x.Q/x.I}));
+        F.push(formula('ohm','电学','欧姆定律','I = U / R',[V('I','I','电流','A'),V('U','U','电压','V'),V('R','R','电阻','Ω')],'同一导体在温度等条件不变时，通过导体的电流与导体两端电压成正比，与电阻成反比。',{I:x=>x.U/x.R,U:x=>x.I*x.R,R:x=>x.U/x.I}));
+        F.push(formula('seriesCurrent','电学','串联电路电流','I = I₁ = I₂',[V('I','I','总电流','A'),V('I1','I₁','第一个用电器电流','A'),V('I2','I₂','第二个用电器电流','A')],'串联电路中，电流处处相等。输入另外两个电流值时，计算器会检查它们是否相等。',{I:x=>{if(Math.abs(x.I1-x.I2)>1e-8)throw Error('串联电路中各处电流应相等，请检查输入。');return (x.I1+x.I2)/2;},I1:x=>{if(Math.abs(x.I-x.I2)>1e-8)throw Error('串联电路中各处电流应相等，请检查输入。');return x.I2;},I2:x=>{if(Math.abs(x.I-x.I1)>1e-8)throw Error('串联电路中各处电流应相等，请检查输入。');return x.I1;}}));
+        F.push(formula('seriesVoltage','电学','串联电路电压','U = U₁ + U₂',[V('U','U','总电压','V'),V('U1','U₁','第一个用电器两端电压','V'),V('U2','U₂','第二个用电器两端电压','V')],'串联电路两端总电压等于各部分电路两端电压之和。',{U:x=>x.U1+x.U2,U1:x=>x.U-x.U2,U2:x=>x.U-x.U1}));
+        F.push(formula('seriesResistance','电学','串联电路总电阻','R = R₁ + R₂',[V('R','R','总电阻','Ω'),V('R1','R₁','第一个电阻','Ω'),V('R2','R₂','第二个电阻','Ω')],'串联电路的总电阻等于各串联电阻之和。',{R:x=>x.R1+x.R2,R1:x=>x.R-x.R2,R2:x=>x.R-x.R1}));
+        F.push(formula('seriesVoltageRatio','电学','串联分压关系','U₁ / U₂ = R₁ / R₂',[V('U1','U₁','第一个电阻两端电压','V'),V('U2','U₂','第二个电阻两端电压','V'),V('R1','R₁','第一个电阻','Ω'),V('R2','R₂','第二个电阻','Ω')],'串联电路中，各电阻两端的电压之比等于电阻之比。',{U1:x=>x.U2*x.R1/x.R2,U2:x=>x.U1*x.R2/x.R1,R1:x=>x.R2*x.U1/x.U2,R2:x=>x.R1*x.U2/x.U1}));
+        F.push(formula('parallelVoltage','电学','并联电路电压','U = U₁ = U₂',[V('U','U','总电压','V'),V('U1','U₁','第一支路电压','V'),V('U2','U₂','第二支路电压','V')],'并联电路中，各支路两端电压相等。输入另外两个电压值时，计算器会检查它们是否相等。',{U:x=>{if(Math.abs(x.U1-x.U2)>1e-8)throw Error('并联电路各支路电压应相等，请检查输入。');return (x.U1+x.U2)/2;},U1:x=>{if(Math.abs(x.U-x.U2)>1e-8)throw Error('并联电路各支路电压应相等，请检查输入。');return x.U2;},U2:x=>{if(Math.abs(x.U-x.U1)>1e-8)throw Error('并联电路各支路电压应相等，请检查输入。');return x.U1;}}));
+        F.push(formula('parallelCurrent','电学','并联电路电流','I = I₁ + I₂',[V('I','I','总电流','A'),V('I1','I₁','第一支路电流','A'),V('I2','I₂','第二支路电流','A')],'并联电路干路电流等于各支路电流之和。',{I:x=>x.I1+x.I2,I1:x=>x.I-x.I2,I2:x=>x.I-x.I1}));
+        F.push(formula('parallelResistance','电学','并联电路总电阻','1/R = 1/R₁ + 1/R₂',[V('R','R','总电阻','Ω'),V('R1','R₁','第一个电阻','Ω'),V('R2','R₂','第二个电阻','Ω')],'两个电阻并联时，总电阻的倒数等于各支路电阻倒数之和。',{R:x=>1/(1/x.R1+1/x.R2),R1:x=>1/(1/x.R-1/x.R2),R2:x=>1/(1/x.R-1/x.R1)}));
+        F.push(formula('parallelProduct','电学','两个电阻并联（快捷式）','R = R₁ × R₂ / (R₁ + R₂)',[V('R','R','总电阻','Ω'),V('R1','R₁','第一个电阻','Ω'),V('R2','R₂','第二个电阻','Ω')],'两个电阻并联时可以使用此快捷公式。',{R:x=>x.R1*x.R2/(x.R1+x.R2),R1:x=>x.R*x.R2/(x.R2-x.R),R2:x=>x.R*x.R1/(x.R1-x.R)}));
+        F.push(formula('parallelCurrentRatio','电学','并联分流关系','I₁ / I₂ = R₂ / R₁',[V('I1','I₁','第一支路电流','A'),V('I2','I₂','第二支路电流','A'),V('R1','R₁','第一支路电阻','Ω'),V('R2','R₂','第二支路电阻','Ω')],'并联电路中，支路电流与该支路电阻成反比。',{I1:x=>x.I2*x.R2/x.R1,I2:x=>x.I1*x.R1/x.R2,R1:x=>x.R2*x.I2/x.I1,R2:x=>x.R1*x.I1/x.I2}));
+        F.push(formula('electricPower','电学','电功率（基本式）','P = U × I',[V('P','P','电功率','W'),V('U','U','电压','V'),V('I','I','电流','A')],'电功率表示用电器消耗电能的快慢。',{P:x=>x.U*x.I,U:x=>x.P/x.I,I:x=>x.P/x.U}));
+        F.push(formula('electricPowerI2R','电学','电功率（电流与电阻）','P = I² × R',[V('P','P','电功率','W'),V('I','I','电流','A'),V('R','R','电阻','Ω')],'由电功率公式和欧姆定律推导，适用于纯电阻电路。',{P:x=>x.I*x.I*x.R,I:x=>Math.sqrt(x.P/x.R),R:x=>x.P/(x.I*x.I)}));
+        F.push(formula('electricPowerU2R','电学','电功率（电压与电阻）','P = U² / R',[V('P','P','电功率','W'),V('U','U','电压','V'),V('R','R','电阻','Ω')],'由电功率公式和欧姆定律推导，适用于纯电阻电路。',{P:x=>x.U*x.U/x.R,U:x=>Math.sqrt(x.P*x.R),R:x=>x.U*x.U/x.P}));
+        F.push(formula('electricEnergyPt','电学','电功 / 电能（功率与时间）','W电 = P × t',[V('We','W电','消耗的电能','J'),V('P','P','电功率','W'),V('t','t','通电时间','s')],'用电器消耗的电能等于电功率乘通电时间。',{We:x=>x.P*x.t,P:x=>x.We/x.t,t:x=>x.We/x.P}));
+        F.push(formula('electricEnergyUIt','电学','电功 / 电能（电压电流）','W电 = U × I × t',[V('We','W电','消耗的电能','J'),V('U','U','电压','V'),V('I','I','电流','A'),V('t','t','通电时间','s')],'电能的计算式。注意时间用秒时，结果单位为焦耳。',{We:x=>x.U*x.I*x.t,U:x=>x.We/(x.I*x.t),I:x=>x.We/(x.U*x.t),t:x=>x.We/(x.U*x.I)}));
+        F.push(formula('electricEnergyI2Rt','电学','电功 / 电能（电流电阻）','W电 = I² × R × t',[V('We','W电','消耗的电能','J'),V('I','I','电流','A'),V('R','R','电阻','Ω'),V('t','t','通电时间','s')],'由欧姆定律推导，适用于纯电阻电路。',{We:x=>x.I*x.I*x.R*x.t,I:x=>Math.sqrt(x.We/(x.R*x.t)),R:x=>x.We/(x.I*x.I*x.t),t:x=>x.We/(x.I*x.I*x.R)}));
+        F.push(formula('electricEnergyU2Rt','电学','电功 / 电能（电压电阻）','W电 = U² × t / R',[V('We','W电','消耗的电能','J'),V('U','U','电压','V'),V('R','R','电阻','Ω'),V('t','t','通电时间','s')],'由欧姆定律推导，适用于纯电阻电路。',{We:x=>x.U*x.U*x.t/x.R,U:x=>Math.sqrt(x.We*x.R/x.t),R:x=>x.U*x.U*x.t/x.We,t:x=>x.We*x.R/(x.U*x.U)}));
+        F.push(formula('joule','电学','焦耳定律','Q = I² × R × t',[V('Q','Q','电流产生的热量','J'),V('I','I','电流','A'),V('R','R','电阻','Ω'),V('t','t','通电时间','s')],'电流通过导体产生的热量与电流的平方、电阻和通电时间成正比。',{Q:x=>x.I*x.I*x.R*x.t,I:x=>Math.sqrt(x.Q/(x.R*x.t)),R:x=>x.Q/(x.I*x.I*x.t),t:x=>x.Q/(x.I*x.I*x.R)}));
+        F.push(formula('jouleUIt','电学','焦耳定律（纯电阻电路）','Q = U × I × t',[V('Q','Q','电流产生的热量','J'),V('U','U','电阻两端电压','V'),V('I','I','电流','A'),V('t','t','通电时间','s')],'纯电阻电路中，电能全部转化为内能时可用此式计算热量。',{Q:x=>x.U*x.I*x.t,U:x=>x.Q/(x.I*x.t),I:x=>x.Q/(x.U*x.t),t:x=>x.Q/(x.U*x.I)}));
+        F.push(formula('jouleU2Rt','电学','焦耳定律（电压与电阻）','Q = U² × t / R',[V('Q','Q','电流产生的热量','J'),V('U','U','电压','V'),V('R','R','电阻','Ω'),V('t','t','通电时间','s')],'纯电阻电路中可由欧姆定律变形得到。',{Q:x=>x.U*x.U*x.t/x.R,U:x=>Math.sqrt(x.Q*x.R/x.t),R:x=>x.U*x.U*x.t/x.Q,t:x=>x.Q*x.R/(x.U*x.U)}));
+        F.push(formula('ratedResistance','电学','额定电阻','R = U额² / P额',[V('R','R','用电器电阻','Ω'),V('U','U额','额定电压','V'),V('P','P额','额定功率','W')],'由额定电压和额定功率计算用电器电阻，按纯电阻模型处理。',{R:x=>x.U*x.U/x.P,U:x=>Math.sqrt(x.R*x.P),P:x=>x.U*x.U/x.R}));
+        F.push(formula('ratedCurrent','电学','额定电流','I额 = P额 / U额',[V('I','I额','额定电流','A'),V('P','P额','额定功率','W'),V('U','U额','额定电压','V')],'额定电流等于额定功率除以额定电压。',{I:x=>x.P/x.U,P:x=>x.I*x.U,U:x=>x.P/x.I}));
+        F.push(formula('electricEfficiency','电学','电热器效率','η = Q有 / W电 × 100%',[V('eta','η','电热器效率','%'),V('Qu','Q有','有效利用的热量','J'),V('We','W电','消耗的电能','J')],'电热器效率等于有效利用的热量与消耗电能之比。',{eta:x=>x.Qu/x.We*100,Qu:x=>x.eta/100*x.We,We:x=>x.Qu/(x.eta/100)}));
+        F.push(formula('reflection','光学','光的反射定律','i = r',[V('i','i','入射角','°'),V('r','r','反射角','°')],'入射角和反射角都以法线为基准测量，二者大小相等。',{i:x=>x.r,r:x=>x.i}));
+        F.push(formula('mirrorDistance','光学','平面镜成像：物像距离','s像 = s物',[V('si','s像','像到平面镜的距离','m'),V('so','s物','物体到平面镜的距离','m')],'平面镜所成的像到镜面的距离等于物体到镜面的距离。',{si:x=>x.so,so:x=>x.si}));
+        F.push(formula('mirrorHeight','光学','平面镜成像：物像大小','h像 = h物',[V('hi','h像','像的高度','m'),V('ho','h物','物体的高度','m')],'平面镜所成的像与物体大小相等。',{hi:x=>x.ho,ho:x=>x.hi}));
+        F.push(formula('kinetic','拓展','动能（拓展）','Eₖ = ½ × m × v²',[V('Ek','Eₖ','动能','J'),V('m','m','质量','kg'),V('v','v','速度','m/s')],'动能与物体的质量和速度有关。此公式属于拓展内容，按所学教材要求使用。',{Ek:x=>0.5*x.m*x.v*x.v,m:x=>2*x.Ek/(x.v*x.v),v:x=>Math.sqrt(2*x.Ek/x.m)}));
+        F.push(formula('potential','拓展','重力势能（拓展）','Eₚ = m × g × h',[V('Ep','Eₚ','重力势能','J'),V('m','m','质量','kg'),V('g','g','重力与质量的比值','N/kg'),V('h','h','相对参考平面的高度','m')],'重力势能与物体质量、重力与质量的比值以及相对参考平面的高度有关。',{Ep:x=>x.m*x.g*x.h,m:x=>x.Ep/(x.g*x.h),g:x=>x.Ep/(x.m*x.h),h:x=>x.Ep/(x.m*x.g)}));
+        F.push(formula('latent','拓展','相变热量（拓展）','Q = m × L',[V('Q','Q','相变吸收或放出的热量','J'),V('m','m','物体质量','kg'),V('L','L','比潜热','J/kg')],'物体在熔化、凝固等相变过程中吸收或放出的热量。不同物质、不同相变过程的 L 不同。',{Q:x=>x.m*x.L,m:x=>x.Q/x.L,L:x=>x.Q/x.m}));
+
+        const categories = ['运动','质量与密度','力与压强','浮力','功与机械','热学','电学','光学','拓展'];
+        const categoryRow = document.getElementById('phyCategoryRow');
+        const expandArea = document.getElementById('phyExpandArea');
+        const expandTitle = document.getElementById('phyExpandTitle');
+        const formulaList = document.getElementById('phyFormulaList');
+        const targetArea = document.getElementById('phyTargetArea');
+        const targetList = document.getElementById('phyTargetList');
+        const emptyState = document.getElementById('phyEmptyState');
+        const calculator = document.getElementById('phyCalculator');
+        let activeCategory = null, selectedFormula = null, selectedTarget = null;
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function renderCategories() {
+          categoryRow.innerHTML = '';
+          categories.forEach(cat => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = activeCategory === cat
+              ? 'px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm cursor-pointer transition'
+              : 'px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 text-[var(--text-secondary)] hover:text-blue-600 dark:hover:text-blue-300 cursor-pointer transition';
+            b.textContent = cat;
+            b.addEventListener('click', () => {
+              activeCategory = cat;
+              selectedFormula = null;
+              selectedTarget = null;
+              renderCategories();
+              renderFormulaMenu();
+              expandArea.classList.remove('hidden');
+              targetArea.classList.add('hidden');
+            });
+            categoryRow.appendChild(b);
+          });
+        }
+
+        function renderFormulaMenu() {
+          const list = F.filter(f => f.category === activeCategory);
+          expandTitle.textContent = '选择' + activeCategory + '公式';
+          formulaList.innerHTML = '';
+          list.forEach(f => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = (selectedFormula && selectedFormula.id === f.id)
+              ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-500/35 cursor-pointer transition'
+              : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-white/10 border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-blue-400 cursor-pointer transition';
+            b.textContent = f.name;
+            b.addEventListener('click', () => {
+              selectedFormula = f;
+              selectedTarget = null;
+              renderFormulaMenu();
+              renderTargets();
+            });
+            formulaList.appendChild(b);
+          });
+          targetArea.classList.add('hidden');
+        }
+
+        function renderTargets() {
+          targetList.innerHTML = '';
+          selectedFormula.vars.forEach(v => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 dark:bg-white/10 border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-blue-600 hover:text-white hover:border-blue-600 cursor-pointer transition';
+            b.innerHTML = `求 ${esc(v.symbol)}（${esc(v.name)}）`;
+            b.addEventListener('click', () => {
+              selectedTarget = v.key;
+              targetArea.classList.add('hidden');
+              expandArea.classList.add('hidden');
+              renderCategories();
+              renderCalculator();
+            });
+            targetList.appendChild(b);
+          });
+          targetArea.classList.remove('hidden');
+        }
+
+        function renderCalculator() {
+          emptyState.classList.add('hidden');
+          calculator.classList.remove('hidden');
+          const f = selectedFormula, t = f.vars.find(v => v.key === selectedTarget);
+          document.getElementById('phyFormulaCategory').textContent = f.category.toUpperCase() + ' · PHYSICS FORMULA';
+          document.getElementById('phyFormulaName').textContent = f.name;
+          document.getElementById('phyTargetBadge').textContent = '计算目标：' + t.symbol + '（' + t.name + '）';
+          document.getElementById('phyEquation').textContent = f.equation;
+          document.getElementById('phyDescription').textContent = f.description;
+          document.getElementById('phyVariableNote').innerHTML = f.vars.map(v =>
+            `<span class="text-xs px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]"><b class="text-[var(--text-primary)] mr-1">${esc(v.symbol)}</b>${esc(v.name)} · ${esc(v.unit)}</span>`
+          ).join('');
+          const inputs = f.vars.filter(v => v.key !== selectedTarget);
+          const grid = document.getElementById('phyInputGrid');
+          grid.innerHTML = '';
+          inputs.forEach(v => {
+            const wrap = document.createElement('div');
+            wrap.className = 'space-y-1.5';
+            wrap.innerHTML = `<label for="phy-input-${v.key}" class="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--text-primary)]"><span>${esc(v.symbol)}（${esc(v.name)}）</span><small class="text-[11px] font-normal text-[var(--text-secondary)]">单位：${esc(v.unit)}</small></label><input id="phy-input-${v.key}" type="number" step="any" inputmode="decimal" placeholder="请输入${esc(v.name)}" autocomplete="off" class="w-full h-11 px-3.5 rounded-2xl border border-[var(--border-subtle)] bg-white/80 dark:bg-black/20 text-sm outline-none focus:ring-2 focus:ring-blue-500/40" />`;
+            grid.appendChild(wrap);
+          });
+          document.getElementById('phyInputCount').textContent = `需要输入 ${inputs.length} 个已知量`;
+          document.getElementById('phyResultLabel').textContent = '计算结果：' + t.symbol + '（' + t.name + '）';
+          const resArea = document.getElementById('phyResultArea');
+          resArea.className = 'text-sm text-[var(--text-secondary)]';
+          resArea.textContent = '输入数值后，点击下方「开始计算」';
+          document.getElementById('phyErrorMsg').textContent = '';
+        }
+
+        function formatNumber(n) {
+          if (!Number.isFinite(n)) return '无法计算';
+          if (n === 0) return '0';
+          return new Intl.NumberFormat('zh-CN', { maximumSignificantDigits: 7, useGrouping: false }).format(n);
+        }
+
+        function calculate() {
+          if (!selectedFormula || !selectedTarget) return;
+          const f = selectedFormula, t = selectedTarget, values = {};
+          for (const v of f.vars) {
+            if (v.key === t) continue;
+            const el = document.getElementById('phy-input-' + v.key);
+            const raw = el.value.trim();
+            if (raw === '') {
+              document.getElementById('phyErrorMsg').textContent = '请填写所有输入框中的数值。';
+              el.focus();
+              return;
+            }
+            const n = Number(raw);
+            if (!Number.isFinite(n)) {
+              document.getElementById('phyErrorMsg').textContent = '请输入有效的数字。';
+              el.focus();
+              return;
+            }
+            values[v.key] = n;
+          }
+          try {
+            const answer = f.solve[t](values);
+            if (!Number.isFinite(answer)) throw Error('计算结果不是有效数值，请检查输入。');
+            const val = formatNumber(answer);
+            const target = f.vars.find(v => v.key === t);
+            const resArea = document.getElementById('phyResultArea');
+            resArea.className = 'text-2xl font-extrabold text-blue-600 dark:text-blue-400 break-all';
+            resArea.innerHTML = `${esc(val)} <span class="text-xs font-semibold text-[var(--text-secondary)] ml-1">${esc(target.unit)}</span>`;
+            document.getElementById('phyErrorMsg').textContent = '';
+          } catch (e) {
+            document.getElementById('phyErrorMsg').textContent = e.message || '计算失败，请检查输入数值。';
+          }
+        }
+
+        function resetInputs() {
+          document.querySelectorAll('#phyInputGrid input').forEach(el => { el.value = ''; });
+          const resArea = document.getElementById('phyResultArea');
+          resArea.className = 'text-sm text-[var(--text-secondary)]';
+          resArea.textContent = '输入数值后，点击下方「开始计算」';
+          document.getElementById('phyErrorMsg').textContent = '';
+        }
+
+        document.getElementById('phyCalculateBtn').addEventListener('click', calculate);
+        document.getElementById('phyResetBtn').addEventListener('click', resetInputs);
+        document.getElementById('phyInputGrid').addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+        renderCategories();
+      })();
+
+      // ==================== JUNIOR HIGH MATH CALCULATOR ====================
+      (function initMathCalculator() {
+        const fmt = (n) => {
+          if (!Number.isFinite(n)) return "无法计算";
+          if (Math.abs(n) < 1e-12) return "0";
+          return new Intl.NumberFormat("zh-CN", { maximumSignificantDigits: 8, useGrouping: false }).format(n);
+        };
+        const gcd = (a, b) => {
+          a = Math.abs(Math.round(a));
+          b = Math.abs(Math.round(b));
+          while (b) { const t = a % b; a = b; b = t; }
+          return a || 1;
+        };
+        const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const topics = [
+          {
+            id: "linear1",
+            cat: "方程与不等式",
+            title: "一元一次方程 ax + b = 0",
+            formula: "x = -b / a",
+            desc: "输入系数 a 与常数项 b，自动判断唯一解、无解或无穷多解。",
+            fields: [
+              { key: "a", label: "一次项系数 a", placeholder: "例如 2", demo: "2" },
+              { key: "b", label: "常数项 b", placeholder: "例如 -6", demo: "-6" }
+            ],
+            solve: (v) => {
+              if (v.a === 0 && v.b === 0) return { main: "方程恒成立：x 为任意实数（无穷多解）", steps: ["0·x + 0 = 0 恒成立"] };
+              if (v.a === 0) return { main: "方程无实数解", steps: [`0·x + (${fmt(v.b)}) = 0 不可能成立`] };
+              const x = -v.b / v.a;
+              return { main: `x = ${fmt(x)}`, steps: [`移项得 ${fmt(v.a)}x = ${fmt(-v.b)}`, `两边同除以 ${fmt(v.a)}，得 x = ${fmt(x)}`] };
+            }
+          },
+          {
+            id: "linear2",
+            cat: "方程与不等式",
+            title: "二元一次方程组",
+            formula: "a₁x + b₁y = c₁, a₂x + b₂y = c₂",
+            desc: "输入两个二元一次方程的系数，使用消元法/行列式求解 (x, y)。",
+            fields: [
+              { key: "a1", label: "a₁", placeholder: "1", demo: "2" },
+              { key: "b1", label: "b₁", placeholder: "1", demo: "1" },
+              { key: "c1", label: "c₁", placeholder: "5", demo: "5" },
+              { key: "a2", label: "a₂", placeholder: "2", demo: "1" },
+              { key: "b2", label: "b₂", placeholder: "-1", demo: "-1" },
+              { key: "c2", label: "c₂", placeholder: "1", demo: "1" }
+            ],
+            solve: (v) => {
+              const det = v.a1 * v.b2 - v.a2 * v.b1;
+              const dx = v.c1 * v.b2 - v.c2 * v.b1;
+              const dy = v.a1 * v.c2 - v.a2 * v.c1;
+              if (Math.abs(det) < 1e-12) {
+                if (Math.abs(dx) < 1e-12 && Math.abs(dy) < 1e-12) {
+                  return { main: "两方程等价，有无数组解", steps: [`系数成比例且常数项成比例（D = 0）`] };
+                }
+                return { main: "方程组无解（两直线平行）", steps: [`行列式 D = ${fmt(det)} = 0，无交点`] };
+              }
+              const x = dx / det, y = dy / det;
+              return {
+                main: `x = ${fmt(x)}，y = ${fmt(y)}`,
+                steps: [`D = a₁b₂ - a₂b₁ = ${fmt(det)}`, `x = (${fmt(dx)}) / (${fmt(det)}) = ${fmt(x)}`, `y = (${fmt(dy)}) / (${fmt(det)}) = ${fmt(y)}`]
+              };
+            }
+          },
+          {
+            id: "quad",
+            cat: "方程与不等式",
+            title: "一元二次方程 ax² + bx + c = 0",
+            formula: "Δ = b² - 4ac",
+            desc: "计算判别式 Δ、实数根 x₁, x₂ 及韦达定理 x₁+x₂、x₁x₂。",
+            fields: [
+              { key: "a", label: "二次项系数 a (≠ 0)", placeholder: "1", demo: "1" },
+              { key: "b", label: "一次项系数 b", placeholder: "-5", demo: "-5" },
+              { key: "c", label: "常数项 c", placeholder: "6", demo: "6" }
+            ],
+            solve: (v) => {
+              if (v.a === 0) throw Error("二次项系数 a 不能为 0（请使用一元一次方程）。");
+              const delta = v.b * v.b - 4 * v.a * v.c;
+              const sum = -v.b / v.a, prod = v.c / v.a;
+              if (delta < 0) {
+                return {
+                  main: `无实数根（Δ = ${fmt(delta)} < 0）`,
+                  steps: [`判别式 Δ = (${fmt(v.b)})² - 4×(${fmt(v.a)})×(${fmt(v.c)}) = ${fmt(delta)} < 0`]
+                };
+              }
+              if (Math.abs(delta) < 1e-12) {
+                const x = -v.b / (2 * v.a);
+                return {
+                  main: `x₁ = x₂ = ${fmt(x)}`,
+                  steps: [`Δ = 0，有两个相等实根`, `x = -b / (2a) = ${fmt(x)}`, `韦达定理：x₁+x₂ = ${fmt(sum)}，x₁x₂ = ${fmt(prod)}`]
+                };
+              }
+              const sq = Math.sqrt(delta);
+              const x1 = (-v.b + sq) / (2 * v.a);
+              const x2 = (-v.b - sq) / (2 * v.a);
+              return {
+                main: `x₁ = ${fmt(x1)}，x₂ = ${fmt(x2)}`,
+                steps: [`Δ = ${fmt(delta)} > 0，√Δ ≈ ${fmt(sq)}`, `x = (-b ± √Δ) / (2a)`, `韦达定理：x₁+x₂ = ${fmt(sum)}，x₁x₂ = ${fmt(prod)}`]
+              };
+            }
+          },
+          {
+            id: "poly",
+            cat: "数与式",
+            title: "乘法公式（平方差与完全平方）",
+            formula: "(a±b)² = a² ± 2ab + b²",
+            desc: "输入 a 与 b 的数值，一次算出 (a+b)²、(a-b)² 与 a² - b²。",
+            fields: [
+              { key: "a", label: "数值 a", placeholder: "例如 12", demo: "12" },
+              { key: "b", label: "数值 b", placeholder: "例如 5", demo: "5" }
+            ],
+            solve: (v) => {
+              const p = (v.a + v.b) ** 2;
+              const m = (v.a - v.b) ** 2;
+              const d = v.a ** 2 - v.b ** 2;
+              return {
+                main: `(a+b)² = ${fmt(p)} ｜ (a-b)² = ${fmt(m)} ｜ a²-b² = ${fmt(d)}`,
+                steps: [
+                  `完全平方和：(${fmt(v.a)} + ${fmt(v.b)})² = ${fmt(v.a ** 2)} + ${fmt(2 * v.a * v.b)} + ${fmt(v.b ** 2)} = ${fmt(p)}`,
+                  `完全平方差：(${fmt(v.a)} - ${fmt(v.b)})² = ${fmt(m)}`,
+                  `平方差公式：(a+b)(a-b) = ${fmt(v.a + v.b)} × ${fmt(v.a - v.b)} = ${fmt(d)}`
+                ]
+              };
+            }
+          },
+          {
+            id: "lineFunc",
+            cat: "函数与图像",
+            title: "一次函数解析式 y = kx + b",
+            formula: "k = (y₂ - y₁) / (x₂ - x₁)",
+            desc: "输入直线上两点 (x₁, y₁) 与 (x₂, y₂)，求斜率 k、截距 b 及与坐标轴交点。",
+            fields: [
+              { key: "x1", label: "点 A 横坐标 x₁", placeholder: "1", demo: "1" },
+              { key: "y1", label: "点 A 纵坐标 y₁", placeholder: "3", demo: "3" },
+              { key: "x2", label: "点 B 横坐标 x₂", placeholder: "3", demo: "3" },
+              { key: "y2", label: "点 B 纵坐标 y₂", placeholder: "7", demo: "7" }
+            ],
+            solve: (v) => {
+              if (v.x1 === v.x2) throw Error("x₁ 与 x₂ 不能相等（垂直于 x 轴的直线 x = " + fmt(v.x1) + " 不是函数）。");
+              const k = (v.y2 - v.y1) / (v.x2 - v.x1);
+              const b = v.y1 - k * v.x1;
+              const signB = b >= 0 ? `+ ${fmt(b)}` : `- ${fmt(Math.abs(b))}`;
+              const xInt = k !== 0 ? `(${fmt(-b / k)}, 0)` : "无（平行于 x 轴）";
+              return {
+                main: `y = ${fmt(k)}x ${b === 0 ? "" : signB}`.trim(),
+                steps: [`斜率 k = (${fmt(v.y2)} - ${fmt(v.y1)}) / (${fmt(v.x2)} - ${fmt(v.x1)}) = ${fmt(k)}`, `截距 b = ${fmt(b)}`, `与 x 轴交点：${xInt}，与 y 轴交点：(0, ${fmt(b)})`]
+              };
+            }
+          },
+          {
+            id: "quadFunc",
+            cat: "函数与图像",
+            title: "二次函数顶点与性质",
+            formula: "y = ax² + bx + c",
+            desc: "输入 a, b, c，计算对称轴、顶点坐标、开口方向、最值与判别式。",
+            fields: [
+              { key: "a", label: "a (≠ 0)", placeholder: "1", demo: "1" },
+              { key: "b", label: "b", placeholder: "-4", demo: "-4" },
+              { key: "c", label: "c", placeholder: "3", demo: "3" }
+            ],
+            solve: (v) => {
+              if (v.a === 0) throw Error("二次项系数 a 不能为 0。");
+              const h = -v.b / (2 * v.a);
+              const k = v.a * h * h + v.b * h + v.c;
+              const open = v.a > 0 ? "向上（有最小值）" : "向下（有最大值）";
+              return {
+                main: `顶点 (${fmt(h)}, ${fmt(k)}) ｜ 对称轴 x = ${fmt(h)}`,
+                steps: [`开口方向：${open}`, `顶点横坐标 h = -b/(2a) = ${fmt(h)}`, `顶点纵坐标（最值）k = ${fmt(k)}`, `与 y 轴交点：(0, ${fmt(v.c)})`]
+              };
+            }
+          },
+          {
+            id: "invProp",
+            cat: "函数与图像",
+            title: "反比例函数 y = k / x",
+            formula: "k = x · y",
+            desc: "已知图像上一点 (x₀, y₀) 求比例系数 k、矩形面积 |k|，并可求指定 x 对应的 y。",
+            fields: [
+              { key: "x0", label: "已知点横坐标 x₀ (≠ 0)", placeholder: "2", demo: "2" },
+              { key: "y0", label: "已知点纵坐标 y₀", placeholder: "6", demo: "6" },
+              { key: "tx", label: "待求点横坐标 x（可选）", placeholder: "4", demo: "4", optional: true }
+            ],
+            solve: (v) => {
+              if (v.x0 === 0) throw Error("x₀ 不能为 0。");
+              const k = v.x0 * v.y0;
+              const steps = [`比例系数 k = x₀·y₀ = ${fmt(k)}`, `所在象限：${k > 0 ? "第一、三象限" : k < 0 ? "第二、四象限" : "k=0"}`, `k 的几何意义矩形面积 |k| = ${fmt(Math.abs(k))}`];
+              if (Number.isFinite(v.tx) && v.tx !== 0) {
+                steps.push(`当 x = ${fmt(v.tx)} 时，y = ${fmt(k / v.tx)}`);
+              }
+              return { main: `y = ${fmt(k)} / x`, steps };
+            }
+          },
+          {
+            id: "pyth",
+            cat: "三角形与几何",
+            title: "勾股定理求第三边",
+            formula: "a² + b² = c²",
+            desc: "已知两直角边 a, b 求斜边 c；或已知斜边 c 与一直角边 a，留空未知边即可。",
+            fields: [
+              { key: "a", label: "直角边 a（未知请留空）", placeholder: "3", demo: "3", optional: true },
+              { key: "b", label: "直角边 b（未知请留空）", placeholder: "4", demo: "4", optional: true },
+              { key: "c", label: "斜边 c（未知请留空）", placeholder: "留空即求斜边", demo: "", optional: true }
+            ],
+            solve: (v) => {
+              const hasA = Number.isFinite(v.a), hasB = Number.isFinite(v.b), hasC = Number.isFinite(v.c);
+              if ((hasA + hasB + hasC) !== 2) throw Error("请准确填写其中 2 条边，将待求的 1 条边留空。");
+              if (!hasC) {
+                if (v.a <= 0 || v.b <= 0) throw Error("边长必须大于 0。");
+                const c = Math.sqrt(v.a ** 2 + v.b ** 2);
+                return { main: `斜边 c = ${fmt(c)}`, steps: [`c = √(${fmt(v.a)}² + ${fmt(v.b)}²) = √${fmt(v.a ** 2 + v.b ** 2)} = ${fmt(c)}`, `面积 S = ½ab = ${fmt(0.5 * v.a * v.b)}`] };
+              }
+              const leg = hasA ? v.a : v.b;
+              if (leg <= 0 || v.c <= 0 || v.c <= leg) throw Error("斜边 c 必须严格大于直角边且边长大于 0。");
+              const res = Math.sqrt(v.c ** 2 - leg ** 2);
+              return { main: `另一直角边 = ${fmt(res)}`, steps: [`√(${fmt(v.c)}² - ${fmt(leg)}²) = √${fmt(v.c ** 2 - leg ** 2)} = ${fmt(res)}`] };
+            }
+          },
+          {
+            id: "heron",
+            cat: "三角形与几何",
+            title: "三角形三边周长与面积（海伦公式）",
+            formula: "S = √[p(p-a)(p-b)(p-c)]",
+            desc: "输入三角形三边长 a, b, c，自动检验三边关系并计算周长与面积。",
+            fields: [
+              { key: "a", label: "边长 a", placeholder: "5", demo: "5" },
+              { key: "b", label: "边长 b", placeholder: "6", demo: "6" },
+              { key: "c", label: "边长 c", placeholder: "7", demo: "7" }
+            ],
+            solve: (v) => {
+              if (v.a <= 0 || v.b <= 0 || v.c <= 0) throw Error("三边长必须均大于 0。");
+              if (v.a + v.b <= v.c || v.a + v.c <= v.b || v.b + v.c <= v.a) throw Error("不满足三角形三边关系（两边之和大于第三边）。");
+              const peri = v.a + v.b + v.c, p = peri / 2;
+              const area = Math.sqrt(p * (p - v.a) * (p - v.b) * (p - v.c));
+              return { main: `面积 S ≈ ${fmt(area)} ｜ 周长 C = ${fmt(peri)}`, steps: [`半周长 p = ${fmt(p)}`, `S = √[${fmt(p)}×${fmt(p - v.a)}×${fmt(p - v.b)}×${fmt(p - v.c)}] ≈ ${fmt(area)}`] };
+            }
+          },
+          {
+            id: "circle",
+            cat: "圆与扇形",
+            title: "圆、弧长与扇形计算",
+            formula: "l = nπr / 180，S扇 = nπr² / 360",
+            desc: "输入半径 r 与圆心角度数 n（默认 360° 为整圆），同时给出含 π 精确值与小数近似值。",
+            fields: [
+              { key: "r", label: "半径 r", placeholder: "6", demo: "6" },
+              { key: "n", label: "圆心角 n (°)", placeholder: "120", demo: "120" }
+            ],
+            solve: (v) => {
+              if (v.r <= 0 || v.n <= 0 || v.n > 360) throw Error("半径需 > 0，圆心角需在 0° 到 360° 之间。");
+              const arcCoeff = (v.n * v.r) / 180;
+              const areaCoeff = (v.n * v.r * v.r) / 360;
+              const arcVal = arcCoeff * Math.PI;
+              const areaVal = areaCoeff * Math.PI;
+              return {
+                main: `弧长 l = ${fmt(arcCoeff)}π ≈ ${fmt(arcVal)} ｜ 扇形面积 S = ${fmt(areaCoeff)}π ≈ ${fmt(areaVal)}`,
+                steps: [`整圆周长 = ${fmt(2 * v.r)}π ≈ ${fmt(2 * Math.PI * v.r)}`, `整圆面积 = ${fmt(v.r ** 2)}π ≈ ${fmt(Math.PI * v.r ** 2)}`]
+              };
+            }
+          },
+          {
+            id: "dist2d",
+            cat: "平面坐标",
+            title: "两点间距离与中点坐标",
+            formula: "d = √[(x₂-x₁)² + (y₂-y₁)²]",
+            desc: "输入平面直角坐标系中两点 A(x₁, y₁) 与 B(x₂, y₂) 的坐标。",
+            fields: [
+              { key: "x1", label: "x₁", placeholder: "-2", demo: "-2" },
+              { key: "y1", label: "y₁", placeholder: "1", demo: "1" },
+              { key: "x2", label: "x₂", placeholder: "4", demo: "4" },
+              { key: "y2", label: "y₂", placeholder: "9", demo: "9" }
+            ],
+            solve: (v) => {
+              const dx = v.x2 - v.x1, dy = v.y2 - v.y1;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              const mx = (v.x1 + v.x2) / 2, my = (v.y1 + v.y2) / 2;
+              return {
+                main: `距离 d = ${fmt(d)} ｜ 中点 M(${fmt(mx)}, ${fmt(my)})`,
+                steps: [`Δx = ${fmt(dx)}，Δy = ${fmt(dy)}`, `d = √(${fmt(dx * dx + dy * dy)}) = ${fmt(d)}`]
+              };
+            }
+          },
+          {
+            id: "stats",
+            cat: "概率与统计",
+            title: "平均数、中位数、方差与标准差",
+            formula: "s² = (1/n) Σ(xᵢ - x̄)²",
+            desc: "输入一组数据（用逗号或空格分隔），一次算出平均数、中位数、众数、极差、方差与标准差。",
+            fields: [
+              { key: "list", label: "样本数据列表（逗号或空格分隔）", type: "text", placeholder: "例如：85, 90, 78, 92, 85", demo: "85, 90, 78, 92, 85" }
+            ],
+            solve: (v) => {
+              const raw = String(v.list || "").trim();
+              if (!raw) throw Error("请输入至少一个数字。");
+              const nums = raw.split(/[\s,，;；]+/).filter(Boolean).map(Number);
+              if (!nums.length || nums.some(x => !Number.isFinite(x))) throw Error("数据格式有误，请用逗号或空格分隔有效数字。");
+              const n = nums.length;
+              const sum = nums.reduce((a, b) => a + b, 0);
+              const mean = sum / n;
+              const sorted = [...nums].sort((a, b) => a - b);
+              const median = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+              const range = sorted[n - 1] - sorted[0];
+              const variance = nums.reduce((acc, x) => acc + (x - mean) ** 2, 0) / n;
+              const std = Math.sqrt(variance);
+              const freq = new Map();
+              nums.forEach(x => freq.set(x, (freq.get(x) || 0) + 1));
+              const maxF = Math.max(...freq.values());
+              const modes = maxF > 1 ? [...freq.entries()].filter(([, c]) => c === maxF).map(([k]) => fmt(k)).join("、") : "无重复众数";
+              return {
+                main: `平均数 x̄ = ${fmt(mean)} ｜ 中位数 = ${fmt(median)} ｜ 方差 s² = ${fmt(variance)}`,
+                steps: [`样本数 n = ${n}，总和 = ${fmt(sum)}`, `极差 = ${fmt(range)}，众数：${modes}`, `标准差 s = √s² ≈ ${fmt(std)}`]
+              };
+            }
+          },
+          {
+            id: "prob",
+            cat: "概率与统计",
+            title: "古典概型概率计算",
+            formula: "P(A) = m / n",
+            desc: "输入事件 A 包含的等可能结果数 m 与全部等可能结果总数 n。",
+            fields: [
+              { key: "m", label: "有利结果数 m", placeholder: "2", demo: "2" },
+              { key: "n", label: "总结果数 n (> 0)", placeholder: "6", demo: "6" }
+            ],
+            solve: (v) => {
+              if (v.n <= 0 || v.m < 0 || v.m > v.n) throw Error("需满足 0 ≤ m ≤ n 且 n > 0。");
+              const g = gcd(v.m, v.n);
+              const frac = Number.isInteger(v.m) && Number.isInteger(v.n) ? `${v.m / g}/${v.n / g}` : fmt(v.m / v.n);
+              const pct = (v.m / v.n) * 100;
+              return {
+                main: `P(A) = ${frac}（约 ${fmt(pct)}%）`,
+                steps: [`小数表示：${fmt(v.m / v.n)}`, `对立事件概率 P(Ā) = ${fmt(1 - v.m / v.n)}`]
+              };
+            }
+          }
+        ];
+
+        const categories = ["方程与不等式", "数与式", "函数与图像", "三角形与几何", "圆与扇形", "平面坐标", "概率与统计"];
+        const catRow = document.getElementById("mathCategoryRow");
+        const topicRow = document.getElementById("mathTopicRow");
+        const eyebrowEl = document.getElementById("mathTopicEyebrow");
+        const titleEl = document.getElementById("mathTopicTitle");
+        const formulaEl = document.getElementById("mathTopicFormula");
+        const descEl = document.getElementById("mathTopicDesc");
+        const inputGrid = document.getElementById("mathInputGrid");
+        const errEl = document.getElementById("mathErrorMsg");
+        const resMain = document.getElementById("mathResultMain");
+
+        let activeCat = categories[0];
+        let activeTopic = topics[0];
+
+        function renderCategories() {
+          catRow.innerHTML = "";
+          categories.forEach(cat => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = activeCat === cat
+              ? "px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm cursor-pointer transition"
+              : "px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 text-[var(--text-secondary)] hover:text-amber-600 dark:hover:text-amber-300 cursor-pointer transition";
+            b.textContent = cat;
+            b.addEventListener("click", () => {
+              activeCat = cat;
+              const first = topics.find(t => t.cat === cat);
+              if (first) activeTopic = first;
+              renderCategories();
+              renderTopics();
+              renderActiveTopic();
+            });
+            catRow.appendChild(b);
+          });
+        }
+
+        function renderTopics() {
+          topicRow.innerHTML = "";
+          topics.filter(t => t.cat === activeCat).forEach(t => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = activeTopic.id === t.id
+              ? "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35 cursor-pointer transition"
+              : "px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-white/10 border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-amber-400 cursor-pointer transition";
+            b.textContent = t.title;
+            b.addEventListener("click", () => {
+              activeTopic = t;
+              renderTopics();
+              renderActiveTopic();
+            });
+            topicRow.appendChild(b);
+          });
+        }
+
+        function renderActiveTopic() {
+          eyebrowEl.textContent = activeTopic.cat + " · JUNIOR HIGH MATH";
+          titleEl.textContent = activeTopic.title;
+          formulaEl.textContent = activeTopic.formula;
+          descEl.textContent = activeTopic.desc;
+          inputGrid.innerHTML = "";
+          activeTopic.fields.forEach(f => {
+            const wrap = document.createElement("div");
+            wrap.className = f.type === "text" ? "sm:col-span-2 lg:col-span-3 space-y-1.5" : "space-y-1.5";
+            const inputType = f.type === "text" ? "text" : "number";
+            wrap.innerHTML = `<label for="math-in-${f.key}" class="block text-xs font-semibold text-[var(--text-primary)]">${esc(f.label)}</label><input id="math-in-${f.key}" type="${inputType}" ${inputType === "number" ? 'step="any" inputmode="decimal"' : ""} placeholder="${esc(f.placeholder || "")}" autocomplete="off" class="w-full h-11 px-3.5 rounded-2xl border border-[var(--border-subtle)] bg-white/80 dark:bg-black/20 text-sm outline-none focus:ring-2 focus:ring-amber-500/40" />`;
+            inputGrid.appendChild(wrap);
+          });
+          errEl.textContent = "";
+          resMain.innerHTML = '<span class="text-sm text-[var(--text-secondary)]">填写参数后点击「开始计算」查看结果。</span>';
+        }
+
+        function runSolve() {
+          const values = {};
+          for (const f of activeTopic.fields) {
+            const el = document.getElementById("math-in-" + f.key);
+            const raw = el.value.trim();
+            if (f.type === "text") {
+              values[f.key] = raw;
+              continue;
+            }
+            if (raw === "") {
+              if (f.optional) {
+                values[f.key] = NaN;
+                continue;
+              }
+              errEl.textContent = `请填写「${f.label}」`;
+              el.focus();
+              return;
+            }
+            const num = Number(raw);
+            if (!Number.isFinite(num)) {
+              errEl.textContent = `「${f.label}」必须是有效数字`;
+              el.focus();
+              return;
+            }
+            values[f.key] = num;
+          }
+          try {
+            const res = activeTopic.solve(values);
+            errEl.textContent = "";
+            const stepsHtml = (res.steps || []).map(s => `<li class="text-xs text-[var(--text-secondary)]">${esc(s)}</li>`).join("");
+            resMain.innerHTML = `<div class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-300 break-words">${esc(res.main)}</div>${stepsHtml ? `<ul class="mt-2 space-y-1 list-disc list-inside">${stepsHtml}</ul>` : ""}`;
+          } catch (e) {
+            errEl.textContent = e.message || "计算失败，请检查输入参数。";
+          }
+        }
+
+        document.getElementById("mathCalcBtn").addEventListener("click", runSolve);
+        document.getElementById("mathResetBtn").addEventListener("click", () => {
+          document.querySelectorAll("#mathInputGrid input").forEach(el => { el.value = ""; });
+          errEl.textContent = "";
+          resMain.innerHTML = '<span class="text-sm text-[var(--text-secondary)]">填写参数后点击「开始计算」查看结果。</span>';
+        });
+        document.getElementById("mathDemoBtn").addEventListener("click", () => {
+          activeTopic.fields.forEach(f => {
+            const el = document.getElementById("math-in-" + f.key);
+            if (el) el.value = f.demo || "";
+          });
+          runSolve();
+        });
+        inputGrid.addEventListener("keydown", e => { if (e.key === "Enter") runSolve(); });
+
+        renderCategories();
+        renderTopics();
+        renderActiveTopic();
+      })();
+
+      // ==================== CHANGELOG MODAL ====================
+      const changelogModal = document.getElementById("changelogModal");
+      const openChangelogBtn = document.getElementById("openChangelogBtn");
+      const closeChangelogBtn = document.getElementById("closeChangelogBtn");
+      const confirmCloseChangelogBtn = document.getElementById("confirmCloseChangelogBtn");
+
+      function openChangelog() {
+        changelogModal.classList.remove("hidden");
+        changelogModal.classList.add("flex");
+      }
+      function closeChangelog() {
+        changelogModal.classList.add("hidden");
+        changelogModal.classList.remove("flex");
+      }
+      if (openChangelogBtn) openChangelogBtn.addEventListener("click", openChangelog);
+      if (closeChangelogBtn) closeChangelogBtn.addEventListener("click", closeChangelog);
+      if (confirmCloseChangelogBtn) confirmCloseChangelogBtn.addEventListener("click", closeChangelog);
+      if (changelogModal) {
+        changelogModal.addEventListener("click", (e) => {
+          if (e.target === changelogModal) closeChangelog();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && changelogModal && !changelogModal.classList.contains("hidden")) {
+          closeChangelog();
+        }
+      });
     })();
   </script>
 </body>
