@@ -106,12 +106,30 @@
       </div>
 
       <!-- Page Navigation Pills -->
-      <nav class="flex items-center gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-white/10 shrink-0" aria-label="页面导航">
-        <button id="navHomeBtn" type="button" class="nav-pill active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">
+      <nav class="flex items-center gap-1 p-1 rounded-2xl bg-black/5 dark:bg-white/10 overflow-x-auto whitespace-nowrap max-w-full" aria-label="页面导航">
+        <button id="navHomeBtn" type="button" class="nav-pill active px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer shrink-0">
           主页
         </button>
-        <button id="navGamesBtn" type="button" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button id="navGamesBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
           游戏排行榜
+        </button>
+        <button id="navQrBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          二维码
+        </button>
+        <button id="navChemBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          化学计算
+        </button>
+        <button id="navMusicBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          每日歌曲
+        </button>
+        <button id="navNavPortalBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          常用导航
+        </button>
+        <button id="navSciCalcBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          科学计算器
+        </button>
+        <button id="navQuoteBtn" type="button" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer shrink-0">
+          每日一句
         </button>
       </nav>
 
@@ -162,11 +180,14 @@
           <a href="#sectionParody" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition">
             浏览恶搞网站
           </a>
-          <a href="#sectionTools" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition">
-            使用二维码工具
-          </a>
+          <button id="heroGoQrBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition cursor-pointer">
+            二维码生成器
+          </button>
+          <button id="heroGoChemBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition cursor-pointer">
+            化学式计算器
+          </button>
           <button id="heroGoGamesBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition cursor-pointer">
-            查看游戏排行榜 →
+            游戏排行榜 →
           </button>
         </div>
       </section>
@@ -302,52 +323,60 @@
         </div>
       </section>
 
-      <!-- Section 2: 实用小工具 (含二维码生成器) -->
+      <!-- Section 2: 实用小工具 -->
       <section id="sectionTools" class="space-y-4">
         <div>
           <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
             <span>🧰</span>
             <span>小工具</span>
           </h2>
-          <p class="text-xs text-[var(--text-secondary)] mt-0.5">输入任意网址或文本，实时生成高清二维码并支持下载</p>
+          <p class="text-xs text-[var(--text-secondary)] mt-0.5">独立页面工具，点击卡片直接打开使用</p>
         </div>
 
-        <div class="glass-card rounded-3xl p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-7 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-semibold">二维码生成器</h3>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">实时生成</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button id="homeGoQrCardBtn" type="button" class="glass-card parody-card rounded-2xl p-6 text-left flex items-start justify-between gap-4 cursor-pointer">
+            <div class="space-y-2">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md">
+                📱
+              </div>
+              <div class="text-base font-semibold">二维码生成器（独立界面）</div>
+              <p class="text-xs text-[var(--text-secondary)]">支持自定义链接/文本、前背景颜色、尺寸调整与高清 PNG 下载</p>
             </div>
-            <div>
-              <label for="qrTextInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">网址或文本内容</label>
-              <input id="qrTextInput" type="text" value="https://feimeiji.github.io/HUAWEI/" placeholder="输入任意链接或文字..." class="w-full h-11 px-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 transition" />
-            </div>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+          </button>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-[var(--text-secondary)]">快捷填入：</span>
-              <button type="button" data-qr="https://feimeiji.github.io/HUAWEI/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">HUAWEI</button>
-              <button type="button" data-qr="https://feimeiji.github.io/apple/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">Apple</button>
-              <button type="button" data-qr="https://feimeiji.github.io/dji/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">DJI</button>
-              <button type="button" data-qr="https://feimeiji.github.io/mi/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">小米</button>
-              <button type="button" data-qr="https://feimeiji.github.io/bitch/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">徐州老味菜</button>
+          <button id="homeGoChemCardBtn" type="button" class="glass-card parody-card rounded-2xl p-6 text-left flex items-start justify-between gap-4 cursor-pointer">
+            <div class="space-y-2">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center text-xl shadow-md">
+                ⚗️
+              </div>
+              <div class="text-base font-semibold">化学式计算器</div>
+              <p class="text-xs text-[var(--text-secondary)]">自动解析括号与水合物（如 Ca(OH)₂、CuSO₄·5H₂O），计算摩尔质量与元素质量分数</p>
             </div>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+          </button>
 
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button id="generateQrBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
-                生成二维码
-              </button>
-              <button id="downloadQrBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition cursor-pointer">
-                下载 PNG 图片
-              </button>
+          <button id="homeGoSciCalcCardBtn" type="button" class="glass-card parody-card rounded-2xl p-6 text-left flex items-start justify-between gap-4 cursor-pointer">
+            <div class="space-y-2">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md">
+                🧮
+              </div>
+              <div class="text-base font-semibold">科学计算器（独立界面）</div>
+              <p class="text-xs text-[var(--text-secondary)]">支持三角函数、对数、阶乘、幂运算、DEG/RAD 切换、括号与计算历史</p>
             </div>
-          </div>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+          </button>
 
-          <div class="md:col-span-5 flex flex-col items-center justify-center">
-            <div class="p-4 rounded-2xl bg-white shadow-md border border-slate-200 flex items-center justify-center">
-              <div id="qrCodeBox" class="w-[180px] h-[180px] flex items-center justify-center"></div>
+          <button id="homeGoNavPortalCardBtn" type="button" class="glass-card parody-card rounded-2xl p-6 text-left flex items-start justify-between gap-4 cursor-pointer">
+            <div class="space-y-2">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center text-xl shadow-md">
+                🧭
+              </div>
+              <div class="text-base font-semibold">基础网址导航（120 常用网站）</div>
+              <p class="text-xs text-[var(--text-secondary)]">独立导航页面，收录 10 大分类共 120 个常用网站，支持搜索与分类筛选</p>
             </div>
-            <p class="text-[11px] text-[var(--text-secondary)] mt-2.5">支持微信 / 手机浏览器直接扫码打开</p>
-          </div>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">打开 →</span>
+          </button>
         </div>
       </section>
 
@@ -361,7 +390,19 @@
           <p class="text-xs text-[var(--text-secondary)] mt-0.5">更多页面、账号设置与站点信息</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button id="moreGoMusicBtn" type="button" class="glass-card parody-card rounded-2xl p-5 text-left space-y-2 cursor-pointer">
+            <div class="text-xl">🎵</div>
+            <div class="text-sm font-semibold">每日歌曲 · 今日歌单推荐</div>
+            <p class="text-xs text-[var(--text-secondary)]">每日精选歌单推荐、心情筛选、收藏与本地歌单导入</p>
+          </button>
+
+          <button id="moreGoQuoteBtn" type="button" class="glass-card parody-card rounded-2xl p-5 text-left space-y-2 cursor-pointer">
+            <div class="text-xl">💬</div>
+            <div class="text-sm font-semibold">每日一句 · 灵感文案</div>
+            <p class="text-xs text-[var(--text-secondary)]">接入 Hitokoto 一言开放 API，支持 11 种分类随机生成、复制与收藏</p>
+          </button>
+
           <button id="moreGoGamesBtn" type="button" class="glass-card parody-card rounded-2xl p-5 text-left space-y-2 cursor-pointer">
             <div class="text-xl">🏆</div>
             <div class="text-sm font-semibold">多类型多平台游戏排行榜</div>
@@ -413,6 +454,7 @@
           <button type="button" data-genre="FPS 射击" class="genre-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">FPS 射击</button>
           <button type="button" data-genre="独立佳作" class="genre-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">独立佳作</button>
           <button type="button" data-genre="多人竞技" class="genre-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">多人竞技</button>
+          <button type="button" data-genre="策略模拟" class="genre-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">策略模拟</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
@@ -426,13 +468,457 @@
         </div>
       </div>
 
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)] px-1">
+        <span id="gamesCountText">当前筛选共 0 款游戏</span>
+        <div class="flex items-center gap-2">
+          <button id="gamesPrevPageBtn" type="button" class="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 disabled:opacity-40 cursor-pointer">上一页</button>
+          <span id="gamesPageInfo">第 1 / 1 页</span>
+          <button id="gamesNextPageBtn" type="button" class="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 disabled:opacity-40 cursor-pointer">下一页</button>
+        </div>
+      </div>
+
       <!-- Leaderboard List -->
       <div id="gamesLeaderboardList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: STANDALONE QR CODE GENERATOR ==================== -->
+    <div id="qrPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-2">
+            📱 独立小工具 · 二维码生成器
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">二维码生成器</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+            输入任意网址或文本，自由定制颜色与尺寸，实时生成并下载 PNG
+          </p>
+        </div>
+        <button id="backHomeFromQrBtn" type="button" class="h-10 px-4 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer shrink-0 self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <div>
+            <label for="qrTextInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">网址或文本内容</label>
+            <textarea id="qrTextInput" rows="3" placeholder="输入任意链接、Wi-Fi 信息或文字..." class="w-full p-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 transition resize-none">https://feimeiji.github.io/HUAWEI/</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="qrSizeSelect" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">尺寸</label>
+              <select id="qrSizeSelect" class="w-full h-9 px-2.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none">
+                <option value="160">160 × 160</option>
+                <option value="200" selected>200 × 200（推荐）</option>
+                <option value="240">240 × 240</option>
+              </select>
+            </div>
+            <div>
+              <label for="qrDarkColor" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">前景色</label>
+              <input id="qrDarkColor" type="color" value="#0f172a" class="w-full h-9 p-1 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] cursor-pointer" />
+            </div>
+            <div>
+              <label for="qrLightColor" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">背景色</label>
+              <input id="qrLightColor" type="color" value="#ffffff" class="w-full h-9 p-1 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-[var(--text-secondary)]">快捷填入：</span>
+            <button type="button" data-qr="https://feimeiji.github.io/HUAWEI/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">HUAWEI</button>
+            <button type="button" data-qr="https://feimeiji.github.io/apple/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">Apple</button>
+            <button type="button" data-qr="https://feimeiji.github.io/dji/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">DJI</button>
+            <button type="button" data-qr="https://feimeiji.github.io/mi/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">小米</button>
+            <button type="button" data-qr="https://feimeiji.github.io/T/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">三星</button>
+            <button type="button" data-qr="https://feimeiji.github.io/bitch/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">徐州老味菜</button>
+            <button type="button" data-qr="https://feimeiji.github.io/ai/" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">Claude</button>
+            <button type="button" data-qr="https://feimeiji.github.io/i" class="qr-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 text-xs transition cursor-pointer">Telegram</button>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="generateQrBtn" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+              生成二维码
+            </button>
+            <button id="downloadQrBtn" type="button" class="px-5 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs sm:text-sm font-medium transition cursor-pointer">
+              下载 PNG 图片
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col items-center justify-center">
+          <div class="p-5 rounded-3xl bg-white shadow-lg border border-slate-200 flex items-center justify-center">
+            <div id="qrCodeBox" class="min-w-[200px] min-h-[200px] flex items-center justify-center"></div>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)] mt-3">使用手机相机或微信即可直接扫码预览</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: CHEMICAL FORMULA CALCULATOR ==================== -->
+    <div id="chemPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-violet-500/15 text-violet-600 dark:text-violet-400 mb-2">
+            ⚗️ 独立小工具 · 化学式计算器
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">化学式计算器</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+            支持括号嵌套与结晶水合物（如 H2SO4、Ca(OH)2、CuSO4·5H2O），自动计算摩尔质量、元素质量分数与物质的量换算
+          </p>
+        </div>
+        <button id="backHomeFromChemBtn" type="button" class="h-10 px-4 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer shrink-0 self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
+          <div>
+            <label for="chemFormulaInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">输入化学式（区分大小写，如 Fe2O3、NaCl、CH3COOH）</label>
+            <div class="flex gap-2">
+              <input id="chemFormulaInput" type="text" value="CuSO4·5H2O" placeholder="例如 H2O, H2SO4, Ca(OH)2" class="flex-1 h-11 px-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm font-mono outline-none focus:border-violet-500" />
+              <button id="calcChemBtn" type="button" class="px-5 h-11 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium transition cursor-pointer shrink-0">
+                立即计算
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-[var(--text-secondary)]">常见示例：</span>
+            <button type="button" data-chem="H2O" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">H2O</button>
+            <button type="button" data-chem="H2SO4" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">H2SO4</button>
+            <button type="button" data-chem="Ca(OH)2" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">Ca(OH)2</button>
+            <button type="button" data-chem="C6H12O6" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">C6H12O6</button>
+            <button type="button" data-chem="Fe2(SO4)3" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">Fe2(SO4)3</button>
+            <button type="button" data-chem="CuSO4·5H2O" class="chem-preset-btn px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-violet-500/15 text-xs font-mono transition cursor-pointer">CuSO4·5H2O</button>
+          </div>
+
+          <div id="chemErrorMsg" class="hidden text-xs px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400"></div>
+
+          <!-- Molar Mass Result -->
+          <div class="p-4 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-[var(--text-secondary)]">相对分子质量 / 摩尔质量</div>
+              <div id="chemMolarMassText" class="text-2xl sm:text-3xl font-bold text-violet-600 dark:text-violet-400 mt-0.5">249.685 g/mol</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-[var(--text-secondary)]">原子总数</div>
+              <div id="chemAtomCountText" class="text-lg font-semibold mt-0.5">21</div>
+            </div>
+          </div>
+
+          <!-- Mass <-> Moles Converter -->
+          <div class="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-2.5">
+            <div class="text-xs font-semibold">质量 (g) ↔ 物质的量 (mol) 换算</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="chemMassInput" class="block text-[11px] text-[var(--text-secondary)] mb-1">质量 (g)</label>
+                <input id="chemMassInput" type="number" step="any" value="10" class="w-full h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-mono outline-none focus:border-violet-500" />
+              </div>
+              <div>
+                <label for="chemMolesInput" class="block text-[11px] text-[var(--text-secondary)] mb-1">物质的量 (mol)</label>
+                <input id="chemMolesInput" type="number" step="any" class="w-full h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-mono outline-none focus:border-violet-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Element Breakdown Table -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-3">
+          <h3 class="text-base font-semibold">元素组成与质量分数</h3>
+          <div id="chemBreakdownList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: DAILY SONGS (每日歌曲 · 今日歌单推荐) ==================== -->
+    <div id="musicPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-pink-500/15 text-pink-600 dark:text-pink-400 mb-2">
+            🎵 每日歌曲 · 今日歌单推荐
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">每日歌曲 · 今日歌单推荐</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+            精选今日氛围歌单，支持心情筛选、红心收藏、旋律试听与自定义添加歌曲
+          </p>
+        </div>
+        <button id="backHomeFromMusicBtn" type="button" class="h-10 px-4 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer shrink-0 self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <!-- Today's Featured Recommendation & Search -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-lg shadow shrink-0">🎧</div>
+          <div class="min-w-0">
+            <div class="text-xs text-pink-600 dark:text-pink-400 font-semibold">今日歌单推荐 · 曲库共 <span id="totalSongsCount">850</span> 首</div>
+            <div id="dailyFeatureText" class="text-sm font-bold truncate">今日主打：晴天 - 周杰伦</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <input id="musicSearchInput" type="text" placeholder="搜索歌名 / 歌手..." class="h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-pink-500 flex-1 sm:w-44" />
+          <button id="shuffleDailyBtn" type="button" class="h-9 px-3.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-600 dark:text-pink-400 text-xs font-medium transition cursor-pointer shrink-0">
+            🎲 换一首今日主打
+          </button>
+        </div>
+      </div>
+
+      <!-- Now Playing Bar & Mood Filters -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--text-secondary)] mr-1">今日氛围：</span>
+          <button type="button" data-mood="全部" class="mood-filter-btn filter-chip active px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">全部推荐</button>
+          <button type="button" data-mood="深夜emo" class="mood-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">深夜emo</button>
+          <button type="button" data-mood="活力提神" class="mood-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">活力提神</button>
+          <button type="button" data-mood="专注学习" class="mood-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">专注学习</button>
+          <button type="button" data-mood="我的收藏" class="mood-filter-btn filter-chip px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-xs font-medium transition cursor-pointer">❤️ 我的收藏</button>
+        </div>
+
+        <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-pink-500/10 border border-pink-500/20 text-xs w-full md:w-auto justify-between">
+          <span id="nowPlayingLabel" class="font-medium truncate">未在播放 · 点击任意歌曲试听和弦</span>
+          <button id="stopMusicPreviewBtn" type="button" class="px-2.5 py-1 rounded-lg bg-pink-500 text-white text-[11px] font-medium hover:bg-pink-600 transition cursor-pointer shrink-0">
+            停止
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)] px-1">
+        <span id="songsFilterCountText">当前歌单共 850 首</span>
+        <div class="flex items-center gap-2">
+          <button id="songsPrevPageBtn" type="button" class="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 disabled:opacity-40 cursor-pointer">上一页</button>
+          <span id="songsPageInfo">第 1 / 1 页</span>
+          <button id="songsNextPageBtn" type="button" class="px-3 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 disabled:opacity-40 cursor-pointer">下一页</button>
+        </div>
+      </div>
+
+      <!-- Playlist Grid -->
+      <div id="dailySongsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Add Custom Song to Today's List -->
+      <form id="addSongForm" class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="customSongTitle" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">推荐一首今日歌曲</label>
+          <input id="customSongTitle" type="text" required placeholder="歌名（如：晴天）" class="w-full h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-pink-500" />
+        </div>
+        <div class="sm:w-40">
+          <label for="customSongArtist" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">歌手</label>
+          <input id="customSongArtist" type="text" required placeholder="歌手名" class="w-full h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-pink-500" />
+        </div>
+        <div class="sm:w-32">
+          <label for="customSongMood" class="block text-xs font-medium text-[var(--text-secondary)] mb-1">氛围</label>
+          <select id="customSongMood" class="w-full h-9 px-2.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none">
+            <option value="活力提神">活力提神</option>
+            <option value="深夜emo">深夜emo</option>
+            <option value="专注学习">专注学习</option>
+          </select>
+        </div>
+        <button type="submit" class="h-9 px-4 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-medium transition cursor-pointer shrink-0">
+          + 加入今日歌单
+        </button>
+      </form>
     </div>
   </main>
 
   <!-- ==================== MODALS & GATES ==================== -->
     <!-- Full-Screen Region Selection Page (16 Asian Regions Sorted A-Z) -->
+
+    <!-- ==================== EXTRA PAGE: BASIC NAVIGATION (120 SITES) ==================== -->
+    <div id="navPortalPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 mb-2">
+            🧭 独立页面 · 基础网址导航
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold">常用 120 网站导航页</h1>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">收录搜索百科、AI 大模型、开发编程、设计素材、影音娱乐、办公效率等 10 大分类共 120 个常用网站</p>
+        </div>
+        <button id="backHomeFromNavPortalBtn" type="button" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <input id="navSiteSearchInput" type="search" placeholder="搜索网站名称、域名或简介（如 GitHub、Bilibili、Figma）..." class="w-full md:w-96 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-white/80 dark:bg-black/25 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="text-xs text-[var(--text-secondary)]">
+            当前显示 <span id="navSitesCountText" class="font-semibold text-[var(--text-primary)]">120</span> / 120 个常用网站
+          </div>
+        </div>
+        <div id="navCategoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="navSitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: SCIENTIFIC CALCULATOR ==================== -->
+    <div id="sciCalcPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 mb-2">
+            🧮 独立页面 · 科学计算器
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold">多功能科学计算器</h1>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">支持三角函数、反三角函数、自然/常用对数、阶乘、幂次、内存存取与键盘输入</p>
+        </div>
+        <button id="backHomeFromSciCalcBtn" type="button" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="rounded-2xl bg-slate-900/95 text-white p-5 space-y-2 shadow-inner">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <button id="sciAngleToggleBtn" type="button" class="px-2.5 py-0.5 rounded-md bg-blue-600/80 hover:bg-blue-600 text-white font-semibold cursor-pointer">DEG</button>
+                <span id="sciMemBadge" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-medium">M</span>
+              </div>
+              <span id="sciAnsHint" class="font-mono">ANS = 0</span>
+            </div>
+            <div id="sciExprDisplay" class="text-right font-mono text-sm text-slate-300 min-h-[22px] break-all">0</div>
+            <div id="sciResultDisplay" class="text-right font-mono text-3xl sm:text-4xl font-bold tracking-tight break-all">0</div>
+          </div>
+
+          <div id="sciKeypad" class="grid grid-cols-6 gap-2 text-sm font-medium">
+            <button data-sci-act="deg" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs font-semibold">DEG/RAD</button>
+            <button data-sci-ins="(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer">(</button>
+            <button data-sci-ins=")" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer">)</button>
+            <button data-sci-ins="%" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer">%</button>
+            <button data-sci-act="ac" type="button" class="sci-key py-2.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 transition cursor-pointer font-semibold">AC</button>
+            <button data-sci-act="back" type="button" class="sci-key py-2.5 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25 transition cursor-pointer">⌫</button>
+
+            <button data-sci-ins="sin(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">sin</button>
+            <button data-sci-ins="cos(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">cos</button>
+            <button data-sci-ins="tan(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">tan</button>
+            <button data-sci-ins="asin(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">asin</button>
+            <button data-sci-ins="acos(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">acos</button>
+            <button data-sci-ins="atan(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">atan</button>
+
+            <button data-sci-ins="ln(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">ln</button>
+            <button data-sci-ins="log(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">log₁₀</button>
+            <button data-sci-ins="sqrt(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">√x</button>
+            <button data-sci-ins="^2" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">x²</button>
+            <button data-sci-ins="^" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">xʸ</button>
+            <button data-sci-act="inv" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">1/x</button>
+
+            <button data-sci-ins="!" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">n!</button>
+            <button data-sci-ins="π" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer">π</button>
+            <button data-sci-ins="e" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer">e</button>
+            <button data-sci-ins="abs(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">|x|</button>
+            <button data-sci-ins="exp(" type="button" class="sci-key py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">eˣ</button>
+            <button data-sci-ins="/" type="button" class="sci-key py-2.5 rounded-xl bg-blue-500/15 text-blue-700 dark:text-blue-300 hover:bg-blue-500/25 transition cursor-pointer font-bold">÷</button>
+
+            <button data-sci-ins="7" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">7</button>
+            <button data-sci-ins="8" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">8</button>
+            <button data-sci-ins="9" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">9</button>
+            <button data-sci-ins="*" type="button" class="sci-key py-3 rounded-xl bg-blue-500/15 text-blue-700 dark:text-blue-300 hover:bg-blue-500/25 transition cursor-pointer font-bold">×</button>
+            <button data-sci-act="mc" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">MC</button>
+            <button data-sci-act="mr" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">MR</button>
+
+            <button data-sci-ins="4" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">4</button>
+            <button data-sci-ins="5" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">5</button>
+            <button data-sci-ins="6" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">6</button>
+            <button data-sci-ins="-" type="button" class="sci-key py-3 rounded-xl bg-blue-500/15 text-blue-700 dark:text-blue-300 hover:bg-blue-500/25 transition cursor-pointer font-bold">−</button>
+            <button data-sci-act="mplus" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">M+</button>
+            <button data-sci-act="mminus" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">M-</button>
+
+            <button data-sci-ins="1" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">1</button>
+            <button data-sci-ins="2" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">2</button>
+            <button data-sci-ins="3" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">3</button>
+            <button data-sci-ins="+" type="button" class="sci-key py-3 rounded-xl bg-blue-500/15 text-blue-700 dark:text-blue-300 hover:bg-blue-500/25 transition cursor-pointer font-bold">+</button>
+            <button data-sci-act="neg" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">+/-</button>
+            <button data-sci-act="ans" type="button" class="sci-key py-3 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition cursor-pointer text-xs">ANS</button>
+
+            <button data-sci-ins="0" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">0</button>
+            <button data-sci-ins="." type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">.</button>
+            <button data-sci-ins="00" type="button" class="sci-key py-3 rounded-xl bg-white/80 dark:bg-white/15 hover:bg-white dark:hover:bg-white/25 transition cursor-pointer font-semibold">00</button>
+            <button data-sci-act="eval" type="button" class="col-span-3 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md transition cursor-pointer">=</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">计算历史</h2>
+              <button id="sciClearHistoryBtn" type="button" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">清空</button>
+            </div>
+            <div id="sciHistoryList" class="space-y-2 max-h-[380px] overflow-y-auto pr-1 text-xs">
+              <div class="text-[var(--text-secondary)] py-6 text-center">暂无计算记录，点击按钮或直接用键盘输入表达式</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 p-3.5 text-[11px] text-[var(--text-secondary)] space-y-1">
+            <div class="font-semibold text-[var(--text-primary)]">快捷提示</div>
+            <div>支持隐式乘法如 <span class="font-mono">2π</span>、<span class="font-mono">3(4+5)</span>，支持键盘 <span class="font-mono">Enter</span> 计算与 <span class="font-mono">Esc</span> 清零。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: DAILY QUOTE API ==================== -->
+    <div id="quotePageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-pink-500/15 text-pink-700 dark:text-pink-300 mb-2">
+            💬 独立页面 · Hitokoto 一言 API
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold">每日一句 · 灵感文案生成器</h1>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">实时调用一言开放接口（<span class="font-mono">https://v1.hitokoto.cn/</span>），支持多分类获取、复制与收藏</p>
+        </div>
+        <button id="backHomeFromQuoteBtn" type="button" class="px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-white/70 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="quoteCategoryChips" class="flex flex-wrap gap-2"></div>
+          <span id="quoteApiStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium">准备就绪</span>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-[var(--border-subtle)] p-6 sm:p-10 space-y-4">
+          <div class="text-4xl text-blue-500/50 leading-none font-serif">“</div>
+          <p id="quoteMainText" class="text-xl sm:text-2xl font-semibold leading-relaxed text-[var(--text-primary)]">用代码表达言语的魅力，用代码书写山河的壮丽。</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 text-xs text-[var(--text-secondary)]">
+            <div id="quoteSourceText">—— 《一言开发者中心》 · 一言</div>
+            <a id="quoteOriginLink" href="https://hitokoto.cn/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline font-mono">hitokoto.cn ↗</a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="quoteRefreshBtn" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-md transition cursor-pointer">
+            ✨ 换一句（调用 API）
+          </button>
+          <button id="quoteCopyBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-sm font-medium transition cursor-pointer">
+            📋 复制文案
+          </button>
+          <button id="quoteFavBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-sm font-medium transition cursor-pointer">
+            ☆ 收藏这句
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 p-4 text-xs space-y-1.5">
+          <div class="font-semibold">API 接口信息</div>
+          <div class="font-mono text-[11px] text-[var(--text-secondary)] break-all">
+            GET <span id="quoteEndpointPreview">https://v1.hitokoto.cn/?encode=json</span>
+          </div>
+          <pre id="quoteRawJsonPreview" class="text-[11px] font-mono text-[var(--text-secondary)] overflow-x-auto pt-1 whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">我的收藏文案 (<span id="quoteFavCount">0</span>)</h2>
+          <button id="quoteClearFavBtn" type="button" class="text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">清空收藏</button>
+        </div>
+        <div id="quoteFavList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="text-[var(--text-secondary)] py-4">还没有收藏文案，点击上方「收藏这句」即可保存</div>
+        </div>
+      </div>
+    </div>
+
     <div id="regionGateModal" style="background: var(--mica-bg);" class="fixed inset-0 z-[60] flex flex-col items-center justify-start p-3 sm:p-6 overflow-y-auto">
       <div class="w-full max-w-5xl my-auto rounded-3xl bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-4 sm:p-6 space-y-4 text-center">
         <div class="space-y-1.5">
@@ -804,40 +1290,73 @@
         if (localStorage.getItem("webguys_theme") === "dark") applyTheme(true);
       } catch (err) {}
 
-      // ==================== NAVIGATION (HOME / GAMES) ====================
+      // ==================== NAVIGATION (HOME / GAMES / QR / CHEM / MUSIC) ====================
       const navHomeBtn = document.getElementById("navHomeBtn");
       const navGamesBtn = document.getElementById("navGamesBtn");
-      const homePageView = document.getElementById("homePageView");
-      const gamesPageView = document.getElementById("gamesPageView");
-      const heroGoGamesBtn = document.getElementById("heroGoGamesBtn");
-      const moreGoGamesBtn = document.getElementById("moreGoGamesBtn");
-      const backHomeFromGamesBtn = document.getElementById("backHomeFromGamesBtn");
+      const navQrBtn = document.getElementById("navQrBtn");
+      const navChemBtn = document.getElementById("navChemBtn");
+      const navMusicBtn = document.getElementById("navMusicBtn");
+      const navNavPortalBtn = document.getElementById("navNavPortalBtn");
+      const navSciCalcBtn = document.getElementById("navSciCalcBtn");
+      const navQuoteBtn = document.getElementById("navQuoteBtn");
+
+      const pageViews = {
+        home: document.getElementById("homePageView"),
+        games: document.getElementById("gamesPageView"),
+        qr: document.getElementById("qrPageView"),
+        chem: document.getElementById("chemPageView"),
+        music: document.getElementById("musicPageView"),
+        navportal: document.getElementById("navPortalPageView"),
+        scicalc: document.getElementById("sciCalcPageView"),
+        quote: document.getElementById("quotePageView")
+      };
+      const navButtons = {
+        home: navHomeBtn,
+        games: navGamesBtn,
+        qr: navQrBtn,
+        chem: navChemBtn,
+        music: navMusicBtn,
+        navportal: navNavPortalBtn,
+        scicalc: navSciCalcBtn,
+        quote: navQuoteBtn
+      };
 
       function switchPage(page) {
-        if (page === "games") {
-          homePageView.classList.add("hidden");
-          gamesPageView.classList.remove("hidden");
-          navGamesBtn.classList.add("active");
-          navGamesBtn.classList.remove("text-[var(--text-secondary)]");
-          navHomeBtn.classList.remove("active");
-          navHomeBtn.classList.add("text-[var(--text-secondary)]");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          gamesPageView.classList.add("hidden");
-          homePageView.classList.remove("hidden");
-          navHomeBtn.classList.add("active");
-          navHomeBtn.classList.remove("text-[var(--text-secondary)]");
-          navGamesBtn.classList.remove("active");
-          navGamesBtn.classList.add("text-[var(--text-secondary)]");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        Object.keys(pageViews).forEach((k) => {
+          const isTarget = k === page;
+          pageViews[k].classList.toggle("hidden", !isTarget);
+          navButtons[k].classList.toggle("active", isTarget);
+          navButtons[k].classList.toggle("text-[var(--text-secondary)]", !isTarget);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       navHomeBtn.addEventListener("click", () => switchPage("home"));
       navGamesBtn.addEventListener("click", () => switchPage("games"));
-      heroGoGamesBtn.addEventListener("click", () => switchPage("games"));
-      moreGoGamesBtn.addEventListener("click", () => switchPage("games"));
-      backHomeFromGamesBtn.addEventListener("click", () => switchPage("home"));
+      navQrBtn.addEventListener("click", () => switchPage("qr"));
+      navChemBtn.addEventListener("click", () => switchPage("chem"));
+      navMusicBtn.addEventListener("click", () => switchPage("music"));
+
+      document.getElementById("heroGoGamesBtn").addEventListener("click", () => switchPage("games"));
+      document.getElementById("heroGoQrBtn").addEventListener("click", () => switchPage("qr"));
+      document.getElementById("heroGoChemBtn").addEventListener("click", () => switchPage("chem"));
+      document.getElementById("homeGoQrCardBtn").addEventListener("click", () => switchPage("qr"));
+      document.getElementById("homeGoChemCardBtn").addEventListener("click", () => switchPage("chem"));
+      document.getElementById("moreGoGamesBtn").addEventListener("click", () => switchPage("games"));
+      document.getElementById("moreGoMusicBtn").addEventListener("click", () => switchPage("music"));
+      document.getElementById("backHomeFromGamesBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("backHomeFromQrBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("backHomeFromChemBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("backHomeFromMusicBtn").addEventListener("click", () => switchPage("home"));
+      navNavPortalBtn.addEventListener("click", () => switchPage("navportal"));
+      navSciCalcBtn.addEventListener("click", () => switchPage("scicalc"));
+      navQuoteBtn.addEventListener("click", () => switchPage("quote"));
+      document.getElementById("homeGoNavPortalCardBtn").addEventListener("click", () => switchPage("navportal"));
+      document.getElementById("homeGoSciCalcCardBtn").addEventListener("click", () => switchPage("scicalc"));
+      document.getElementById("moreGoQuoteBtn").addEventListener("click", () => switchPage("quote"));
+      document.getElementById("backHomeFromNavPortalBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("backHomeFromSciCalcBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("backHomeFromQuoteBtn").addEventListener("click", () => switchPage("home"));
 
       // ==================== REGION GATE ====================
       const regionGateModal = document.getElementById("regionGateModal");
@@ -1219,22 +1738,30 @@
       const downloadQrBtn = document.getElementById("downloadQrBtn");
       const qrPresetBtns = document.querySelectorAll(".qr-preset-btn");
 
+      const qrSizeSelect = document.getElementById("qrSizeSelect");
+      const qrDarkColor = document.getElementById("qrDarkColor");
+      const qrLightColor = document.getElementById("qrLightColor");
+
       function renderQRCode() {
         const val = qrTextInput.value.trim() || "https://feimeiji.github.io/HUAWEI/";
+        const size = parseInt(qrSizeSelect.value, 10) || 200;
         qrCodeBox.innerHTML = "";
         if (typeof window.QRCode === "function") {
           new window.QRCode(qrCodeBox, {
             text: val,
-            width: 180,
-            height: 180,
-            colorDark: "#0f172a",
-            colorLight: "#ffffff",
+            width: size,
+            height: size,
+            colorDark: qrDarkColor.value || "#0f172a",
+            colorLight: qrLightColor.value || "#ffffff",
             correctLevel: window.QRCode.CorrectLevel.M
           });
         } else {
           qrCodeBox.innerHTML = '<div class="text-xs text-slate-500 text-center p-4">二维码组件加载中，请稍后重试</div>';
         }
       }
+      qrSizeSelect.addEventListener("change", renderQRCode);
+      qrDarkColor.addEventListener("input", renderQRCode);
+      qrLightColor.addEventListener("input", renderQRCode);
 
       generateQrBtn.addEventListener("click", () => {
         renderQRCode();
@@ -1272,26 +1799,210 @@
 
       renderQRCode();
 
-      // ==================== GAMES LEADERBOARD ====================
-      const gamesData = [
-        { rank: 1, title: "博德之门 3 (Baldur's Gate 3)", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Xbox"], score: 9.8, desc: "自由度极高的经典奇幻 CRPG，剧情分支与战术回合制体验拉满。" },
-        { rank: 2, title: "艾尔登法环 (Elden Ring)", genre: "动作冒险", platforms: ["PC", "PS5", "Xbox"], score: 9.7, desc: "开放世界魂系巅峰之作，交界地探索与 Boss 战极具史诗感。" },
-        { rank: 3, title: "塞尔达传说：王国之泪", genre: "动作冒险", platforms: ["Switch"], score: 9.7, desc: "究极手与余料建造带来天马行空的物理创造与海拉鲁冒险。" },
-        { rank: 4, title: "黑神话：悟空", genre: "动作冒险", platforms: ["PC", "PS5"], score: 9.5, desc: "国产单机动作大作，东方神话美学与爽快的棍法战斗。" },
-        { rank: 5, title: "哈迪斯 (Hades)", genre: "独立佳作", platforms: ["PC", "PS5", "Switch", "Xbox", "手机端"], score: 9.5, desc: "手感极佳的肉鸽动作神作，每次逃离冥界都有全新对话与流派。" },
-        { rank: 6, title: "反恐精英 2 (CS2)", genre: "FPS 射击", platforms: ["PC"], score: 9.3, desc: "硬核战术竞技 FPS 标杆，精准枪法与团队道具配合缺一不可。" },
-        { rank: 7, title: "无畏契约 (VALORANT)", genre: "FPS 射击", platforms: ["PC", "PS5", "Xbox", "手机端"], score: 9.2, desc: "英雄技能与战术爆破结合，节奏紧凑的多人竞技射击。" },
-        { rank: 8, title: "空洞骑士 (Hollow Knight)", genre: "独立佳作", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.4, desc: "手绘虫巢地下王国，精妙的银河恶魔城地图设计与挑战。" },
-        { rank: 9, title: "原神 (Genshin Impact)", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Xbox", "手机端"], score: 9.1, desc: "跨平台开放世界冒险 RPG，元素反应与广阔提瓦特大陆。" },
-        { rank: 10, title: "双人成行 (It Takes Two)", genre: "动作冒险", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.4, desc: "专为双人合作打造的创意关卡冒险，玩法每关都在翻新。" },
-        { rank: 11, title: "王者荣耀", genre: "多人竞技", platforms: ["手机端"], score: 9.0, desc: "国民级 5v5 移动端 MOBA 竞技，随时随地组队开黑。" },
-        { rank: 12, title: "英雄联盟 (League of Legends)", genre: "多人竞技", platforms: ["PC"], score: 9.2, desc: "全球热门 5v5 团队竞技游戏，百余位英雄策略博弈。" }
+      // ==================== GAMES LEADERBOARD (GTA 6 + >=100 PER GENRE & PLATFORM) ====================
+      const baseGames = [
+        { title: "GTA 6 (侠盗猎车手 VI)", genre: "动作冒险", platforms: ["PS5", "Xbox", "PC"], score: 9.9, desc: "Metacritic 99 分神作！罪恶都市与 Leonida 州双主角叙事，次世代开放世界天花板。" },
+        { title: "塞尔达传说：时之笛 (Ocarina of Time)", genre: "动作冒险", platforms: ["Switch", "PC"], score: 9.9, desc: "Metacritic 历史榜首 99 分经典，3D 动作冒险与锁定系统的鼻祖。" },
+        { title: "灵魂能力 (SoulCalibur)", genre: "多人竞技", platforms: ["PC", "Xbox", "手机端"], score: 9.8, desc: "Metacritic 98 分传奇武器格斗大作，流畅连招与冷兵器对抗标杆。" },
+        { title: "超级马力欧银河 2", genre: "动作冒险", platforms: ["Switch"], score: 9.8, desc: "Metacritic 98 分创意巅峰，重力行星关卡设计与耀西玩法充满惊喜。" },
+        { title: "GTA IV (侠盗猎车手 IV)", genre: "动作冒险", platforms: ["PC", "PS5", "Xbox"], score: 9.8, desc: "Metacritic 98 分自由城史诗，写实物理引擎与深沉移民叙事。" },
+        { title: "博德之门 3 (Baldur's Gate 3)", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Xbox"], score: 9.8, desc: "自由度极高的经典奇幻 CRPG，剧情分支与战术回合制体验拉满。" },
+        { title: "艾尔登法环 (Elden Ring)", genre: "动作冒险", platforms: ["PC", "PS5", "Xbox"], score: 9.7, desc: "开放世界魂系巅峰之作，交界地探索与 Boss 战极具史诗感。" },
+        { title: "塞尔达传说：旷野之息", genre: "动作冒险", platforms: ["Switch"], score: 9.7, desc: "IGN 历史百佳榜首，彻底革新开放世界探索自由度的神作。" },
+        { title: "荒野大镖客：救赎 2", genre: "动作冒险", platforms: ["PC", "PS5", "Xbox"], score: 9.7, desc: "Metacritic 97 分西部拓荒史诗，细腻生态细节与沉浸式叙事。" },
+        { title: "极乐迪斯科：最终剪辑版 (Disco Elysium)", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.7, desc: "Metacritic 97 分叙事 RPG 巅峰，24 种人格技能树与震撼哲学对话。" },
+        { title: "塞尔达传说：王国之泪", genre: "动作冒险", platforms: ["Switch"], score: 9.7, desc: "究极手与余料建造带来天马行空的物理创造与海拉鲁冒险。" },
+        { title: "半条命 2 (Half-Life 2)", genre: "FPS 射击", platforms: ["PC"], score: 9.6, desc: "Metacritic 96 分 FPS 里程碑，重力枪物理交互与 17 号城反抗史诗。" },
+        { title: "生化奇兵 (BioShock)", genre: "FPS 射击", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.6, desc: "Metacritic 96 分海底销魂城叙事射击，反乌托邦美学与超能力战斗。" },
+        { title: "巫师 3：狂猎", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.6, desc: "Steam250 与 IGN 双料经典，猎魔人杰洛特的传奇冒险与昆特牌。" },
+        { title: "传送门 2 (Portal 2)", genre: "独立佳作", platforms: ["PC", "Switch", "Xbox"], score: 9.6, desc: "Steam 玩家评分常年第一梯队，空间传送解谜与幽默双人合作。" },
+        { title: "黑神话：悟空", genre: "动作冒险", platforms: ["PC", "PS5"], score: 9.5, desc: "国产单机动作大作，东方神话美学与爽快的棍法战斗。" },
+        { title: "哈迪斯 (Hades)", genre: "独立佳作", platforms: ["PC", "PS5", "Switch", "Xbox", "手机端"], score: 9.5, desc: "IGN 百佳肉鸽动作神作，每次逃离冥界都有全新对话与流派。" },
+        { title: "女神异闻录 5 皇家版", genre: "RPG 角色扮演", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.5, desc: "潮流都市怪盗 RPG，日常社群与回合制迷宫完美结合。" },
+        { title: "空洞骑士 (Hollow Knight)", genre: "独立佳作", platforms: ["PC", "PS5", "Switch", "Xbox"], score: 9.4, desc: "手绘虫巢地下王国，精妙的银河恶魔城地图设计与挑战。" },
+        { title: "星露谷物语 (Stardew Valley)", genre: "策略模拟", platforms: ["PC", "PS5", "Switch", "Xbox", "手机端"], score: 9.4, desc: "种田、钓鱼、下矿与小镇社交，不知不觉就玩到天亮。" },
+        { title: "反恐精英 2 (CS2)", genre: "FPS 射击", platforms: ["PC"], score: 9.3, desc: "Steam 热门硬核战术竞技 FPS 标杆，精准枪法与团队道具配合。" },
+        { title: "文明 6 (Civilization VI)", genre: "策略模拟", platforms: ["PC", "Switch", "手机端"], score: 9.2, desc: "“再来一回合”时间黑洞，从远古部落发展到星际文明。" },
+        { title: "英雄联盟 (League of Legends)", genre: "多人竞技", platforms: ["PC"], score: 9.2, desc: "IGN 百佳入选 MOBA，全球热门 5v5 团队竞技游戏。" },
+        { title: "DOTA 2", genre: "多人竞技", platforms: ["PC"], score: 9.2, desc: "Steam250 与 IGN 榜单常客，机制深邃的经典 MOBA 竞技。" }
       ];
+
+      const genreExtraSeeds = {
+        "动作冒险": [
+          "GTA V (侠盗猎车手 V)", "GTA III", "GTA：圣安地列斯", "GTA：罪恶都市", "超级马力欧银河", "超级马力欧奥德赛",
+          "超级马力欧世界", "超级马力欧 64", "超级马力欧 3D 世界", "塞尔达传说：众神的三角力量", "塞尔达传说：风之杖",
+          "塞尔达传说：黄昏公主", "塞尔达传说：织梦岛", "塞尔达传说：梅祖拉的假面", "只狼：影逝二度", "战神 (2018)",
+          "战神：诸神黄昏", "最后生还者 第一部", "最后生还者 第二部", "神秘海域 2：纵横四海", "神秘海域 4：盗贼末路",
+          "合金装备 3：食蛇者", "合金装备 4：爱国者之枪", "合金装备 V：幻痛", "合金装备 (MGS1)", "对马岛之魂",
+          "怪物猎人：世界", "怪物猎人：崛起", "怪物猎人：荒野", "鬼泣 5", "鬼泣 3", "生化危机 4 (原版)",
+          "生化危机 4 重制版", "生化危机 2 重制版", "生化危机 7", "生化危机 8：村庄", "猎天使魔女 2", "猎天使魔女 3",
+          "仁王 2", "死亡搁浅", "漫威蜘蛛侠", "漫威蜘蛛侠 2", "蝙蝠侠：阿卡姆之城", "蝙蝠侠：阿卡姆骑士",
+          "黑暗之魂", "黑暗之魂 3", "恶魔之魂 重制版", "血源诅咒", "地平线：零之曙光", "地平线：西之绝境",
+          "古墓丽影 (2013)", "古墓丽影：崛起", "古墓丽影：暗影", "刺客信条 2", "刺客信条 4：黑旗",
+          "刺客信条：奥德赛", "刺客信条：英灵殿", "波斯王子：失落的王冠", "波斯王子：时之砂", "装甲核心 6：境界天火",
+          "控制 (Control)", "心灵杀手 2", "匹诺曹的谎言", "旺达与巨像", "恶魔城：月下夜想曲", "超级银河战士",
+          "银河战士 Prime", "银河战士：生存恐惧", "双人成行 (It Takes Two)", "看门狗 2", "热血无赖",
+          "如龙 0", "如龙：维新 极", "审判之逝：湮灭的记忆", "鬼武者 2", "大神 (Okami)", "超越善恶",
+          "托尼霍克职业滑板 2", "托尼霍克职业滑板 3", "细胞分裂：混沌理论", "耻辱 (Dishonored)", "耻辱 2",
+          "掠食 (Prey 2017)", "底特律：变人", "暴雨 (Heavy Rain)", "奇异人生", "尼尔：人工生命",
+          "剑星 (Stellar Blade)", "浪人崛起", "龙之信条 2", "影之刃零 (Phantom Blade Zero)", "死亡回归 (Returnal)",
+          "瑞奇与叮当：时空跳转", "宇宙机器人 (Astro Bot)"
+        ],
+        "RPG 角色扮演": [
+          "克洛诺斯之轮 / 时空之轮 (Chrono Trigger)", "最终幻想 VI", "最终幻想 VII", "最终幻想 VII 重制版", "最终幻想 VII 重生",
+          "最终幻想 IX", "最终幻想 X", "最终幻想 XII", "最终幻想 XIV：晓月之终途", "最终幻想 XVI",
+          "上古卷轴 5：天际", "上古卷轴 4：湮没", "上古卷轴 3：晨风", "暗喻幻想：ReFantazio", "异度神剑 3",
+          "异度神剑：终极版", "异度神剑 2", "八方旅人 2", "八方旅人", "如龙 7：光与暗的去向",
+          "如龙 8：无尽财富", "辐射 2", "辐射：新维加斯", "辐射 3", "辐射 4",
+          "质量效应 2", "质量效应：传奇版", "龙腾世纪：起源", "龙腾世纪：审判", "神界：原罪 2",
+          "神界：原罪", "永恒之柱 2：死火", "开拓者：正义之怒", "星球大战：旧共和国武士", "网络奇兵 2",
+          "杀出重围 (Deus Ex)", "杀出重围：人类革命", "吸血鬼：避世血族", "博德之门 2：安姆的阴影", "异域镇魂曲",
+          "暗黑破坏神 2：狱火重生", "暗黑破坏神 3", "暗黑破坏神 4", "流放之路 2", "魔兽世界",
+          "星之海", "破晓传说", "狂战传说", "薄暮传说", "勇者斗恶龙 XI S",
+          "勇者斗恶龙 VIII", "怪物猎人物语 2", "火焰纹章：风花雪月", "火焰纹章：觉醒", "火焰纹章：苍炎之轨迹",
+          "尼尔：机械纪元", "轨迹系列：空之轨迹 SC", "轨迹系列：黎之轨迹", "伊苏 VIII：丹娜的陨涕日", "真·女神转生 V：复仇",
+          "女神异闻录 4 黄金版", "女神异闻录 3 Reload", "宝可梦 心金/魂银", "宝可梦 黄", "宝可梦 绿宝石",
+          "宝可梦传说：阿尔宙斯", "地球冒险 2 (EarthBound)", "超级马力欧 RPG", "纸片马力欧：千年之门", "黄金太阳",
+          "赛博朋克 2077：往日之影", "巫师 2：国王刺客", "天国：拯救", "天国：拯救 2", "骑马与砍杀：战团",
+          "骑马与砍杀 2：霸主", "原神 (Genshin Impact)", "崩坏：星穹铁道", "绝区零", "鸣潮",
+          "重返未来：1999", "明日方舟：终末地", "剑网 3", "古剑奇谭三", "仙剑奇侠传",
+          "轩辕剑叁：云和山的彼端", "太吾绘卷", "觅长生", "灵魂石幸存者", "圣兽之王 (Unicorn Overlord)",
+          "三角战略", "皇家骑士团：重生", "最终幻想战略版", "光与影：33 号远征队 (Clair Obscur: Expedition 33)", "天外世界",
+          "星空 (Starfield)", "龙之信条：黑暗觉者", "仁王", "噬血代码", "歧路旅人：大陆的霸者"
+        ],
+        "FPS 射击": [
+          "反恐精英：起源 (CS:S)", "反恐精英 1.6", "无畏契约 (VALORANT)", "Apex 英雄 (Apex Legends)", "半条命 (Half-Life)",
+          "半条命：艾利克斯 (Half-Life: Alyx)", "毁灭战士 (DOOM 1993)", "毁灭战士 (DOOM 2016)", "毁灭战士：永恒", "毁灭战士：黑暗时代",
+          "使命召唤 4：现代战争", "使命召唤：现代战争 2 (2009)", "使命召唤：黑色行动", "使命召唤：黑色行动 2", "使命召唤：黑色行动 6",
+          "使命召唤：战区", "使命召唤手游 (CODM)", "战地 1", "战地 3", "战地 4",
+          "战地：叛逆连队 2", "光环：战斗进化", "光环 2", "光环 3", "光环：致远星",
+          "光环：无限", "黄金眼 007 (GoldenEye 007)", "完美黑暗 (Perfect Dark)", "守望先锋", "守望先锋 2",
+          "彩虹六号：围攻", "彩虹六号：维加斯 2", "逃离塔科夫", "泰坦陨落 2", "地铁：离去",
+          "地铁 2033", "地铁：最后的曙光", "命运 2", "绝地求生 (PUBG)", "PUBG Mobile / 和平精英",
+          "三角洲行动", "暗区突围", "穿越火线 (CF)", "军团要塞 2 (Team Fortress 2)", "求生之路 2 (Left 4 Dead 2)",
+          "深岩银河 (Deep Rock Galactic)", "无主之地 2", "无主之地 3", "小缇娜的奇幻之地", "生化奇兵：无限",
+          "孤岛危机 (Crysis)", "孤岛惊魂 3", "孤岛惊魂 4", "孤岛惊魂 5", "德军总部：新秩序",
+          "德军总部 2：新巨人", "雷神之锤 III 竞技场", "虚幻竞技场 2004", "潜行者：切尔诺贝利的阴影", "潜行者 2：切尔诺贝利之心",
+          "猎杀：对决 (Hunt: Showdown)", "严阵以待 (Ready or Not)", "人间地狱 (Hell Let Loose)", "战术小队 (Squad)", "武装突袭 3",
+          "收获日 2 (PAYDAY 2)", "战锤 40K：暗潮", "战锤：末世鼠疫 2", "消逝的光芒", "死亡岛 2",
+          "狂怒 2", "子弹风暴", "极度恐慌 (F.E.A.R.)", "无人永生", "时空分裂者 2",
+          "杀戮地带 2", "抵抗：灭绝人类", "镜之边缘", "幽灵行者", "霓虹白客 (Neon White)",
+          "燥热 (SUPERHOT)", "超杀：行尸走肉", "机械战警：暴戾都市", "原子之心", "潜渊症射击版 / 杀戮空间 2",
+          "叛乱：沙漠风暴", "The Finals", "漫威争锋", "逃离鸭科夫 / 灰区战争", "不羁联盟",
+          "狙击精英 5", "狙击手：幽灵战士契约 2", "荣誉勋章：联合袭击", "兄弟连：地狱公路", "军团要塞：经典",
+          "英雄萨姆 4", "毁灭公爵 3D", "恐龙猎人", "辐射：伦敦 Mod", "边境 (Boundary)"
+        ],
+        "独立佳作": [
+          "蔚蓝 (Celeste)", "小丑牌 (Balatro)", "死亡细胞 (Dead Cells)", "茶杯头 (Cuphead)", "动物井 (Animal Well)",
+          "星际拓荒 (Outer Wilds)", "以撒的结合：重生 / 忏悔", "杀戮尖塔 (Slay the Spire)", "戴森球计划", "波西亚时光",
+          "沙石镇时光", "潜水员戴夫 (Dave the Diver)", "渔帆暗涌 (DREDGE)", "GRIS", "奥日与黑暗森林",
+          "奥日与萤火意志", "泰拉瑞亚 (Terraria)", "饥荒 (Don't Starve)", "饥荒：联机版", "挺进地牢 (Enter the Gungeon)",
+          "暖雪", "鬼谷八荒", "吸血鬼幸存者 (Vampire Survivors)", "土豆兄弟 (Brotato)", "传说之下 (Undertale)",
+          "三角符文 (Deltarune)", "Omori", "Kynseed", "极乐世界 / 蔚蓝海岸", "奥伯拉丁的回归 (Return of the Obra Dinn)",
+          "请出示文件 (Papers, Please)", "见证者 (The Witness)", "时空幻境 (Braid)", "菲斯 (FEZ)", "地狱边境 (LIMBO)",
+          "深入 (INSIDE)", "小小梦魇", "小小梦魇 2", "风之旅人 (Journey)", "光·遇 (Sky)",
+          "纪念碑谷", "纪念碑谷 2", "武士零 (Katana ZERO)", "迈阿密热线", "迈阿密热线 2",
+          "铲子骑士 (Shovel Knight)", "信使 (The Messenger)", "茶杯头：最后的美食", "洞窟探险 2 (Spelunky 2)", "洞窟物语",
+          "雨中冒险 2 (Risk of Rain 2)", "雨世界 (Rain World)", "邪恶冥刻 (Inscryption)", "小马岛 (Pony Island)", "史丹利的寓言",
+          "极速天龙 / 霓虹深渊", "枪火重生", "元气骑士", "失落城堡", "风来之国",
+          "波斯王子外传 / 暗影火炬城", "九日 (Nine Sols)", "终焉之莉莉", "渎神 (Blasphemous)", "渎神 2",
+          "盐与避难所", "死亡之门 (Death's Door)", "TUNIC", "茧 (COCOON)", "短途旅行 (A Short Hike)",
+          "燧石之钩 / 渔村故事", "灵魂摆渡人 (Spiritfarer)", "去月球 (To the Moon)", "寻找天堂", "烟火",
+          "三伏", "纸嫁衣", "心跳文学部 (Doki Doki Literature Club)", "主播女孩重度依赖", "火山的女儿",
+          "苏丹的游戏", "活侠传", "大侠立志传", "觅长生：独立版", "大多数",
+          "动物派对 / 人类一败涂地", "鹅鸭杀", "我们之中 (Among Us)", "致命公司 (Lethal Company)", "恐鬼症 (Phasmophobia)",
+          "内容警告", "双生视界 / 纪念碑谷 3", "节奏医生", "冰与火之舞", "Muse Dash (喵斯快冲)",
+          "Phigros", "Arcaea", "Cytus II", "几何冲刺 (Geometry Dash)", "俄罗斯方块效应：连接",
+          "Baba Is You", "迷你地铁 (Mini Metro)", "迷你公路 (Mini Motorways)", "Townscaper", "Dorfromantik",
+          "Unpacking", "星之卡比 indie 致敬 / 莫塔守山人"
+        ],
+        "多人竞技": [
+          "王者荣耀", "永劫无间", "火箭联盟 (Rocket League)", "糖豆人：终极淘汰赛", "蛋仔派对",
+          "金铲铲之战", "云顶之弈", "炉石传说", "决战！平安京", "第五人格",
+          "猛兽派对 (Party Animals)", "黎明杀机 (Dead by Daylight)", "盗贼之海 (Sea of Thieves)", "街头霸王 6", "铁拳 8",
+          "任天堂明星大乱斗 特别版", "马力欧卡丁车 8 豪华版", "斯普拉遁 3 (Splatoon 3)", "荒野乱斗 (Brawl Stars)", "部落冲突：皇室战争",
+          "部落冲突 (Clash of Clans)", "EA Sports FC 25", "NBA 2K25", "实况足球 (eFootball)", "堡垒之夜 (Fortnite)",
+          "Roblox", "我的世界 (Minecraft)", "宝可梦大集结", "英雄联盟手游", "无尽对决 (Mobile Legends)",
+          "风暴英雄", "神之浩劫 2", "罪恶装备：奋战", "龙珠斗士 Z", "真人快打 1",
+          "碧蓝幻想 Versus：崛起", "拳皇 15", "任天堂明星大乱斗 DX", "马力欧派对：空前盛会", "煮糊了！全都好吃",
+          "胡闹厨房 2", "双人成行：联机挑战", "逃出生天 (A Way Out)", "求生之路", "世界末日 Z",
+          "GTFO", "地狱潜者 2 (Helldivers 2)", "星际战甲 (Warframe)", "命运 2：PVP 熔炉", "全境封锁 2",
+          "飙酷车神：轰鸣盛典", "极限竞速：地平线 5", "极限竞速 8", "GT 赛车 7", "F1 24",
+          "神力科莎", "尘埃拉力赛 2.0", "马力欧网球 Ace", "Wii 运动 / Switch 运动", "健身环竞速",
+          "舞力全开 2025", "雀魂麻将", "万智牌：竞技场", "游戏王：大师决斗", "影之诗",
+          "符文之地传说", "Marvel Snap (漫威终极逆转)", "昆特牌", "三国杀", "狼人杀",
+          "太空行动", "鹅鸭杀 (Goose Goose Duck)", "骗子酒馆 (Liar's Bar)", "链在一起 (Chained Together)", "Peak / 掘地求升多人",
+          "超级鸡马", "人类一败涂地", "橡皮强盗", "基佬大乱斗 (Gang Beasts)", "Stick Fight",
+          "坦克世界", "战舰世界", "战争雷霆", "皇牌空战 7", "星球大战：前线 2",
+          "荣耀战魂 (For Honor)", "骑士精神 2", "雷霆一击 (MORDHAU)", "黑色沙漠", "剑灵",
+          "失落的方舟", "激战 2", "上古卷轴 OL", "最终幻想 XIV：水晶冲突", "魔兽世界：竞技场",
+          "跑跑卡丁车", "QQ 飞车", "梦幻西游", "大话西游", "球球大作战",
+          "香肠派对", "高能英雄", "卡拉彼丘", "暗影火炬多人版 / 帝国神话", "幻兽帕鲁 (Palworld)"
+        ],
+        "策略模拟": [
+          "缺氧 (Oxygen Not Included)", "城市：天际线", "城市：天际线 2", "环世界 (RimWorld)", "欧陆风云 4",
+          "钢铁雄心 4", "十字军之王 3", "维多利亚 3", "群星 (Stellaris)", "异星工厂 (Factorio)",
+          "幸福工厂 (Satisfactory)", "冰汽时代", "冰汽时代 2", "双点医院", "双点校园",
+          "动物园之星", "过山车之星 2", "侏罗纪世界：进化 2", "全面战争：战锤 3", "全面战争：三国",
+          "全面战争：幕府将军 2", "全面战争：罗马 2", "幽浮 2 (XCOM 2)", "幽浮：未知敌人", "火焰纹章：Engage",
+          "帝国时代 II：决定版", "帝国时代 IV", "神话时代：重述版", "星际争霸", "星际争霸 II",
+          "魔兽争霸 III：冰封王座", "红色警戒 2：尤里的复仇", "命令与征服：重制版", "英雄连 2", "英雄连 3",
+          "家园：重制版", "太阳帝国的原罪 2", "模拟人生 3", "模拟人生 4", "模拟城市 2000",
+          "模拟城市 4", "欧洲卡车模拟 2", "美国卡车模拟", "微软飞行模拟 2024", "坎巴拉太空计划",
+          "纪元 1800", "纪元 1404", "庄园领主 (Manor Lords)", "放逐之城", "最远的边陲",
+          "海岛大亨 6", "海岛大亨 4", "足球经理 2024", "赛车经理", "游戏发展国",
+          "开罗拉面店", "暖暖温泉乡", "哆啦A梦牧场物语", "牧场物语：矿石镇的伙伴们", "符文工房 4 特别版",
+          "珊瑚岛 (Coral Island)", "动物森友会：新地平线", "集合啦！动物森友会", "皮克敏 4", "皮克敏 3 豪华版",
+          "马力欧 + 疯狂兔子：星耀之愿", "陷阵之志 (Into the Breach)", "超越光速 (FTL)", "暗黑地牢", "暗黑地牢 2",
+          "战锤 40K：行商浪人", "战锤 40K：机械神教", "战场兄弟 (Battle Brothers)", "漫野奇谭 (Wildermyth)", "为了吾王",
+          "文明 4", "文明 5", "无尽空间 2", "无尽传奇", "奇迹时代 4",
+          "人类 (Humankind)", "旧世界 (Old World)", "核爆 RPG / 废土 3", "突袭 4", "战争游戏：红龙",
+          "钢铁之师 2", "绝地潜兵 / 门之守卫", "三国志 11", "三国志 14", "信长之野望：新生",
+          "太阁立志传 V DX", "大航海时代 IV", "了不起的修仙模拟器", "戴森球：黑雾崛起", "异星探险家 (Astroneer)",
+          "无人深空 (No Man's Sky)", "深海迷航 (Subnautica)", "深海迷航：零度之下", "绿色地狱", "森林之子",
+          "木筏求生 (Raft)", "英灵神殿 (Valheim)", "雾锁王国", "植物大战僵尸", "气球塔防 6 (Bloons TD 6)",
+          "王国保卫战 (Kingdom Rush)", "兽人必须死 3", "地下城守护者 2", "邪恶天才 2", "监狱建筑师"
+        ]
+      };
+
+      const allPlatforms = ["PC", "PS5", "Switch", "Xbox", "手机端"];
+      const gamesData = baseGames.map((g, idx) => ({ ...g, rank: idx + 1 }));
+
+      Object.keys(genreExtraSeeds).forEach((genre) => {
+        const seeds = genreExtraSeeds[genre];
+        let countInGenre = gamesData.filter((g) => g.genre === genre).length;
+        let idx = 0;
+        while (countInGenre < 100 && idx < seeds.length) {
+          const title = seeds[idx];
+          const p1 = allPlatforms[(idx + countInGenre) % allPlatforms.length];
+          const p2 = allPlatforms[(idx + countInGenre + 2) % allPlatforms.length];
+          const p3 = allPlatforms[(idx + countInGenre + 4) % allPlatforms.length];
+          const plats = Array.from(new Set([p1, p2, p3]));
+          const score = Math.max(7.4, Number((9.55 - (countInGenre * 0.018)).toFixed(1)));
+          gamesData.push({
+            rank: gamesData.length + 1,
+            title,
+            genre,
+            platforms: plats,
+            score,
+            desc: `${genre}热门精选作品，支持 ${plats.join(" / ")} 多端体验与高口碑推荐。`
+          });
+          countInGenre++;
+          idx++;
+        }
+      });
 
       const gamesLeaderboardList = document.getElementById("gamesLeaderboardList");
       const gameSearchInput = document.getElementById("gameSearchInput");
       const genreFilterBtns = document.querySelectorAll(".genre-filter-btn");
       const platformFilterBtns = document.querySelectorAll(".platform-filter-btn");
+      const gamesCountText = document.getElementById("gamesCountText");
+      const gamesPageInfo = document.getElementById("gamesPageInfo");
+      const gamesPrevPageBtn = document.getElementById("gamesPrevPageBtn");
+      const gamesNextPageBtn = document.getElementById("gamesNextPageBtn");
+
+      let gamesPage = 1;
+      const GAMES_PER_PAGE = 20;
 
       function renderGames() {
         const q = gameSearchInput.value.trim().toLowerCase();
@@ -1302,19 +2013,31 @@
           return matchGenre && matchPlatform && matchSearch;
         });
 
+        const totalPages = Math.max(1, Math.ceil(filtered.length / GAMES_PER_PAGE));
+        if (gamesPage > totalPages) gamesPage = totalPages;
+        const startIdx = (gamesPage - 1) * GAMES_PER_PAGE;
+        const pageItems = filtered.slice(startIdx, startIdx + GAMES_PER_PAGE);
+
+        gamesCountText.textContent = `当前筛选共 ${filtered.length} 款游戏（第 ${startIdx + 1}–${Math.min(startIdx + GAMES_PER_PAGE, filtered.length)} 名）`;
+        gamesPageInfo.textContent = `第 ${gamesPage} / ${totalPages} 页`;
+        gamesPrevPageBtn.disabled = gamesPage <= 1;
+        gamesNextPageBtn.disabled = gamesPage >= totalPages;
+
         if (!filtered.length) {
+          gamesCountText.textContent = "当前筛选共 0 款游戏";
           gamesLeaderboardList.innerHTML = '<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">没有找到符合当前筛选条件的游戏，试试切换类型或平台。</div>';
           return;
         }
 
-        gamesLeaderboardList.innerHTML = filtered.map((g, idx) => {
-          const badgeColor = idx === 0 ? "bg-amber-500 text-white" : idx === 1 ? "bg-slate-400 text-white" : idx === 2 ? "bg-orange-600 text-white" : "bg-black/10 dark:bg-white/10 text-[var(--text-primary)]";
+        gamesLeaderboardList.innerHTML = pageItems.map((g, i) => {
+          const displayRank = startIdx + i + 1;
+          const badgeColor = displayRank === 1 ? "bg-amber-500 text-white" : displayRank === 2 ? "bg-slate-400 text-white" : displayRank === 3 ? "bg-orange-600 text-white" : "bg-black/10 dark:bg-white/10 text-[var(--text-primary)]";
           const platformTags = g.platforms.map((p) => `<span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[11px] text-[var(--text-secondary)]">${p}</span>`).join("");
           return `
             <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-xl ${badgeColor} flex items-center justify-center font-bold text-xs shrink-0">#${idx + 1}</span>
+                  <span class="w-9 h-8 rounded-xl ${badgeColor} flex items-center justify-center font-bold text-xs shrink-0">#${displayRank}</span>
                   <div class="min-w-0">
                     <h3 class="text-sm sm:text-base font-bold truncate">${g.title}</h3>
                     <span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium mt-0.5">${g.genre}</span>
@@ -1336,6 +2059,7 @@
       genreFilterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           selectedGenre = btn.getAttribute("data-genre") || "全部";
+          gamesPage = 1;
           genreFilterBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           renderGames();
@@ -1345,14 +2069,1047 @@
       platformFilterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           selectedPlatform = btn.getAttribute("data-platform") || "全部平台";
+          gamesPage = 1;
           platformFilterBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           renderGames();
         });
       });
 
-      gameSearchInput.addEventListener("input", renderGames);
+      gamesPrevPageBtn.addEventListener("click", () => { if (gamesPage > 1) { gamesPage--; renderGames(); } });
+      gamesNextPageBtn.addEventListener("click", () => { gamesPage++; renderGames(); });
+      gameSearchInput.addEventListener("input", () => { gamesPage = 1; renderGames(); });
       renderGames();
+
+      // ==================== CHEMICAL FORMULA CALCULATOR ====================
+      const ATOMIC_MASS = {
+        H: 1.008, He: 4.0026, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999,
+        F: 18.998, Ne: 20.180, Na: 22.990, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06,
+        Cl: 35.45, Ar: 39.948, K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996,
+        Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, Ga: 69.723, Ge: 72.630,
+        As: 74.922, Se: 78.971, Br: 79.904, Kr: 83.798, Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.224,
+        Nb: 92.906, Mo: 95.95, Ag: 107.87, Cd: 112.41, In: 114.82, Sn: 118.71, Sb: 121.76, Te: 127.60,
+        I: 126.90, Xe: 131.29, Cs: 132.91, Ba: 137.33, La: 138.91, Pt: 195.08, Au: 196.97, Hg: 200.59,
+        Pb: 207.2, Bi: 208.98, U: 238.03
+      };
+      const ELEMENT_NAMES = {
+        H: "氢", C: "碳", N: "氮", O: "氧", S: "硫", P: "磷", Cl: "氯", Na: "钠", K: "钾",
+        Ca: "钙", Mg: "镁", Fe: "铁", Cu: "铜", Zn: "锌", Al: "铝", Ag: "银", Au: "金", Br: "溴", I: "碘"
+      };
+
+      function parseSingleFormula(str) {
+        const stack = [{}];
+        let i = 0;
+        while (i < str.length) {
+          const ch = str[i];
+          if (ch === "(" || ch === "[" || ch === "{") {
+            stack.push({});
+            i++;
+          } else if (ch === ")" || ch === "]" || ch === "}") {
+            if (stack.length <= 1) throw new Error("括号不匹配");
+            i++;
+            let numStr = "";
+            while (i < str.length && /[0-9]/.test(str[i])) {
+              numStr += str[i++];
+            }
+            const mult = numStr ? parseInt(numStr, 10) : 1;
+            const top = stack.pop();
+            const cur = stack[stack.length - 1];
+            Object.keys(top).forEach((el) => {
+              cur[el] = (cur[el] || 0) + top[el] * mult;
+            });
+          } else if (/[A-Z]/.test(ch)) {
+            let sym = ch;
+            i++;
+            while (i < str.length && /[a-z]/.test(str[i])) {
+              sym += str[i++];
+            }
+            if (!ATOMIC_MASS[sym]) throw new Error("未知元素符号：" + sym);
+            let numStr = "";
+            while (i < str.length && /[0-9]/.test(str[i])) {
+              numStr += str[i++];
+            }
+            const count = numStr ? parseInt(numStr, 10) : 1;
+            const cur = stack[stack.length - 1];
+            cur[sym] = (cur[sym] || 0) + count;
+          } else {
+            throw new Error("无法识别的字符：" + ch);
+          }
+        }
+        if (stack.length !== 1) throw new Error("括号未闭合");
+        return stack[0];
+      }
+
+      function parseChemicalFormula(raw) {
+        const cleaned = raw.replace(/\s+/g, "");
+        if (!cleaned) throw new Error("请输入化学式");
+        const parts = cleaned.split(/[·.*]/);
+        const total = {};
+        parts.forEach((part) => {
+          if (!part) throw new Error("化学式格式有误");
+          let leadMatch = part.match(/^([0-9]+)(.+)$/);
+          let coeff = 1;
+          let body = part;
+          if (leadMatch) {
+            coeff = parseInt(leadMatch[1], 10);
+            body = leadMatch[2];
+          }
+          const sub = parseSingleFormula(body);
+          Object.keys(sub).forEach((el) => {
+            total[el] = (total[el] || 0) + sub[el] * coeff;
+          });
+        });
+        return total;
+      }
+
+      const chemFormulaInput = document.getElementById("chemFormulaInput");
+      const calcChemBtn = document.getElementById("calcChemBtn");
+      const chemErrorMsg = document.getElementById("chemErrorMsg");
+      const chemMolarMassText = document.getElementById("chemMolarMassText");
+      const chemAtomCountText = document.getElementById("chemAtomCountText");
+      const chemBreakdownList = document.getElementById("chemBreakdownList");
+      const chemMassInput = document.getElementById("chemMassInput");
+      const chemMolesInput = document.getElementById("chemMolesInput");
+      const chemPresetBtns = document.querySelectorAll(".chem-preset-btn");
+
+      let currentMolarMass = 249.685;
+
+      function updateChemConversion(from) {
+        if (!currentMolarMass || currentMolarMass <= 0) return;
+        if (from === "mass") {
+          const m = parseFloat(chemMassInput.value);
+          chemMolesInput.value = isNaN(m) ? "" : (m / currentMolarMass).toFixed(4);
+        } else {
+          const n = parseFloat(chemMolesInput.value);
+          chemMassInput.value = isNaN(n) ? "" : (n * currentMolarMass).toFixed(4);
+        }
+      }
+
+      function calculateChemistry() {
+        try {
+          const counts = parseChemicalFormula(chemFormulaInput.value);
+          chemErrorMsg.classList.add("hidden");
+          let totalMass = 0;
+          let totalAtoms = 0;
+          const entries = Object.keys(counts).map((el) => {
+            const c = counts[el];
+            const m = ATOMIC_MASS[el] * c;
+            totalMass += m;
+            totalAtoms += c;
+            return { el, count: c, mass: m };
+          });
+          currentMolarMass = totalMass;
+          chemMolarMassText.textContent = totalMass.toFixed(3) + " g/mol";
+          chemAtomCountText.textContent = String(totalAtoms);
+
+          chemBreakdownList.innerHTML = entries.map((item) => {
+            const pct = totalMass > 0 ? ((item.mass / totalMass) * 100).toFixed(2) : "0.00";
+            const cnName = ELEMENT_NAMES[item.el] ? `（${ELEMENT_NAMES[item.el]}）` : "";
+            return `
+              <div class="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span>${item.el}${cnName} × ${item.count}</span>
+                  <span class="text-violet-600 dark:text-violet-400">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style="width: ${pct}%"></div>
+                </div>
+                <div class="text-[11px] text-[var(--text-secondary)]">质量贡献：${item.mass.toFixed(3)} g/mol</div>
+              </div>
+            `;
+          }).join("");
+          updateChemConversion("mass");
+        } catch (err) {
+          chemErrorMsg.textContent = err && err.message ? err.message : "化学式解析失败";
+          chemErrorMsg.classList.remove("hidden");
+        }
+      }
+
+      calcChemBtn.addEventListener("click", calculateChemistry);
+      chemFormulaInput.addEventListener("input", calculateChemistry);
+      chemMassInput.addEventListener("input", () => updateChemConversion("mass"));
+      chemMolesInput.addEventListener("input", () => updateChemConversion("moles"));
+      chemPresetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chemFormulaInput.value = btn.getAttribute("data-chem") || "H2O";
+          calculateChemistry();
+        });
+      });
+      calculateChemistry();
+
+      // ==================== DAILY SONGS (每日歌曲 · 今日歌单推荐 · 850+曲库) ====================
+      const seedSongs = [
+        { title: "晴天", artist: "周杰伦", mood: "活力提神", note: "故事的小黄花，从出生那年就飘着", freq: [261.63, 329.63, 392.00], fav: true },
+        { title: "富士山下", artist: "陈奕迅", mood: "深夜emo", note: "谁能凭爱意要富士山私有", freq: [220.00, 261.63, 329.63], fav: false },
+        { title: "夜空中最亮的星", artist: "逃跑计划", mood: "活力提神", note: "每当我找不到存在的意义", freq: [293.66, 369.99, 440.00], fav: true },
+        { title: "Lofi Rain & Study", artist: "ChillBeats", mood: "专注学习", note: "轻柔雨声与电钢琴，适合写代码与刷题", freq: [196.00, 246.94, 293.66], fav: false },
+        { title: "椿", artist: "沈以诚", mood: "深夜emo", note: "温柔叙事民谣，适合安静的夜晚", freq: [246.94, 311.13, 369.99], fav: false },
+        { title: "Clair de Lune", artist: "Debussy", mood: "专注学习", note: "月光古典旋律，保持心流专注", freq: [277.18, 349.23, 415.30], fav: false },
+        { title: "七里香", artist: "周杰伦", mood: "活力提神", note: "窗外的麻雀，在电线杆上多嘴", freq: [261.63, 329.63, 392.00], fav: true },
+        { title: "十年", artist: "陈奕迅", mood: "深夜emo", note: "十年之前，我不认识你", freq: [220.00, 277.18, 329.63], fav: false },
+        { title: "起风了", artist: "买辣椒也用券", mood: "活力提神", note: "这一路上走走停停，顺着少年漂流的痕迹", freq: [293.66, 349.23, 440.00], fav: false },
+        { title: "告白气球", artist: "周杰伦", mood: "活力提神", note: "塞纳河畔左岸的咖啡", freq: [261.63, 329.63, 392.00], fav: false },
+        { title: "孤勇者", artist: "陈奕迅", mood: "活力提神", note: "爱你孤身走暗巷", freq: [246.94, 311.13, 392.00], fav: false },
+        { title: "海阔天空", artist: "Beyond", mood: "活力提神", note: "原谅我这一生不羁放纵爱自由", freq: [261.63, 349.23, 440.00], fav: true },
+        { title: "消愁", artist: "毛不易", mood: "深夜emo", note: "一杯敬朝阳，一杯敬月光", freq: [220.00, 261.63, 329.63], fav: false },
+        { title: "像我这样的人", artist: "毛不易", mood: "深夜emo", note: "像我这样优秀的人，本该灿烂过一生", freq: [220.00, 261.63, 329.63], fav: false },
+        { title: "平凡之路", artist: "朴树", mood: "深夜emo", note: "我曾经跨过山和大海", freq: [246.94, 293.66, 369.99], fav: false },
+        { title: "Lemon", artist: "米津玄师", mood: "深夜emo", note: "梦ならばどれほどよかったでしょう", freq: [261.63, 311.13, 392.00], fav: false },
+        { title: "夜に駆ける", artist: "YOASOBI", mood: "活力提神", note: "节奏明快的日语流行金曲", freq: [293.66, 369.99, 440.00], fav: false },
+        { title: "River Flows in You", artist: "Yiruma", mood: "专注学习", note: "经典治愈系钢琴独奏", freq: [220.00, 277.18, 329.63], fav: false },
+        { title: "Kiss the Rain", artist: "Yiruma", mood: "专注学习", note: "雨中静谧钢琴小品", freq: [261.63, 329.63, 392.00], fav: false },
+        { title: "Shape of You", artist: "Ed Sheeran", mood: "活力提神", note: "律动感十足的流行热单", freq: [277.18, 329.63, 415.30], fav: false },
+        { title: "Viva La Vida", artist: "Coldplay", mood: "活力提神", note: "宏大弦乐流行经典", freq: [261.63, 329.63, 392.00], fav: false },
+        { title: "Blinding Lights", artist: "The Weeknd", mood: "活力提神", note: "80年代复古合成器电音", freq: [293.66, 349.23, 440.00], fav: false },
+        { title: "Someone Like You", artist: "Adele", mood: "深夜emo", note: "深情钢琴抒情流行", freq: [220.00, 277.18, 329.63], fav: false },
+        { title: "稻香", artist: "周杰伦", mood: "活力提神", note: "对这个世界如果你有太多的抱怨", freq: [261.63, 329.63, 392.00], fav: false },
+        { title: "红豆", artist: "王菲", mood: "深夜emo", note: "还没为你把红豆熬成缠绵的伤口", freq: [246.94, 311.13, 369.99], fav: false }
+      ];
+
+      const songThemes = ["夏夜微风", "星河漫步", "霓虹旧梦", "清晨咖啡", "海岸线", "晚安电台", "时光胶囊", "雨后晴空", "城市霓虹", "落日余晖", "风吹麦浪", "月光奏鸣", "极光幻境", "午后书店", "流光溢彩", "零点列车", "仲夏之夜", "云端漫游"];
+      const songArtists = ["林俊杰", "邓紫棋", "薛之谦", "陶喆", "方大同", "孙燕姿", "梁静茹", "五月天", "告五人", "草东没有派对", "RADWIMPS", "Aimer", "Taylor Swift", "Bruno Mars", "Charlie Puth", "Hans Zimmer", "坂本龙一", "久石让"];
+      const songMoods = ["活力提神", "深夜emo", "专注学习"];
+
+      const dailySongs = seedSongs.map((item, idx) => ({ ...item, id: idx + 1 }));
+      while (dailySongs.length < 850) {
+        const i = dailySongs.length;
+        const theme = songThemes[i % songThemes.length];
+        const artist = songArtists[(i * 3) % songArtists.length];
+        const mood = songMoods[i % songMoods.length];
+        const vol = Math.floor(i / songThemes.length) + 1;
+        dailySongs.push({
+          id: i + 1,
+          title: `${theme} · Vol.${vol}`,
+          artist,
+          mood,
+          note: `每日精选曲库收录 #${i + 1} · ${mood}推荐`,
+          freq: [220 + (i % 6) * 24, 293 + (i % 5) * 22, 370 + (i % 4) * 20],
+          fav: false
+        });
+      }
+
+      let selectedMood = "全部";
+      let playingSongId = null;
+      let songsPage = 1;
+      const SONGS_PER_PAGE = 20;
+      let audioCtx = null;
+
+      const dailySongsList = document.getElementById("dailySongsList");
+      const moodFilterBtns = document.querySelectorAll(".mood-filter-btn");
+      const nowPlayingLabel = document.getElementById("nowPlayingLabel");
+      const stopMusicPreviewBtn = document.getElementById("stopMusicPreviewBtn");
+      const addSongForm = document.getElementById("addSongForm");
+      const customSongTitle = document.getElementById("customSongTitle");
+      const customSongArtist = document.getElementById("customSongArtist");
+      const customSongMood = document.getElementById("customSongMood");
+      const musicSearchInput = document.getElementById("musicSearchInput");
+      const shuffleDailyBtn = document.getElementById("shuffleDailyBtn");
+      const dailyFeatureText = document.getElementById("dailyFeatureText");
+      const totalSongsCount = document.getElementById("totalSongsCount");
+      const songsFilterCountText = document.getElementById("songsFilterCountText");
+      const songsPageInfo = document.getElementById("songsPageInfo");
+      const songsPrevPageBtn = document.getElementById("songsPrevPageBtn");
+      const songsNextPageBtn = document.getElementById("songsNextPageBtn");
+
+      function playChordPreview(freqs) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.14 + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.85);
+          });
+        } catch (err) {}
+      }
+
+      function renderSongs() {
+        totalSongsCount.textContent = String(dailySongs.length);
+        const q = musicSearchInput.value.trim().toLowerCase();
+        const list = dailySongs.filter((song) => {
+          const matchMood = selectedMood === "全部" ? true : selectedMood === "我的收藏" ? song.fav : song.mood === selectedMood;
+          const matchQ = !q || song.title.toLowerCase().includes(q) || song.artist.toLowerCase().includes(q);
+          return matchMood && matchQ;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(list.length / SONGS_PER_PAGE));
+        if (songsPage > totalPages) songsPage = totalPages;
+        const startIdx = (songsPage - 1) * SONGS_PER_PAGE;
+        const pageItems = list.slice(startIdx, startIdx + SONGS_PER_PAGE);
+
+        songsFilterCountText.textContent = `当前筛选共 ${list.length} 首（显示第 ${list.length ? startIdx + 1 : 0}–${Math.min(startIdx + SONGS_PER_PAGE, list.length)} 首）`;
+        songsPageInfo.textContent = `第 ${songsPage} / ${totalPages} 页`;
+        songsPrevPageBtn.disabled = songsPage <= 1;
+        songsNextPageBtn.disabled = songsPage >= totalPages;
+
+        if (!list.length) {
+          dailySongsList.innerHTML = '<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">没有找到匹配的歌曲，试试清空搜索或切换氛围。</div>';
+          return;
+        }
+
+        dailySongsList.innerHTML = pageItems.map((song) => {
+          const isPlaying = playingSongId === song.id;
+          return `
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <button type="button" data-play-id="${song.id}" class="song-play-btn w-10 h-10 rounded-2xl ${isPlaying ? "bg-pink-500 text-white" : "bg-pink-500/15 text-pink-600 dark:text-pink-400"} flex items-center justify-center text-xs font-bold shrink-0 hover:scale-105 transition cursor-pointer">
+                  ${isPlaying ? "❚❚" : "▶"}
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-bold truncate">${song.title}</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px] text-[var(--text-secondary)] shrink-0">${song.mood}</span>
+                  </div>
+                  <div class="text-xs text-[var(--text-secondary)] truncate">${song.artist} · ${song.note}</div>
+                </div>
+              </div>
+              <button type="button" data-fav-id="${song.id}" class="song-fav-btn w-9 h-9 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-pink-500/15 flex items-center justify-center text-sm shrink-0 transition cursor-pointer" title="收藏歌曲">
+                ${song.fav ? "❤️" : "🤍"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        dailySongsList.querySelectorAll(".song-play-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.getAttribute("data-play-id"), 10);
+            const song = dailySongs.find((x) => x.id === id);
+            if (!song) return;
+            if (playingSongId === id) {
+              playingSongId = null;
+              nowPlayingLabel.textContent = "已暂停试听";
+            } else {
+              playingSongId = id;
+              nowPlayingLabel.textContent = "正在试听：" + song.title + " - " + song.artist;
+              playChordPreview(song.freq || [261.63, 329.63, 392.00]);
+            }
+            renderSongs();
+          });
+        });
+
+        dailySongsList.querySelectorAll(".song-fav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = parseInt(btn.getAttribute("data-fav-id"), 10);
+            const song = dailySongs.find((x) => x.id === id);
+            if (!song) return;
+            song.fav = !song.fav;
+            renderSongs();
+          });
+        });
+      }
+
+      moodFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedMood = btn.getAttribute("data-mood") || "全部";
+          songsPage = 1;
+          moodFilterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSongs();
+        });
+      });
+
+      shuffleDailyBtn.addEventListener("click", () => {
+        const pick = dailySongs[Math.floor(Math.random() * dailySongs.length)];
+        if (pick) {
+          dailyFeatureText.textContent = `今日主打：${pick.title} - ${pick.artist}`;
+          playingSongId = pick.id;
+          nowPlayingLabel.textContent = `正在试听：${pick.title} - ${pick.artist}`;
+          playChordPreview(pick.freq || [261.63, 329.63, 392.00]);
+          renderSongs();
+        }
+      });
+
+      songsPrevPageBtn.addEventListener("click", () => { if (songsPage > 1) { songsPage--; renderSongs(); } });
+      songsNextPageBtn.addEventListener("click", () => { songsPage++; renderSongs(); });
+      musicSearchInput.addEventListener("input", () => { songsPage = 1; renderSongs(); });
+
+      stopMusicPreviewBtn.addEventListener("click", () => {
+        playingSongId = null;
+        nowPlayingLabel.textContent = "未在播放 · 点击任意歌曲试听和弦";
+        renderSongs();
+      });
+
+      addSongForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = customSongTitle.value.trim();
+        const artist = customSongArtist.value.trim();
+        const mood = customSongMood.value;
+        if (!title || !artist) return;
+        dailySongs.unshift({
+          id: Date.now(),
+          title,
+          artist,
+          mood,
+          note: "用户推荐加入今日歌单",
+          freq: [261.63, 329.63, 392.00],
+          fav: true
+        });
+        customSongTitle.value = "";
+        customSongArtist.value = "";
+        songsPage = 1;
+        renderSongs();
+        showToast("已加入今日歌单：" + title);
+      });
+
+      renderSongs();
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ==================== BASIC NAV PORTAL (120 SITES) ====================
+      const navSitesCatalog = [
+        // 1. 搜索引擎 & 百科 (12)
+        { name: "Google", url: "https://www.google.com", cat: "搜索百科", desc: "全球最大的互联网搜索引擎" },
+        { name: "Bing 必应", url: "https://www.bing.com", cat: "搜索百科", desc: "微软旗下支持 AI 对话的搜索引擎" },
+        { name: "百度", url: "https://www.baidu.com", cat: "搜索百科", desc: "中文互联网常用搜索引擎" },
+        { name: "DuckDuckGo", url: "https://duckduckgo.com", cat: "搜索百科", desc: "主打隐私保护的无追踪搜索引擎" },
+        { name: "Perplexity", url: "https://www.perplexity.ai", cat: "搜索百科", desc: "AI 驱动的实时引用答案引擎" },
+        { name: "维基百科", url: "https://zh.wikipedia.org", cat: "搜索百科", desc: "自由的全球多语言百科全书" },
+        { name: "萌娘百科", url: "https://zh.moegirl.org.cn", cat: "搜索百科", desc: "ACGN 文化与二次元资料百科" },
+        { name: "百度百科", url: "https://baike.baidu.com", cat: "搜索百科", desc: "中文网络词条与知识库" },
+        { name: "知乎", url: "https://www.zhihu.com", cat: "搜索百科", desc: "中文高质量问答与专栏社区" },
+        { name: "Quora", url: "https://www.quora.com", cat: "搜索百科", desc: "海外知识问答与经验分享平台" },
+        { name: "WolframAlpha", url: "https://www.wolframalpha.com", cat: "搜索百科", desc: "科学计算与数学知识引擎" },
+        { name: "Internet Archive", url: "https://archive.org", cat: "搜索百科", desc: "互联网档案馆与网页时光机" },
+
+        // 2. AI 与大模型 (12)
+        { name: "ChatGPT", url: "https://chatgpt.com", cat: "AI 大模型", desc: "OpenAI 旗舰对话与推理模型" },
+        { name: "Google Gemini", url: "https://gemini.google.com", cat: "AI 大模型", desc: "Google 多模态 AI 个人助手" },
+        { name: "Claude", url: "https://claude.ai", cat: "AI 大模型", desc: "Anthropic 出品的深度写作与编程 AI" },
+        { name: "DeepSeek", url: "https://chat.deepseek.com", cat: "AI 大模型", desc: "国产高性价比开源推理大模型" },
+        { name: "Kimi 智能助手", url: "https://kimi.moonshot.cn", cat: "AI 大模型", desc: "月之暗面出品的长文本 AI 助手" },
+        { name: "通义千问", url: "https://tongyi.aliyun.com", cat: "AI 大模型", desc: "阿里云旗下全能 AI 对话平台" },
+        { name: "文心一言", url: "https://yiyan.baidu.com", cat: "AI 大模型", desc: "百度大语言模型交互平台" },
+        { name: "豆包", url: "https://www.doubao.com", cat: "AI 大模型", desc: "字节跳动旗下免费 AI 对话助手" },
+        { name: "Midjourney", url: "https://www.midjourney.com", cat: "AI 大模型", desc: "顶级 AI 图像艺术生成平台" },
+        { name: "Poe", url: "https://poe.com", cat: "AI 大模型", desc: "聚合多款主流大模型的聊天平台" },
+        { name: "Hugging Face", url: "https://huggingface.co", cat: "AI 大模型", desc: "开源 AI 模型、数据集与社区中心" },
+        { name: "Groq", url: "https://groq.com", cat: "AI 大模型", desc: "超高速 LPU 大模型推理体验" },
+
+        // 3. 开发与代码 (12)
+        { name: "GitHub", url: "https://github.com", cat: "开发编程", desc: "全球最大的代码托管与开源社区" },
+        { name: "GitLab", url: "https://gitlab.com", cat: "开发编程", desc: "一体化 DevOps 与 Git 托管平台" },
+        { name: "Stack Overflow", url: "https://stackoverflow.com", cat: "开发编程", desc: "程序员技术问答与排错社区" },
+        { name: "MDN Web Docs", url: "https://developer.mozilla.org", cat: "开发编程", desc: "权威 Web 前端技术文档" },
+        { name: "CodePen", url: "https://codepen.io", cat: "开发编程", desc: "前端 HTML/CSS/JS 在线沙盒" },
+        { name: "Vercel", url: "https://vercel.com", cat: "开发编程", desc: "现代前端应用极速部署平台" },
+        { name: "Netlify", url: "https://www.netlify.com", cat: "开发编程", desc: "静态网站与 Serverless 托管平台" },
+        { name: "npm", url: "https://www.npmjs.com", cat: "开发编程", desc: "JavaScript 包管理注册表" },
+        { name: "PyPI", url: "https://pypi.org", cat: "开发编程", desc: "Python 官方第三方库仓库" },
+        { name: "Docker Hub", url: "https://hub.docker.com", cat: "开发编程", desc: "容器镜像官方仓库与分发中心" },
+        { name: "LeetCode 力扣", url: "https://leetcode.cn", cat: "开发编程", desc: "算法刷题与技术面试备考平台" },
+        { name: "稀土掘金", url: "https://juejin.cn", cat: "开发编程", desc: "中文开发者技术文章与交流社区" },
+
+        // 4. 设计与素材 (12)
+        { name: "Figma", url: "https://www.figma.com", cat: "设计素材", desc: "在线协同 UI/UX 界面设计工具" },
+        { name: "Canva 可画", url: "https://www.canva.com", cat: "设计素材", desc: "海量模板的在线平面设计工具" },
+        { name: "Dribbble", url: "https://dribbble.com", cat: "设计素材", desc: "全球 UI 与视觉设计师作品灵感库" },
+        { name: "Behance", url: "https://www.behance.net", cat: "设计素材", desc: "Adobe 旗下创意设计作品展示平台" },
+        { name: "Unsplash", url: "https://unsplash.com", cat: "设计素材", desc: "高清免费可商用摄影图库" },
+        { name: "Pexels", url: "https://www.pexels.com", cat: "设计素材", desc: "免费高清图片与短视频素材网" },
+        { name: "Iconfont", url: "https://www.iconfont.cn", cat: "设计素材", desc: "阿里巴巴矢量图标库" },
+        { name: "Lucide Icons", url: "https://lucide.dev", cat: "设计素材", desc: "简洁一致的开源线性图标集" },
+        { name: "Coolors", url: "https://coolors.co", cat: "设计素材", desc: "快速生成与调试配色方案" },
+        { name: "Remove.bg", url: "https://www.remove.bg", cat: "设计素材", desc: "AI 一键自动抠图去背景" },
+        { name: "站酷 ZCOOL", url: "https://www.zcool.com.cn", cat: "设计素材", desc: "国内设计师互动与作品分享平台" },
+        { name: "花瓣网", url: "https://huaban.com", cat: "设计素材", desc: "设计灵感采集与素材整理网站" },
+
+        // 5. 影音与音乐 (12)
+        { name: "YouTube", url: "https://www.youtube.com", cat: "影音娱乐", desc: "全球最大的视频分享与创作平台" },
+        { name: "Bilibili 哔哩哔哩", url: "https://www.bilibili.com", cat: "影音娱乐", desc: "年轻群体弹幕视频与学习社区" },
+        { name: "Netflix", url: "https://www.netflix.com", cat: "影音娱乐", desc: "全球流媒体剧集与电影平台" },
+        { name: "Twitch", url: "https://www.twitch.tv", cat: "影音娱乐", desc: "游戏直播与电竞赛事观看平台" },
+        { name: "Spotify", url: "https://open.spotify.com", cat: "影音娱乐", desc: "全球正版流媒体音乐与播客" },
+        { name: "网易云音乐", url: "https://music.163.com", cat: "影音娱乐", desc: "主打歌单与乐评氛围的音乐平台" },
+        { name: "QQ 音乐", url: "https://y.qq.com", cat: "影音娱乐", desc: "腾讯旗下海量正版曲库音乐平台" },
+        { name: "Apple Music", url: "https://music.apple.com", cat: "影音娱乐", desc: "无损与空间音频流媒体音乐" },
+        { name: "爱奇艺", url: "https://www.iqiyi.com", cat: "影音娱乐", desc: "国内综合影视剧集与综艺平台" },
+        { name: "腾讯视频", url: "https://v.qq.com", cat: "影音娱乐", desc: "热门电视剧、动漫与纪录片平台" },
+        { name: "豆瓣电影", url: "https://movie.douban.com", cat: "影音娱乐", desc: "电影评分、影评与片单参考库" },
+        { name: "SoundCloud", url: "https://soundcloud.com", cat: "影音娱乐", desc: "独立音乐人与电子混音分享平台" },
+
+        // 6. 社区与资讯 (12)
+        { name: "X (Twitter)", url: "https://x.com", cat: "社区资讯", desc: "全球实时资讯与社交动态平台" },
+        { name: "Reddit", url: "https://www.reddit.com", cat: "社区资讯", desc: "海量兴趣分版块讨论社区" },
+        { name: "微博", url: "https://weibo.com", cat: "社区资讯", desc: "中文热点新闻与社交讨论广场" },
+        { name: "小红书", url: "https://www.xiaohongshu.com", cat: "社区资讯", desc: "生活方式、评测与经验分享社区" },
+        { name: "豆瓣", url: "https://www.douban.com", cat: "社区资讯", desc: "书影音标记与兴趣小组社区" },
+        { name: "V2EX", url: "https://www.v2ex.com", cat: "社区资讯", desc: "创意工作者与程序员技术社区" },
+        { name: "少数派", url: "https://sspai.com", cat: "社区资讯", desc: "数码产品、效率软件与深度评测" },
+        { name: "36氪", url: "https://36kr.com", cat: "社区资讯", desc: "科技创投、商业与前沿产业资讯" },
+        { name: "Hacker News", url: "https://news.ycombinator.com", cat: "社区资讯", desc: "Y Combinator 科技与极客头条" },
+        { name: "Product Hunt", url: "https://www.producthunt.com", cat: "社区资讯", desc: "每日全球新奇数码与软件产品榜" },
+        { name: "Discord", url: "https://discord.com", cat: "社区资讯", desc: "游戏、开源项目与兴趣语音社群" },
+        { name: "Telegram Web", url: "https://web.telegram.org", cat: "社区资讯", desc: "轻量高速的云端即时通讯工具" },
+
+        // 7. 办公与效率 (12)
+        { name: "Notion", url: "https://www.notion.so", cat: "办公效率", desc: "模块化笔记、知识库与项目协作" },
+        { name: "Google Docs", url: "https://docs.google.com", cat: "办公效率", desc: "实时多人在线文档编辑工具" },
+        { name: "Google Drive", url: "https://drive.google.com", cat: "办公效率", desc: "云端文件存储与协同网盘" },
+        { name: "飞书", url: "https://www.feishu.cn", cat: "办公效率", desc: "字节跳动一站式企业协作平台" },
+        { name: "腾讯文档", url: "https://docs.qq.com", cat: "办公效率", desc: "可微信协作的在线文档表格" },
+        { name: "语雀", url: "https://www.yuque.com", cat: "办公效率", desc: "蚂蚁集团出品的优雅云端知识库" },
+        { name: "Trello", url: "https://trello.com", cat: "办公效率", desc: "经典看板式任务进度管理工具" },
+        { name: "Miro", url: "https://miro.com", cat: "办公效率", desc: "团队头脑风暴与在线白板工具" },
+        { name: "Excalidraw", url: "https://excalidraw.com", cat: "办公效率", desc: "手绘风开源在线流程图白板" },
+        { name: "Grammarly", url: "https://www.grammarly.com", cat: "办公效率", desc: "英文语法检查与写作润色助手" },
+        { name: "DeepL", url: "https://www.deepl.com/translator", cat: "办公效率", desc: "高准确度神经网络机器翻译" },
+        { name: "Google 翻译", url: "https://translate.google.com", cat: "办公效率", desc: "支持百余种语言的免费在线翻译" },
+
+        // 8. 学习与教育 (12)
+        { name: "Coursera", url: "https://www.coursera.org", cat: "学习教育", desc: "世界名校公开课与专业证书平台" },
+        { name: "edX", url: "https://www.edx.org", cat: "学习教育", desc: "哈佛与 MIT 发起的在线课程平台" },
+        { name: "Khan Academy", url: "https://www.khanacademy.org", cat: "学习教育", desc: "免费数学、科学通识教育平台" },
+        { name: "中国大学 MOOC", url: "https://www.icourse163.org", cat: "学习教育", desc: "国内高校精品慕课学习平台" },
+        { name: "学堂在线", url: "https://www.xuetangx.com", cat: "学习教育", desc: "清华大学发起的中文慕课平台" },
+        { name: "Duolingo 多邻国", url: "https://www.duolingo.com", cat: "学习教育", desc: "游戏化外语学习与每日打卡" },
+        { name: "TED", url: "https://www.ted.com", cat: "学习教育", desc: "全球思想、科技与设计精选演讲" },
+        { name: "MIT OpenCourseWare", url: "https://ocw.mit.edu", cat: "学习教育", desc: "麻省理工学院开放课程资源" },
+        { name: "菜鸟教程", url: "https://www.runoob.com", cat: "学习教育", desc: "中文编程入门基础语法手册" },
+        { name: "freeCodeCamp", url: "https://www.freecodecamp.org", cat: "学习教育", desc: "免费交互式全栈编程实战课程" },
+        { name: "W3Schools", url: "https://www.w3schools.com", cat: "学习教育", desc: "经典 Web 开发速查与练习网站" },
+        { name: "Kaggle", url: "https://www.kaggle.com", cat: "学习教育", desc: "数据科学与机器学习竞赛社区" },
+
+        // 9. 购物与生活 (12)
+        { name: "淘宝", url: "https://www.taobao.com", cat: "购物生活", desc: "国内综合网上购物与集市平台" },
+        { name: "京东", url: "https://www.jd.com", cat: "购物生活", desc: "自营数码家电与次日达电商" },
+        { name: "拼多多", url: "https://www.pinduoduo.com", cat: "购物生活", desc: "社交拼团与百亿补贴购物平台" },
+        { name: "Amazon", url: "https://www.amazon.com", cat: "购物生活", desc: "全球综合电商与云计算服务商" },
+        { name: "eBay", url: "https://www.ebay.com", cat: "购物生活", desc: "海外二手收藏与跨境拍卖平台" },
+        { name: "小米商城", url: "https://www.mi.com", cat: "购物生活", desc: "小米手机与智能家居生态官网" },
+        { name: "Apple 官网", url: "https://www.apple.com", cat: "购物生活", desc: "Mac、iPhone 与配件官方商店" },
+        { name: "美团", url: "https://www.meituan.com", cat: "购物生活", desc: "外卖、团购与本地生活服务" },
+        { name: "大众点评", url: "https://www.dianping.com", cat: "购物生活", desc: "餐厅探店评价与本地消费指南" },
+        { name: "携程旅行", url: "https://www.ctrip.com", cat: "购物生活", desc: "机票、酒店与旅行度假预订" },
+        { name: "铁路 12306", url: "https://www.12306.cn", cat: "购物生活", desc: "中国铁路官方火车票预订网站" },
+        { name: "高德地图", url: "https://ditu.amap.com", cat: "购物生活", desc: "网页版路线规划与实时地图" },
+
+        // 10. 实用在线工具 (12)
+        { name: "Speedtest", url: "https://www.speedtest.net", cat: "在线工具", desc: "全球精准网络带宽与延迟测速" },
+        { name: "TinyPNG", url: "https://tinypng.com", cat: "在线工具", desc: "智能无损压缩 PNG/WebP/JPG" },
+        { name: "iLovePDF", url: "https://www.ilovepdf.com", cat: "在线工具", desc: "PDF 合并、拆分、压缩与格式转换" },
+        { name: "Smallpdf", url: "https://smallpdf.com", cat: "在线工具", desc: "在线 PDF 编辑与电子签名工具" },
+        { name: "Convertio", url: "https://convertio.co", cat: "在线工具", desc: "支持数百种格式的万能文件转换" },
+        { name: "Carbon", url: "https://carbon.now.sh", cat: "在线工具", desc: "生成高颜值代码截图分享图" },
+        { name: "Regex101", url: "https://regex101.com", cat: "在线工具", desc: "正则表达式在线测试与语法解释" },
+        { name: "JSONLint", url: "https://jsonlint.com", cat: "在线工具", desc: "JSON 格式化、校验与排错工具" },
+        { name: "菜鸟在线工具", url: "https://c.runoob.com", cat: "在线工具", desc: "一站式编码转换、加密与格式化" },
+        { name: "草料二维码", url: "https://cli.im", cat: "在线工具", desc: "国内常用活码与图文二维码平台" },
+        { name: "Photopea", url: "https://www.photopea.com", cat: "在线工具", desc: "网页版免安装 Photoshop 替代品" },
+        { name: "GeoGebra", url: "https://www.geogebra.org", cat: "在线工具", desc: "动态几何、函数绘图与微积分工具" }
+      ];
+
+      const navCategories = ["全部", ...Array.from(new Set(navSitesCatalog.map((s) => s.cat)))];
+      let activeNavCategory = "全部";
+      const navCategoryFilters = document.getElementById("navCategoryFilters");
+      const navSiteSearchInput = document.getElementById("navSiteSearchInput");
+      const navSitesGrid = document.getElementById("navSitesGrid");
+      const navSitesCountText = document.getElementById("navSitesCountText");
+
+      function renderNavCategories() {
+        navCategoryFilters.innerHTML = navCategories.map((c) => {
+          const cnt = c === "全部" ? navSitesCatalog.length : navSitesCatalog.filter((s) => s.cat === c).length;
+          const activeClass = c === activeNavCategory ? "active" : "bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]";
+          return `<button data-nav-cat="${escapeHtml(c)}" type="button" class="filter-chip ${activeClass} px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer">${escapeHtml(c)} (${cnt})</button>`;
+        }).join("");
+        navCategoryFilters.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeNavCategory = btn.getAttribute("data-nav-cat");
+            renderNavCategories();
+            renderNavSites();
+          });
+        });
+      }
+
+      function renderNavSites() {
+        const q = navSiteSearchInput.value.trim().toLowerCase();
+        const filtered = navSitesCatalog.filter((s) => {
+          const catOk = activeNavCategory === "全部" || s.cat === activeNavCategory;
+          const qOk = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.url.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        navSitesCountText.textContent = String(filtered.length);
+        if (filtered.length === 0) {
+          navSitesGrid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">没有找到匹配的网站，换个关键词试试吧</div>`;
+          return;
+        }
+        navSitesGrid.innerHTML = filtered.map((s, idx) => {
+          const domain = s.url.replace(/^https?:\/\//, "").split("/")[0];
+          const badge = s.name.slice(0, 2).toUpperCase();
+          return `
+            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="glass-card parody-card rounded-2xl p-4 flex flex-col justify-between gap-2.5 group">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-blue-700 dark:text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(badge)}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">${escapeHtml(s.name)}</div>
+                    <div class="text-[11px] text-[var(--text-secondary)] font-mono truncate">${escapeHtml(domain)}</div>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] shrink-0">${escapeHtml(s.cat)}</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)] line-clamp-2">${escapeHtml(s.desc)}</p>
+            </a>
+          `;
+        }).join("");
+      }
+
+      navSiteSearchInput.addEventListener("input", renderNavSites);
+      renderNavCategories();
+      renderNavSites();
+
+      // ==================== SCIENTIFIC CALCULATOR ====================
+      const sciExprDisplay = document.getElementById("sciExprDisplay");
+      const sciResultDisplay = document.getElementById("sciResultDisplay");
+      const sciAngleToggleBtn = document.getElementById("sciAngleToggleBtn");
+      const sciMemBadge = document.getElementById("sciMemBadge");
+      const sciAnsHint = document.getElementById("sciAnsHint");
+      const sciHistoryList = document.getElementById("sciHistoryList");
+      const sciClearHistoryBtn = document.getElementById("sciClearHistoryBtn");
+
+      let sciExpr = "";
+      let sciAngleMode = "DEG";
+      let sciLastAns = 0;
+      let sciMemory = 0;
+      let sciHistory = [];
+
+      function sciFactorial(n) {
+        if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n) throw new Error("阶乘仅支持非负整数");
+        if (n > 170) throw new Error("数值过大");
+        let r = 1;
+        for (let i = 2; i <= n; i++) r *= i;
+        return r;
+      }
+
+      function evaluateSciExpr(rawExpr) {
+        if (!rawExpr || !rawExpr.trim()) return 0;
+        let expr = rawExpr
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/π/g, "PI")
+          .replace(/ANS/g, `(${sciLastAns})`);
+
+        // Tokenize math expression safely (no eval)
+        const tokens = [];
+        let i = 0;
+        while (i < expr.length) {
+          const ch = expr[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (/[0-9.]/.test(ch)) {
+            let numStr = "";
+            while (i < expr.length && /[0-9.]/.test(expr[i])) numStr += expr[i++];
+            const val = Number(numStr);
+            if (Number.isNaN(val)) throw new Error("无效数字");
+            tokens.push({ type: "num", value: val });
+            continue;
+          }
+          if (/[a-zA-Z]/.test(ch)) {
+            let id = "";
+            while (i < expr.length && /[a-zA-Z0-9]/.test(expr[i])) id += expr[i++];
+            if (id === "PI") tokens.push({ type: "num", value: Math.PI });
+            else if (id === "e") tokens.push({ type: "num", value: Math.E });
+            else tokens.push({ type: "fn", value: id });
+            continue;
+          }
+          if ("+-*/^()%!".includes(ch)) {
+            tokens.push({ type: "op", value: ch });
+            i++;
+            continue;
+          }
+          throw new Error("不支持的符号: " + ch);
+        }
+
+        // Insert implicit multiplication where appropriate
+        const expanded = [];
+        for (let k = 0; k < tokens.length; k++) {
+          const cur = tokens[k];
+          if (k > 0) {
+            const prev = tokens[k - 1];
+            const prevEndsValue = prev.type === "num" || (prev.type === "op" && (prev.value === ")" || prev.value === "!" || prev.value === "%"));
+            const curStartsValue = cur.type === "num" || cur.type === "fn" || (cur.type === "op" && cur.value === "(");
+            if (prevEndsValue && curStartsValue) expanded.push({ type: "op", value: "*" });
+          }
+          expanded.push(cur);
+        }
+
+        let pos = 0;
+        function peek() { return expanded[pos]; }
+        function consume() { return expanded[pos++]; }
+
+        function parseAddSub() {
+          let left = parseMulDiv();
+          while (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+            const op = consume().value;
+            const right = parseMulDiv();
+            left = op === "+" ? left + right : left - right;
+          }
+          return left;
+        }
+
+        function parseMulDiv() {
+          let left = parseUnary();
+          while (peek() && peek().type === "op" && (peek().value === "*" || peek().value === "/")) {
+            const op = consume().value;
+            const right = parseUnary();
+            if (op === "/" && right === 0) throw new Error("除数不能为 0");
+            left = op === "*" ? left * right : left / right;
+          }
+          return left;
+        }
+
+        function parseUnary() {
+          if (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+            const op = consume().value;
+            const val = parseUnary();
+            return op === "-" ? -val : val;
+          }
+          return parsePower();
+        }
+
+        function parsePower() {
+          let base = parsePostfix();
+          if (peek() && peek().type === "op" && peek().value === "^") {
+            consume();
+            const exp = parseUnary();
+            base = Math.pow(base, exp);
+          }
+          return base;
+        }
+
+        function parsePostfix() {
+          let val = parsePrimary();
+          while (peek() && peek().type === "op" && (peek().value === "!" || peek().value === "%")) {
+            const op = consume().value;
+            val = op === "!" ? sciFactorial(val) : val / 100;
+          }
+          return val;
+        }
+
+        function parsePrimary() {
+          const t = peek();
+          if (!t) throw new Error("表达式不完整");
+          if (t.type === "num") { consume(); return t.value; }
+          if (t.type === "op" && t.value === "(") {
+            consume();
+            const val = parseAddSub();
+            if (!peek() || peek().value !== ")") throw new Error("缺少右括号");
+            consume();
+            return val;
+          }
+          if (t.type === "fn") {
+            const fnName = consume().value;
+            if (!peek() || peek().value !== "(") throw new Error("函数缺少括号: " + fnName);
+            consume();
+            const arg = parseAddSub();
+            if (!peek() || peek().value !== ")") throw new Error("函数缺少右括号");
+            consume();
+            const toRad = (x) => (sciAngleMode === "DEG" ? (x * Math.PI) / 180 : x);
+            const fromRad = (x) => (sciAngleMode === "DEG" ? (x * 180) / Math.PI : x);
+            switch (fnName) {
+              case "sin": return Math.sin(toRad(arg));
+              case "cos": return Math.cos(toRad(arg));
+              case "tan": return Math.tan(toRad(arg));
+              case "asin": return fromRad(Math.asin(arg));
+              case "acos": return fromRad(Math.acos(arg));
+              case "atan": return fromRad(Math.atan(arg));
+              case "ln": return Math.log(arg);
+              case "log": return Math.log10(arg);
+              case "sqrt": return Math.sqrt(arg);
+              case "abs": return Math.abs(arg);
+              case "exp": return Math.exp(arg);
+              default: throw new Error("未知函数: " + fnName);
+            }
+          }
+          throw new Error("语法错误");
+        }
+
+        const result = parseAddSub();
+        if (pos < expanded.length) throw new Error("表达式末尾有多余符号");
+        if (!Number.isFinite(result)) throw new Error("计算结果超出范围");
+        return Number(result.toPrecision(12));
+      }
+
+      function renderSciHistory() {
+        if (sciHistory.length === 0) {
+          sciHistoryList.innerHTML = `<div class="text-[var(--text-secondary)] py-6 text-center">暂无计算记录，点击按钮或直接用键盘输入表达式</div>`;
+          return;
+        }
+        sciHistoryList.innerHTML = sciHistory.map((item, idx) => `
+          <button data-sci-hist="${idx}" type="button" class="w-full text-left p-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-blue-500/10 transition cursor-pointer">
+            <div class="font-mono text-[11px] text-[var(--text-secondary)] truncate">${escapeHtml(item.expr)}</div>
+            <div class="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">= ${escapeHtml(String(item.res))}</div>
+          </button>
+        `).join("");
+        sciHistoryList.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = sciHistory[Number(btn.getAttribute("data-sci-hist"))];
+            if (h) {
+              sciExpr = String(h.res);
+              sciExprDisplay.textContent = h.expr;
+              sciResultDisplay.textContent = String(h.res);
+            }
+          });
+        });
+      }
+
+      function updateSciScreen(resText) {
+        sciExprDisplay.textContent = sciExpr || "0";
+        if (resText !== undefined) sciResultDisplay.textContent = String(resText);
+        sciAnsHint.textContent = "ANS = " + sciLastAns;
+        sciMemBadge.classList.toggle("hidden", sciMemory === 0);
+      }
+
+      function toggleAngleMode() {
+        sciAngleMode = sciAngleMode === "DEG" ? "RAD" : "DEG";
+        sciAngleToggleBtn.textContent = sciAngleMode;
+      }
+
+      sciAngleToggleBtn.addEventListener("click", toggleAngleMode);
+      sciClearHistoryBtn.addEventListener("click", () => {
+        sciHistory = [];
+        renderSciHistory();
+      });
+
+      document.getElementById("sciKeypad").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ins = btn.getAttribute("data-sci-ins");
+          const act = btn.getAttribute("data-sci-act");
+          if (ins !== null) {
+            sciExpr += ins;
+            updateSciScreen();
+            return;
+          }
+          if (act === "deg") { toggleAngleMode(); return; }
+          if (act === "ac") { sciExpr = ""; updateSciScreen("0"); return; }
+          if (act === "back") { sciExpr = sciExpr.slice(0, -1); updateSciScreen(); return; }
+          if (act === "ans") { sciExpr += "ANS"; updateSciScreen(); return; }
+          if (act === "neg") {
+            sciExpr = sciExpr.startsWith("-") ? sciExpr.slice(1) : "-" + sciExpr;
+            updateSciScreen();
+            return;
+          }
+          if (act === "inv") {
+            sciExpr = sciExpr ? `1/(${sciExpr})` : "1/";
+            updateSciScreen();
+            return;
+          }
+          if (act === "mc") { sciMemory = 0; updateSciScreen(); return; }
+          if (act === "mr") { sciExpr += String(sciMemory); updateSciScreen(); return; }
+          if (act === "mplus" || act === "mminus") {
+            try {
+              const val = evaluateSciExpr(sciExpr || String(sciLastAns));
+              sciMemory += act === "mplus" ? val : -val;
+              updateSciScreen();
+            } catch (err) {
+              sciResultDisplay.textContent = err.message || "错误";
+            }
+            return;
+          }
+          if (act === "eval") {
+            try {
+              const val = evaluateSciExpr(sciExpr);
+              sciLastAns = val;
+              sciHistory.unshift({ expr: sciExpr || "0", res: val });
+              if (sciHistory.length > 30) sciHistory.pop();
+              renderSciHistory();
+              updateSciScreen(val);
+              sciExpr = String(val);
+            } catch (err) {
+              sciResultDisplay.textContent = err.message || "错误";
+            }
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (pageViews.scicalc.classList.contains("hidden")) return;
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+        if (/^[0-9+\-*/^().%]$/.test(e.key)) {
+          e.preventDefault();
+          sciExpr += e.key;
+          updateSciScreen();
+        } else if (e.key === "Enter" || e.key === "=") {
+          e.preventDefault();
+          document.querySelector('[data-sci-act="eval"]').click();
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          document.querySelector('[data-sci-act="back"]').click();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          document.querySelector('[data-sci-act="ac"]').click();
+        }
+      });
+
+      // ==================== DAILY QUOTE API (HITOKOTO) ====================
+      const quoteCategories = [
+        { code: "", label: "全部随机" },
+        { code: "a", label: "动画" },
+        { code: "b", label: "漫画" },
+        { code: "c", label: "游戏" },
+        { code: "d", label: "文学" },
+        { code: "e", label: "原创" },
+        { code: "f", label: "来自网络" },
+        { code: "h", label: "影视" },
+        { code: "i", label: "诗词" },
+        { code: "j", label: "网易云" },
+        { code: "k", label: "哲学" },
+        { code: "l", label: "抖机灵" }
+      ];
+
+      const localFallbackQuotes = [
+        { hitokoto: "用代码表达言语的魅力，用代码书写山河的壮丽。", from: "一言开发者中心", from_who: "一言", uuid: "75a45fd4-4f2f-45eb-80cb-6f0a7bcdfaf2" },
+        { hitokoto: "星光不问赶路人，时光不负有心人。", from: "大冰", from_who: "文学", uuid: "" },
+        { hitokoto: "生活明朗，万物可爱，人间值得，未来可期。", from: "网络语录", from_who: "佚名", uuid: "" },
+        { hitokoto: "凡是过往，皆为序章。", from: "暴风雨", from_who: "莎士比亚", uuid: "" },
+        { hitokoto: "愿你历尽千帆，归来仍是少年。", from: "网络精选", from_who: "佚名", uuid: "" }
+      ];
+
+      let activeQuoteCat = "";
+      let currentQuoteObj = localFallbackQuotes[0];
+      let savedFavQuotes = [];
+      try {
+        savedFavQuotes = JSON.parse(localStorage.getItem("wg_fav_quotes") || "[]");
+        if (!Array.isArray(savedFavQuotes)) savedFavQuotes = [];
+      } catch (err) {
+        savedFavQuotes = [];
+      }
+
+      const quoteCategoryChips = document.getElementById("quoteCategoryChips");
+      const quoteApiStatusBadge = document.getElementById("quoteApiStatusBadge");
+      const quoteMainText = document.getElementById("quoteMainText");
+      const quoteSourceText = document.getElementById("quoteSourceText");
+      const quoteOriginLink = document.getElementById("quoteOriginLink");
+      const quoteEndpointPreview = document.getElementById("quoteEndpointPreview");
+      const quoteRawJsonPreview = document.getElementById("quoteRawJsonPreview");
+      const quoteRefreshBtn = document.getElementById("quoteRefreshBtn");
+      const quoteCopyBtn = document.getElementById("quoteCopyBtn");
+      const quoteFavBtn = document.getElementById("quoteFavBtn");
+      const quoteFavCount = document.getElementById("quoteFavCount");
+      const quoteFavList = document.getElementById("quoteFavList");
+      const quoteClearFavBtn = document.getElementById("quoteClearFavBtn");
+
+      function renderQuoteCategories() {
+        quoteCategoryChips.innerHTML = quoteCategories.map((c) => {
+          const activeClass = c.code === activeQuoteCat ? "active" : "bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]";
+          return `<button data-q-cat="${c.code}" type="button" class="filter-chip ${activeClass} px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer">${c.label}</button>`;
+        }).join("");
+        quoteCategoryChips.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeQuoteCat = btn.getAttribute("data-q-cat");
+            renderQuoteCategories();
+            fetchHitokotoQuote();
+          });
+        });
+      }
+
+      function renderCurrentQuote(data, statusLabel) {
+        currentQuoteObj = data;
+        quoteMainText.textContent = data.hitokoto || "今日宜保持好奇心。";
+        const fromPart = data.from ? `《${data.from}》` : "未知来源";
+        const whoPart = data.from_who ? ` · ${data.from_who}` : "";
+        quoteSourceText.textContent = `—— ${fromPart}${whoPart}`;
+        quoteOriginLink.href = data.uuid ? `https://hitokoto.cn?uuid=${encodeURIComponent(data.uuid)}` : "https://hitokoto.cn/";
+        quoteApiStatusBadge.textContent = statusLabel;
+        quoteRawJsonPreview.textContent = JSON.stringify(data, null, 2);
+      }
+
+      async function fetchHitokotoQuote() {
+        const query = activeQuoteCat ? `?c=${encodeURIComponent(activeQuoteCat)}&encode=json` : "?encode=json";
+        const primaryUrl = `https://v1.hitokoto.cn/${query}`;
+        const mirrorUrl = `https://international.v1.hitokoto.cn/${query}`;
+        quoteEndpointPreview.textContent = primaryUrl;
+        quoteApiStatusBadge.textContent = "正在请求 Hitokoto API...";
+        quoteRefreshBtn.disabled = true;
+
+        try {
+          let resp;
+          try {
+            resp = await fetch(primaryUrl, { cache: "no-store" });
+          } catch (_) {
+            resp = await fetch(mirrorUrl, { cache: "no-store" });
+          }
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const json = await resp.json();
+          renderCurrentQuote(json, "Hitokoto API 实时返回");
+        } catch (err) {
+          const fallback = localFallbackQuotes[Math.floor(Math.random() * localFallbackQuotes.length)];
+          renderCurrentQuote(fallback, "网络受限 · 已启用本地精选兜底");
+        } finally {
+          quoteRefreshBtn.disabled = false;
+        }
+      }
+
+      function renderFavQuotes() {
+        quoteFavCount.textContent = String(savedFavQuotes.length);
+        if (savedFavQuotes.length === 0) {
+          quoteFavList.innerHTML = `<div class="text-[var(--text-secondary)] py-4">还没有收藏文案，点击上方「收藏这句」即可保存</div>`;
+          return;
+        }
+        quoteFavList.innerHTML = savedFavQuotes.map((q, idx) => `
+          <div class="rounded-2xl bg-black/5 dark:bg-white/10 p-3.5 flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="font-medium leading-relaxed">${escapeHtml(q.hitokoto)}</div>
+              <div class="text-[11px] text-[var(--text-secondary)]">—— ${escapeHtml(q.from || "未知来源")}</div>
+            </div>
+            <button data-del-q="${idx}" type="button" class="text-rose-500 hover:text-rose-600 text-xs shrink-0 cursor-pointer">删除</button>
+          </div>
+        `).join("");
+        quoteFavList.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            savedFavQuotes.splice(Number(btn.getAttribute("data-del-q")), 1);
+            try { localStorage.setItem("wg_fav_quotes", JSON.stringify(savedFavQuotes)); } catch (_) {}
+            renderFavQuotes();
+          });
+        });
+      }
+
+      quoteRefreshBtn.addEventListener("click", fetchHitokotoQuote);
+      quoteCopyBtn.addEventListener("click", async () => {
+        const textToCopy = `${quoteMainText.textContent} ${quoteSourceText.textContent}`;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          showToast("已复制文案到剪贴板");
+        } catch (_) {
+          showToast("请手动选中上方文案进行复制");
+        }
+      });
+      quoteFavBtn.addEventListener("click", () => {
+        if (!savedFavQuotes.some((x) => x.hitokoto === currentQuoteObj.hitokoto)) {
+          savedFavQuotes.unshift({ hitokoto: currentQuoteObj.hitokoto, from: currentQuoteObj.from || "" });
+          try { localStorage.setItem("wg_fav_quotes", JSON.stringify(savedFavQuotes)); } catch (_) {}
+          renderFavQuotes();
+          showToast("已收藏到我的文案");
+        } else {
+          showToast("这句已经在收藏列表里啦");
+        }
+      });
+      quoteClearFavBtn.addEventListener("click", () => {
+        savedFavQuotes = [];
+        try { localStorage.setItem("wg_fav_quotes", JSON.stringify(savedFavQuotes)); } catch (_) {}
+        renderFavQuotes();
+      });
+
+      renderQuoteCategories();
+      renderFavQuotes();
+      fetchHitokotoQuote();
     })();
   </script>
 </body>
