@@ -530,6 +530,12 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="clockGoParodyBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold transition cursor-pointer">
               内置恶搞网站
             </button>
+            <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-semibold transition">
+              ScoreLab Studio (scorelab.uno) ↗
+            </a>
+            <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition">
+              EveryStart (everystart.asia) ↗
+            </a>
           </div>
 
           <div class="pt-3 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -910,6 +916,33 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               </div>
               <span class="text-xs text-blue-600 dark:text-blue-400 shrink-0">→</span>
             </button>
+          </div>
+
+          <!-- Website Matrix Entry -->
+          <div class="section-shell rounded-[2rem] p-5 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] px-1">网站矩阵 · 兄弟站点</div>
+
+            <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="w-full glass-card parody-card rounded-3xl p-4 text-left flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400">STUDIO · 官网</span>
+                  <span class="text-sm font-semibold">ScoreLab Studio</span>
+                </div>
+                <p class="text-[11px] text-[var(--text-secondary)]">scorelab.uno · 工作室官网、彩票模拟器与 QQ 群反馈</p>
+              </div>
+              <span class="text-xs text-blue-600 dark:text-blue-400 shrink-0">↗</span>
+            </a>
+
+            <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="w-full glass-card parody-card rounded-3xl p-4 text-left flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">已上线 · 起始页</span>
+                  <span class="text-sm font-semibold">EveryStart 起始页</span>
+                </div>
+                <p class="text-[11px] text-[var(--text-secondary)]">everystart.asia · 轻量导航、文学库与每日一句</p>
+              </div>
+              <span class="text-xs text-blue-600 dark:text-blue-400 shrink-0">↗</span>
+            </a>
           </div>
 
           <!-- Account & About Mini Grid -->
@@ -1956,7 +1989,13 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     <!-- ==================== SITE FOOTER & CHANGELOG MODAL ==================== -->
     <footer class="w-full max-w-6xl mx-auto px-4 pb-8 pt-4 mt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
       <div>WebGuys恶搞之站 · 开发人员：Qiiovo（Asaki Minato），一圳</div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 font-medium transition">
+          ScoreLab Studio (scorelab.uno) ↗
+        </a>
+        <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 font-medium transition">
+          everystart.asia ↗
+        </a>
         <button id="openChangelogBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 font-medium transition cursor-pointer flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
           <span>更新日志</span>
