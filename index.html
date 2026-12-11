@@ -4,43 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WebGuys恶搞之站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%B5%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>if (window.tailwind) { tailwind.config = { darkMode: "class" }; }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
       color-scheme: light;
-      --mica-bg: linear-gradient(135deg, #f0f7ff 0%, #e8f1ff 34%, #f3ecff 68%, #ffedf5 100%);
-      --nav-bg: rgba(255, 255, 255, 0.84);
-      --tab-active: #ffffff;
-      --border-subtle: rgba(15, 23, 42, 0.08);
-      --text-primary: #0f172a;
-      --text-secondary: #64748b;
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(255, 255, 255, 0.92);
-      --accent-blue: #2563eb;
+      --mica-bg: #dfe3e8;
+      --nav-bg: rgba(232, 236, 240, 0.92);
+      --tab-active: #f4f6f8;
+      --border-subtle: rgba(24, 24, 27, 0.15);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --card-bg: rgba(245, 247, 249, 0.94);
+      --card-border: rgba(24, 24, 27, 0.16);
+      --accent-blue: #18181b;
     }
 
     html {
       min-height: 100%;
-      background-color: #eef5ff;
-      background-image: linear-gradient(135deg, #f0f7ff 0%, #e8f1ff 34%, #f3ecff 68%, #ffedf5 100%);
+      background-color: #dfe3e8;
+      background-image:
+        radial-gradient(rgba(24, 24, 27, 0.16) 1.1px, transparent 1.1px),
+        linear-gradient(to right, rgba(24, 24, 27, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
+      background-size: 18px 18px, 72px 72px, 72px 72px;
       background-attachment: fixed;
+    }
+
+    ::selection {
+      background: #18181b;
+      color: #34d399;
+    }
+
+    html:not(.dark) .bg-blue-600 {
+      background-color: #18181b !important;
+    }
+    html:not(.dark) .bg-blue-600:hover {
+      background-color: #27272a !important;
+    }
+    html:not(.dark) .text-blue-600 {
+      color: #18181b !important;
     }
 
     html.dark {
       color-scheme: dark;
-      background-color: #0b1120;
-      background-image: linear-gradient(135deg, #0b1120 0%, #111827 50%, #1e1b4b 100%);
-      --mica-bg: linear-gradient(135deg, #0b1120 0%, #111827 50%, #1e1b4b 100%);
-      --nav-bg: rgba(17, 24, 39, 0.84);
-      --tab-active: #1f2937;
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --card-bg: rgba(30, 41, 59, 0.72);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --accent-blue: #60a5fa;
+      background-color: #0d1117;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      --mica-bg: #0d1117;
+      --nav-bg: rgba(22, 27, 34, 0.9);
+      --tab-active: #161b22;
+      --border-subtle: rgba(240, 246, 252, 0.12);
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --card-bg: rgba(22, 27, 34, 0.88);
+      --card-border: rgba(240, 246, 252, 0.12);
+      --accent-blue: #2f81f7;
     }
 
     * {
@@ -52,7 +73,7 @@
       margin: 0;
       font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: transparent;
-      background: var(--mica-bg);
+      background-color: transparent;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -67,7 +88,7 @@
       position: fixed;
       border-radius: 9999px;
       filter: blur(90px);
-      opacity: 0.52;
+      opacity: 0.05;
       pointer-events: none;
       z-index: -1;
     }
@@ -76,20 +97,20 @@
       height: 420px;
       top: -120px;
       left: -100px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 70%);
+      background: radial-gradient(circle, rgba(24, 24, 27, 0.12), transparent 70%);
     }
     body::after {
       width: 460px;
       height: 460px;
       bottom: -140px;
       right: -120px;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.24), transparent 70%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 70%);
     }
     html.dark body::before {
       background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 70%);
     }
     html.dark body::after {
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 70%);
     }
 
     .glass-card {
@@ -105,11 +126,11 @@
     }
 
     .section-shell {
-      background: rgba(255, 255, 255, 0.48);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+      background: rgba(244, 245, 247, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
     html.dark .section-shell {
       background: rgba(15, 23, 42, 0.42);
@@ -118,29 +139,23 @@
     }
 
     .hero-mesh {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(239, 246, 255, 0.82) 52%, rgba(253, 242, 248, 0.84) 100%);
+      background: rgba(248, 249, 250, 0.94);
     }
     html.dark .hero-mesh {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(30, 27, 75, 0.72) 55%, rgba(49, 46, 129, 0.55) 100%);
+      background: rgba(24, 33, 47, 0.82);
     }
 
     .gradient-title {
-      background: linear-gradient(120deg, #0f172a 0%, #2563eb 55%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--text-primary);
     }
     html.dark .gradient-title {
-      background: linear-gradient(120deg, #f8fafc 0%, #60a5fa 55%, #c084fc 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--text-primary);
     }
 
     .parody-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 42px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      border-color: rgba(59, 130, 246, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+      border-color: rgba(24, 24, 27, 0.35);
     }
     html.dark .parody-card:hover {
       box-shadow: 0 20px 42px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -162,14 +177,14 @@
       100% { background-position: 0% 50%; }
     }
     .clock-flow-surface {
-      background: linear-gradient(125deg, #cfe8ff 0%, #e4d9ff 22%, #ffd9ec 46%, #d4f4ff 70%, #d9fce8 88%, #e2e8ff 100%);
-      background-size: 300% 300%;
-      animation: clockFlowBg 14s ease infinite;
+      background: linear-gradient(145deg, #d5dae0 0%, #e7eaef 50%, #d1d6dd 100%);
+      background-size: 200% 200%;
+      animation: clockFlowBg 18s ease infinite;
     }
     html.dark .clock-flow-surface {
-      background: linear-gradient(125deg, #1e293b 0%, #312e81 30%, #4c1d95 60%, #0f3f5c 85%, #1e293b 100%);
-      background-size: 300% 300%;
-      animation: clockFlowBg 14s ease infinite;
+      background: linear-gradient(145deg, #0f172a 0%, #162033 50%, #0f1a2b 100%);
+      background-size: 200% 200%;
+      animation: clockFlowBg 18s ease infinite;
     }
 
 
@@ -195,17 +210,18 @@
     }
 
     .rainbow-card {
-      background: linear-gradient(135deg, #ff9aa2 0%, #ffdac1 18%, #e2f0cb 36%, #b5ead7 54%, #c7ceea 72%, #f6a6ff 88%, #ff9aa2 100%);
-      background-size: 400% 400%;
-      animation: rainbowDiscFlow 6s ease-in-out infinite;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       color: #0f172a;
     }
 
     .nav-pill.active {
       background: var(--accent-blue);
+      color: #34d399;
+      box-shadow: 0 4px 14px rgba(24, 24, 27, 0.22);
+    }
+    html.dark .nav-pill.active {
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
     }
 
     .filter-chip.active {
@@ -240,8 +256,15 @@
 <body>
   <div id="loginGateModal" style="background: var(--mica-bg); -webkit-overflow-scrolling: touch;" class="fixed inset-0 z-[55] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
     <div class="relative z-10 pointer-events-auto w-full max-w-md my-auto rounded-[2rem] bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-7 space-y-5 text-center">
+      <div class="flex justify-end">
+        <div class="lang-switcher-group inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-semibold" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="zh-cn" class="px-2 py-0.5 rounded-lg transition cursor-pointer">简</button>
+          <button type="button" data-lang-btn="zh-tw" class="px-2 py-0.5 rounded-lg transition cursor-pointer">繁</button>
+          <button type="button" data-lang-btn="en-us" class="px-2 py-0.5 rounded-lg transition cursor-pointer">EN</button>
+        </div>
+      </div>
       <div class="space-y-2">
-        <div class="w-12 h-12 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 via-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center shadow-sm">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
@@ -249,7 +272,7 @@
         <div class="flex items-center justify-center gap-2 flex-wrap">
           <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">登录账户</h2>
           <span class="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)]">
-            为 <span class="px-2 py-0.5 rounded-full bg-blue-500 text-white font-semibold">Beta</span> 版
+            为 <span class="px-2 py-0.5 rounded-md bg-zinc-900 dark:bg-zinc-700 text-emerald-400 font-mono font-semibold">Beta</span> 版
           </span>
         </div>
         <p class="text-xs text-[var(--text-secondary)]">
@@ -276,12 +299,12 @@
           <div id="qrLoginBox" class="flex items-center justify-center"></div>
           <div id="qrExpiredMask" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3">
             <span class="text-xs font-semibold text-slate-700">二维码已过期</span>
-            <button id="qrMaskRefreshBtn" type="button" class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-medium cursor-pointer">点击刷新</button>
+            <button id="qrMaskRefreshBtn" type="button" class="px-3 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-emerald-600 text-white text-xs font-mono font-medium cursor-pointer">点击刷新</button>
           </div>
         </div>
 
         <div class="space-y-1">
-          <div id="qrLoginStatusText" class="text-xs font-semibold text-blue-600 dark:text-blue-400">等待扫码中（有效期 <span id="qrExpireTimer">60</span>s）</div>
+          <div id="qrLoginStatusText" class="text-xs font-semibold font-mono text-emerald-700 dark:text-emerald-400">等待扫码中（有效期 <span id="qrExpireTimer">60</span>s）</div>
           <div class="text-[11px] text-[var(--text-secondary)]">请使用手机扫描上方二维码并确认授权登录</div>
         </div>
 
@@ -302,7 +325,7 @@
 );
 alter table qr_login_sessions enable row level security;
 create policy "allow_all_qr" on qr_login_sessions for all using (true) with check (true);</pre>
-            <button id="copyQrSqlBtn" type="button" class="w-full py-1 rounded-lg bg-blue-600/15 text-blue-600 dark:text-blue-300 text-[11px] font-medium cursor-pointer">复制 SQL 语句</button>
+            <button id="copyQrSqlBtn" type="button" class="w-full py-1 rounded-lg bg-zinc-900/10 text-zinc-800 dark:bg-emerald-500/15 dark:text-emerald-300 text-[11px] font-mono font-medium cursor-pointer">复制 SQL 语句</button>
           </div>
         </div>
       </div>
@@ -317,7 +340,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <input id="authPasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full h-10 px-3 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 transition" />
         </div>
         <div id="authStatusMsg" class="hidden text-xs px-3 py-2 rounded-2xl border"></div>
-        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-sm font-semibold font-mono shadow-sm transition cursor-pointer">
           登录已有账户
         </button>
       </form>
@@ -342,13 +365,13 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         <div class="flex-grow border-t border-[var(--border-subtle)]"></div>
       </div>
 
-      <button id="defaultAccountLoginBtn" type="button" class="w-full p-3.5 rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
+      <button id="defaultAccountLoginBtn" type="button" class="w-full p-3.5 rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-zinc-900 dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-semibold text-xs shrink-0">
+          <div class="w-10 h-10 rounded-full bg-zinc-900 dark:bg-zinc-700 text-emerald-400 font-mono flex items-center justify-center font-semibold text-xs shrink-0">
             游客
           </div>
           <div class="min-w-0">
-            <div class="text-sm font-semibold text-[var(--text-primary)] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+            <div class="text-sm font-semibold text-[var(--text-primary)] group-hover:text-zinc-900 dark:group-hover:text-emerald-400 transition-colors truncate">
               游客登录（Guest）
             </div>
             <div class="text-xs text-[var(--text-secondary)] truncate">
@@ -356,7 +379,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             </div>
           </div>
         </div>
-        <span class="px-3 py-1.5 rounded-2xl bg-blue-500 text-white text-xs font-medium shrink-0 group-hover:bg-blue-600 transition-colors">
+        <span class="px-3 py-1.5 rounded-2xl bg-zinc-900 dark:bg-emerald-600 text-white text-xs font-mono font-medium shrink-0 group-hover:bg-zinc-800 dark:group-hover:bg-emerald-700 transition-colors">
           进入 →
         </span>
       </button>
@@ -369,7 +392,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Left: Drawer Trigger + Brand + Current Page -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="drawerToggleBtn" type="button" class="h-10 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shrink-0" title="打开导览菜单" aria-label="打开导览菜单" aria-expanded="false">
+        <button id="drawerToggleBtn" type="button" class="h-10 px-4 rounded-2xl bg-slate-900 dark:bg-white/15 hover:bg-slate-800 dark:hover:bg-white/25 text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shrink-0" title="打开导览菜单" aria-label="打开导览菜单" aria-expanded="false">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -377,13 +400,11 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         </button>
 
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group">
-          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-500 to-pink-500 text-white flex items-center justify-center font-bold text-sm shadow-md shrink-0">
-            WG
-          </div>
+          <div class="w-9 h-9 rounded-2xl bg-white dark:bg-slate-800 border border-[var(--border-subtle)] flex items-center justify-center text-xl shadow-sm shrink-0" aria-hidden="true">🥵</div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-sm sm:text-base font-bold tracking-tight truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">WebGuys恶搞之站</span>
-              <span id="currentPageBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/15 text-blue-600 dark:text-blue-300 shrink-0">时钟桌面</span>
+              <span id="currentPageBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-zinc-900/10 text-zinc-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-zinc-900/10 dark:border-emerald-400/20 shrink-0">时钟桌面</span>
             </div>
             <div class="text-[11px] text-[var(--text-secondary)] hidden md:block truncate">点击左上角「导览」切换全部功能页面</div>
           </div>
@@ -392,14 +413,20 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       <!-- Right Controls: Quick Home, Region, Account Center, Theme -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="quickHomeHeaderBtn" type="button" class="hidden h-9 px-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium items-center gap-1 shadow-sm transition cursor-pointer">
+        <button id="quickHomeHeaderBtn" type="button" class="hidden h-9 px-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-xs font-mono font-medium items-center gap-1 shadow-sm transition cursor-pointer">
           ← 主页
         </button>
 
-        <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
+        <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900/15 text-zinc-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="accountDisplayLabel" class="max-w-[110px] truncate">未登录</span>
         </button>
+
+        <div id="langSwitcherGroup" class="lang-switcher-group inline-flex items-center p-0.5 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-semibold shrink-0" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="zh-cn" class="px-2 py-1 rounded-xl transition cursor-pointer">简</button>
+          <button type="button" data-lang-btn="zh-tw" class="px-2 py-1 rounded-xl transition cursor-pointer">繁</button>
+          <button type="button" data-lang-btn="en-us" class="px-2 py-1 rounded-xl transition cursor-pointer">EN</button>
+        </div>
 
         <button id="themeBtn" type="button" class="w-9 h-9 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center transition cursor-pointer" title="切换浅色/深色主题" aria-label="切换主题">
           <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
@@ -419,7 +446,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       <div class="space-y-5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-500 to-pink-500 text-white flex items-center justify-center font-bold text-sm shadow">WG</div>
+            <div class="w-9 h-9 rounded-2xl bg-white dark:bg-slate-800 border border-[var(--border-subtle)] flex items-center justify-center text-xl shadow-sm" aria-hidden="true">🥵</div>
             <div>
               <div class="text-sm font-bold">WebGuys恶搞之站</div>
               <div class="text-[11px] text-[var(--text-secondary)]">全站页面导航</div>
@@ -491,6 +518,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="navClassicalBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>文言文词典（古汉语）</span>
             </button>
+            <button id="navReactionBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>反应力测试（ms 挑战）</span>
+            </button>
           </div>
 
           <div class="space-y-1">
@@ -525,9 +555,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     <!-- ==================== HOME PAGE VIEW ==================== -->
     <!-- ==================== CLOCK LANDING VIEW ==================== -->
     <div id="clockLandingView" class="space-y-6">
-      <div class="clock-flow-surface rounded-[2.25rem] p-6 sm:p-12 md:p-16 border border-white/60 dark:border-white/15 shadow-2xl relative overflow-hidden min-h-[72vh] flex flex-col items-center justify-center text-center">
-        <div class="w-full max-w-2xl rounded-[2rem] bg-white/55 dark:bg-slate-900/55 backdrop-blur-2xl border border-white/70 dark:border-white/15 shadow-xl p-6 sm:p-10 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-300">
+      <div class="clock-flow-surface rounded-[2.25rem] p-6 sm:p-12 md:p-16 border border-zinc-900/15 dark:border-white/15 shadow-2xl relative overflow-hidden min-h-[72vh] flex flex-col items-center justify-center text-center">
+        <div class="w-full max-w-2xl rounded-[2rem] bg-[#f4f6f8]/88 dark:bg-slate-900/65 backdrop-blur-2xl border border-zinc-900/15 dark:border-white/15 shadow-xl p-6 sm:p-10 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-zinc-900 text-emerald-400 dark:bg-zinc-800 border border-zinc-900/15">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>北京时间 · Asia/Shanghai (UTC+8)</span>
           </div>
@@ -542,31 +572,31 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <button id="clockGoWeatherBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-xs font-semibold transition cursor-pointer">
+            <button id="clockGoWeatherBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition cursor-pointer">
               实时天气
             </button>
-            <button id="clockGoPeriodicBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 text-xs font-semibold transition cursor-pointer">
+            <button id="clockGoPeriodicBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition cursor-pointer">
               元素周期表
             </button>
-            <button id="clockGoDictBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition cursor-pointer">
+            <button id="clockGoDictBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition cursor-pointer">
               英语词典
             </button>
-            <button id="clockGoParodyBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold transition cursor-pointer">
+            <button id="clockGoParodyBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition cursor-pointer">
               内置恶搞网站
             </button>
-            <button id="clockGoNewsBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-semibold transition cursor-pointer">
+            <button id="clockGoNewsBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition cursor-pointer">
               实时新闻头条
             </button>
-            <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-semibold transition">
+            <a href="https://scorelab.uno" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition">
               ScoreLab Studio (scorelab.uno) ↗
             </a>
-            <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition">
+            <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900 hover:text-emerald-400 dark:bg-white/10 dark:hover:bg-emerald-600 dark:hover:text-white text-zinc-800 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold transition">
               EveryStart (everystart.asia) ↗
             </a>
           </div>
 
           <div class="pt-3 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button id="enterHomeFromClockBtn" type="button" class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold shadow-lg transition cursor-pointer">
+            <button id="enterHomeFromClockBtn" type="button" class="w-full sm:w-auto px-7 py-3 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-sm font-mono font-semibold shadow-lg transition cursor-pointer">
               进入原版主页 →
             </button>
             <span class="text-[11px] text-[var(--text-secondary)]">或点击左上角「导览」直接跳转任意工具</span>
@@ -579,8 +609,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       <!-- Compact Top Welcome & Quick Launch Strip -->
       <section class="glass-card hero-mesh rounded-[2rem] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-zinc-900 text-emerald-400 dark:bg-zinc-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span>WebGuys恶搞之站</span>
             <span>·</span>
             <span>欢迎回来，<span id="heroUserName">游客</span></span>
@@ -646,6 +676,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           </button>
           <button id="heroGoClassicalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">
             文言文词典
+          </button>
+          <button id="heroGoReactionBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 text-xs font-semibold transition cursor-pointer">
+            反应力测试
           </button>
           <button id="heroGoGamesBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
             游戏榜 (600) →
@@ -976,7 +1009,18 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 </div>
                 <div>
                   <div class="text-sm font-semibold">文言文词典</div>
-                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">虚实词精解 · 维基词典古汉语 API</p>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">828 词精解 · 国内古诗文接口</p>
+                </div>
+              </button>
+
+              <button id="homeGoReactionCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white flex items-center justify-center text-xs font-bold shadow">ms</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">反应力测试</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">毫秒级神经反射 · 5 轮平均测算</p>
                 </div>
               </button>
             </div>
@@ -2222,10 +2266,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-600 dark:text-sky-400 mb-2">
-            RSS2JSON 实时聚合 · 5 大频道。IT之家与少数派稳定可用。其他可能无法连接。
+            RSS2JSON 实时聚合 · 5 大频道
           </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">实时新闻头条。IT之家与少数派稳定可用。其他可能无法连接。</h1>
-          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">实时拉取科技数码、创投商业、国际要闻与开源技术资讯，支持关键词检索与一键繁简转换。IT之家与少数派稳定可用。其他可能无法连接。</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">实时新闻头条</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">实时拉取科技数码、创投商业、国际要闻与开源技术资讯，支持关键词检索与一键繁简转换。</p>
         </div>
         <button id="backHomeFromNewsBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">
           ← 返回主页
@@ -2643,6 +2687,62 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       </div>
     </div>
 
+    <!-- ==================== EXTRA PAGE: REACTION TIME TEST ==================== -->
+    <div id="reactionPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-violet-500/15 text-violet-700 dark:text-violet-300 mb-2">
+            高精度毫秒计时 · 神经反应力挑战
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">人类反应力测试</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">屏幕变为绿色时立即点击（支持鼠标、触屏或空格键），默认 5 轮取平均值并记录历史最佳成绩。</p>
+        </div>
+        <button id="backHomeFromReactionBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="reactionRoundText" class="font-semibold text-[var(--text-primary)]">第 0 / 5 轮</span>
+            <div class="flex items-center gap-2">
+              <button id="reactionResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 font-medium transition cursor-pointer">
+                重置本轮
+              </button>
+            </div>
+          </div>
+
+          <button id="reactionPadBtn" type="button" class="w-full h-72 sm:h-80 rounded-[2rem] bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex flex-col items-center justify-center gap-3 p-6 text-center shadow-xl transition-colors duration-150 cursor-pointer select-none">
+            <div id="reactionPadIcon" class="text-4xl font-extrabold font-mono">READY</div>
+            <div id="reactionPadTitle" class="text-xl sm:text-2xl font-bold">点击此处开始反应力测试</div>
+            <div id="reactionPadSub" class="text-xs sm:text-sm text-white/85">变绿后越快点击越好 · 按空格键也可触发</div>
+          </button>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3">
+            <h2 class="text-base font-bold">成绩统计</h2>
+            <div class="grid grid-cols-2 gap-2.5 text-center">
+              <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] p-3">
+                <div class="text-[11px] text-[var(--text-secondary)]">5 轮平均</div>
+                <div id="reactionAvgStat" class="text-xl font-extrabold font-mono text-violet-600 dark:text-violet-300 mt-0.5">-- ms</div>
+              </div>
+              <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] p-3">
+                <div class="text-[11px] text-[var(--text-secondary)]">历史最佳</div>
+                <div id="reactionBestStat" class="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-300 mt-0.5">-- ms</div>
+              </div>
+            </div>
+            <div id="reactionRankBadge" class="text-xs text-center font-semibold text-[var(--text-secondary)] py-1">完成测试后将显示反应等级评价</div>
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border-subtle)]">
+              <div class="text-[11px] font-semibold text-[var(--text-secondary)]">本组各轮成绩</div>
+              <div id="reactionRoundsList" class="space-y-1.5 text-xs text-[var(--text-secondary)]">暂无记录</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   <!-- Radio Beta Notice Modal -->
   <div id="radioBetaModal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="radioBetaModalTitle">
     <div class="w-full max-w-md rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center">
@@ -2695,9 +2795,74 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">v2.6</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.2</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">统一浅灰色极客风主题 &amp; 视觉深度打磨</span>
+            <span class="ml-auto text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">最新</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">全站浅灰色极客风</strong>：强化 <code class="font-mono">#dfe3e8</code> 工程点阵与网格底纹，搭配磨砂灰白卡片、炭黑（<code class="font-mono">#18181b</code>）主按钮与终端翠绿（<code class="font-mono">#10b981</code>）状态徽章。</li>
+            <li><strong class="text-[var(--text-primary)]">全组件配色统一</strong>：统一登录门户、顶部导航栏、语言切换器、时钟桌面与各功能子页的按钮、标签与边框视觉，消除杂乱高饱和蓝紫渐变。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.1</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">简 / 繁 / EN 三语切换 &amp; 品牌图标重塑</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">全站三语实时切换</strong>：登录弹窗与顶部栏新增「简 / 繁 / EN」分段切换器，支持简体中文、繁体中文全站转换及 English 界面词典映射与本地持久化记忆。</li>
+            <li><strong class="text-[var(--text-primary)]">全新站点图标</strong>：将网页 Favicon 与导航品牌图标更换为 <code class="font-mono">🥵</code>，精简冗余霓虹装饰。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.0</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">反应力测试 &amp; 国内新闻源精简优化</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">反应力测试</strong>：新增毫秒级（<code class="font-mono">performance.now()</code>）视觉反应测试，支持 5 轮平均成绩、空格键快捷触发与个人最佳纪录保存。</li>
+            <li><strong class="text-[var(--text-primary)]">新闻源国内可用性优化</strong>：精简并保留国内可稳定访问的「IT之家 · 科技」「少数派 · 数字」RSS 源，移除海外及失效频道。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v2.9</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">828 词文言文词典 &amp; 诗词 API 集成</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">文言文词典大扩充</strong>：词条扩充至 828 个，覆盖虚词、实词、通假字与谦敬词，接入今日诗词与一言（Hitokoto）国内可用 API 及汉典/百度汉语/古诗文网直达检索。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v2.8</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">实时地图导航 &amp; 快递单号查询</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">实时地图导航</strong>：默认高德地图标记与路线跳转，内置 23 座主要城市本地地理编码库，支持切换 OpenStreetMap 视图。</li>
+            <li><strong class="text-[var(--text-primary)]">快递查询</strong>：支持单号正则自动识别快递公司、快递100 内嵌查询、17TRACK/百度快递直达与历史记录。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v2.7</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">腾讯财经直连 &amp; 高音质电台优先</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">实时股票行情</strong>：接入腾讯财经 <code class="font-mono">qt.gtimg.cn</code> 国内直连数据源，支持 A 股/港股/美股首页实时刷新。</li>
+            <li><strong class="text-[var(--text-primary)]">全球网络电台</strong>：多节点 Radio Browser 容灾调度，并优先展示 <code class="font-mono">96k+</code> 高码率电台流。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v2.6</span>
             <span class="font-semibold text-sm text-[var(--text-primary)]">时钟桌面、临床抢救室、周期表与英语词典</span>
-            <span class="ml-auto text-[11px] text-[var(--text-secondary)]">最新</span>
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li><strong class="text-[var(--text-primary)]">动态流动时钟首页</strong>：进入网站默认进入玻璃 UI 流动背景时钟桌面（精确至秒北京时间），支持从下方或左上角「导览」进入原版主页。</li>
@@ -2711,7 +2876,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-bold">v2.5</span>
             <span class="font-semibold text-sm text-[var(--text-primary)]">工具全量整合与流程精简</span>
-            <span class="ml-auto text-[11px] text-[var(--text-secondary)]">最新</span>
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li>删除区域选择弹窗，打开网页直达「登录账户」（已登录用户自动保持登录态直达主页）。</li>
@@ -2967,7 +3131,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         stock: document.getElementById("stockPageView"),
         express: document.getElementById("expressPageView"),
         map: document.getElementById("mapPageView"),
-        classical: document.getElementById("classicalPageView")
+        classical: document.getElementById("classicalPageView"),
+        reaction: document.getElementById("reactionPageView")
       };
       const navButtons = {
         home: navHomeBtn,
@@ -2992,7 +3157,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         stock: document.getElementById("navStockBtn"),
         express: document.getElementById("navExpressBtn"),
         map: document.getElementById("navMapBtn"),
-        classical: document.getElementById("navClassicalBtn")
+        classical: document.getElementById("navClassicalBtn"),
+        reaction: document.getElementById("navReactionBtn")
       };
 
       const pageTitlesMap = {
@@ -3019,7 +3185,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         stock: "实时股票行情",
         express: "快递查询",
         map: "实时地图导航",
-        classical: "文言文词典"
+        classical: "文言文词典",
+        reaction: "反应力测试"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
       const quickHomeHeaderBtn = document.getElementById("quickHomeHeaderBtn");
@@ -3155,6 +3322,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       document.getElementById("heroGoClassicalBtn").addEventListener("click", () => { switchPage("classical"); if (window.__initClassicalLoad) window.__initClassicalLoad(); });
       document.getElementById("homeGoClassicalCardBtn").addEventListener("click", () => { switchPage("classical"); if (window.__initClassicalLoad) window.__initClassicalLoad(); });
       document.getElementById("backHomeFromClassicalBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("navReactionBtn").addEventListener("click", () => switchPage("reaction"));
+      document.getElementById("heroGoReactionBtn").addEventListener("click", () => switchPage("reaction"));
+      document.getElementById("homeGoReactionCardBtn").addEventListener("click", () => switchPage("reaction"));
+      document.getElementById("backHomeFromReactionBtn").addEventListener("click", () => switchPage("home"));
       navCalendarBtn.addEventListener("click", () => switchPage("calendar"));
       document.getElementById("homeGoCalendarCardBtn").addEventListener("click", () => switchPage("calendar"));
       document.getElementById("backHomeFromCalendarBtn").addEventListener("click", () => switchPage("home"));
@@ -7333,6 +7504,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           return out;
         }
 
+        window.__s2tConvert = convertText;
         function runConvert() {
           const val = inputEl.value;
           const converted = convertText(val, dir);
@@ -7395,15 +7567,11 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       })();
 
 
-      // ==================== LIVE NEWS API AGGREGATOR (CHINA MAINLAND READY) ====================
+      // ==================== LIVE NEWS API AGGREGATOR (OPTIMIZED) ====================
       (function initLiveNews() {
         const CHANNELS = [
-          { id: "sina_all", name: "新浪要闻 · 综合", type: "sina", lid: "2509" },
-          { id: "sina_cn", name: "国内焦点", type: "sina", lid: "2510" },
-          { id: "sina_tech", name: "新浪科技", type: "sina", lid: "2515" },
-          { id: "sina_fin", name: "新浪财经", type: "sina", lid: "2516" },
-          { id: "ithome", name: "IT之家 · 科技", type: "rss", rss: "https://www.ithome.com/rss/" },
-          { id: "sspai", name: "少数派 · 数字", type: "rss", rss: "https://sspai.com/feed" }
+          { id: "ithome", name: "IT之家 · 科技", rss: "https://www.ithome.com/rss/" },
+          { id: "sspai", name: "少数派 · 数字", rss: "https://sspai.com/feed" }
         ];
 
         const tabsEl = document.getElementById("newsChannelTabs");
@@ -7421,44 +7589,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           const tmp = document.createElement("div");
           tmp.innerHTML = str || "";
           return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
-        }
-
-        function fetchSinaJsonp(lid, num = 16) {
-          return new Promise((resolve, reject) => {
-            const cbName = "__sinaNewsCb_" + lid + "_" + Math.random().toString(36).slice(2, 8);
-            const script = document.createElement("script");
-            const timer = setTimeout(() => {
-              cleanup();
-              reject(new Error("新浪接口超时"));
-            }, 8000);
-            function cleanup() {
-              clearTimeout(timer);
-              try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
-              if (script.parentNode) script.parentNode.removeChild(script);
-            }
-            window[cbName] = (resp) => {
-              cleanup();
-              const arr = resp && resp.result && Array.isArray(resp.result.data) ? resp.result.data : [];
-              resolve(arr.map((it) => {
-                const ts = it.ctime ? new Date(Number(it.ctime) * 1000) : null;
-                const dateStr = ts && !isNaN(ts.getTime())
-                  ? `${ts.getFullYear()}-${String(ts.getMonth() + 1).padStart(2, "0")}-${String(ts.getDate()).padStart(2, "0")} ${String(ts.getHours()).padStart(2, "0")}:${String(ts.getMinutes()).padStart(2, "0")}`
-                  : "";
-                return {
-                  title: (it.title || "").trim(),
-                  pubDate: dateStr,
-                  link: it.url || it.wapurl || "",
-                  summary: stripHtml(it.intro || it.summary || "")
-                };
-              }));
-            };
-            script.onerror = () => {
-              cleanup();
-              reject(new Error("新浪接口连接失败"));
-            };
-            script.src = `https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=${encodeURIComponent(lid)}&k=&num=${num}&page=1&callback=${cbName}`;
-            document.head.appendChild(script);
-          });
         }
 
         function renderTabs() {
@@ -7526,6 +7656,24 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           });
         }
 
+        async function fetchRssChannel(rssUrl) {
+          const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 9000);
+          const res = await fetch(apiUrl, { signal: ctrl.signal });
+          clearTimeout(timer);
+          const data = await res.json();
+          if (!res.ok || data.status !== "ok" || !Array.isArray(data.items)) {
+            throw new Error(data.message || "新闻接口返回异常");
+          }
+          return data.items.slice(0, 18).map((it) => ({
+            title: (it.title || "").trim(),
+            pubDate: (it.pubDate || "").slice(0, 16),
+            link: it.link || "",
+            summary: stripHtml(it.description || it.content || "")
+          }));
+        }
+
         async function loadChannel(forceRefresh) {
           if (!forceRefresh && newsCache.has(activeChannel.id)) {
             currentItems = newsCache.get(activeChannel.id);
@@ -7533,36 +7681,18 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             renderNewsList();
             return;
           }
-          statusText.textContent = `正在从新闻 API 获取「${activeChannel.name}」...`;
+          statusText.textContent = `正在获取「${activeChannel.name}」实时资讯...`;
           countText.textContent = "";
           listEl.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-[var(--text-secondary)]">正在拉取实时新闻...</div>';
           try {
-            if (activeChannel.type === "sina") {
-              currentItems = await fetchSinaJsonp(activeChannel.lid, 16);
-            } else {
-              const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(activeChannel.rss);
-              const ctrl = new AbortController();
-              const timer = setTimeout(() => ctrl.abort(), 10000);
-              const res = await fetch(apiUrl, { signal: ctrl.signal });
-              clearTimeout(timer);
-              const data = await res.json();
-              if (!res.ok || data.status !== "ok" || !Array.isArray(data.items)) {
-                throw new Error(data.message || "新闻接口返回异常");
-              }
-              currentItems = data.items.slice(0, 16).map((it) => ({
-                title: (it.title || "").trim(),
-                pubDate: (it.pubDate || "").slice(0, 16),
-                link: it.link || "",
-                summary: stripHtml(it.description || it.content || "")
-              }));
-            }
+            currentItems = await fetchRssChannel(activeChannel.rss);
             newsCache.set(activeChannel.id, currentItems);
-            statusText.textContent = `已更新「${activeChannel.name}」（国内直连实时接口）`;
+            statusText.textContent = `已更新「${activeChannel.name}」（国内可用实时源）`;
             renderNewsList();
           } catch (err) {
             currentItems = [];
             statusText.textContent = `暂时无法拉取「${activeChannel.name}」：${err && err.message ? err.message : "网络异常"}`;
-            listEl.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-rose-500">新闻接口请求失败，请点击右上角「刷新」重试或切换其他频道。</div>';
+            listEl.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-rose-500">新闻接口请求失败，请点击右上角「刷新」重试或切换频道。</div>';
           }
         }
 
@@ -7570,7 +7700,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         async function loadHomeNewsPreview() {
           if (!homePreviewList) return;
           try {
-            const items = await fetchSinaJsonp("2509", 4);
+            const items = await fetchRssChannel(CHANNELS[0].rss);
+            newsCache.set(CHANNELS[0].id, items);
             const top3 = items.slice(0, 3);
             if (!top3.length) throw new Error("empty");
             homePreviewList.innerHTML = "";
@@ -7585,13 +7716,13 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               link.target = "_blank";
               link.rel = "noopener noreferrer";
               link.className = "hover:text-blue-600 dark:hover:text-blue-400 line-clamp-2 transition";
-              link.textContent = (it.title || "").trim();
+              link.textContent = it.title;
               li.appendChild(badge);
               li.appendChild(link);
               homePreviewList.appendChild(li);
             });
           } catch (_) {
-            homePreviewList.innerHTML = '<li class="text-[var(--text-secondary)]">点击下方「全部频道」查看实时新闻头条</li>';
+            homePreviewList.innerHTML = '<li class="text-[var(--text-secondary)]">点击下方「全部频道」查看 IT之家 / 少数派 实时资讯</li>';
           }
         }
 
@@ -8929,6 +9060,419 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             lookupWord("之");
           }
         };
+      })();
+
+      (function initReactionTest() {
+        const padBtn = document.getElementById("reactionPadBtn");
+        const padIcon = document.getElementById("reactionPadIcon");
+        const padTitle = document.getElementById("reactionPadTitle");
+        const padSub = document.getElementById("reactionPadSub");
+        const roundText = document.getElementById("reactionRoundText");
+        const resetBtn = document.getElementById("reactionResetBtn");
+        const avgStat = document.getElementById("reactionAvgStat");
+        const bestStat = document.getElementById("reactionBestStat");
+        const rankBadge = document.getElementById("reactionRankBadge");
+        const roundsList = document.getElementById("reactionRoundsList");
+        const pageView = document.getElementById("reactionPageView");
+        if (!padBtn || !pageView) return;
+
+        const BEST_KEY = "webguys_reaction_best";
+        const MAX_ROUNDS = 5;
+        let state = "idle"; // idle | waiting | ready | result | early
+        let waitTimer = null;
+        let startTs = 0;
+        let scores = [];
+        let bestMs = null;
+        try {
+          const saved = Number(localStorage.getItem(BEST_KEY));
+          if (Number.isFinite(saved) && saved > 0) bestMs = saved;
+        } catch (_) {}
+
+        function getRankLabel(ms) {
+          if (ms < 180) return "职业电竞级神经反射";
+          if (ms < 230) return "极速敏捷型反应";
+          if (ms < 280) return "优秀人类平均水平";
+          if (ms < 350) return "标准稳定反应";
+          return "略慢，建议集中注意力再试";
+        }
+
+        function setPadStyle(mode) {
+          const base = "w-full h-72 sm:h-80 rounded-[2rem] text-white flex flex-col items-center justify-center gap-3 p-6 text-center shadow-xl transition-colors duration-150 cursor-pointer select-none ";
+          if (mode === "waiting") {
+            padBtn.className = base + "bg-gradient-to-br from-rose-500 to-orange-500";
+          } else if (mode === "ready") {
+            padBtn.className = base + "bg-gradient-to-br from-emerald-500 to-green-600";
+          } else if (mode === "early") {
+            padBtn.className = base + "bg-gradient-to-br from-amber-500 to-orange-600";
+          } else {
+            padBtn.className = base + "bg-gradient-to-br from-blue-600 to-indigo-600";
+          }
+        }
+
+        function updateStats() {
+          roundText.textContent = `第 ${scores.length} / ${MAX_ROUNDS} 轮`;
+          bestStat.textContent = bestMs ? `${bestMs} ms` : "-- ms";
+          if (scores.length) {
+            const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+            avgStat.textContent = `${avg} ms`;
+            rankBadge.textContent = `${scores.length >= MAX_ROUNDS ? "最终评级：" : "当前评级："}${getRankLabel(avg)}`;
+            roundsList.innerHTML = scores.map((s, idx) => {
+              const pct = Math.min(100, Math.max(15, Math.round((s / 450) * 100)));
+              return `
+                <div class="flex items-center gap-2">
+                  <span class="w-10 font-mono text-[11px]">#${idx + 1}</span>
+                  <div class="flex-1 h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full bg-violet-500" style="width:${pct}%"></div>
+                  </div>
+                  <span class="w-14 text-right font-mono font-semibold text-[var(--text-primary)]">${s} ms</span>
+                </div>
+              `;
+            }).join("");
+          } else {
+            avgStat.textContent = "-- ms";
+            rankBadge.textContent = "完成测试后将显示反应等级评价";
+            roundsList.innerHTML = "暂无记录";
+          }
+        }
+
+        function startRound() {
+          if (scores.length >= MAX_ROUNDS) {
+            scores = [];
+          }
+          clearTimeout(waitTimer);
+          state = "waiting";
+          setPadStyle("waiting");
+          padIcon.textContent = "WAIT...";
+          padTitle.textContent = "保持专注，等待变绿";
+          padSub.textContent = "变绿前请勿提前点击";
+          const delay = 1400 + Math.floor(Math.random() * 2600);
+          waitTimer = setTimeout(() => {
+            state = "ready";
+            startTs = performance.now();
+            setPadStyle("ready");
+            padIcon.textContent = "GO!";
+            padTitle.textContent = "立即点击！";
+            padSub.textContent = "越快越好";
+          }, delay);
+        }
+
+        function handleTrigger() {
+          if (state === "idle" || state === "result" || state === "early") {
+            startRound();
+          } else if (state === "waiting") {
+            clearTimeout(waitTimer);
+            state = "early";
+            setPadStyle("early");
+            padIcon.textContent = "TOO SOON";
+            padTitle.textContent = "抢跑啦！还没变绿";
+            padSub.textContent = "点击此处重新开始本轮";
+          } else if (state === "ready") {
+            const ms = Math.max(1, Math.round(performance.now() - startTs));
+            scores.push(ms);
+            if (!bestMs || ms < bestMs) {
+              bestMs = ms;
+              try { localStorage.setItem(BEST_KEY, String(bestMs)); } catch (_) {}
+            }
+            state = "result";
+            setPadStyle("idle");
+            padIcon.textContent = `${ms} ms`;
+            if (scores.length >= MAX_ROUNDS) {
+              const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+              padTitle.textContent = `5 轮测试完成！平均 ${avg} ms`;
+              padSub.textContent = `${getRankLabel(avg)} · 点击再来一组`;
+            } else {
+              padTitle.textContent = `${getRankLabel(ms)}`;
+              padSub.textContent = `已完成 ${scores.length}/${MAX_ROUNDS} 轮 · 点击继续下一轮`;
+            }
+            updateStats();
+          }
+        }
+
+        padBtn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          handleTrigger();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.code === "Space" && !pageView.classList.contains("hidden")) {
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            if (tag !== "INPUT" && tag !== "TEXTAREA") {
+              e.preventDefault();
+              handleTrigger();
+            }
+          }
+        });
+
+        resetBtn.addEventListener("click", () => {
+          clearTimeout(waitTimer);
+          scores = [];
+          state = "idle";
+          setPadStyle("idle");
+          padIcon.textContent = "READY";
+          padTitle.textContent = "点击此处开始反应力测试";
+          padSub.textContent = "变绿后越快点击越好 · 按空格键也可触发";
+          updateStats();
+        });
+
+        updateStats();
+      })();
+
+      // ==================== SITE-WIDE I18N (zh-cn / zh-tw / en-us) ====================
+      (function initSiteI18n() {
+        const LANG_KEY = "webguys_ui_lang";
+        let currentLang = "zh-cn";
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === "zh-cn" || saved === "zh-tw" || saved === "en-us") currentLang = saved;
+        } catch (_) {}
+
+        const origTextMap = new WeakMap();
+        const origPlaceholderMap = new WeakMap();
+        const origTitleMap = new WeakMap();
+        let isApplying = false;
+        let moTimer = null;
+
+        const EN_DICT = {
+          "WebGuys恶搞之站": "WebGuys Parody Hub",
+          "登录账户": "Sign In",
+          "支持邮箱登录 / 注册，或直接点击下方游客登录体验": "Sign in or register with email, or continue as Guest below",
+          "邮箱登录": "Sign In",
+          "注册新账号": "Register",
+          "扫码登录": "QR Login",
+          "邮箱地址": "Email Address",
+          "密码（至少 6 位）": "Password (min 6 chars)",
+          "登录已有账户": "Sign In",
+          "游客登录（Guest）": "Guest Login",
+          "进入 →": "Enter →",
+          "导览": "Menu",
+          "全站页面导航": "Site Navigation",
+          "点击左上角「导览」切换全部功能页面": "Click Menu on the top left to switch pages",
+          "← 主页": "← Home",
+          "← 返回主页": "← Back to Home",
+          "未登录": "Guest",
+          "游客": "Guest",
+          "时钟桌面": "Clock",
+          "主页": "Home",
+          "核心视图": "Core Views",
+          "实用小工具": "Utilities",
+          "娱乐与内容": "Entertainment",
+          "恶搞网站": "Parody Sites",
+          "精选频道": "Featured Channels",
+          "网站矩阵 · 兄弟站点": "Site Matrix · Sibling Sites",
+          "进入主页": "Enter Home",
+          "现在是": "Current Time",
+          "实时天气": "Live Weather",
+          "实时天气预报": "Weather Forecast",
+          "新闻头条": "News",
+          "实时新闻头条": "Live News Headlines",
+          "全部频道 →": "All Channels →",
+          "刷新头条": "Refresh",
+          "刷新天气": "Refresh",
+          "7 日预报 →": "7-Day Forecast →",
+          "每日一句": "Daily Quote",
+          "每日一句文案": "Daily Quotes",
+          "换一句": "Next Quote",
+          "更多文案 →": "More Quotes →",
+          "账户中心": "Account Center",
+          "关于本站": "About",
+          "二维码生成器": "QR Code Generator",
+          "化学式计算器": "Chemical Formula Calculator",
+          "元素周期表与化学式解析": "Periodic Table & Parser",
+          "元素周期表与解析": "Periodic Table & Parser",
+          "元素周期表": "Periodic Table",
+          "英语词典（双语/搭配）": "Bilingual Dictionary",
+          "双语英语词典": "Bilingual Dictionary",
+          "物理公式计算器": "Physics Formula Calculator",
+          "初中数学计算器": "Math Calculator",
+          "科学计算器": "Scientific Calculator",
+          "万年历": "Chinese Calendar",
+          "中国传统万年历": "Chinese Calendar",
+          "常用导航 (120站)": "Web Directory (120+)",
+          "基础网址导航": "Web Directory",
+          "常用导航": "Directory",
+          "繁简转换（简 ↔ 繁）": "SC ↔ TC Converter",
+          "繁简转换器": "SC ↔ TC Converter",
+          "繁简转换": "SC ↔ TC",
+          "实时股票行情（美股）": "Live Stocks (US First)",
+          "实时股票行情": "Live Stocks",
+          "美股行情": "US Stocks",
+          "全球股票行情看板": "Global Stock Market Board",
+          "快递查询（物流追踪）": "Parcel Tracking",
+          "快递查询": "Parcel Tracking",
+          "全网快递物流追踪": "Express & Parcel Tracking",
+          "输入快递单号": "Enter Tracking Number",
+          "立即查询物流轨迹": "Track Parcel",
+          "物流轨迹结果": "Tracking Results",
+          "等待查询运单": "Waiting for Tracking Number",
+          "清空": "Clear",
+          "清除记录": "Clear History",
+          "最近查询记录": "Recent Searches",
+          "实时地图与路线测算": "Live Map & Routing",
+          "实时地图导航": "Live Map",
+          "实时地图": "Live Map",
+          "全球实时地图与路线测算": "Global Map & Route Calculator",
+          "地点搜索与坐标定位": "Place Search & Geocode",
+          "两地驾车路线测算": "Driving Route Calculator",
+          "测算距离与预计耗时": "Calculate Distance & ETA",
+          "定位": "Locate",
+          "切换 OpenStreetMap": "Switch to OpenStreetMap",
+          "切换高德地图（大陆直连）": "Switch to Amap (China Direct)",
+          "文言文词典（古汉语）": "Classical Chinese Dict",
+          "文言文词典": "Classical Chinese Dict",
+          "查询古义": "Search",
+          "随机抽查": "Random",
+          "反应力测试（ms 挑战）": "Reaction Time Test",
+          "反应力测试": "Reaction Test",
+          "人类反应力测试": "Reaction Time Test",
+          "点击此处开始反应力测试": "Click here to start Reaction Test",
+          "保持专注，等待变绿": "Focus, wait for green...",
+          "立即点击！": "CLICK NOW!",
+          "抢跑啦！还没变绿": "Too soon! Wait for green",
+          "重置本轮": "Reset",
+          "成绩统计": "Statistics",
+          "5 轮平均": "5-Round Avg",
+          "历史最佳": "Personal Best",
+          "本组各轮成绩": "Round History",
+          "模拟临床抢救室 (50疾病)": "ER Simulator (50 Cases)",
+          "模拟临床抢救室": "ER Simulator",
+          "游戏排行榜 (600款)": "Game Rankings (600)",
+          "游戏排行榜": "Game Rankings",
+          "每日歌曲 (850首)": "Daily Songs (850)",
+          "全球网络电台 (Radio)": "Global Radio (Beta)",
+          "全球网络电台": "Global Radio",
+          "网络电台": "Radio",
+          "刷新": "Refresh",
+          "查询": "Search",
+          "阅读原文 ↗": "Read More ↗",
+          "已上线": "Live",
+          "开发人员：Qiiovo（Asaki Minato），一圳": "Developers: Qiiovo (Asaki Minato), Yizhen",
+          "按 Esc 可快速关闭抽屉菜单": "Press Esc to close navigation drawer"
+        };
+
+        const EN_SUBSTRINGS = [
+          ["正在加载", "Loading... "],
+          ["支持邮箱登录", "Email sign-in"],
+          ["单号自动识别", "Auto-detect carrier"],
+          ["国内/国际物流追踪", "Domestic & Intl Tracking"],
+          ["OSM 全球地图 · OSRM 路线测算", "Amap / OSM Map & Routing"],
+          ["828 词精解 · 国内古诗文接口", "828 Classical Entries & Poetry API"],
+          ["毫秒级神经反射 · 5 轮平均测算", "Millisecond Reflex · 5-Round Avg"],
+          ["首页美股领衔 · 港股/A股走势", "US Stocks First · HK & CN Markets"],
+          ["多频道实时新闻 API 聚合", "Live Tech & News Feeds"],
+          ["简体 ↔ 繁体实时对应互转", "Simplified ↔ Traditional Chinese"],
+          ["Radio Browser 全球直播广播", "Radio Browser Global Streams"]
+        ];
+
+        function toEnglish(str) {
+          const t = str.trim();
+          if (!t) return str;
+          if (EN_DICT[t]) return str.replace(t, EN_DICT[t]);
+          const mRound = t.match(/^第\s*(\d+)\s*\/\s*(\d+)\s*轮$/);
+          if (mRound) return `Round ${mRound[1]} / ${mRound[2]}`;
+          const mCount = t.match(/^共\s*(\d+)\s*条$/);
+          if (mCount) return `${mCount[1]} items`;
+          const mLex = t.match(/^内置\s*(\d+)\s*词$/);
+          if (mLex) return `${mLex[1]} entries`;
+          let out = str;
+          for (const [zh, en] of EN_SUBSTRINGS) {
+            if (out.includes(zh)) out = out.replace(zh, en);
+          }
+          return out;
+        }
+
+        function shouldSkipNode(el) {
+          if (!el) return true;
+          const tag = el.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE" || tag === "NOSCRIPT") return true;
+          if (el.closest && (el.closest(".lang-switcher-group") || el.closest("#s2tInput") || el.closest("#s2tOutput"))) return true;
+          return false;
+        }
+
+        function transformString(orig, lang) {
+          if (!orig || !orig.trim()) return orig;
+          if (lang === "zh-cn") return orig;
+          if (lang === "zh-tw") {
+            return typeof window.__s2tConvert === "function" ? window.__s2tConvert(orig, "s2t") : orig;
+          }
+          if (lang === "en-us") {
+            return toEnglish(orig);
+          }
+          return orig;
+        }
+
+        function updateLangButtons() {
+          document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+            const bLang = btn.getAttribute("data-lang-btn");
+            const active = bLang === currentLang;
+            btn.className = active
+              ? "px-2 py-1 rounded-xl bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono shadow-sm transition cursor-pointer"
+              : "px-2 py-1 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer";
+          });
+        }
+
+        function applyLanguage(lang) {
+          currentLang = lang;
+          try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+          document.documentElement.lang = lang === "zh-tw" ? "zh-TW" : (lang === "en-us" ? "en-US" : "zh-CN");
+          updateLangButtons();
+
+          isApplying = true;
+          try {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+            let node;
+            while ((node = walker.nextNode())) {
+              const parent = node.parentElement;
+              if (shouldSkipNode(parent)) continue;
+              const val = node.nodeValue;
+              if (!val || !val.trim()) continue;
+              if (!origTextMap.has(node)) {
+                origTextMap.set(node, val);
+              }
+              const orig = origTextMap.get(node);
+              const nextVal = transformString(orig, lang);
+              if (node.nodeValue !== nextVal) {
+                node.nodeValue = nextVal;
+              }
+            }
+
+            document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+              if (shouldSkipNode(el)) return;
+              if (!origPlaceholderMap.has(el)) origPlaceholderMap.set(el, el.getAttribute("placeholder") || "");
+              const orig = origPlaceholderMap.get(el);
+              const nextPh = transformString(orig, lang);
+              if (el.getAttribute("placeholder") !== nextPh) el.setAttribute("placeholder", nextPh);
+            });
+
+            document.querySelectorAll("[title]").forEach((el) => {
+              if (shouldSkipNode(el)) return;
+              if (!origTitleMap.has(el)) origTitleMap.set(el, el.getAttribute("title") || "");
+              const orig = origTitleMap.get(el);
+              const nextT = transformString(orig, lang);
+              if (el.getAttribute("title") !== nextT) el.setAttribute("title", nextT);
+            });
+          } finally {
+            isApplying = false;
+          }
+        }
+
+        document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const next = btn.getAttribute("data-lang-btn");
+            if (next) applyLanguage(next);
+          });
+        });
+
+        const observer = new MutationObserver(() => {
+          if (isApplying || currentLang === "zh-cn") return;
+          clearTimeout(moTimer);
+          moTimer = setTimeout(() => applyLanguage(currentLang), 120);
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        updateLangButtons();
+        if (currentLang !== "zh-cn") {
+          applyLanguage(currentLang);
+        }
       })();
     })();
   </script>
