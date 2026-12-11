@@ -6,7 +6,7 @@
   <title>WebGuys恶搞之站</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>if (window.tailwind) { tailwind.config = { darkMode: "class" }; }</script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
       color-scheme: light;
@@ -482,6 +482,15 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="navStockBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>实时股票行情（美股）</span>
             </button>
+            <button id="navExpressBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>快递查询（物流追踪）</span>
+            </button>
+            <button id="navMapBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>实时地图与路线测算</span>
+            </button>
+            <button id="navClassicalBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>文言文词典（古汉语）</span>
+            </button>
           </div>
 
           <div class="space-y-1">
@@ -628,6 +637,15 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           </button>
           <button id="heroGoStockBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition cursor-pointer">
             美股行情
+          </button>
+          <button id="heroGoExpressBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold transition cursor-pointer">
+            快递查询
+          </button>
+          <button id="heroGoMapBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-semibold transition cursor-pointer">
+            实时地图
+          </button>
+          <button id="heroGoClassicalBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">
+            文言文词典
           </button>
           <button id="heroGoGamesBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
             游戏榜 (600) →
@@ -926,6 +944,39 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 <div>
                   <div class="text-sm font-semibold">实时股票行情</div>
                   <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">首页美股领衔 · 港股/A股走势</p>
+                </div>
+              </button>
+
+              <button id="homeGoExpressCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-xs font-bold shadow">物流</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">快递查询</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">单号自动识别 · 国内/国际物流追踪</p>
+                </div>
+              </button>
+
+              <button id="homeGoMapCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-xs font-bold shadow">MAP</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">实时地图导航</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">OSM 全球地图 · OSRM 路线测算</p>
+                </div>
+              </button>
+
+              <button id="homeGoClassicalCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 text-white flex items-center justify-center text-xs font-bold shadow">古汉</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">文言文词典</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">虚实词精解 · 维基词典古汉语 API</p>
                 </div>
               </button>
             </div>
@@ -2356,6 +2407,234 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       </div>
     </div>
 
+    <!-- ==================== EXTRA PAGE: EXPRESS PARCEL TRACKING ==================== -->
+    <div id="expressPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-2">
+            实时快递查询 · 单号自动识别
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">全网快递物流追踪</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">支持顺丰、中通、圆通、申通、韵达、京东、极兔、邮政 EMS 及 DHL / UPS / FedEx 等国际快递单号识别与实时轨迹查询。</p>
+        </div>
+        <button id="backHomeFromExpressBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold">输入快递单号</h2>
+              <span id="expressAutoDetectBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">等待输入单号</span>
+            </div>
+
+            <form id="expressQueryForm" class="space-y-3.5">
+              <div class="space-y-1.5">
+                <label for="expressTrackingInput" class="text-xs font-medium text-[var(--text-secondary)]">快递单号（Tracking Number）</label>
+                <div class="flex items-center gap-2">
+                  <input id="expressTrackingInput" type="text" autocomplete="off" placeholder="例如：SF1234567890123 / YT1234567890123" class="flex-1 h-11 px-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm font-mono text-[var(--text-primary)] outline-none focus:border-amber-500" />
+                  <button id="expressClearInputBtn" type="button" class="h-11 px-3.5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer shrink-0">
+                    清空
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="expressCarrierSelect" class="text-xs font-medium text-[var(--text-secondary)]">快递公司（默认自动识别，可手动指定）</label>
+                <select id="expressCarrierSelect" class="w-full h-11 px-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-amber-500">
+                  <option value="auto">自动识别快递公司（推荐）</option>
+                  <optgroup label="国内主流快递">
+                    <option value="shunfeng">顺丰速运 (SF)</option>
+                    <option value="zhongtong">中通快递 (ZTO)</option>
+                    <option value="yuantong">圆通速递 (YTO)</option>
+                    <option value="shentong">申通快递 (STO)</option>
+                    <option value="yunda">韵达速递 (YD)</option>
+                    <option value="jd">京东物流 (JD)</option>
+                    <option value="jtexpress">极兔速递 (J&amp;T)</option>
+                    <option value="ems">EMS 邮政特快</option>
+                    <option value="youzhengguonei">中国邮政包裹</option>
+                    <option value="debangkuaidi">德邦快递</option>
+                    <option value="cainiao">菜鸟速递</option>
+                  </optgroup>
+                  <optgroup label="国际 / 港澳台快递">
+                    <option value="dhl">DHL 国际快递</option>
+                    <option value="ups">UPS 联合包裹</option>
+                    <option value="fedex">FedEx 联邦快递</option>
+                    <option value="usps">USPS 美国邮政</option>
+                    <option value="hkpost">香港邮政 (Hongkong Post)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full h-11 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                立即查询物流轨迹
+              </button>
+            </form>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+              <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+                <span>最近查询记录</span>
+                <button id="expressClearHistoryBtn" type="button" class="text-[11px] hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">清除记录</button>
+              </div>
+              <div id="expressHistoryList" class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] text-[var(--text-secondary)]">暂无查询记录</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-[2rem] p-5 space-y-2.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+            <div class="font-semibold text-[var(--text-primary)]">使用提示</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>顺丰速运、中通快递部分运单需验证<strong>收/寄件人手机号后 4 位</strong>，可在右侧官方查询页内直接输入。</li>
+              <li>国际件（DHL / UPS / FedEx / USPS）若国内通道未收录，可点击右侧上方「17TRACK 全球追踪」一键直达。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">物流轨迹结果</h2>
+              <p id="expressResultMeta" class="text-xs text-[var(--text-secondary)] mt-0.5">输入单号并点击「立即查询物流轨迹」即可在此查看实时物流状态。</p>
+            </div>
+            <div id="expressExternalLinks" class="hidden flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div id="expressEmptyState" class="rounded-3xl border border-dashed border-[var(--border-subtle)] py-16 px-6 text-center space-y-2">
+            <div class="text-sm font-semibold text-[var(--text-primary)]">等待查询运单</div>
+            <p class="text-xs text-[var(--text-secondary)] max-w-md mx-auto">支持顺丰、三通一达、京东、极兔、EMS 及跨境国际单号；查询结果将直接嵌入下方官方轨迹卡片中。</p>
+          </div>
+
+          <div id="expressIframeWrap" class="hidden rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-white">
+            <iframe id="expressIframe" title="快递物流查询结果" class="w-full h-[540px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: LIVE MAP & ROUTE API ==================== -->
+    <div id="mapPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-700 dark:text-sky-300 mb-2">
+            OpenStreetMap + Nominatim + OSRM 开放接口
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">全球实时地图与路线测算</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">支持全球地点坐标检索、交互式地图定位，以及两地驾车里程与耗时测算。</p>
+        </div>
+        <button id="backHomeFromMapBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Place Search Card -->
+          <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
+            <h2 class="text-base font-bold">地点搜索与坐标定位</h2>
+            <form id="mapSearchForm" class="flex items-center gap-2">
+              <input id="mapSearchInput" type="search" placeholder="输入城市或地标（如：香港九龙 / 北京故宫 / 东京塔）" class="flex-1 h-10 px-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-sky-500" />
+              <button type="submit" class="px-4 h-10 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                定位
+              </button>
+            </form>
+            <div id="mapQuickCities" class="flex flex-wrap gap-1.5"></div>
+            <div id="mapPlaceStatus" class="text-xs text-[var(--text-secondary)]">默认定位：香港九龙（22.3193°N, 114.1694°E）</div>
+            <div id="mapSearchResults" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+          </div>
+
+          <!-- Route Distance Card -->
+          <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">两地驾车路线测算</h2>
+              <span class="text-[11px] font-mono text-[var(--text-secondary)]">OSRM API</span>
+            </div>
+            <form id="mapRouteForm" class="space-y-2.5">
+              <input id="mapOriginInput" type="text" placeholder="起点（如：香港尖沙咀）" class="w-full h-10 px-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-sky-500" />
+              <input id="mapDestInput" type="text" placeholder="终点（如：广州塔）" class="w-full h-10 px-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-sky-500" />
+              <button type="submit" class="w-full h-10 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+                测算距离与预计耗时
+              </button>
+            </form>
+            <div id="mapRouteResult" class="hidden rounded-2xl bg-black/5 dark:bg-white/5 p-3.5 space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 id="mapFrameTitle" class="text-base font-bold">香港九龙 · 高德地图（中国大陆直连）</h2>
+              <p id="mapFrameCoords" class="text-xs font-mono text-[var(--text-secondary)]">Lat: 22.3193, Lon: 114.1694</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="mapEngineToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+                切换 OpenStreetMap
+              </button>
+              <a id="mapOpenFullLink" href="https://uri.amap.com/marker?position=114.1694,22.3193&name=%E9%A6%99%E6%B8%AF%E4%B9%9D%E9%BE%99" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-semibold transition">
+                高德大图 ↗
+              </a>
+            </div>
+          </div>
+          <div class="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-slate-100 dark:bg-slate-900">
+            <iframe id="mapEmbedFrame" title="高德实时地图" class="w-full h-[500px] border-0" loading="lazy" src="https://m.amap.com/"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: CLASSICAL CHINESE DICTIONARY API ==================== -->
+    <div id="classicalPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-500/15 text-rose-700 dark:text-rose-300 mb-2">
+            古汉语核心词库 + 维基词典开放接口
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">文言文词典</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">支持常见文言虚词、实词精解与经典例句检索，并实时接入 Wiktionary 古汉语字源与多义项释义 API。</p>
+        </div>
+        <button id="backHomeFromClassicalBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">
+          ← 返回主页
+        </button>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-5 sm:p-6 space-y-4">
+        <form id="classicalSearchForm" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input id="classicalSearchInput" type="search" placeholder="输入文言字词（如：之、乎、者、也、以、于、为、而、乃、苟、微、夙）" class="flex-1 h-11 px-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-rose-500" />
+          <button type="submit" class="px-6 h-11 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition cursor-pointer shrink-0">
+            查询古义
+          </button>
+        </form>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-semibold text-[var(--text-secondary)]">高频文言虚实词快捷查询</div>
+          <div id="classicalQuickTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="classicalStatusText" class="text-xs text-[var(--text-secondary)]">点击上方常用字或输入任意文言字词开始检索。</div>
+
+        <div id="classicalResultGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div id="classicalCoreCard" class="lg:col-span-5 rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-5 space-y-3">
+            <div class="text-xs font-semibold text-rose-600 dark:text-rose-400">中学/古籍高频精解</div>
+            <div id="classicalCoreContent" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">等待查询...</div>
+          </div>
+
+          <div id="classicalApiCard" class="lg:col-span-7 rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400">中国大陆直连古汉语权威检索 &amp; 每日古诗文</div>
+              <div id="classicalExternalLinks" class="flex flex-wrap items-center gap-1.5">
+                <a id="classicalZdicLink" href="https://www.zdic.net/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold transition">汉典详解 ↗</a>
+                <a id="classicalBaiduLink" href="https://hanyu.baidu.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-600 dark:text-blue-300 text-[11px] font-semibold transition">百度汉语 ↗</a>
+                <a id="classicalGushiwenLink" href="https://so.gushiwen.cn/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold transition">古诗文网 ↗</a>
+              </div>
+            </div>
+            <div id="classicalApiContent" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed space-y-3">正在加载古诗文名句接口...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   <!-- Radio Beta Notice Modal -->
   <div id="radioBetaModal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="radioBetaModalTitle">
     <div class="w-full max-w-md rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 text-center">
@@ -2677,7 +2956,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         news: document.getElementById("newsPageView"),
         weather: document.getElementById("weatherPageView"),
         radio: document.getElementById("radioPageView"),
-        stock: document.getElementById("stockPageView")
+        stock: document.getElementById("stockPageView"),
+        express: document.getElementById("expressPageView"),
+        map: document.getElementById("mapPageView"),
+        classical: document.getElementById("classicalPageView")
       };
       const navButtons = {
         home: navHomeBtn,
@@ -2699,7 +2981,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         news: document.getElementById("navNewsBtn"),
         weather: document.getElementById("navWeatherBtn"),
         radio: document.getElementById("navRadioBtn"),
-        stock: document.getElementById("navStockBtn")
+        stock: document.getElementById("navStockBtn"),
+        express: document.getElementById("navExpressBtn"),
+        map: document.getElementById("navMapBtn"),
+        classical: document.getElementById("navClassicalBtn")
       };
 
       const pageTitlesMap = {
@@ -2723,7 +3008,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         news: "实时新闻头条",
         weather: "实时天气预报",
         radio: "全球网络电台",
-        stock: "实时股票行情"
+        stock: "实时股票行情",
+        express: "快递查询",
+        map: "实时地图导航",
+        classical: "文言文词典"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
       const quickHomeHeaderBtn = document.getElementById("quickHomeHeaderBtn");
@@ -2847,6 +3135,18 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       document.getElementById("heroGoStockBtn").addEventListener("click", () => { switchPage("stock"); if (window.__initStockLoad) window.__initStockLoad(); });
       document.getElementById("homeGoStockCardBtn").addEventListener("click", () => { switchPage("stock"); if (window.__initStockLoad) window.__initStockLoad(); });
       document.getElementById("backHomeFromStockBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("navExpressBtn").addEventListener("click", () => switchPage("express"));
+      document.getElementById("heroGoExpressBtn").addEventListener("click", () => switchPage("express"));
+      document.getElementById("homeGoExpressCardBtn").addEventListener("click", () => switchPage("express"));
+      document.getElementById("backHomeFromExpressBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("navMapBtn").addEventListener("click", () => switchPage("map"));
+      document.getElementById("heroGoMapBtn").addEventListener("click", () => switchPage("map"));
+      document.getElementById("homeGoMapCardBtn").addEventListener("click", () => switchPage("map"));
+      document.getElementById("backHomeFromMapBtn").addEventListener("click", () => switchPage("home"));
+      document.getElementById("navClassicalBtn").addEventListener("click", () => { switchPage("classical"); if (window.__initClassicalLoad) window.__initClassicalLoad(); });
+      document.getElementById("heroGoClassicalBtn").addEventListener("click", () => { switchPage("classical"); if (window.__initClassicalLoad) window.__initClassicalLoad(); });
+      document.getElementById("homeGoClassicalCardBtn").addEventListener("click", () => { switchPage("classical"); if (window.__initClassicalLoad) window.__initClassicalLoad(); });
+      document.getElementById("backHomeFromClassicalBtn").addEventListener("click", () => switchPage("home"));
       navCalendarBtn.addEventListener("click", () => switchPage("calendar"));
       document.getElementById("homeGoCalendarCardBtn").addEventListener("click", () => switchPage("calendar"));
       document.getElementById("backHomeFromCalendarBtn").addEventListener("click", () => switchPage("home"));
@@ -7087,14 +7387,15 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       })();
 
 
-      // ==================== LIVE NEWS API AGGREGATOR ====================
+      // ==================== LIVE NEWS API AGGREGATOR (CHINA MAINLAND READY) ====================
       (function initLiveNews() {
         const CHANNELS = [
-          { id: "ithome", name: "IT之家 · 科技", rss: "https://www.ithome.com/rss/" },
-          { id: "sspai", name: "少数派 · 数字", rss: "https://sspai.com/feed" },
-          { id: "36kr", name: "36氪 · 创投", rss: "https://36kr.com/feed" },
-          { id: "bbc", name: "BBC 中文 · 国际", rss: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml" },
-          { id: "hn", name: "Hacker News", rss: "https://hnrss.org/frontpage" }
+          { id: "sina_all", name: "新浪要闻 · 综合", type: "sina", lid: "2509" },
+          { id: "sina_cn", name: "国内焦点", type: "sina", lid: "2510" },
+          { id: "sina_tech", name: "新浪科技", type: "sina", lid: "2515" },
+          { id: "sina_fin", name: "新浪财经", type: "sina", lid: "2516" },
+          { id: "ithome", name: "IT之家 · 科技", type: "rss", rss: "https://www.ithome.com/rss/" },
+          { id: "sspai", name: "少数派 · 数字", type: "rss", rss: "https://sspai.com/feed" }
         ];
 
         const tabsEl = document.getElementById("newsChannelTabs");
@@ -7108,10 +7409,48 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         const newsCache = new Map();
         let currentItems = [];
 
-        function stripHtml(html) {
+        function stripHtml(str) {
           const tmp = document.createElement("div");
-          tmp.innerHTML = html || "";
+          tmp.innerHTML = str || "";
           return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+        }
+
+        function fetchSinaJsonp(lid, num = 16) {
+          return new Promise((resolve, reject) => {
+            const cbName = "__sinaNewsCb_" + lid + "_" + Math.random().toString(36).slice(2, 8);
+            const script = document.createElement("script");
+            const timer = setTimeout(() => {
+              cleanup();
+              reject(new Error("新浪接口超时"));
+            }, 8000);
+            function cleanup() {
+              clearTimeout(timer);
+              try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+              if (script.parentNode) script.parentNode.removeChild(script);
+            }
+            window[cbName] = (resp) => {
+              cleanup();
+              const arr = resp && resp.result && Array.isArray(resp.result.data) ? resp.result.data : [];
+              resolve(arr.map((it) => {
+                const ts = it.ctime ? new Date(Number(it.ctime) * 1000) : null;
+                const dateStr = ts && !isNaN(ts.getTime())
+                  ? `${ts.getFullYear()}-${String(ts.getMonth() + 1).padStart(2, "0")}-${String(ts.getDate()).padStart(2, "0")} ${String(ts.getHours()).padStart(2, "0")}:${String(ts.getMinutes()).padStart(2, "0")}`
+                  : "";
+                return {
+                  title: (it.title || "").trim(),
+                  pubDate: dateStr,
+                  link: it.url || it.wapurl || "",
+                  summary: stripHtml(it.intro || it.summary || "")
+                };
+              }));
+            };
+            script.onerror = () => {
+              cleanup();
+              reject(new Error("新浪接口连接失败"));
+            };
+            script.src = `https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=${encodeURIComponent(lid)}&k=&num=${num}&page=1&callback=${cbName}`;
+            document.head.appendChild(script);
+          });
         }
 
         function renderTabs() {
@@ -7190,23 +7529,27 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           countText.textContent = "";
           listEl.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-[var(--text-secondary)]">正在拉取实时新闻...</div>';
           try {
-            const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(activeChannel.rss);
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 10000);
-            const res = await fetch(apiUrl, { signal: ctrl.signal });
-            clearTimeout(timer);
-            const data = await res.json();
-            if (!res.ok || data.status !== "ok" || !Array.isArray(data.items)) {
-              throw new Error(data.message || "新闻接口返回异常");
+            if (activeChannel.type === "sina") {
+              currentItems = await fetchSinaJsonp(activeChannel.lid, 16);
+            } else {
+              const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(activeChannel.rss);
+              const ctrl = new AbortController();
+              const timer = setTimeout(() => ctrl.abort(), 10000);
+              const res = await fetch(apiUrl, { signal: ctrl.signal });
+              clearTimeout(timer);
+              const data = await res.json();
+              if (!res.ok || data.status !== "ok" || !Array.isArray(data.items)) {
+                throw new Error(data.message || "新闻接口返回异常");
+              }
+              currentItems = data.items.slice(0, 16).map((it) => ({
+                title: (it.title || "").trim(),
+                pubDate: (it.pubDate || "").slice(0, 16),
+                link: it.link || "",
+                summary: stripHtml(it.description || it.content || "")
+              }));
             }
-            currentItems = data.items.slice(0, 16).map((it) => ({
-              title: (it.title || "").trim(),
-              pubDate: (it.pubDate || "").slice(0, 16),
-              link: it.link || "",
-              summary: stripHtml(it.description || it.content || "")
-            }));
             newsCache.set(activeChannel.id, currentItems);
-            statusText.textContent = `已更新「${activeChannel.name}」（实时接口）`;
+            statusText.textContent = `已更新「${activeChannel.name}」（国内直连实时接口）`;
             renderNewsList();
           } catch (err) {
             currentItems = [];
@@ -7219,14 +7562,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         async function loadHomeNewsPreview() {
           if (!homePreviewList) return;
           try {
-            const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(CHANNELS[0].rss);
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 8000);
-            const res = await fetch(apiUrl, { signal: ctrl.signal });
-            clearTimeout(timer);
-            const data = await res.json();
-            if (!res.ok || data.status !== "ok" || !Array.isArray(data.items)) throw new Error("fail");
-            const top3 = data.items.slice(0, 3);
+            const items = await fetchSinaJsonp("2509", 4);
+            const top3 = items.slice(0, 3);
+            if (!top3.length) throw new Error("empty");
             homePreviewList.innerHTML = "";
             top3.forEach((it, idx) => {
               const li = document.createElement("li");
@@ -7262,7 +7600,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         renderTabs();
         loadHomeNewsPreview();
       })();
-
 
       // ==================== LIVE WEATHER API (OPEN-METEO) ====================
       (function initLiveWeather() {
@@ -7970,6 +8307,590 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           }
         };
         renderTabs();
+      })();
+
+      (function initExpressTracker() {
+        const form = document.getElementById("expressQueryForm");
+        const input = document.getElementById("expressTrackingInput");
+        const clearBtn = document.getElementById("expressClearInputBtn");
+        const select = document.getElementById("expressCarrierSelect");
+        const badge = document.getElementById("expressAutoDetectBadge");
+        const resultMeta = document.getElementById("expressResultMeta");
+        const extLinks = document.getElementById("expressExternalLinks");
+        const emptyState = document.getElementById("expressEmptyState");
+        const iframeWrap = document.getElementById("expressIframeWrap");
+        const iframe = document.getElementById("expressIframe");
+        const historyList = document.getElementById("expressHistoryList");
+        const clearHistoryBtn = document.getElementById("expressClearHistoryBtn");
+        if (!form || !input || !select || !iframe) return;
+
+        const CARRIER_NAMES = {
+          shunfeng: "顺丰速运",
+          zhongtong: "中通快递",
+          yuantong: "圆通速递",
+          shentong: "申通快递",
+          yunda: "韵达速递",
+          jd: "京东物流",
+          jtexpress: "极兔速递",
+          ems: "EMS 邮政特快",
+          youzhengguonei: "中国邮政",
+          debangkuaidi: "德邦快递",
+          cainiao: "菜鸟速递",
+          dhl: "DHL 国际快递",
+          ups: "UPS 联合包裹",
+          fedex: "FedEx 联邦快递",
+          usps: "USPS 美国邮政",
+          hkpost: "香港邮政"
+        };
+
+        const HISTORY_KEY = "webguys_express_history";
+
+        function detectCarrierLocal(raw) {
+          const code = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (!code) return null;
+          if (/^SF\d{10,15}$/.test(code)) return "shunfeng";
+          if (/^YT\d{10,16}$/.test(code)) return "yuantong";
+          if (/^(JD|JDV|JDX)[A-Z0-9]{9,18}$/.test(code)) return "jd";
+          if (/^JT\d{11,16}$/.test(code)) return "jtexpress";
+          if (/^DPK\d{9,15}$/.test(code)) return "debangkuaidi";
+          if (/^1Z[A-Z0-9]{16}$/.test(code)) return "ups";
+          if (/^E[A-Z]\d{9}[A-Z]{2}$/.test(code)) return code.endsWith("HK") ? "hkpost" : "ems";
+          if (/^(94|92|93|95)\d{18,22}$/.test(code)) return "usps";
+          if (/^(75|78|73)\d{10,14}$/.test(code)) return "zhongtong";
+          if (/^77\d{10,14}$/.test(code)) return "shentong";
+          if (/^(43|46|31)\d{10,14}$/.test(code)) return "yunda";
+          if (/^(98|96)\d{11,13}$/.test(code)) return "youzhengguonei";
+          if (/^\d{10}$/.test(code)) return "dhl";
+          if (/^\d{12}$/.test(code) || /^\d{15}$/.test(code)) return "fedex";
+          return null;
+        }
+
+        async function detectCarrierRemote(nu) {
+          const url = `https://www.kuaidi100.com/autonumber/autoComNum?text=${encodeURIComponent(nu)}`;
+          const proxies = [
+            `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+            `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+          ];
+          for (const p of proxies) {
+            try {
+              const ctrl = new AbortController();
+              const t = setTimeout(() => ctrl.abort(), 3500);
+              const res = await fetch(p, { signal: ctrl.signal });
+              clearTimeout(t);
+              if (!res.ok) continue;
+              const data = await res.json();
+              if (data && Array.isArray(data.auto) && data.auto[0] && data.auto[0].comCode) {
+                return data.auto[0].comCode;
+              }
+            } catch (_) {}
+          }
+          return null;
+        }
+
+        function updateAutoBadge() {
+          const val = input.value.trim();
+          if (!val) {
+            badge.textContent = "等待输入单号";
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]";
+            return;
+          }
+          const detected = detectCarrierLocal(val);
+          if (detected) {
+            badge.textContent = `识别为：${CARRIER_NAMES[detected] || detected}`;
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300";
+          } else {
+            badge.textContent = "查询时将智能匹配公司";
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/15 text-blue-600 dark:text-blue-300";
+          }
+        }
+
+        function getHistory() {
+          try {
+            const arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+            return Array.isArray(arr) ? arr : [];
+          } catch (_) {
+            return [];
+          }
+        }
+
+        function saveHistory(nu, com) {
+          try {
+            const list = getHistory().filter((item) => item.nu !== nu);
+            list.unshift({ nu, com, ts: Date.now() });
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
+          } catch (_) {}
+        }
+
+        function renderHistory() {
+          const list = getHistory();
+          if (!list.length) {
+            historyList.innerHTML = '<span class="text-[11px] text-[var(--text-secondary)]">暂无查询记录</span>';
+            return;
+          }
+          historyList.innerHTML = "";
+          list.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-amber-500/15 text-[11px] font-mono text-[var(--text-primary)] transition cursor-pointer";
+            const label = CARRIER_NAMES[item.com] || item.com || "自动";
+            btn.textContent = `${item.nu} · ${label}`;
+            btn.addEventListener("click", () => {
+              input.value = item.nu;
+              select.value = CARRIER_NAMES[item.com] ? item.com : "auto";
+              updateAutoBadge();
+              runQuery(item.nu, item.com || "auto");
+            });
+            historyList.appendChild(btn);
+          });
+        }
+
+        async function runQuery(rawNu, chosenCom) {
+          const nu = String(rawNu || "").trim().replace(/\s+/g, "");
+          if (!nu) {
+            resultMeta.textContent = "请先输入有效的快递单号。";
+            return;
+          }
+          resultMeta.textContent = `正在识别并加载单号 ${nu} 的实时物流轨迹...`;
+
+          let com = chosenCom && chosenCom !== "auto" ? chosenCom : detectCarrierLocal(nu);
+          if (!com) {
+            com = await detectCarrierRemote(nu);
+          }
+          const finalCom = com || "auto";
+          const comLabel = CARRIER_NAMES[finalCom] || (finalCom === "auto" ? "智能识别" : finalCom);
+
+          if (finalCom !== "auto") {
+            badge.textContent = `已匹配：${comLabel}`;
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+          }
+
+          const embedUrl = finalCom === "auto"
+            ? `https://m.kuaidi100.com/app/query/?coname=webguys&nu=${encodeURIComponent(nu)}`
+            : `https://m.kuaidi100.com/app/query/?coname=webguys&com=${encodeURIComponent(finalCom)}&nu=${encodeURIComponent(nu)}`;
+          const kd100WebUrl = finalCom === "auto"
+            ? `https://www.kuaidi100.com/?nu=${encodeURIComponent(nu)}`
+            : `https://www.kuaidi100.com/chaxun?com=${encodeURIComponent(finalCom)}&nu=${encodeURIComponent(nu)}`;
+          const track17Url = `https://t.17track.net/zh-cn#nums=${encodeURIComponent(nu)}`;
+          const baiduUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(nu + " 快递")}`;
+
+          emptyState.classList.add("hidden");
+          iframeWrap.classList.remove("hidden");
+          iframe.src = embedUrl;
+
+          resultMeta.textContent = `当前查询：${nu}（${comLabel}）`;
+          extLinks.classList.remove("hidden");
+          extLinks.innerHTML = `
+            <a href="${kd100WebUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-semibold transition">快递100 网页版 ↗</a>
+            <a href="${track17Url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-600 dark:text-blue-300 text-[11px] font-semibold transition">17TRACK 全球追踪 ↗</a>
+            <a href="${baiduUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-[11px] font-medium transition">百度查询 ↗</a>
+          `;
+
+          saveHistory(nu, finalCom);
+          renderHistory();
+        }
+
+        input.addEventListener("input", updateAutoBadge);
+        clearBtn.addEventListener("click", () => {
+          input.value = "";
+          select.value = "auto";
+          updateAutoBadge();
+          input.focus();
+        });
+        clearHistoryBtn.addEventListener("click", () => {
+          try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+          renderHistory();
+        });
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          runQuery(input.value, select.value);
+        });
+
+        renderHistory();
+      })();
+
+      (function initLiveMap() {
+        const searchForm = document.getElementById("mapSearchForm");
+        const searchInput = document.getElementById("mapSearchInput");
+        const quickCitiesEl = document.getElementById("mapQuickCities");
+        const placeStatusEl = document.getElementById("mapPlaceStatus");
+        const resultsEl = document.getElementById("mapSearchResults");
+        const routeForm = document.getElementById("mapRouteForm");
+        const originInput = document.getElementById("mapOriginInput");
+        const destInput = document.getElementById("mapDestInput");
+        const routeResultEl = document.getElementById("mapRouteResult");
+        const frameTitleEl = document.getElementById("mapFrameTitle");
+        const frameCoordsEl = document.getElementById("mapFrameCoords");
+        const openFullLink = document.getElementById("mapOpenFullLink");
+        const engineToggleBtn = document.getElementById("mapEngineToggleBtn");
+        const iframe = document.getElementById("mapEmbedFrame");
+        if (!searchForm || !routeForm || !iframe) return;
+
+        const LOCAL_PLACES = [
+          { name: "香港九龙", aliases: ["香港", "九龙", "hong kong", "hk"], lat: 22.3193, lon: 114.1694 },
+          { name: "北京天安门", aliases: ["北京", "天安门", "故宫", "beijing"], lat: 39.9042, lon: 116.4074 },
+          { name: "上海外滩", aliases: ["上海", "外滩", "浦东", "shanghai"], lat: 31.2397, lon: 121.4903 },
+          { name: "广州塔", aliases: ["广州", "广州塔", "guangzhou"], lat: 23.1065, lon: 113.3245 },
+          { name: "深圳湾", aliases: ["深圳", "深圳湾", "南山", "shenzhen"], lat: 22.4956, lon: 113.9441 },
+          { name: "杭州西湖", aliases: ["杭州", "西湖", "hangzhou"], lat: 30.2429, lon: 120.1487 },
+          { name: "成都春熙路", aliases: ["成都", "chengdu"], lat: 30.6574, lon: 104.0815 },
+          { name: "武汉黄鹤楼", aliases: ["武汉", "wuhan"], lat: 30.5446, lon: 114.3025 },
+          { name: "西安钟楼", aliases: ["西安", "xian"], lat: 34.2594, lon: 108.9470 },
+          { name: "南京新街口", aliases: ["南京", "nanjing"], lat: 32.0418, lon: 118.7841 },
+          { name: "重庆解放碑", aliases: ["重庆", "chongqing"], lat: 29.5572, lon: 106.5772 },
+          { name: "苏州工业园区", aliases: ["苏州", "suzhou"], lat: 31.3210, lon: 120.6750 },
+          { name: "天津之眼", aliases: ["天津", "tianjin"], lat: 39.1526, lon: 117.1846 },
+          { name: "长沙橘子洲", aliases: ["长沙", "changsha"], lat: 28.1941, lon: 112.9617 },
+          { name: "郑州二七广场", aliases: ["郑州", "zhengzhou"], lat: 34.7525, lon: 113.6654 },
+          { name: "青岛五四广场", aliases: ["青岛", "qingdao"], lat: 36.0638, lon: 120.3826 },
+          { name: "厦门鼓浪屿", aliases: ["厦门", "xiamen"], lat: 24.4447, lon: 118.0674 },
+          { name: "珠海拱北", aliases: ["珠海", "zhuhai"], lat: 22.2165, lon: 113.5495 },
+          { name: "澳门大三巴", aliases: ["澳门", "macau"], lat: 22.1976, lon: 113.5409 },
+          { name: "台北101", aliases: ["台北", "taipei"], lat: 25.0339, lon: 121.5645 },
+          { name: "东京塔", aliases: ["东京", "tokyo"], lat: 35.6586, lon: 139.7454 },
+          { name: "伦敦眼", aliases: ["伦敦", "london"], lat: 51.5033, lon: -0.1195 },
+          { name: "纽约时代广场", aliases: ["纽约", "new york"], lat: 40.7580, lon: -73.9855 }
+        ];
+
+        const PRESET_CITIES = LOCAL_PLACES.slice(0, 6);
+        let mapEngine = "amap";
+        let currentFocus = { name: "香港九龙", lat: 22.3193, lon: 114.1694 };
+
+        function focusMap(name, lat, lon) {
+          const la = Number(lat);
+          const lo = Number(lon);
+          if (!Number.isFinite(la) || !Number.isFinite(lo)) return;
+          currentFocus = { name, lat: la, lon: lo };
+          frameCoordsEl.textContent = `Lat: ${la.toFixed(4)}, Lon: ${lo.toFixed(4)}`;
+          if (mapEngine === "amap") {
+            iframe.src = `https://uri.amap.com/marker?position=${lo.toFixed(6)},${la.toFixed(6)}&name=${encodeURIComponent(name)}&callnative=0`;
+            frameTitleEl.textContent = `${name} · 高德地图（中国大陆直连）`;
+            openFullLink.href = `https://uri.amap.com/marker?position=${lo.toFixed(6)},${la.toFixed(6)}&name=${encodeURIComponent(name)}`;
+            openFullLink.textContent = "高德大图 ↗";
+          } else {
+            const dLat = 0.04;
+            const dLon = 0.06;
+            const bbox = `${(lo - dLon).toFixed(4)},${(la - dLat).toFixed(4)},${(lo + dLon).toFixed(4)},${(la + dLat).toFixed(4)}`;
+            iframe.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${la.toFixed(4)},${lo.toFixed(4)}`;
+            frameTitleEl.textContent = `${name} · OpenStreetMap 视图`;
+            openFullLink.href = `https://www.openstreetmap.org/?mlat=${la.toFixed(4)}&mlon=${lo.toFixed(4)}#map=13/${la.toFixed(4)}/${lo.toFixed(4)}`;
+            openFullLink.textContent = "OSM 大图 ↗";
+          }
+        }
+
+        if (engineToggleBtn) {
+          engineToggleBtn.addEventListener("click", () => {
+            mapEngine = mapEngine === "amap" ? "osm" : "amap";
+            engineToggleBtn.textContent = mapEngine === "amap" ? "切换 OpenStreetMap" : "切换高德地图（大陆直连）";
+            focusMap(currentFocus.name, currentFocus.lat, currentFocus.lon);
+          });
+        }
+
+        function matchLocalPlaces(q) {
+          const ql = q.trim().toLowerCase();
+          return LOCAL_PLACES.filter((p) =>
+            p.name.toLowerCase().includes(ql) || p.aliases.some((a) => ql.includes(a) || a.includes(ql))
+          );
+        }
+
+        async function geocodePlace(q) {
+          const localHits = matchLocalPlaces(q);
+          if (localHits.length) return localHits;
+          const query = encodeURIComponent(q.trim());
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 4500);
+            const r1 = await fetch(`https://photon.komoot.io/api/?q=${query}&limit=5`, { signal: ctrl.signal });
+            clearTimeout(t);
+            if (r1.ok) {
+              const d1 = await r1.json();
+              if (d1 && Array.isArray(d1.features) && d1.features.length) {
+                return d1.features.map((f) => {
+                  const p = f.properties || {};
+                  const coords = (f.geometry && f.geometry.coordinates) || [0, 0];
+                  const label = [p.name, p.city, p.state, p.country].filter(Boolean).join(", ");
+                  return { name: label || q, lat: coords[1], lon: coords[0] };
+                });
+              }
+            }
+          } catch (_) {}
+
+          try {
+            const ctrl2 = new AbortController();
+            const t2 = setTimeout(() => ctrl2.abort(), 4500);
+            const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${query}&accept-language=zh-CN`, { signal: ctrl2.signal });
+            clearTimeout(t2);
+            if (r2.ok) {
+              const d2 = await r2.json();
+              if (Array.isArray(d2) && d2.length) {
+                return d2.map((item) => ({
+                  name: item.display_name || q,
+                  lat: parseFloat(item.lat),
+                  lon: parseFloat(item.lon)
+                }));
+              }
+            }
+          } catch (_) {}
+          return [];
+        }
+
+        PRESET_CITIES.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-sky-500/15 text-[11px] font-medium transition cursor-pointer";
+          btn.textContent = c.name;
+          btn.addEventListener("click", () => {
+            focusMap(c.name, c.lat, c.lon);
+            placeStatusEl.textContent = `已切换至：${c.name}（${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}）`;
+          });
+          quickCitiesEl.appendChild(btn);
+        });
+
+        searchForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const q = searchInput.value.trim();
+          if (!q) return;
+          placeStatusEl.textContent = `正在检索「${q}」坐标...`;
+          resultsEl.innerHTML = "";
+          const matches = await geocodePlace(q);
+          if (!matches.length) {
+            placeStatusEl.textContent = `未找到精确坐标，可点击下方高德地图直接搜索「${q}」。`;
+            resultsEl.innerHTML = `<a href="https://ditu.amap.com/search?query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-semibold hover:underline">在高德地图搜索「${q}」↗</a>`;
+            return;
+          }
+          const first = matches[0];
+          focusMap(first.name.split(",")[0], first.lat, first.lon);
+          placeStatusEl.textContent = `已定位至：${first.name}`;
+          matches.forEach((m) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "w-full text-left px-3 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] hover:bg-sky-500/15 text-[11px] transition cursor-pointer truncate";
+            btn.textContent = `${m.name} (${m.lat.toFixed(3)}, ${m.lon.toFixed(3)})`;
+            btn.addEventListener("click", () => {
+              focusMap(m.name.split(",")[0], m.lat, m.lon);
+              placeStatusEl.textContent = `已定位至：${m.name}`;
+            });
+            resultsEl.appendChild(btn);
+          });
+        });
+
+        function haversineKm(lat1, lon1, lat2, lon2) {
+          const R = 6371;
+          const dLat = (lat2 - lat1) * Math.PI / 180;
+          const dLon = (lon2 - lon1) * Math.PI / 180;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+          return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        routeForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const o = originInput.value.trim();
+          const d = destInput.value.trim();
+          if (!o || !d) return;
+          routeResultEl.classList.remove("hidden");
+          routeResultEl.textContent = "正在解析起终点坐标并计算路线...";
+          const [oList, dList] = await Promise.all([geocodePlace(o), geocodePlace(d)]);
+          const amapUrl = `https://uri.amap.com/navigation?from=${oList[0] ? `${oList[0].lon},${oList[0].lat},${encodeURIComponent(o)}` : encodeURIComponent(o)}&to=${dList[0] ? `${dList[0].lon},${dList[0].lat},${encodeURIComponent(d)}` : encodeURIComponent(d)}&mode=car`;
+          const baiduUrl = `https://map.baidu.com/?newmap=1&ie=utf-8&s=nav%26sn%3D2%24%24%24%24%24%24${encodeURIComponent(o)}%26en%3D2%24%24%24%24%24%24${encodeURIComponent(d)}`;
+          if (!oList.length || !dList.length) {
+            routeResultEl.innerHTML = `<div class="text-[var(--text-secondary)]">本地库未匹配到具体坐标，请直接使用国内地图查看实时导航：</div><div class="flex flex-wrap gap-2 pt-1"><a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-300 font-semibold hover:underline">高德路线导航 ↗</a><a href="${baiduUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">百度路线导航 ↗</a></div>`;
+            return;
+          }
+          const p1 = oList[0];
+          const p2 = dList[0];
+          const airKm = haversineKm(p1.lat, p1.lon, p2.lat, p2.lon);
+          const estRoadKm = (airKm * 1.24).toFixed(1);
+          const estMins = Math.max(5, Math.round((airKm * 1.24) / 75 * 60));
+          const estHrs = Math.floor(estMins / 60);
+          const estRemM = estMins % 60;
+          const estTimeStr = estHrs > 0 ? `${estHrs} 小时 ${estRemM} 分钟` : `${estRemM} 分钟`;
+
+          let routeHtml = `<div class="font-semibold text-[var(--text-primary)]">${p1.name.split(",")[0]} → ${p2.name.split(",")[0]}</div>`;
+          routeHtml += `<div class="text-[var(--text-secondary)]">直线距离：约 ${airKm.toFixed(1)} km</div>`;
+          let osrmOk = false;
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 3500);
+            const osrmRes = await fetch(`https://router.project-osrm.org/route/v1/driving/${p1.lon},${p1.lat};${p2.lon},${p2.lat}?overview=false`, { signal: ctrl.signal });
+            clearTimeout(t);
+            if (osrmRes.ok) {
+              const osrmData = await osrmRes.json();
+              if (osrmData.code === "Ok" && osrmData.routes && osrmData.routes[0]) {
+                const r = osrmData.routes[0];
+                const km = (r.distance / 1000).toFixed(1);
+                const mins = Math.round(r.duration / 60);
+                const hrs = Math.floor(mins / 60);
+                const remM = mins % 60;
+                const timeStr = hrs > 0 ? `${hrs} 小时 ${remM} 分钟` : `${remM} 分钟`;
+                routeHtml += `<div class="text-sky-600 dark:text-sky-300 font-semibold">实时路网驾车：${km} km · 预计耗时：${timeStr}</div>`;
+                osrmOk = true;
+              }
+            }
+          } catch (_) {}
+          if (!osrmOk) {
+            routeHtml += `<div class="text-sky-600 dark:text-sky-300 font-semibold">估算驾车里程：约 ${estRoadKm} km · 预计约 ${estTimeStr}</div>`;
+          }
+          routeHtml += `<div class="flex flex-wrap gap-3 pt-1"><a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-300 hover:underline font-semibold">高德地图导航 ↗</a><a href="${baiduUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">百度地图导航 ↗</a></div>`;
+          routeResultEl.innerHTML = routeHtml;
+          focusMap(p2.name.split(",")[0], p2.lat, p2.lon);
+        });
+      })();
+
+      (function initClassicalDict() {
+        const form = document.getElementById("classicalSearchForm");
+        const input = document.getElementById("classicalSearchInput");
+        const tagsEl = document.getElementById("classicalQuickTags");
+        const statusEl = document.getElementById("classicalStatusText");
+        const coreContentEl = document.getElementById("classicalCoreContent");
+        const apiContentEl = document.getElementById("classicalApiContent");
+        const zdicLink = document.getElementById("classicalZdicLink");
+        const baiduLink = document.getElementById("classicalBaiduLink");
+        const gushiwenLink = document.getElementById("classicalGushiwenLink");
+        if (!form || !input || !coreContentEl || !apiContentEl) return;
+
+        const CORE_LEXICON = {
+          "之": { pinyin: "zhī", pos: "代词 / 助词 / 动词", defs: ["① 代词：指代人、事、物（他、她、它、这）。例：《论语》「学而时习之」", "② 结构助词：相当于「的」。例：《岳阳楼记》「先天下之忧而忧」", "③ 助词：主谓之间取消句子独立性。例：《师说》「师道之不传也久矣」", "④ 动词：到、往。例：《送孟浩然之广陵》「之广陵」"] },
+          "乎": { pinyin: "hū", pos: "语气助词 / 介词", defs: ["① 句末疑问或反问语气，相当于「吗」「呢」。例：「学而时习之，不亦说乎？」", "② 介词：相当于「于」（在、对、比）。例：《醉翁亭记》「醉翁之意不在酒，在乎山水之间也」", "③ 感叹语气，相当于「啊」。例：「嗟乎！燕雀安知鸿鹄之志哉！」"] },
+          "者": { pinyin: "zhě", pos: "代词 / 助词", defs: ["① 代词：指代「……的人 / 事 / 物」。例：《捕蛇者说》「捕蛇者」", "② 助词：放在主语后引出判断（与「也」呼应）。例：「陈胜者，阳城人也」", "③ 助词：定语后置标志。例：《石钟山记》「石之铿然有声者」"] },
+          "也": { pinyin: "yě", pos: "语气助词", defs: ["① 句末表判断语气。例：「环滁皆山也」", "② 句末表陈述、肯定或感叹语气。例：「师者，所以传道受业解惑也」", "③ 句中表停顿，舒缓语气。例：「师道之不传也久矣」"] },
+          "以": { pinyin: "yǐ", pos: "介词 / 连词 / 动词", defs: ["① 介词：用、拿、凭借。例：「以子之矛，攻子之盾」", "② 介词：因为、由于。例：「不以物喜，不以己悲」", "③ 连词：表目的「来、以便」。例：「属予作文以记之」", "④ 动词：认为。例：「皆以美于徐公」"] },
+          "于": { pinyin: "yú", pos: "介词", defs: ["① 引进处所、时间：在、到、从。例：「战于长勺」", "② 引进对象：向、对、给。例：「告之于帝」", "③ 表比较：比。例：「苛政猛于虎也」", "④ 表被动：被。例：「受制于人」"] },
+          "为": { pinyin: "wéi / wèi", pos: "动词 / 介词 / 语气词", defs: ["① 动词（wéi）：做、成为、担任、是。例：「人为刀俎，我为鱼肉」", "② 介词（wèi）：替、给、为了、因为。例：「为天下唱」", "③ 介词（wéi）：被（常与「所」连用）。例：「为天下笑」", "④ 句末疑问语气（wéi）：呢。例：「何辞为？」"] },
+          "而": { pinyin: "ér", pos: "连词 / 代词", defs: ["① 表并列：并且、和。例：「蟹六跪而二螯」", "② 表转折：却、但是。例：「青，取之于蓝，而青于蓝」", "③ 表顺承：就、然后。例：「温故而知新」", "④ 表修饰：地、着。例：「面山而居」"] },
+          "则": { pinyin: "zé", pos: "连词 / 副词 / 名词", defs: ["① 连词：就、那么（顺承或假设）。例：「学而不思则罔」", "② 连词：却、原来是（转折）。例：「至则无可用」", "③ 名词：准则、法则。例：「以身作则」"] },
+          "乃": { pinyin: "nǎi", pos: "副词 / 代词", defs: ["① 副词：于是、就。例：「乃不知有汉」", "② 副词：竟然、却。例：「问今是何世，乃不知有汉」", "③ 副词：才。例：「度我至军中，公乃入」", "④ 代词：你、你的。例：「家祭无忘告乃翁」"] },
+          "其": { pinyin: "qí", pos: "代词 / 副词 / 连词", defs: ["① 第三人称代词：他（们）的、它（们）的。例：「择其善者而从之」", "② 指示代词：那、那个、其中的。例：「其一犬坐于前」", "③ 副词：表揣测「大概」、反问「难道」、祈使「一定」。例：「其真无马邪？」"] },
+          "所": { pinyin: "suǒ", pos: "助词 / 名词", defs: ["① 助词：加在动词前构成名词性结构「所……的人/事/物」。例：「所见略同」", "② 与「为」呼应表被动：「为……所……」。例：「为国者无使为积威之所劫哉」", "③ 名词：处所、地方。例：「某所，而母立于兹」"] },
+          "若": { pinyin: "ruò", pos: "连词 / 动词 / 代词", defs: ["① 连词：如果、假如。例：「若使人之所欲莫甚于生」", "② 动词：像、好像、比得上。例：「海内存知己，天涯若比邻」", "③ 代词：你、你们。例：「若毒之乎？」"] },
+          "虽": { pinyin: "suī", pos: "连词", defs: ["① 虽然（事实让步）。例：「虽杀臣，不能绝也」", "② 即使、纵然（假设让步）。例：「虽千万人吾往矣」"] },
+          "盖": { pinyin: "gài", pos: "副词 / 连词 / 动词", defs: ["① 副词：大概、原来是（表推测或解释）。例：「盖一岁之犯死者二焉」", "② 句首语气词：发语词，无实义。例：「盖闻圣人无常心」", "③ 动词：遮盖、胜过。例：「力拔山兮气盖世」"] },
+          "夫": { pinyin: "fú / fū", pos: "语气词 / 代词 / 名词", defs: ["① 句首发语词（fú）：无实义或表「那」。例：「夫战，勇气也」", "② 指示代词（fú）：那、那个。例：「予观夫巴陵胜状」", "③ 句末感叹（fú）。例：「逝者如斯夫！」", "④ 名词（fū）：丈夫、成年男子。例：「匹夫不可夺志也」"] },
+          "故": { pinyin: "gù", pos: "连词 / 名词 / 形容词", defs: ["① 连词：所以、因此。例：「故天将降大任于是人也」", "② 名词：缘故、原因；旧友。例：「温故而知新」「暮去朝来颜色故」", "③ 副词：特意、故意；原来。例：「桓侯故使人问之」"] },
+          "因": { pinyin: "yīn", pos: "介词 / 连词 / 副词", defs: ["① 介词：趁着、凭借、通过。例：「因利乘便」「因人之力而敝之」", "② 连词：于是、就；因为。例：「因留沛公与饮」", "③ 动词：沿袭。例：「蒙故业，因遗策」"] },
+          "然": { pinyin: "rán", pos: "代词 / 连词 / 形容词词尾", defs: ["① 代词：这样、那样。例：「不然」「然则何时而乐耶？」", "② 连词：然而、但是。例：「然侍卫之臣不懈于内」", "③ 形容词词尾：……的样子。例：「豁然开朗」「庞然大物」"] },
+          "岂": { pinyin: "qǐ", pos: "副词", defs: ["① 反问副词：难道、怎么。例：「王侯将相宁有种乎」「岂可一概而论」"] },
+          "安": { pinyin: "ān", pos: "疑问代词 / 形容词 / 动词", defs: ["① 疑问代词：怎么、哪里。例：「燕雀安知鸿鹄之志哉！」「沛公安在？」", "② 形容词：安定、安稳。例：「居安思危」", "③ 动词：安抚、使……安定。例：「既来之，则安之」"] },
+          "孰": { pinyin: "shú", pos: "疑问代词", defs: ["① 谁、哪一个。例：「人非生而知之者，孰能无惑？」「我与城北徐公孰美？」"] },
+          "诚": { pinyin: "chéng", pos: "副词 / 连词 / 名词", defs: ["① 副词：确实、实在。例：「此诚危急存亡之秋也」", "② 连词：如果、果真。例：「诚如是，则霸业可成」", "③ 名词：诚心、真诚。例：「精诚所至，金石为开」"] },
+          "苟": { pinyin: "gǒu", pos: "连词 / 副词 / 形容词", defs: ["① 连词：如果、假使。例：「苟富贵，无相忘」", "② 副词：姑且、暂且。例：「苟全性命于乱世」", "③ 形容词：草率、随便。例：「一丝不苟」"] },
+          "微": { pinyin: "wēi", pos: "介词 / 形容词 / 动词", defs: ["① 介词/连词：如果没有、若非。例：《岳阳楼记》「微斯人，吾谁与归？」", "② 形容词：细小、轻微、衰微。例：「见微知著」", "③ 副词：暗中、悄悄地。例：「微服私访」"] },
+          "莫": { pinyin: "mò", pos: "代词 / 副词", defs: ["① 无指代词：没有谁、没有什么。例：「莫愁前路无知己」", "② 否定副词：不要、别；不。例：「莫等闲，白了少年头」"] },
+          "窃": { pinyin: "qiè", pos: "副词 / 动词", defs: ["① 谦辞副词：私下里、我私下认为。例：「窃以为过矣」", "② 动词：偷盗、窃取。例：「窃钩者诛」"] },
+          "夙": { pinyin: "sù", pos: "名词 / 副词", defs: ["① 名词：早晨。例：「夙兴夜寐」", "② 副词：素来、向来、早年。例：「受命以来，夙夜忧叹」"] },
+          "遂": { pinyin: "suì", pos: "副词 / 动词", defs: ["① 副词：于是、就、终于。例：「遂迷，不复得路」", "② 动词：成功、顺心。例：「功成名遂」"] },
+          "焉": { pinyin: "yān", pos: "兼词 / 语气词 / 代词", defs: ["① 兼词（相当于「于之」「于此」）：在那里、从这里。例：「三人行，必有我师焉」", "② 句末语气词：呢、啊、了。例：「可远观而不可亵玩焉」", "③ 疑问代词：哪里、怎么。例：「且焉置土石？」"] },
+          "矣": { pinyin: "yǐ", pos: "语气助词", defs: ["① 句末表已然或将然：了。例：「温故而知新，可以为师矣」", "② 句末表感叹语气：啊、啦。例：「甚矣，汝之不惠！」"] },
+          "哉": { pinyin: "zāi", pos: "语气助词", defs: ["① 表感叹语气：啊！例：「善哉！」「悲夫哉！」", "② 表反问或疑问语气：呢？例：「岂有他哉？」"] },
+          "且": { pinyin: "qiě", pos: "连词 / 副词", defs: ["① 副词：尚且；姑且、暂且。例：「且慢」「死且不避，卮酒安足辞」", "② 副词：将近、将要。例：「年且九十」", "③ 连词：并且、而且。例：「河水清且涟漪」"] },
+          "既": { pinyin: "jì", pos: "副词 / 连词", defs: ["① 副词：已经。例：「既克，公问其故」", "② 连词：既然；既……又……。例：「既来之，则安之」"] },
+          "尝": { pinyin: "cháng", pos: "副词 / 动词", defs: ["① 副词：曾经。例：「予尝求古仁人之心」", "② 动词：品尝；尝试。例：「卧薪尝胆」"] },
+          "顾": { pinyin: "gù", pos: "动词 / 副词", defs: ["① 动词：回头看；拜访；照管。例：「三顾臣于草庐之中」「相顾一笑」", "② 副词：反而、却；只是。例：「人之立志，顾不如蜀鄙之僧哉？」"] },
+          "徒": { pinyin: "tú", pos: "副词 / 名词", defs: ["① 副词：只、仅仅；白白地。例：「徒有其表」「徒手」", "② 名词：徒弟；步行。例：「仲尼之徒」"] },
+          "但": { pinyin: "dàn", pos: "副词 / 连词", defs: ["① 副词：只、仅仅（古文最常见）。例：「但闻黄河流水鸣溅溅」「但少闲人如吾两人者耳」", "② 连词：但是。"] },
+          "属": { pinyin: "zhǔ / shǔ", pos: "动词 / 名词", defs: ["① 动词（zhǔ，通「嘱」）：嘱托、托付。例：「属予作文以记之」", "② 动词（zhǔ）：劝酒、连接。例：「举酒属客」", "③ 名词（shǔ）：类、属下。例：「忠之属也」"] },
+          "谢": { pinyin: "xiè", pos: "动词", defs: ["① 道歉、认错。例：「长跪而谢之曰」", "② 辞别、推辞。例：「侯生摄敝衣冠，直上载公子上坐，不让，欲以观公子……谢之」", "③ 感谢；凋落。例：「凋谢」"] }
+        };
+
+        const QUICK_CHARS = Object.keys(CORE_LEXICON);
+        let loadedOnce = false;
+
+        QUICK_CHARS.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-rose-500/15 text-xs font-medium transition cursor-pointer";
+          btn.textContent = ch;
+          btn.addEventListener("click", () => {
+            input.value = ch;
+            lookupWord(ch);
+          });
+          tagsEl.appendChild(btn);
+        });
+
+        async function loadClassicalPoem() {
+          apiContentEl.innerHTML = '<div class="text-xs text-[var(--text-secondary)]">正在加载经典古诗文名句...</div>';
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch("https://v1.hitokoto.cn/?c=i&encode=json", { signal: ctrl.signal });
+            clearTimeout(t);
+            const data = await res.json();
+            if (data && data.hitokoto) {
+              apiContentEl.innerHTML = `
+                <div class="rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-[var(--border-subtle)] p-4 space-y-2">
+                  <div class="text-[11px] font-semibold text-amber-600 dark:text-amber-300">每日古诗文名句（国内直连一言 API）</div>
+                  <p class="text-base font-semibold text-[var(--text-primary)] leading-relaxed">「${data.hitokoto}」</p>
+                  <div class="text-xs text-[var(--text-secondary)]">—— ${data.from_who ? data.from_who + " " : ""}《${data.from || "古籍名篇"}》</div>
+                </div>
+                <div class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  提示：点击右上角「<strong>汉典详解 ↗</strong>」「<strong>百度汉语 ↗</strong>」或「<strong>古诗文网 ↗</strong>」可直接查阅任意汉字的《说文解字》《康熙字典》字源与全部古籍用例，均支持中国大陆直接访问。
+                </div>
+              `;
+              return;
+            }
+          } catch (_) {}
+          apiContentEl.innerHTML = '<div class="text-xs text-[var(--text-secondary)]">可点击右上角「汉典详解」「百度汉语」「古诗文网」检索任意生僻古字与完整文献例句。</div>';
+        }
+
+        function lookupWord(raw) {
+          const word = String(raw || "").trim();
+          if (!word) return;
+          statusEl.textContent = `正在检索「${word}」的古汉语释义...`;
+
+          const exact = CORE_LEXICON[word];
+          const fuzzyMatches = !exact
+            ? Object.entries(CORE_LEXICON).filter(([k, v]) =>
+                k.includes(word) || v.pinyin.toLowerCase().includes(word.toLowerCase()) || v.defs.some((d) => d.includes(word))
+              )
+            : [];
+
+          if (exact) {
+            coreContentEl.innerHTML = `
+              <div class="flex items-baseline gap-2 mb-2.5">
+                <span class="text-2xl font-bold text-[var(--text-primary)]">${word}</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-mono">${exact.pinyin}</span>
+                <span class="text-xs text-[var(--text-secondary)]">${exact.pos}</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-[var(--text-primary)]">
+                ${exact.defs.map((d) => `<li>${d}</li>`).join("")}
+              </ul>
+            `;
+            statusEl.textContent = `已完成「${word}」检索（本地古汉语词库命中 · 0 延迟直出）`;
+          } else if (fuzzyMatches.length) {
+            coreContentEl.innerHTML = fuzzyMatches.slice(0, 4).map(([k, v]) => `
+              <div class="pb-3 mb-3 border-b border-[var(--border-subtle)] last:border-0 last:pb-0 last:mb-0">
+                <div class="flex items-baseline gap-2 mb-1">
+                  <span class="text-lg font-bold text-[var(--text-primary)]">${k}</span>
+                  <span class="text-xs font-mono text-rose-600 dark:text-rose-400">${v.pinyin}</span>
+                  <span class="text-[11px] text-[var(--text-secondary)]">${v.pos}</span>
+                </div>
+                <ul class="space-y-1 text-xs text-[var(--text-primary)]">
+                  ${v.defs.slice(0, 2).map((d) => `<li>${d}</li>`).join("")}
+                </ul>
+              </div>
+            `).join("");
+            statusEl.textContent = `已为「${word}」匹配到 ${fuzzyMatches.length} 条相关古汉语词条`;
+          } else {
+            coreContentEl.innerHTML = `<div class="text-xs text-[var(--text-secondary)] leading-relaxed">本地 40 词核心虚实词库暂未收录「${word}」，请点击右侧「<strong>汉典详解 ↗</strong>」「<strong>百度汉语 ↗</strong>」或「<strong>古诗文网 ↗</strong>」一键直达权威全库检索。</div>`;
+            statusEl.textContent = `「${word}」已生成汉典 / 百度汉语 / 古诗文网直达链接`;
+          }
+
+          if (zdicLink) zdicLink.href = `https://www.zdic.net/hans/${encodeURIComponent(word)}`;
+          if (baiduLink) baiduLink.href = `https://hanyu.baidu.com/s?wd=${encodeURIComponent(word)}`;
+          if (gushiwenLink) gushiwenLink.href = `https://so.gushiwen.cn/search.aspx?value=${encodeURIComponent(word)}`;
+          loadClassicalPoem();
+        }
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          lookupWord(input.value);
+        });
+
+        window.__initClassicalLoad = () => {
+          if (!loadedOnce) {
+            loadedOnce = true;
+            input.value = "之";
+            lookupWord("之");
+          }
+        };
       })();
     })();
   </script>
