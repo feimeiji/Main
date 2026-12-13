@@ -217,8 +217,29 @@
       box-shadow: 0 20px 42px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.98);
+    .hidden {
+      display: none !important;
+    }
+
+    button, a, select, input, label, [role="button"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      html {
+        background-attachment: scroll !important;
+      }
+      .glass-card, .section-shell {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
     }
 
     @keyframes pageFadeIn {
@@ -288,11 +309,13 @@
 
     .nav-drawer-overlay {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
     }
     .nav-drawer-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
     .nav-drawer-panel {
@@ -310,8 +333,8 @@
   </style>
 </head>
 <body>
-  <div id="loginGateModal" style="background: var(--mica-bg); -webkit-overflow-scrolling: touch;" class="fixed inset-0 z-[55] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
-    <div class="relative z-10 pointer-events-auto w-full max-w-md my-auto rounded-[2rem] bg-[var(--card-bg)] backdrop-blur-2xl border border-[var(--card-border)] shadow-2xl p-6 sm:p-7 space-y-5 text-center">
+  <div id="loginGateModal" style="background: var(--mica-bg); overscroll-behavior: contain;" class="fixed inset-0 z-[55] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
+    <div class="relative z-10 pointer-events-auto w-full max-w-md my-auto rounded-[2rem] bg-[var(--tab-active)] border border-[var(--card-border)] shadow-2xl p-5 sm:p-7 space-y-5 text-center">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="palette-switcher-group inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-semibold" role="group" aria-label="Theme Palette">
           <button type="button" data-palette-btn="geek" class="px-2.5 py-0.5 rounded-lg transition cursor-pointer inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-zinc-900 inline-block"></span><span>极客黑</span></button>
@@ -335,6 +358,9 @@
         <p class="text-xs text-[var(--text-secondary)]">
           支持邮箱登录 / 注册，或直接点击下方游客登录体验
         </p>
+        <div class="mt-2 px-3 py-2 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+          💡 推荐使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 访问，微信内置浏览器打开可能无法进入
+        </div>
       </div>
 
       <!-- Login / Register / QR Tabs -->
@@ -460,7 +486,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <div class="w-9 h-9 rounded-2xl bg-white dark:bg-slate-800 border border-[var(--border-subtle)] flex items-center justify-center text-xl shadow-sm shrink-0" aria-hidden="true">🥵</div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base font-bold tracking-tight truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">WebGuys恶搞之站</span>
+              <span class="hidden sm:inline text-sm sm:text-base font-bold tracking-tight truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">WebGuys恶搞之站</span>
               <span id="currentPageBadge" class="geek-badge hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-zinc-900/10 text-zinc-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-zinc-900/10 dark:border-emerald-400/20 shrink-0">时钟桌面</span>
             </div>
             <div class="text-[11px] text-[var(--text-secondary)] hidden md:block truncate">点击左上角「导览」切换全部功能页面</div>
@@ -476,7 +502,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
         <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900/15 text-zinc-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="accountDisplayLabel" class="max-w-[110px] truncate">未登录</span>
+          <span id="accountDisplayLabel" class="hidden sm:inline max-w-[110px] truncate">未登录</span>
         </button>
 
         <div id="langSwitcherGroup" class="lang-switcher-group inline-flex items-center p-0.5 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-semibold shrink-0" role="group" aria-label="Language">
@@ -675,11 +701,21 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             </button>
             <span class="text-[11px] text-[var(--text-secondary)]">或点击左上角「导览」直接跳转任意工具</span>
           </div>
+          <div class="px-3.5 py-2 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-[11px] text-amber-800 dark:text-amber-300">
+            💡 推荐使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 访问，微信打开可能无法正常进入
+          </div>
         </div>
       </div>
     </div>
 
     <div id="homePageView" class="hidden space-y-6">
+      <div id="browserRecommendBanner" class="glass-card rounded-2xl px-4 py-3 border border-amber-500/30 bg-amber-500/10 flex items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0">💡</span>
+          <span>推荐使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 浏览器访问，微信内置浏览器打开可能无法正常进入。</span>
+        </div>
+        <button id="closeBrowserBannerBtn" type="button" class="w-7 h-7 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center text-xs shrink-0 cursor-pointer" aria-label="关闭提示">✕</button>
+      </div>
       <!-- Compact Top Welcome & Quick Launch Strip -->
       <section class="glass-card hero-mesh rounded-[2rem] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-1.5">
@@ -2931,6 +2967,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               <option value="rank_desc">排名 500 → 1</option>
               <option value="top10">仅看前 10 名</option>
               <option value="ceo_verified">仅看已核实 CEO</option>
+              <option value="cn_only">仅看中国企业</option>
             </select>
             <button id="fortuneClearBtn" type="button" class="h-11 px-4 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">
               重置
@@ -3197,9 +3234,41 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.2</span>
-            <span class="font-semibold text-sm text-[var(--text-primary)]">统一浅灰色极客风主题 &amp; 视觉深度打磨</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.5</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">世界五百强排行榜（2026.12）完整接入</span>
             <span class="ml-auto text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">最新</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">世界 500 强完整榜单</strong>：同步 2026.12 版 500 家企业营收（美元）、前十名已核实 CEO 与行业分类，支持多维检索、十大热门行业筛选、仅看中国企业/前十名及总营收实时汇总。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.4</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">1080 种简单药物查询 &amp; 历史上的今天 API</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">简单药物查询</strong>：内置 1,080 种常用药物 16 大分类库，并联动 OpenFDA 说明书与 RxNav 药典 API。</li>
+            <li><strong class="text-[var(--text-primary)]">历史上的今天</strong>：接入百度百科历史接口与 60s API，支持任意月日历史事件、出生与逝世筛选。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.3</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">飞机班次查询 API &amp; 登录前主题选择</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">飞机班次查询</strong>：接入 ADSBDB 航线接口，支持 IATA/ICAO 航班号查询起降机场、航距与国内实时动态直达。</li>
+            <li><strong class="text-[var(--text-primary)]">主题自选与精简</strong>：进入前支持选择「极客黑 / 经典蓝」主题，并移除登录与小米卡片 Beta 标识。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.2</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">统一浅灰色极客风主题 &amp; 视觉深度打磨</span>
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li><strong class="text-[var(--text-primary)]">全站浅灰色极客风</strong>：强化 <code class="font-mono">#dfe3e8</code> 工程点阵与网格底纹，搭配磨砂灰白卡片、炭黑（<code class="font-mono">#18181b</code>）主按钮与终端翠绿（<code class="font-mono">#10b981</code>）状态徽章。</li>
@@ -10348,8 +10417,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         }
 
         function formatRev(millions) {
-          const b = millions / 1000;
-          return `$${moneyFmt.format(millions)}M (约 $${b.toFixed(2)}B)`;
+          const usd = millions * 1000000;
+          const b = usd / 1e9;
+          return `$${moneyFmt.format(usd)} (约 $${b.toFixed(2)}B)`;
         }
 
         function renderSectors() {
@@ -10374,6 +10444,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             if (activeSector !== "全部行业" && c.sector !== activeSector) return false;
             if (mode === "top10" && c.rank > 10) return false;
             if (mode === "ceo_verified" && c.ceo === "待核实") return false;
+            if (mode === "cn_only" && !/(中国|国家电网|华为|腾讯|阿里|京东|美团|拼多多|比亚迪|小米|宁德时代|台积|鸿海|广达|纬创|和硕|顺丰|海尔|美的|吉利|奇瑞|东风|上汽|北汽|广汽|中粮|中车|中建|中铁|中交|中海油|中石油|中石化|中信|华润|保利|平安|招商|兴业|民生|浦发|交通银行|工商银行|农业银行|建设银行|新华人寿|太保|泰康|人保|恒力|盛虹|荣盛|恒逸|魏桥|青山|紫金|沙钢|鞍钢|河钢|宝武|江西铜业|山东|陕西|浙江|广州|深圳|杭州|厦门|广西|湖南|蜀道|敬业|新希望|立讯|通威|上海医药|国药|长江和记|友邦|怡和)/.test(c.name)) return false;
             if (!q) return true;
             const hay = `${c.rank} ${c.name} ${c.aliases || ""} ${c.ceo} ${c.sector}`.toLowerCase();
             return hay.includes(q);
@@ -10460,6 +10531,14 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         });
 
         applyFilter();
+      })();
+
+      // ==================== BROWSER RECOMMENDATION BANNER ====================
+      (function initBrowserBanner() {
+        const banner = document.getElementById("browserRecommendBanner");
+        const closeBtn = document.getElementById("closeBrowserBannerBtn");
+        if (!banner || !closeBtn) return;
+        closeBtn.addEventListener("click", () => banner.classList.add("hidden"));
       })();
 
       // ==================== SITE-WIDE I18N (zh-cn / zh-tw / en-us) ====================
