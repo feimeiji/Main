@@ -407,6 +407,25 @@
       filter: grayscale(100%) contrast(1.08);
     }
 
+  
+    /* Beautified Homepage Cards & Spotlight Polish */
+    .parody-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .parody-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.18);
+    }
+    .featured-spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .featured-spotlight-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 38px -14px rgba(15, 23, 42, 0.22);
+    }
+
   </style>
 </head>
 <body>
@@ -442,8 +461,8 @@
         </p>
       </div>
 
-      <!-- 4 Geek Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      <!-- 6 Geek Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <!-- Card 1: 主站 -->
         <button id="gatewayEnterMainBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4">
           <div class="space-y-3">
@@ -523,6 +542,46 @@
             <span class="group-hover:translate-x-1 transition-transform">进入工具库 →</span>
           </div>
         </button>
+
+        <!-- Card 5: 阅后即焚即时通信 -->
+        <button id="gatewayEnterChatBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4" style="border-color: rgba(244, 63, 94, 0.32);">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-mono text-xs font-bold">05 // EPHEMERAL_CHAT</span>
+              <span class="text-2xl" aria-hidden="true">💬</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-rose-300 transition-colors">阅后即焚即时通信</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                支持加好友、快捷表情、定时自毁与双向回复；对方点击已读后消息立即从服务器永久销毁。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-rose-300">
+            <span>./im --burn-after-read</span>
+            <span class="group-hover:translate-x-1 transition-transform">进入即时通信 →</span>
+          </div>
+        </button>
+
+        <!-- Card 6: 反应力测试 -->
+        <button id="gatewayEnterReactionBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4" style="border-color: rgba(168, 85, 247, 0.32);">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-xs font-bold">06 // REACTION_TEST</span>
+              <span class="text-2xl" aria-hidden="true">⚡</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">反应力测试（ms 挑战）</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                毫秒级视觉神经反射测速挑战，红绿灯变色瞬间点击，5 轮平均成绩精准统计。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-purple-300">
+            <span>./reaction --test=ms</span>
+            <span class="group-hover:translate-x-1 transition-transform">开始反应测试 →</span>
+          </div>
+        </button>
       </div>
     </div>
   </div>
@@ -550,7 +609,7 @@
           <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">登录账户</h2>
         </div>
         <p class="text-xs text-[var(--text-secondary)]">
-          支持邮箱登录 / 注册，或直接点击下方游客登录体验
+          支持邮箱登录 / 注册，游客登录需输入访问密码
         </p>
         <div class="mt-2 px-3 py-2 rounded-2xl bg-amber-500/12 border border-amber-500/25 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
           💡 推荐使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 访问，微信内置浏览器打开可能无法进入
@@ -638,28 +697,28 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
       <div class="relative flex items-center py-0.5">
         <div class="flex-grow border-t border-[var(--border-subtle)]"></div>
-        <span class="shrink mx-3 text-[11px] text-[var(--text-secondary)]">或免密快速进入</span>
+        <span class="shrink mx-3 text-[11px] text-[var(--text-secondary)]">或使用游客密码登录</span>
         <div class="flex-grow border-t border-[var(--border-subtle)]"></div>
       </div>
 
-      <button id="defaultAccountLoginBtn" type="button" class="w-full p-3.5 rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-zinc-900 dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3 text-left cursor-pointer group">
+      <div class="w-full p-3.5 rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-sm space-y-2.5 text-left">
         <div class="flex items-center gap-3 min-w-0">
           <div class="geek-avatar w-10 h-10 rounded-full bg-zinc-900 dark:bg-zinc-700 text-emerald-400 font-mono flex items-center justify-center font-semibold text-xs shrink-0">
             游客
           </div>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold text-[var(--text-primary)] group-hover:text-zinc-900 dark:group-hover:text-emerald-400 transition-colors truncate">
-              游客登录（Guest）
-            </div>
-            <div class="text-xs text-[var(--text-secondary)] truncate">
-              guest@webguys.local
-            </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold text-[var(--text-primary)] truncate">游客登录（需密码验证）</div>
+            <div class="text-xs text-[var(--text-secondary)] truncate">guest@webguys.local · 受限体验账号</div>
           </div>
         </div>
-        <span class="geek-primary-btn px-3 py-1.5 rounded-2xl bg-zinc-900 dark:bg-emerald-600 text-white text-xs font-mono font-medium shrink-0 group-hover:bg-zinc-800 dark:group-hover:bg-emerald-700 transition-colors">
-          进入 →
-        </span>
-      </button>
+        <div class="flex items-center gap-2">
+          <input id="guestPasswordInput" type="password" placeholder="输入游客访问密码" class="flex-1 h-9 px-3 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-blue-500" />
+          <button id="defaultAccountLoginBtn" type="button" class="px-4 h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
+            验证进入
+          </button>
+        </div>
+        <div id="guestLoginErrorMsg" class="hidden text-[11px] text-rose-600 dark:text-rose-400 font-medium"></div>
+      </div>
 
     </div>
   </div>
@@ -1009,11 +1068,59 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <button id="heroGoReactionBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 text-xs font-semibold transition cursor-pointer">
             反应力测试
           </button>
+          <button id="heroGoChatBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">
+            💬 即时通信
+          </button>
           <button id="heroGoGamesBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-xs font-medium transition cursor-pointer">
             游戏榜 (600) →
           </button>
         </div>
       </section>
+
+      <!-- Featured Homepage Cards: Instant Messaging & Reaction Test -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button id="homeFeaturedChatCardBtn" type="button" class="featured-spotlight-card glass-card rounded-[2rem] p-5 sm:p-6 text-left border border-rose-500/25 hover:border-rose-500/60 bg-gradient-to-br from-rose-500/10 via-transparent to-indigo-500/10 flex flex-col justify-between gap-4 cursor-pointer">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-lg shrink-0">💬</div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base sm:text-lg font-extrabold text-[var(--text-primary)]">阅后即焚即时通信</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-mono font-bold">IM · NEW</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)] mt-1">已登录账号互发消息，对方点击「已读并删除」即刻永久销毁</p>
+              </div>
+            </div>
+            <span id="homeChatUnreadBadge" class="hidden px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-bold shrink-0">0 未读</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)] text-xs font-semibold text-rose-600 dark:text-rose-300">
+            <span>支持双向回复 · 云端实时同步</span>
+            <span>进入即时通信 →</span>
+          </div>
+        </button>
+
+        <button id="homeFeaturedReactionCardBtn" type="button" class="featured-spotlight-card glass-card rounded-[2rem] p-5 sm:p-6 text-left border border-violet-500/25 hover:border-violet-500/60 bg-gradient-to-br from-violet-500/10 via-transparent to-cyan-500/10 flex flex-col justify-between gap-4 cursor-pointer">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white flex items-center justify-center text-lg font-extrabold shadow-lg shrink-0">ms</div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base sm:text-lg font-extrabold text-[var(--text-primary)]">反应力测试挑战</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 text-[10px] font-mono font-bold">5 轮平均</span>
+                </div>
+                <p class="text-xs text-[var(--text-secondary)] mt-1">毫秒级视觉神经反射测速，挑战你的极限反应速度</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-xs font-mono font-bold shrink-0">⚡ 测速</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)] text-xs font-semibold text-violet-600 dark:text-violet-300">
+            <span>红绿灯变色瞬间点击 · 精准统计</span>
+            <span>立即开始测试 →</span>
+          </div>
+        </button>
+      </section>
+
+
 
       <!-- Main 12-Column Asymmetric Dashboard: Left 8 Cols (Sites + Tools) | Right 4 Cols (Quote + Channels + Account) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1150,7 +1257,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 <h2 class="text-base sm:text-lg font-bold tracking-tight">实用小工具</h2>
                 <p class="text-xs text-[var(--text-secondary)]">独立页面打开，即开即用</p>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] font-medium">14 款工具</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] font-medium">23 款工具</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-6 gap-3.5">
@@ -1349,6 +1456,17 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 <div>
                   <div class="text-sm font-semibold">反应力测试</div>
                   <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">毫秒级神经反射 · 5 轮平均测算</p>
+                </div>
+              </button>
+
+              <button id="homeGoChatCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white flex items-center justify-center text-base shadow">💬</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">阅后即焚即时通信</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">账号点对点发信 · 点击已读即销毁</p>
                 </div>
               </button>
 
@@ -1926,7 +2044,44 @@ BEGIN
   ) THEN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.ephemeral_messages;
   END IF;
-END $$;</pre>
+END $$;
+
+CREATE TABLE IF NOT EXISTS public.chat_friends (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  owner_email text NOT NULL,
+  friend_email text NOT NULL,
+  nickname text DEFAULT '',
+  created_at timestamptz DEFAULT now() NOT NULL
+);
+
+ALTER TABLE public.chat_friends ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow all chat_friends" ON public.chat_friends;
+CREATE POLICY "Allow all chat_friends" ON public.chat_friends
+  FOR ALL USING (true) WITH CHECK (true);</pre>
+        </div>
+
+        <!-- Friends Management Panel -->
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">👥 我的好友列表（点击一键发消息）</h2>
+            <div class="flex items-center gap-2">
+              <button id="chatSoundToggleBtn" type="button" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer">
+                🔊 新消息提示音：开
+              </button>
+              <span id="chatFriendsCountBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-mono font-bold">0 位好友</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input id="chatFriendEmailInput" type="email" placeholder="输入好友注册邮箱..." class="sm:col-span-2 h-9 px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-blue-500" />
+            <input id="chatFriendNoteInput" type="text" placeholder="备注昵称（可选）" class="sm:col-span-2 h-9 px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-blue-500" />
+            <button id="chatAddFriendBtn" type="button" class="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer">
+              + 添加好友
+            </button>
+          </div>
+          <div id="chatFriendsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+            <div class="text-xs text-[var(--text-secondary)] py-2">暂无好友，在上方输入邮箱即可添加好友</div>
+          </div>
         </div>
 
         <!-- Compose & Send Message -->
@@ -1947,6 +2102,24 @@ END $$;</pre>
               </div>
             </div>
           </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-[var(--text-secondary)]">表情：</span>
+              <button type="button" data-chat-emoji="😀" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">😀</button>
+              <button type="button" data-chat-emoji="👍" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">👍</button>
+              <button type="button" data-chat-emoji="❤️" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">❤️</button>
+              <button type="button" data-chat-emoji="🔥" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">🔥</button>
+              <button type="button" data-chat-emoji="🎉" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">🎉</button>
+              <button type="button" data-chat-emoji="🙏" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">🙏</button>
+              <button type="button" data-chat-emoji="👀" class="chat-emoji-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-sm cursor-pointer">👀</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-[var(--text-secondary)]">快捷语：</span>
+              <button type="button" data-chat-phrase="在吗？有事找你" class="chat-phrase-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-[11px] text-[var(--text-primary)] cursor-pointer">在吗？</button>
+              <button type="button" data-chat-phrase="收到，马上处理！" class="chat-phrase-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-[11px] text-[var(--text-primary)] cursor-pointer">收到</button>
+              <button type="button" data-chat-phrase="已阅，感谢！" class="chat-phrase-btn px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 text-[11px] text-[var(--text-primary)] cursor-pointer">已阅感谢</button>
+            </div>
+          </div>
           <div id="chatRecentContactsWrap" class="hidden flex-wrap items-center gap-2 pt-1">
             <span class="text-[11px] text-[var(--text-secondary)]">最近联系人：</span>
             <div id="chatRecentContactsList" class="flex flex-wrap gap-1.5"></div>
@@ -1959,7 +2132,7 @@ END $$;</pre>
           <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
               <h2 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">📥 收到的未读消息</h2>
-              <span id="chatInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-mono font-bold">0 条</span>
+              <div class="flex items-center gap-2"><span id="chatInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-mono font-bold">0 条</span><button id="chatBurnAllBtn" type="button" class="px-2.5 py-0.5 rounded-lg bg-rose-600/15 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-[11px] font-bold transition cursor-pointer">🔥 全部已读销毁</button></div>
             </div>
             <div id="chatInboxList" class="space-y-3 min-h-[140px]">
               <div class="text-xs text-[var(--text-secondary)] py-6 text-center">暂无未读消息</div>
@@ -5217,8 +5390,24 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         }
       });
 
-      defaultAccountLoginBtn.addEventListener("click", () => {
+      function attemptGuestLogin() {
+        const gpInput = document.getElementById("guestPasswordInput");
+        const gpErr = document.getElementById("guestLoginErrorMsg");
+        const pwd = (gpInput ? gpInput.value : "").trim();
+        if (pwd !== "123456") {
+          if (gpErr) {
+            gpErr.textContent = "❌ 游客访问密码错误，请重新输入";
+            gpErr.classList.remove("hidden");
+          }
+          if (gpInput) { gpInput.value = ""; gpInput.focus(); }
+          return;
+        }
+        if (gpErr) gpErr.classList.add("hidden");
         completeLogin("default@webguys.local", null, null);
+      }
+      defaultAccountLoginBtn.addEventListener("click", attemptGuestLogin);
+      document.getElementById("guestPasswordInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); attemptGuestLogin(); }
       });
 
       initSupabaseClient();
@@ -11714,6 +11903,16 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           if (navBtn) navBtn.click();
         });
       }
+      document.getElementById("gatewayEnterChatBtn")?.addEventListener("click", () => {
+        bypassLoginForDirectSubsite();
+        const navBtn = document.getElementById("navChatBtn");
+        if (navBtn) navBtn.click();
+      });
+      document.getElementById("gatewayEnterReactionBtn")?.addEventListener("click", () => {
+        bypassLoginForDirectSubsite();
+        const navBtn = document.getElementById("navReactionBtn");
+        if (navBtn) navBtn.click();
+      });
 
       const navToolsDirBtn = document.getElementById("navToolsDirBtn");
       const navAntiAsianBtn = document.getElementById("navAntiAsianBtn");
@@ -12744,9 +12943,240 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           fetchMessages();
         });
 
+        // --- Friends Management + Emoji + Quick Phrases + Burn-All + Sound ---
+        const FRIENDS_LOCAL_KEY = "webguys_chat_friends_v1";
+        const friendEmailInput = document.getElementById("chatFriendEmailInput");
+        const friendNoteInput = document.getElementById("chatFriendNoteInput");
+        const addFriendBtn = document.getElementById("chatAddFriendBtn");
+        const friendsListEl = document.getElementById("chatFriendsList");
+        const friendsCountBadge = document.getElementById("chatFriendsCountBadge");
+        const burnAllBtn = document.getElementById("chatBurnAllBtn");
+        const soundToggleBtn = document.getElementById("chatSoundToggleBtn");
+        let chatSoundEnabled = true;
+        let lastKnownInboxCount = 0;
+
+        function playNewMsgChime() {
+          if (!chatSoundEnabled) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(660, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.24);
+          } catch (_) {}
+        }
+
+        if (soundToggleBtn) {
+          soundToggleBtn.addEventListener("click", () => {
+            chatSoundEnabled = !chatSoundEnabled;
+            soundToggleBtn.textContent = chatSoundEnabled ? "🔊 新消息提示音：开" : "🔇 新消息提示音：关";
+          });
+        }
+
+        function loadLocalFriends() {
+          try { return JSON.parse(localStorage.getItem(FRIENDS_LOCAL_KEY) || "[]"); } catch (_) { return []; }
+        }
+        function saveLocalFriends(arr) {
+          try { localStorage.setItem(FRIENDS_LOCAL_KEY, JSON.stringify(arr)); } catch (_) {}
+        }
+
+        async function fetchFriends() {
+          const sess = getSession();
+          const myEmail = normEmail(sess.email);
+          let friends = [];
+          try {
+            const res = await fetch(`${SB_URL}/rest/v1/chat_friends?owner_email=eq.${encodeURIComponent(myEmail)}&order=created_at.desc`, {
+              headers: sbHeaders(sess.token)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            friends = await res.json();
+          } catch (_) {
+            friends = loadLocalFriends().filter((f) => normEmail(f.owner_email) === myEmail);
+          }
+          renderFriends(friends);
+        }
+
+        function renderFriends(list) {
+          if (friendsCountBadge) friendsCountBadge.textContent = `${list.length} 位好友`;
+          if (!friendsListEl) return;
+          if (!list.length) {
+            friendsListEl.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-2 col-span-full">暂无好友，在上方输入邮箱即可添加好友</div>';
+            return;
+          }
+          friendsListEl.innerHTML = list.map((f) => {
+            const display = f.nickname ? `${escHtml(f.nickname)}` : escHtml(f.friend_email.split("@")[0]);
+            const initial = (f.nickname || f.friend_email || "?").charAt(0).toUpperCase();
+            return `
+              <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${escHtml(initial)}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[var(--text-primary)] truncate">${display}</div>
+                    <div class="text-[11px] font-mono text-[var(--text-secondary)] truncate">${escHtml(f.friend_email)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-friend-msg="${escHtml(f.friend_email)}" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold cursor-pointer">发消息</button>
+                  <button type="button" data-friend-del="${escHtml(f.id)}" class="px-2 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-rose-500/20 text-rose-500 text-[11px] cursor-pointer">删</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          friendsListEl.querySelectorAll("[data-friend-msg]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = btn.getAttribute("data-friend-msg");
+              if (recipientInput) recipientInput.value = target;
+              if (messageInput) {
+                messageInput.focus();
+                messageInput.placeholder = `发送给好友 ${target}...`;
+              }
+            });
+          });
+          friendsListEl.querySelectorAll("[data-friend-del]").forEach((btn) => {
+            btn.addEventListener("click", () => deleteFriend(btn.getAttribute("data-friend-del")));
+          });
+        }
+
+        async function addFriend() {
+          const sess = getSession();
+          const owner = normEmail(sess.email);
+          const friend = normEmail(friendEmailInput ? friendEmailInput.value : "");
+          const nick = (friendNoteInput ? friendNoteInput.value : "").trim();
+          if (!friend || !friend.includes("@")) {
+            toast("⚠️ 请输入有效的好友注册邮箱");
+            if (friendEmailInput) friendEmailInput.focus();
+            return;
+          }
+          if (friend === owner) {
+            toast("⚠️ 不能添加自己为好友");
+            return;
+          }
+          const payload = { owner_email: owner, friend_email: friend, nickname: nick };
+          try {
+            const res = await fetch(`${SB_URL}/rest/v1/chat_friends`, {
+              method: "POST",
+              headers: { ...sbHeaders(sess.token), "Prefer": "return=representation" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+          } catch (_) {
+            const arr = loadLocalFriends().filter((f) => !(normEmail(f.owner_email) === owner && normEmail(f.friend_email) === friend));
+            arr.unshift({ id: "local_f_" + Date.now(), ...payload, created_at: new Date().toISOString() });
+            saveLocalFriends(arr);
+          }
+          if (friendEmailInput) friendEmailInput.value = "";
+          if (friendNoteInput) friendNoteInput.value = "";
+          toast(`🤝 已添加好友：${nick || friend}`);
+          fetchFriends();
+        }
+
+        async function deleteFriend(id) {
+          if (!id) return;
+          const sess = getSession();
+          if (String(id).startsWith("local_f_")) {
+            saveLocalFriends(loadLocalFriends().filter((f) => String(f.id) !== String(id)));
+            toast("🗑️ 已删除好友");
+            fetchFriends();
+            return;
+          }
+          try {
+            await fetch(`${SB_URL}/rest/v1/chat_friends?id=eq.${encodeURIComponent(id)}`, {
+              method: "DELETE",
+              headers: sbHeaders(sess.token)
+            });
+          } catch (_) {}
+          saveLocalFriends(loadLocalFriends().filter((f) => String(f.id) !== String(id)));
+          toast("🗑️ 已删除好友");
+          fetchFriends();
+        }
+
+        if (addFriendBtn) addFriendBtn.addEventListener("click", addFriend);
+
+        // Emoji & quick phrases
+        document.querySelectorAll(".chat-emoji-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!messageInput) return;
+            messageInput.value += btn.getAttribute("data-chat-emoji") || "";
+            messageInput.focus();
+          });
+        });
+        document.querySelectorAll(".chat-phrase-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!messageInput) return;
+            const phrase = btn.getAttribute("data-chat-phrase") || "";
+            messageInput.value = messageInput.value ? messageInput.value + " " + phrase : phrase;
+            messageInput.focus();
+          });
+        });
+
+        // Burn all inbox messages
+        if (burnAllBtn) {
+          burnAllBtn.addEventListener("click", async () => {
+            const btns = Array.from(document.querySelectorAll("[data-burn-id]"));
+            if (!btns.length) { toast("收件箱暂无可销毁消息"); return; }
+            for (const b of btns) {
+              await burnMessage(b.getAttribute("data-burn-id"));
+            }
+            toast("🔥 已将全部未读消息标记为已读并永久销毁！");
+          });
+        }
+
+        // Play chime when unread count increases
+        if (inboxCountBadge && typeof MutationObserver !== "undefined") {
+          new MutationObserver(() => {
+            const count = parseInt(inboxCountBadge.textContent || "0", 10) || 0;
+            if (count > lastKnownInboxCount) playNewMsgChime();
+            lastKnownInboxCount = count;
+          }).observe(inboxCountBadge, { childList: true, characterData: true, subtree: true });
+        }
+
+        window.addEventListener("webguys-chat-opened", fetchFriends);
+        window.addEventListener("webguys-auth-changed", fetchFriends);
+        fetchFriends();
+
         renderRecentContacts();
         fetchMessages();
         ensurePolling();
+      })();
+
+    
+      // ==================== HOMEPAGE FEATURED CARDS & CHAT SHORTCUTS ====================
+      (function () {
+        const openChat = () => {
+          const btn = document.getElementById("navChatBtn");
+          if (btn) btn.click();
+        };
+        const openReaction = () => {
+          const btn = document.getElementById("navReactionBtn");
+          if (btn) btn.click();
+        };
+        document.getElementById("heroGoChatBtn")?.addEventListener("click", openChat);
+        document.getElementById("homeFeaturedChatCardBtn")?.addEventListener("click", openChat);
+        document.getElementById("homeGoChatCardBtn")?.addEventListener("click", openChat);
+        document.getElementById("homeFeaturedReactionCardBtn")?.addEventListener("click", openReaction);
+
+        // Mirror navChatUnreadBadge to homeChatUnreadBadge
+        const navBadge = document.getElementById("navChatUnreadBadge");
+        const homeBadge = document.getElementById("homeChatUnreadBadge");
+        if (navBadge && homeBadge && typeof MutationObserver !== "undefined") {
+          const syncBadge = () => {
+            const count = parseInt(navBadge.textContent || "0", 10) || 0;
+            homeBadge.textContent = count + " 未读";
+            homeBadge.classList.toggle("hidden", count === 0);
+          };
+          new MutationObserver(syncBadge).observe(navBadge, { childList: true, attributes: true, characterData: true });
+          syncBadge();
+        }
       })();
 
     </script>
