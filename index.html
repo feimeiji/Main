@@ -684,7 +684,7 @@
 <body>
 
   <!-- ==================== PRE-ENTRY 4-CARD GEEK GATEWAY ==================== -->
-  <div id="entryGatewayModal" class="geek-gateway-grid-bg fixed inset-0 z-[65] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto text-zinc-100" style="overscroll-behavior: contain;">
+  <div id="entryGatewayModal" class="geek-gateway-grid-bg fixed inset-0 z-[65] hidden flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto text-zinc-100" style="overscroll-behavior: contain;">
     <div class="w-full max-w-5xl my-auto py-4 space-y-6">
       <!-- Top Terminal Header -->
       <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 shadow-lg">
@@ -5118,9 +5118,20 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.6</span>
-            <span class="font-semibold text-sm text-[var(--text-primary)]">藏书阁统一风格接入 · 周杰伦专题 · 功能精简</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.7</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">登录界面前置 · 入口网关卡片调整</span>
             <span class="ml-auto text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">最新</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">登录界面前置</strong>：进入站点时优先展示账号/游客登录界面，登录完成后再弹出 8 卡片极客入口网关选择目标模块。</li>
+            <li><strong class="text-[var(--text-primary)]">入口网关焕新</strong>：将第 3 位卡片替换为「藏书阁 · 书目索引」并标注 <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-mono text-[10px] font-bold">new</span> 徽章（主站仍保留快递查询）。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.6</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">藏书阁统一风格接入 · 周杰伦专题 · 功能精简</span>
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li><strong class="text-[var(--text-primary)]">藏书阁 · 中文书目与影像索引</strong>：以统一玻璃拟态风格接入十堂分类书目、国家与诺贝尔/茅盾/布克国际奖筛选、作家索引、200 部豆瓣高分片单专区及本地书架收藏。</li>
@@ -6188,6 +6199,9 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         hasLoggedInOnce = true;
         loginGateModal.classList.add("hidden");
         loginGateModal.classList.remove("flex");
+        if (typeof window.__webguysShowGateway === "function") {
+          window.__webguysShowGateway();
+        }
         if (firstTime) {
           openDevModal();
         } else {
@@ -12763,6 +12777,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         }
       }
       window.__webguysBypassLogin = bypassLoginForDirectSubsite;
+      window.__webguysShowGateway = showGatewayModal;
 
       function enterDirectPage(pageKey, navBtnId, evtName) {
         bypassLoginForDirectSubsite();
