@@ -809,6 +809,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="navDrugBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>简单药物查询（1080种）</span>
             </button>
+            <button id="navChatBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>💬 阅后即焚即时通信</span>
+              <span id="navChatUnreadBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+            </button>
             <button id="navHistoryBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>历史上的今天（API）</span>
             </button>
@@ -1839,6 +1843,143 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       </form>
     </div>
   
+    <!-- ==================== EPHEMERAL BURN-AFTER-READ CHAT VIEW ==================== -->
+    <div id="ephemeralChatPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-mono font-semibold mb-2">
+              <span>BURN AFTER READ · E2E SYNC</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">💬 阅后即焚即时通信</h1>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+              向任意已注册账号发送消息；对方点击「已读并删除」后，消息将立即从服务器与双方界面永久销毁，回复消息亦然。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="chatSyncModeBadge" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)]">
+              ⏳ 检测连接中...
+            </span>
+            <button id="chatRefreshBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer">
+              🔄 立即刷新
+            </button>
+            <button id="chatToggleSqlBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] transition cursor-pointer">
+              ⚙️ Supabase 建表 SQL
+            </button>
+          </div>
+        </div>
+
+        <!-- Current Account Status & Guest Prompt -->
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4">
+          <div class="space-y-0.5">
+            <div class="text-xs text-[var(--text-secondary)]">当前登录账号</div>
+            <div id="chatCurrentAccountText" class="text-sm sm:text-base font-bold font-mono text-[var(--text-primary)]">default@webguys.local</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="chatGuestHint" class="hidden text-xs text-amber-600 dark:text-amber-300 font-medium">
+              游客账号仅限本机测试，登录注册账号可跨设备互通
+            </span>
+            <button id="chatSwitchAccountBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer">
+              🔑 登录 / 切换账号
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Supabase SQL Setup -->
+        <div id="chatSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-emerald-300">在 Supabase SQL Editor 中执行以下建表脚本以启用跨设备即时通信：</span>
+            <button id="chatCopySqlBtn" type="button" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-white cursor-pointer">
+              📋 复制 SQL
+            </button>
+          </div>
+          <pre id="chatSqlCode" class="text-[11px] font-mono text-zinc-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">CREATE TABLE IF NOT EXISTS public.ephemeral_messages (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  sender_email text NOT NULL,
+  recipient_email text NOT NULL,
+  content text NOT NULL,
+  created_at timestamptz DEFAULT now() NOT NULL
+);
+
+ALTER TABLE public.ephemeral_messages ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow read own messages" ON public.ephemeral_messages;
+CREATE POLICY "Allow read own messages" ON public.ephemeral_messages
+  FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Allow insert messages" ON public.ephemeral_messages;
+CREATE POLICY "Allow insert messages" ON public.ephemeral_messages
+  FOR INSERT WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow delete read messages" ON public.ephemeral_messages;
+CREATE POLICY "Allow delete read messages" ON public.ephemeral_messages
+  FOR DELETE USING (true);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+      AND schemaname = 'public'
+      AND tablename = 'ephemeral_messages'
+  ) THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.ephemeral_messages;
+  END IF;
+END $$;</pre>
+        </div>
+
+        <!-- Compose & Send Message -->
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">✉️ 发送新消息 / 回复消息</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-1 space-y-1.5">
+              <label for="chatRecipientInput" class="block text-xs font-semibold text-[var(--text-secondary)]">接收方注册账号（邮箱）</label>
+              <input id="chatRecipientInput" type="email" placeholder="例如：friend@example.com" class="w-full h-10 px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500" />
+            </div>
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="chatMessageInput" class="block text-xs font-semibold text-[var(--text-secondary)]">消息内容（对方点击已读后自动销毁）</label>
+              <div class="flex gap-2">
+                <input id="chatMessageInput" type="text" placeholder="输入要发送的消息内容，按回车或点击发送..." class="flex-1 h-10 px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-blue-500" />
+                <button id="chatSendBtn" type="button" class="px-5 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shrink-0 transition cursor-pointer">
+                  发送
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="chatRecentContactsWrap" class="hidden flex-wrap items-center gap-2 pt-1">
+            <span class="text-[11px] text-[var(--text-secondary)]">最近联系人：</span>
+            <div id="chatRecentContactsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Inbox & Outbox Two-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Inbox -->
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+              <h2 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">📥 收到的未读消息</h2>
+              <span id="chatInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-mono font-bold">0 条</span>
+            </div>
+            <div id="chatInboxList" class="space-y-3 min-h-[140px]">
+              <div class="text-xs text-[var(--text-secondary)] py-6 text-center">暂无未读消息</div>
+            </div>
+          </div>
+
+          <!-- Outbox -->
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+              <h2 class="text-sm sm:text-base font-bold text-[var(--text-primary)]">📤 我发出的待读消息</h2>
+              <span id="chatOutboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-xs font-mono font-bold">0 条</span>
+            </div>
+            <div id="chatOutboxList" class="space-y-3 min-h-[140px]">
+              <div class="text-xs text-[var(--text-secondary)] py-6 text-center">暂无待对方已读的消息（对方点击已读后会自动消失）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== TOOLS DIRECTORY VIEW ==================== -->
     <div id="toolsDirectoryView" class="hidden space-y-6">
       <div class="glass-card rounded-[2rem] p-5 sm:p-8 border border-[var(--border-subtle)] space-y-5">
@@ -2088,7 +2229,8 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
   updated_at timestamptz default now()
 );
 alter table memorial_counters enable row level security;
-create policy "allow_all_memorial" on memorial_counters for all using (true) with check (true);
+drop policy if exists "allow_all_memorial" on public.memorial_counters;
+create policy "allow_all_memorial" on public.memorial_counters for all using (true) with check (true);
 insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('petition_stop_asian_hate', 1842), ('memorial_candles', 956) on conflict (id) do nothing;</pre>
             <button id="aaCopySqlBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 text-white text-xs font-mono font-semibold cursor-pointer">
               复制建表 SQL
@@ -4365,6 +4507,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         classical: document.getElementById("classicalPageView"),
         reaction: document.getElementById("reactionPageView"),
         toolsdir: document.getElementById("toolsDirectoryView"),
+        chat: document.getElementById("ephemeralChatPageView"),
         antiasian: document.getElementById("antiAsianPageView")
       };
       const navButtons = {
@@ -4397,6 +4540,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         classical: document.getElementById("navClassicalBtn"),
         reaction: document.getElementById("navReactionBtn"),
         toolsdir: document.getElementById("navToolsDirBtn"),
+        chat: document.getElementById("navChatBtn"),
         antiasian: document.getElementById("navAntiAsianBtn")
       };
 
@@ -4431,6 +4575,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         classical: "文言文词典",
         reaction: "反应力测试",
         toolsdir: "小工具大全",
+        chat: "阅后即焚即时通信",
         antiasian: "反亚裔暴力纪念站"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
@@ -4487,6 +4632,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       }
 
       navHomeBtn.addEventListener("click", () => switchPage("home"));
+      document.getElementById("navChatBtn")?.addEventListener("click", () => { switchPage("chat"); window.dispatchEvent(new CustomEvent("webguys-chat-opened")); });
       navGamesBtn.addEventListener("click", () => switchPage("games"));
       navQrBtn.addEventListener("click", () => switchPage("qr"));
       navChemBtn.addEventListener("click", () => switchPage("chem"));
@@ -4965,6 +5111,8 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         displayNameInput.value = displayName;
       }
 
+      window.__webguysGetSession = () => ({ email: signedInEmail, token: supabaseAccessToken, name: displayName });
+      window.__webguysOpenLogin = () => { if (typeof loginGateModal !== "undefined" && loginGateModal) { loginGateModal.classList.remove("hidden"); loginGateModal.classList.add("flex"); } };
       function completeLogin(emailLabel, customName, token) {
         signedInEmail = emailLabel;
         const persistToken = token || "guest_session";
@@ -11634,6 +11782,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
 
       // ==================== 2. TOOLS DIRECTORY (SORTED BY NAME + SEARCH) ====================
       const TOOLS_CATALOG = [
+        { name: "阅后即焚即时通信（IM）", navBtnId: "navChatBtn", cat: "效率通信", icon: "💬", desc: "已登录账号间互发消息，对方点击已读立即永久删除，支持双向回复" },
         { name: "常用导航 (120站)", navBtnId: "navNavPortalBtn", cat: "效率导航", icon: "🧭", desc: "精选120+海内外常用开发、AI、设计与日常网站" },
         { name: "初中数学计算器", navBtnId: "navMathBtn", cat: "数理工具", icon: "📐", desc: "一元二次方程、几何面积体积、勾股定理与函数" },
         { name: "反应力测试（ms 挑战）", navBtnId: "navReactionBtn", cat: "趣味互动", icon: "⚡", desc: "毫秒级视觉反应速度测试与历史最佳成绩追踪" },
@@ -12246,6 +12395,359 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         switchAATab("solidarity");
       });
       renderAsianFlagsWalls();
+
+    
+      // ==================== EPHEMERAL BURN-AFTER-READ CHAT (IM) ====================
+      (function () {
+        const SB_URL = "https://huisjkfphwnjbothyzqo.supabase.co";
+        const SB_KEY = "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+        const LOCAL_CHAT_KEY = "webguys_ephemeral_msgs_v1";
+        const RECENT_CONTACTS_KEY = "webguys_chat_recent_contacts_v1";
+
+        const chatView = document.getElementById("ephemeralChatPageView");
+        const accountTextEl = document.getElementById("chatCurrentAccountText");
+        const guestHintEl = document.getElementById("chatGuestHint");
+        const syncModeBadge = document.getElementById("chatSyncModeBadge");
+        const switchAccountBtn = document.getElementById("chatSwitchAccountBtn");
+        const refreshBtn = document.getElementById("chatRefreshBtn");
+        const toggleSqlBtn = document.getElementById("chatToggleSqlBtn");
+        const sqlPanel = document.getElementById("chatSqlPanel");
+        const copySqlBtn = document.getElementById("chatCopySqlBtn");
+        const sqlCodeEl = document.getElementById("chatSqlCode");
+        const recipientInput = document.getElementById("chatRecipientInput");
+        const messageInput = document.getElementById("chatMessageInput");
+        const sendBtn = document.getElementById("chatSendBtn");
+        const inboxListEl = document.getElementById("chatInboxList");
+        const outboxListEl = document.getElementById("chatOutboxList");
+        const inboxCountBadge = document.getElementById("chatInboxCountBadge");
+        const outboxCountBadge = document.getElementById("chatOutboxCountBadge");
+        const navUnreadBadge = document.getElementById("navChatUnreadBadge");
+        const recentWrap = document.getElementById("chatRecentContactsWrap");
+        const recentList = document.getElementById("chatRecentContactsList");
+
+        let useCloud = true;
+        let pollTimer = null;
+
+        function getSession() {
+          if (typeof window.__webguysGetSession === "function") {
+            const s = window.__webguysGetSession();
+            if (s && s.email) return s;
+          }
+          try {
+            const raw = localStorage.getItem("webguys_supabase_session");
+            if (raw) {
+              const p = JSON.parse(raw);
+              return { email: p.email || "default@webguys.local", token: (p.access_token && p.access_token !== "guest_session") ? p.access_token : null };
+            }
+          } catch (_) {}
+          return { email: "default@webguys.local", token: null };
+        }
+
+        function normEmail(e) {
+          return String(e || "").trim().toLowerCase();
+        }
+
+        function escHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function fmtTime(iso) {
+          try {
+            const d = new Date(iso);
+            return d.toLocaleString("zh-CN", { hour12: false, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          } catch (_) {
+            return String(iso || "");
+          }
+        }
+
+        function toast(msg) {
+          const t = document.getElementById("siteToast");
+          if (!t) return;
+          t.textContent = msg;
+          t.classList.remove("opacity-0");
+          t.classList.add("opacity-100");
+          clearTimeout(window.__chatToastTimer);
+          window.__chatToastTimer = setTimeout(() => {
+            t.classList.remove("opacity-100");
+            t.classList.add("opacity-0");
+          }, 2400);
+        }
+
+        function loadLocalMsgs() {
+          try { return JSON.parse(localStorage.getItem(LOCAL_CHAT_KEY) || "[]"); } catch (_) { return []; }
+        }
+        function saveLocalMsgs(arr) {
+          try { localStorage.setItem(LOCAL_CHAT_KEY, JSON.stringify(arr)); } catch (_) {}
+        }
+
+        function saveRecentContact(email) {
+          const clean = normEmail(email);
+          if (!clean) return;
+          try {
+            let list = JSON.parse(localStorage.getItem(RECENT_CONTACTS_KEY) || "[]");
+            list = [clean, ...list.filter((x) => x !== clean)].slice(0, 6);
+            localStorage.setItem(RECENT_CONTACTS_KEY, JSON.stringify(list));
+          } catch (_) {}
+          renderRecentContacts();
+        }
+
+        function renderRecentContacts() {
+          if (!recentWrap || !recentList) return;
+          let list = [];
+          try { list = JSON.parse(localStorage.getItem(RECENT_CONTACTS_KEY) || "[]"); } catch (_) {}
+          const myEmail = normEmail(getSession().email);
+          list = list.filter((x) => x !== myEmail);
+          if (!list.length) {
+            recentWrap.classList.add("hidden");
+            recentWrap.classList.remove("flex");
+            return;
+          }
+          recentWrap.classList.remove("hidden");
+          recentWrap.classList.add("flex");
+          recentList.innerHTML = list.map((em) => `
+            <button type="button" data-recent-email="${escHtml(em)}" class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-blue-500/20 border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-primary)] cursor-pointer transition">
+              ${escHtml(em)}
+            </button>
+          `).join("");
+          recentList.querySelectorAll("[data-recent-email]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (recipientInput) recipientInput.value = btn.getAttribute("data-recent-email");
+              if (messageInput) messageInput.focus();
+            });
+          });
+        }
+
+        function sbHeaders(token) {
+          return {
+            "Content-Type": "application/json",
+            "apikey": SB_KEY,
+            "Authorization": "Bearer " + (token || SB_KEY)
+          };
+        }
+
+        async function fetchMessages() {
+          const sess = getSession();
+          const myEmail = normEmail(sess.email);
+          if (accountTextEl) accountTextEl.textContent = sess.email || "default@webguys.local";
+          const isGuest = !myEmail || myEmail === "default@webguys.local" || myEmail === "guest@webguys.local";
+          if (guestHintEl) guestHintEl.classList.toggle("hidden", !isGuest);
+
+          let allMsgs = [];
+          try {
+            const url = `${SB_URL}/rest/v1/ephemeral_messages?or=(recipient_email.eq.${encodeURIComponent(myEmail)},sender_email.eq.${encodeURIComponent(myEmail)})&order=created_at.desc&limit=100`;
+            const res = await fetch(url, { headers: sbHeaders(sess.token) });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            allMsgs = await res.json();
+            useCloud = true;
+            if (syncModeBadge) syncModeBadge.textContent = "🟢 Supabase 云端实时同步";
+          } catch (_) {
+            useCloud = false;
+            if (syncModeBadge) syncModeBadge.textContent = "🟡 本地离线模式（跨设备需建表）";
+            allMsgs = loadLocalMsgs().filter((m) => normEmail(m.recipient_email) === myEmail || normEmail(m.sender_email) === myEmail);
+            allMsgs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+          }
+
+          const inbox = allMsgs.filter((m) => normEmail(m.recipient_email) === myEmail);
+          const outbox = allMsgs.filter((m) => normEmail(m.sender_email) === myEmail);
+          renderInbox(inbox);
+          renderOutbox(outbox);
+        }
+
+        function renderInbox(list) {
+          if (inboxCountBadge) inboxCountBadge.textContent = `${list.length} 条`;
+          if (navUnreadBadge) {
+            navUnreadBadge.textContent = String(list.length);
+            navUnreadBadge.classList.toggle("hidden", list.length === 0);
+          }
+          if (!inboxListEl) return;
+          if (!list.length) {
+            inboxListEl.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-6 text-center">暂无未读消息</div>';
+            return;
+          }
+          inboxListEl.innerHTML = list.map((m) => `
+            <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
+                <span>来自：<strong class="text-[var(--text-primary)]">${escHtml(m.sender_email)}</strong></span>
+                <span>${fmtTime(m.created_at)}</span>
+              </div>
+              <div class="text-sm text-[var(--text-primary)] whitespace-pre-wrap break-words leading-relaxed bg-black/5 dark:bg-white/5 rounded-lg p-2.5">${escHtml(m.content)}</div>
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button type="button" data-reply-to="${escHtml(m.sender_email)}" class="px-3 py-1.5 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 text-blue-600 dark:text-blue-300 text-xs font-semibold transition cursor-pointer">
+                  💬 回复对方
+                </button>
+                <button type="button" data-burn-id="${escHtml(m.id)}" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+                  ✓ 已读并删除
+                </button>
+              </div>
+            </div>
+          `).join("");
+
+          inboxListEl.querySelectorAll("[data-reply-to]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = btn.getAttribute("data-reply-to");
+              if (recipientInput) recipientInput.value = target;
+              if (messageInput) {
+                messageInput.focus();
+                messageInput.placeholder = `正在回复 ${target}...`;
+              }
+            });
+          });
+
+          inboxListEl.querySelectorAll("[data-burn-id]").forEach((btn) => {
+            btn.addEventListener("click", () => burnMessage(btn.getAttribute("data-burn-id")));
+          });
+        }
+
+        function renderOutbox(list) {
+          if (outboxCountBadge) outboxCountBadge.textContent = `${list.length} 条`;
+          if (!outboxListEl) return;
+          if (!list.length) {
+            outboxListEl.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-6 text-center">暂无待对方已读的消息（对方点击已读后会自动消失）</div>';
+            return;
+          }
+          outboxListEl.innerHTML = list.map((m) => `
+            <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 space-y-2 opacity-90">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
+                <span>发送给：<strong class="text-[var(--text-primary)]">${escHtml(m.recipient_email)}</strong></span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300">等待对方已读</span>
+              </div>
+              <div class="text-sm text-[var(--text-primary)] whitespace-pre-wrap break-words">${escHtml(m.content)}</div>
+              <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
+                <span>${fmtTime(m.created_at)}</span>
+                <button type="button" data-recall-id="${escHtml(m.id)}" class="text-rose-500 hover:underline cursor-pointer">撤回删除</button>
+              </div>
+            </div>
+          `).join("");
+
+          outboxListEl.querySelectorAll("[data-recall-id]").forEach((btn) => {
+            btn.addEventListener("click", () => burnMessage(btn.getAttribute("data-recall-id"), true));
+          });
+        }
+
+        async function sendMessage() {
+          const sess = getSession();
+          const sender = normEmail(sess.email);
+          const recipient = normEmail(recipientInput ? recipientInput.value : "");
+          const content = (messageInput ? messageInput.value : "").trim();
+          if (!recipient || !recipient.includes("@")) {
+            toast("⚠️ 请输入有效的接收方注册账号邮箱");
+            if (recipientInput) recipientInput.focus();
+            return;
+          }
+          if (!content) {
+            toast("⚠️ 请输入要发送的消息内容");
+            if (messageInput) messageInput.focus();
+            return;
+          }
+
+          if (sendBtn) sendBtn.disabled = true;
+          const payload = {
+            sender_email: sender,
+            recipient_email: recipient,
+            content: content
+          };
+
+          try {
+            if (useCloud) {
+              const res = await fetch(`${SB_URL}/rest/v1/ephemeral_messages`, {
+                method: "POST",
+                headers: { ...sbHeaders(sess.token), "Prefer": "return=representation" },
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+            } else {
+              throw new Error("local_fallback");
+            }
+            toast("✉️ 消息已发送，等待对方已读后自动销毁");
+          } catch (_) {
+            const arr = loadLocalMsgs();
+            arr.unshift({
+              id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+              ...payload,
+              created_at: new Date().toISOString()
+            });
+            saveLocalMsgs(arr);
+            toast("✉️ 消息已写入本地队列（跨设备请先执行 Supabase 建表 SQL）");
+          } finally {
+            if (sendBtn) sendBtn.disabled = false;
+          }
+
+          if (messageInput) messageInput.value = "";
+          saveRecentContact(recipient);
+          fetchMessages();
+        }
+
+        async function burnMessage(id, isRecall) {
+          if (!id) return;
+          const sess = getSession();
+          if (String(id).startsWith("local_")) {
+            saveLocalMsgs(loadLocalMsgs().filter((m) => String(m.id) !== String(id)));
+            toast(isRecall ? "🗑️ 已撤回并删除消息" : "🔥 已读！消息已永久删除");
+            fetchMessages();
+            return;
+          }
+          try {
+            const res = await fetch(`${SB_URL}/rest/v1/ephemeral_messages?id=eq.${encodeURIComponent(id)}`, {
+              method: "DELETE",
+              headers: sbHeaders(sess.token)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            toast(isRecall ? "🗑️ 已撤回并删除消息" : "🔥 已读！消息已从服务器永久删除");
+          } catch (_) {
+            saveLocalMsgs(loadLocalMsgs().filter((m) => String(m.id) !== String(id)));
+            toast("🔥 消息已从本地移除");
+          }
+          fetchMessages();
+        }
+
+        if (sendBtn) sendBtn.addEventListener("click", sendMessage);
+        if (messageInput) {
+          messageInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); sendMessage(); }
+          });
+        }
+        if (refreshBtn) refreshBtn.addEventListener("click", () => { fetchMessages(); toast("🔄 已刷新消息列表"); });
+        if (switchAccountBtn) {
+          switchAccountBtn.addEventListener("click", () => {
+            if (typeof window.__webguysOpenLogin === "function") window.__webguysOpenLogin();
+          });
+        }
+        if (toggleSqlBtn && sqlPanel) {
+          toggleSqlBtn.addEventListener("click", () => sqlPanel.classList.toggle("hidden"));
+        }
+        if (copySqlBtn && sqlCodeEl) {
+          copySqlBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(sqlCodeEl.textContent).then(() => toast("📋 已复制 Supabase 建表 SQL"));
+          });
+        }
+
+        function ensurePolling() {
+          clearInterval(pollTimer);
+          pollTimer = setInterval(() => {
+            if (chatView && !chatView.classList.contains("hidden")) {
+              fetchMessages();
+            }
+          }, 3000);
+        }
+
+        window.addEventListener("webguys-chat-opened", () => {
+          renderRecentContacts();
+          fetchMessages();
+          ensurePolling();
+        });
+        window.addEventListener("webguys-auth-changed", () => {
+          fetchMessages();
+        });
+
+        renderRecentContacts();
+        fetchMessages();
+        ensurePolling();
+      })();
 
     </script>
 
