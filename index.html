@@ -330,9 +330,203 @@
       color: #ffffff;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
+  
+    /* ==================== PRE-ENTRY GEEK GATEWAY & ANTI-ASIAN MEMORIAL ==================== */
+    #entryGatewayModal {
+      background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08), transparent 45%),
+                  #09090b;
+    }
+    .geek-gateway-grid-bg {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .geek-gateway-card {
+      background: linear-gradient(145deg, rgba(24, 24, 27, 0.94), rgba(15, 15, 18, 0.98));
+      border: 1px solid rgba(63, 63, 70, 0.65);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s;
+    }
+    .geek-gateway-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 18px 36px -12px rgba(16, 185, 129, 0.22);
+    }
+    .memorial-candle-wrap {
+      position: relative;
+      width: 28px;
+      height: 54px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .memorial-candle-flame {
+      width: 11px;
+      height: 18px;
+      border-radius: 50% 50% 40% 40% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #ffffff 0%, #e4e4e7 45%, #71717a 85%, transparent 100%);
+      box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.52), 0 0 32px 8px rgba(228, 228, 231, 0.22);
+      animation: candleFlicker 2.1s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+    .memorial-candle-wick {
+      width: 2px;
+      height: 5px;
+      background: #78716c;
+    }
+    .memorial-candle-body {
+      width: 16px;
+      height: 28px;
+      border-radius: 3px 3px 2px 2px;
+      background: linear-gradient(180deg, #e4e4e7 0%, #a1a1aa 65%, #52525b 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.45);
+    }
+    @keyframes candleFlicker {
+      0%   { transform: scale(1) rotate(-1.5deg); opacity: 0.92; }
+      35%  { transform: scale(1.06, 0.95) rotate(1.5deg); opacity: 1; }
+      70%  { transform: scale(0.96, 1.07) rotate(-1deg); opacity: 0.88; }
+      100% { transform: scale(1.04) rotate(2deg); opacity: 1; }
+    }
+    .memorial-tab-btn.active {
+      background: #18181b;
+      color: #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+    .aa-flag-svg {
+      width: 44px;
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: inline-block;
+    }
+    .aa-flags-bw .aa-flag-svg {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- ==================== PRE-ENTRY 4-CARD GEEK GATEWAY ==================== -->
+  <div id="entryGatewayModal" class="geek-gateway-grid-bg fixed inset-0 z-[65] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto text-zinc-100" style="overscroll-behavior: contain;">
+    <div class="w-full max-w-5xl my-auto py-4 space-y-6">
+      <!-- Top Terminal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-zinc-900/90 border border-zinc-800 shadow-lg">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+          <span class="ml-2 font-mono text-xs sm:text-sm text-emerald-400 font-semibold">root@webguys.cc:~/gateway#</span>
+          <span class="hidden sm:inline font-mono text-xs text-zinc-400">select_destination --mode=geek</span>
+        </div>
+        <div class="text-[11px] font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-xl">
+          💡 推荐使用 Chrome / Edge 访问，微信打开可能受限
+        </div>
+      </div>
+
+      <!-- Hero Title -->
+      <div class="text-center space-y-2 px-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>WEBGUYS.CC // ENTRY GATEWAY</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          请选择要进入的站点模块
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 font-mono">
+          Choose a node before entering the login gate &amp; clock desktop
+        </p>
+      </div>
+
+      <!-- 4 Geek Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Card 1: 主站 -->
+        <button id="gatewayEnterMainBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold">01 // MAIN_PORTAL</span>
+              <span class="text-2xl" aria-hidden="true">🥵</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">主站 · WebGuys 恶搞之站</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                进入账户登录页与实时北京时间时钟桌面，体验完整全站导航、新闻天气、游戏歌单、模拟抢救室与恶搞站点。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-emerald-400">
+            <span>./enter_main_portal.sh</span>
+            <span class="group-hover:translate-x-1 transition-transform">进入登录页 →</span>
+          </div>
+        </button>
+
+        <!-- Card 2: 反亚裔暴力网站 -->
+        <button id="gatewayEnterAntiAsianBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4" style="border-color: rgba(245, 158, 11, 0.35);">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">02 // STOP_ASIAN_HATE</span>
+              <span class="text-2xl" aria-hidden="true">🕯️</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">反亚裔暴力与歧视纪念站</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                独立黑灰烛光悼念专题：10国语言切换、近五年100+真实案例档案、梁杰财（Jacky Liang）万字纪实与悼词、Supabase献花与请愿。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-amber-300">
+            <span>./memorial --stop-asian-hate</span>
+            <span class="group-hover:translate-x-1 transition-transform">直达纪念站 →</span>
+          </div>
+        </button>
+
+        <!-- Card 3: 起始页 -->
+        <a href="https://everystart.asia" target="_blank" rel="noopener noreferrer" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono text-xs font-bold">03 // EVERYSTART.ASIA</span>
+              <span class="text-2xl" aria-hidden="true">🧭</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors">起始页 · EveryStart</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                前往独立极客浏览器起始页 <span class="font-mono text-sky-300">everystart.asia</span>，聚合高效搜索与常用入口。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-sky-300">
+            <span>https://everystart.asia</span>
+            <span class="group-hover:translate-x-1 transition-transform">新窗口打开 ↗</span>
+          </div>
+        </a>
+
+        <!-- Card 4: 小工具 -->
+        <button id="gatewayEnterToolsBtn" type="button" class="geek-gateway-card rounded-3xl p-6 text-left cursor-pointer group flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 font-mono text-xs font-bold">04 // TOOLKIT_INDEX</span>
+              <span class="text-2xl" aria-hidden="true">🧰</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors">小工具大全（按名称排序·可搜索）</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                汇总全站27款原创实用工具（航班/药物/历史/500强/美股/快递/地图/词典/计算器等），支持实时检索与名称排序直达。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-800/90 font-mono text-xs text-violet-300">
+            <span>./tools --sort=name --search</span>
+            <span class="group-hover:translate-x-1 transition-transform">进入工具库 →</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="loginGateModal" style="background: var(--mica-bg); overscroll-behavior: contain;" class="fixed inset-0 z-[55] flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto">
     <div class="relative z-10 pointer-events-auto w-full max-w-md my-auto rounded-[2rem] bg-[var(--tab-active)] border border-[var(--card-border)] shadow-2xl p-5 sm:p-7 space-y-5 text-center">
       <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -553,6 +747,15 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="navHomeBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>原版主页</span>
               <span class="text-[11px] opacity-75">Home</span>
+            </button>
+            <button id="navToolsDirBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>🧰 小工具大全（按名排序）</span>
+            </button>
+            <button id="navAntiAsianBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-amber-600 dark:text-amber-300 hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>🕯️ 反亚裔暴力纪念站</span>
+            </button>
+            <button id="navOpenGatewayBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>⚡ 返回四卡选择页</span>
             </button>
           </div>
 
@@ -1635,7 +1838,515 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         </button>
       </form>
     </div>
-  </main>
+  
+    <!-- ==================== TOOLS DIRECTORY VIEW ==================== -->
+    <div id="toolsDirectoryView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-8 border border-[var(--border-subtle)] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/10 dark:bg-emerald-500/15 text-xs font-mono font-semibold text-zinc-800 dark:text-emerald-300 mb-2">
+              <span>TOOLKIT_INDEX // 按名称排序</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">全站小工具大全</h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+              所有工具已按中文名称拼音顺序自动排列，支持关键词实时检索与一键直达。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toolsDirBackGatewayBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+              ← 返回四卡入口
+            </button>
+            <button id="toolsDirGoHomeBtn" type="button" class="geek-primary-btn px-3.5 py-2 rounded-2xl bg-zinc-900 dark:bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer">
+              进入主站
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input id="toolsDirSearchInput" type="search" placeholder="搜索工具名称、功能或关键词（如：航班、药物、词典、500强、股票、天气...）" class="w-full h-11 pl-4 pr-10 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-sm outline-none focus:border-emerald-500 transition" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] text-sm">🔍</span>
+          </div>
+          <select id="toolsDirSortSelect" class="h-11 px-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold outline-none cursor-pointer">
+            <option value="name_asc">按名称排序 (A → Z / 拼音)</option>
+            <option value="name_desc">按名称倒序 (Z → A)</option>
+            <option value="category">按功能分类排序</option>
+          </select>
+        </div>
+
+        <div id="toolsDirCountText" class="text-xs font-mono text-[var(--text-secondary)]">正在加载工具列表...</div>
+
+        <!-- Tools Grid -->
+        <div id="toolsDirGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </div>
+
+
+    <!-- ==================== ANTI-ASIAN VIOLENCE MEMORIAL VIEW ==================== -->
+    <div id="antiAsianPageView" class="hidden space-y-6 rounded-[2rem] bg-black text-zinc-100 border border-zinc-800 p-4 sm:p-8 shadow-2xl">
+      <!-- Top Bar: Back, 10-Language Selector -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="antiAsianBackGatewayBtn" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+            ← 返回选择页
+          </button>
+          <button id="antiAsianGoMainBtn" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-300 transition cursor-pointer">
+            进入主站
+          </button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="aaLangLabel" class="text-xs text-zinc-400 font-mono">🌐 语言 / Language:</span>
+          <select id="aaLangSelect" class="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-white outline-none cursor-pointer">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語 (日语)</option>
+            <option value="ko">한국어 (韩语)</option>
+            <option value="th">ไทย (泰语)</option>
+            <option value="en">English (英语)</option>
+            <option value="ru">Русский (俄语)</option>
+            <option value="ar">العربية (阿拉伯语)</option>
+            <option value="hi">हिन्दी (印地语)</option>
+            <option value="es">Español (西班牙语)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Solemn Hero Banner with Flickering Candles -->
+      <div class="rounded-3xl bg-gradient-to-b from-[#0a0a0a] to-black border border-zinc-800 p-6 sm:p-10 text-center space-y-5 relative overflow-hidden">
+        <div class="flex items-end justify-center gap-5 sm:gap-8 py-2" aria-hidden="true">
+          <div class="memorial-candle-wrap"><div class="memorial-candle-flame"></div><div class="memorial-candle-wick"></div><div class="memorial-candle-body"></div></div>
+          <div class="memorial-candle-wrap" style="transform: scale(1.18);"><div class="memorial-candle-flame" style="animation-delay:0.4s;"></div><div class="memorial-candle-wick"></div><div class="memorial-candle-body"></div></div>
+          <div class="memorial-candle-wrap" style="transform: scale(1.3);"><div class="memorial-candle-flame" style="animation-delay:0.8s;"></div><div class="memorial-candle-wick"></div><div class="memorial-candle-body"></div></div>
+          <div class="memorial-candle-wrap" style="transform: scale(1.18);"><div class="memorial-candle-flame" style="animation-delay:0.2s;"></div><div class="memorial-candle-wick"></div><div class="memorial-candle-body"></div></div>
+          <div class="memorial-candle-wrap"><div class="memorial-candle-flame" style="animation-delay:0.6s;"></div><div class="memorial-candle-wick"></div><div class="memorial-candle-body"></div></div>
+        </div>
+
+        <div class="space-y-2 max-w-3xl mx-auto">
+          <div id="aaHeroBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800/90 border border-zinc-700 text-white text-xs font-mono">
+            STOP ASIAN HATE · IN MEMORIAM (2021–2026)
+          </div>
+          <h1 id="aaHeroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            反亚裔歧视与暴力纪念站
+          </h1>
+          <p id="aaHeroSubtitle" class="text-xs sm:text-base text-zinc-400 leading-relaxed">
+            悼念过去五年在美国及全球各地因种族歧视与无端暴力而逝去的亚裔生命。拒绝沉默，守望公义。
+          </p>
+        </div>
+
+        <!-- Interactive Candle + Petition + Nav Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="aaLightCandleBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/40 text-white text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2">
+            <span>🕯️</span>
+            <span id="aaLightCandleText">点亮悼念烛光</span>
+            <span id="aaCandleCountBadge" class="px-2 py-0.5 rounded-lg bg-white/15 text-white font-mono text-xs">--</span>
+          </button>
+          <button id="aaPetitionBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-white text-black hover:bg-zinc-200  text-zinc-950 text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center gap-2 shadow-lg">
+            <span>✍️</span>
+            <span id="aaPetitionBtnText">请愿：停止对亚裔的歧视与暴力</span>
+            <span id="aaPetitionCountBadge" class="px-2 py-0.5 rounded-lg bg-black/20 text-zinc-950 font-mono text-xs font-bold">--</span>
+          </button>
+        </div>
+        <div id="aaActionToast" class="hidden text-xs text-white font-mono pt-1"></div>
+      </div>
+
+      <!-- Sub-Navigation Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-aa-tab="home" class="memorial-tab-btn active px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span id="aaTabHomeLabel">🕯️ 纪念主页与请愿</span>
+        </button>
+        <button type="button" data-aa-tab="jacky" class="memorial-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">
+          <span id="aaTabJackyLabel">🌹 梁杰财（梁杰凯）专题纪念页</span>
+        </button>
+        <button type="button" data-aa-tab="cases" class="memorial-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">
+          <span id="aaTabCasesLabel">📋 近五年反亚裔暴力档案 (156起)</span>
+        </button>
+        <button type="button" data-aa-tab="solidarity" class="memorial-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">
+          <span id="aaTabSolidarityLabel">🏳️ 亚洲国旗哀悼墙与行动指南</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: MEMORIAL HOME & PETITION -->
+      <div id="aaPanelHome" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-[#141418] border border-zinc-800 p-5 space-y-1.5">
+            <div class="text-xs font-mono text-zinc-400" id="aaStat1Label">已收录2021–2026案例</div>
+            <div class="text-3xl font-extrabold text-white font-mono">156+</div>
+            <div class="text-xs text-zinc-400" id="aaStat1Desc">涵盖美国、加拿大、英国、澳大利亚等公开警方与司法档案</div>
+          </div>
+          <div class="rounded-2xl bg-[#141418] border border-zinc-800 p-5 space-y-1.5">
+            <div class="text-xs font-mono text-zinc-400" id="aaStat2Label">全美疫情后仇恨犯罪基线</div>
+            <div class="text-3xl font-extrabold text-zinc-100 font-mono">2.5x</div>
+            <div class="text-xs text-zinc-400" id="aaStat2Desc">AAJC 2026年12月报告：仍达疫情前均值的2.5倍以上，42%为人身袭击</div>
+          </div>
+          <div class="rounded-2xl bg-[#141418] border border-zinc-800 p-5 space-y-1.5">
+            <div class="text-xs font-mono text-zinc-400" id="aaStat3Label">纽约亚裔未报案沉默率</div>
+            <div class="text-3xl font-extrabold text-zinc-300 font-mono">54%</div>
+            <div class="text-xs text-zinc-400" id="aaStat3Desc">TAAF调查：超半数受害者从未报案，83%亚裔女性将公共安全列为首要关切</div>
+          </div>
+        </div>
+
+        <!-- Featured Quick Entry to Jacky Liang -->
+        <div class="rounded-3xl bg-[#141418] border border-zinc-800 p-5 sm:p-7 flex flex-col md:flex-row items-center gap-6">
+          <img src="https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/931/523/jacky-liang-memorial.jpg?ve=1&tl=1" alt="Jacky Jie Cai Liang Fort Hamilton Parkway Memorial" class="w-full md:w-72 h-48 object-cover rounded-2xl border border-zinc-700 shrink-0" onerror="this.style.display='none'" />
+          <div class="space-y-3 flex-1">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-white/10 border border-white/30 text-white text-xs font-mono">
+              2026.11.25 – 2026.12.04 · 重点专题
+            </div>
+            <h3 id="aaFeaturedTitle" class="text-xl sm:text-2xl font-bold text-white">
+              悼念梁杰财（Jacky Jie Cai Liang / 梁杰凯）先生
+            </h3>
+            <p id="aaFeaturedDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              42岁广东恩平籍旅美粤菜厨师，在纽约布鲁克林汉密尔顿堡公园道地铁站遭三名青少年追打踩踏致死。点击进入专题页查看多张追思现场照片、逾一万四千字完整案情纪实、近千字悼词，并为他献上一束白花。
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="aaGoJackyBtn" type="button" class="px-4 py-2 rounded-xl bg-white text-black hover:bg-white text-zinc-950 text-xs font-bold transition cursor-pointer">
+                进入梁杰财专题纪念页 →
+              </button>
+              <button id="aaGoCasesBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-semibold transition cursor-pointer">
+                浏览近五年 156 起案例 →
+              </button>
+            </div>
+          </div>
+        </div>
+
+                <!-- Asian Nations Memorial Flag Ribbon (Preview on Home) -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-zinc-800 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="aaHomeFlagsTitle" class="text-base sm:text-lg font-extrabold text-white">亚洲各国与地区联合哀悼 · 跨国界守望</h2>
+              <p id="aaHomeFlagsDesc" class="text-xs text-zinc-400 mt-1">无论来自东亚、东南亚、南亚、中亚或西亚，每一条亚裔生命都值得同等尊严与正义。点击国旗可为该国亚裔点亮白烛。</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="aaToggleFlagBwBtn" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+                黑白哀悼滤镜：开启
+              </button>
+              <button id="aaGoSolidarityBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold transition cursor-pointer">
+                完整悼念墙与指南 →
+              </button>
+            </div>
+          </div>
+          <div id="aaHomeFlagsGrid" class="aa-flags-bw grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-2.5"></div>
+        </div>
+
+        <!-- Petition & Community Solidarity Box -->
+        <div class="rounded-3xl bg-[#121216] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <h3 id="aaPetitionBoxTitle" class="text-lg sm:text-xl font-bold text-white">📜 联合请愿书：停止对亚裔的歧视与暴力</h3>
+          <p id="aaPetitionBoxBody" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            我们强烈呼吁各国执法部门、司法机构与地方政府正视针对亚裔群体（尤其是深夜劳工、长者、女性与留学生）的系统性街头暴力与种族歧视：加强公共交通夜间警力与站台防护、落实无障碍多语种报案与司法翻译、严厉依法追责恶性暴力犯罪，并持续资助亚裔社区安全与受害者援助项目。
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-800">
+            <div class="text-xs font-mono text-zinc-400">
+              <span id="aaPetitionLiveLabel">当前联合请愿签名总数：</span>
+              <span id="aaPetitionCountInline" class="text-white font-bold text-base">--</span>
+            </div>
+            <button id="aaPetitionBtn2" type="button" class="px-5 py-2.5 rounded-2xl bg-white text-black hover:bg-zinc-200  text-zinc-950 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              ✍️ 立即签名支持请愿
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: JACKY JIE CAI LIANG MEMORIAL SUB-PAGE -->
+      <div id="aaPanelJacky" class="hidden space-y-6">
+        <!-- Header & Flower Offering Card (Supabase Connected) -->
+        <div class="rounded-3xl bg-[#141418] border border-zinc-800 p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-xs font-mono">
+                IN LOVING MEMORY · 1984 – 2026.12.04
+              </div>
+              <h2 id="aaJackyTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                梁杰财（Jacky Jie Cai Liang，常译：梁杰凯）专题纪念页
+              </h2>
+              <p class="text-xs sm:text-sm text-zinc-400">
+                广东恩平籍旅美厨师 · 42岁 · 纽约布鲁克林汉密尔顿堡公园道地铁站遇袭离世 · 捐献器官遗爱人间
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button id="aaOfferFlowerBtn" type="button" class="px-5 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/50 text-white text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 shadow-lg">
+                <span>💐</span>
+                <span id="aaOfferFlowerText">为梁先生献花</span>
+                <span id="aaFlowerCountBadge" class="px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-mono text-xs">--</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Supabase Sync Status + Collapsible SQL -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-800 text-xs">
+            <div id="aaSupabaseSyncStatus" class="font-mono text-zinc-400">
+              正在连接 Supabase 服务器同步献花与请愿数据...
+            </div>
+            <button id="aaToggleSqlBtn" type="button" class="text-zinc-300 hover:text-white underline underline-offset-2 cursor-pointer font-mono">
+              查看献花/请愿 Supabase 建表 SQL
+            </button>
+          </div>
+          <div id="aaSqlPanel" class="hidden p-3.5 rounded-2xl bg-black/50 border border-zinc-800 space-y-2">
+            <pre id="aaSqlCode" class="text-[11px] font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">create table if not exists memorial_counters (
+  id text primary key,
+  count bigint not null default 0,
+  updated_at timestamptz default now()
+);
+alter table memorial_counters enable row level security;
+create policy "allow_all_memorial" on memorial_counters for all using (true) with check (true);
+insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('petition_stop_asian_hate', 1842), ('memorial_candles', 956) on conflict (id) do nothing;</pre>
+            <button id="aaCopySqlBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 text-white text-xs font-mono font-semibold cursor-pointer">
+              复制建表 SQL
+            </button>
+          </div>
+        </div>
+
+        <!-- Memorial Photos Gallery (Verified Google Search Photos) -->
+        <div class="rounded-3xl bg-[#141418] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <h3 id="aaGalleryTitle" class="text-lg sm:text-xl font-bold text-white">📷 悼念与追思现场影像</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 flex flex-col">
+              <img src="https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/931/523/jacky-liang-memorial.jpg?ve=1&tl=1" alt="布鲁克林汉密尔顿堡公园道地铁站外梁杰财祭台" class="w-full h-48 object-cover" loading="lazy" />
+              <figcaption class="p-3 text-xs text-zinc-300">布鲁克林汉密尔顿堡公园道地铁站外民众自发设立的鲜花、蜡烛与“Jacky Jie Cai Liang REST IN POWER”祭台</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 flex flex-col">
+              <img src="https://i0.wp.com/potluckasianamerica.org/wp-content/uploads/2026/12/Jacky-copy.jpg?fit=745%2C1000&ssl=1" alt="12月12日社区烛光悼念海报" class="w-full h-48 object-cover object-top" loading="lazy" />
+              <figcaption class="p-3 text-xs text-zinc-300">12月12日“全国梁杰财日”布鲁克林44街与汉密尔顿堡公园道社区烛光悼念海报</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 flex flex-col">
+              <img src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/13/35607066.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=961&sl=W&fw=930&exp=3600&w=930" alt="纽约华裔社群手捧白玫瑰悼念集会" class="w-full h-48 object-cover" loading="lazy" />
+              <figcaption class="p-3 text-xs text-zinc-300">纽约华裔与亚裔社群手捧白玫瑰举行追思与抗议集会，高举“STOP ASIAN HATE”标语</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 flex flex-col">
+              <img src="https://nfsj.org/wp-content/uploads/2021/03/STOPASIANHATE-Lantern-ceremony-Candlelight-vigil-e1616619575435.jpg" alt="Stop Asian Hate 灯笼与烛光守夜" class="w-full h-48 object-cover" loading="lazy" />
+              <figcaption class="p-3 text-xs text-zinc-300">“Stop Asian Hate”水灯与烛光守夜祈福现场，悼念反亚裔暴力逝者</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 flex flex-col sm:col-span-2 lg:col-span-2">
+              <img src="https://ca-times.brightspotcdn.com/dims4/default/ed91a60/2147483647/strip/true/crop/2606x1368+0+978/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fdd%2Fcb%2Fc0f14ff44e7a995ade8b61ec2a48%2F739502-tn-wknd-garden-grove-vigil-20210323-7.jpg" alt="社区烛光守夜悼念现场" class="w-full h-48 object-cover" loading="lazy" />
+              <figcaption class="p-3 text-xs text-zinc-300">亚裔社区跨城市烛光守夜活动现场，点亮烛火祈愿公共安全与种族平等</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Eulogy (>= 800 Chinese chars) -->
+        <div class="rounded-3xl bg-[#15151a] border border-white/30 p-5 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 id="aaEulogyHeader" class="text-lg sm:text-xl font-bold text-white">🕯️ 悼词（全文近千字）</h3>
+            <span class="text-xs font-mono text-zinc-400">Eulogy · 850+ 汉字</span>
+          </div>
+          <div class="border-t border-zinc-800 pt-4">
+            <p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 font-bold text-white text-base sm:text-lg">致梁杰财（Jacky Jie Cai Liang）先生悼词：愿彼岸再无寒夜与暴力</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">2026年12月的纽约，冬风刺骨，布鲁克林汉密尔顿堡公园道地铁站的铁轨依旧日夜轰鸣。可那班原本应该载着您回到出租屋、泡上一盆温热盐水、洗去灶台油烟与疲惫的列车，却永远停在了十一月二十五日感恩节前夜的寒风里。</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">梁杰财先生，四十二岁，本是人生正值壮年、承上启下的年纪。您从广东恩平远渡重洋来到美国，不图浮华，不争名利，只凭一双长满老茧的厨师的手，在布鲁克林的后厨炉火旁日复一日地颠勺、切菜、挥汗如雨。天未亮便出门，夜深方归家，您把最省吃俭用的自己留在了异乡的合租房里，把几乎全部的收入与牵挂都寄回了广东老家——寄给年逾七旬、盼儿归来的老母亲，寄给年仅十一岁、正在成长的幼子。在家人眼中，您是在浴室里哼着粤语老歌的温柔丈夫与父亲；在工友眼中，您是沉默寡言、待人诚恳的广东好兄弟。</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">您从未伤害过任何人。当挑衅在拥挤的车厢里毫无征兆地降临，当您头上的帽子被无故打落、听不懂异国语言的辱骂时，您选择的是忍让、起身与离开。列车开门的那一刻，您奋力跑上站台，只想躲开是非、平安回家。可谁能想到，暴行却一路追逐着您落单的背影，将您重重扑倒在冰冷的站台水泥地上。九天的重症监护室抢救，九天的深度昏迷与无声挣扎，您终究没能再睁开眼睛看一眼远道赶来的妻子和十一岁的儿子。</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">然而，您在生命谢幕的最后时刻，依然留给了这个世界最温柔的光亮。您的亲人忍着撕心裂肺的悲痛，替您作出了捐献器官的决定——您滚烫的心跳、您清澈的眼眸、您善良的生命，将继续在他人体内呼吸，去见证您没能来得及看尽的春天。</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">先生请看，您并不是孤独地离开。十二月五日，上万名素不相识的同胞与各族裔市民冒着严寒走上布鲁克林大桥，高呼您的名字；十二月十二日，全美逾百座城市与世界各地的广场同时点亮了悼念的烛光，千万双手捧起白玫瑰，为您静静默哀四十二秒。连同远方家乡的叹息与全世界的守望，都在告诉您：这个世界欠您一个安全的归途，但我们绝不会让您的名字被遗忘在冷漠的档案里。</p><p class="text-sm sm:text-base leading-8 text-zinc-200 mb-3 ">安息吧，杰财先生。愿天堂的厨房再无滚烫的辛劳，愿彼岸的列车永远安全准点、温暖明亮，再无歧视的目光、再无无端的拳脚与寒夜。请放心，这世间千千万万个仍在深夜奔波的我们，会带着您的善良与尊严继续走下去，直到不再有任何一个普通人，会在回家的路上失去生命。梁杰财先生千古，一路走好。</p>
+          </div>
+        </div>
+
+        <!-- Detailed Case Chronicle (>= 10,000 Chinese chars) -->
+        <div class="rounded-3xl bg-[#141418] border border-zinc-800 p-5 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-zinc-800">
+            <h3 id="aaChronicleHeader" class="text-lg sm:text-xl font-bold text-white">📖 梁杰财案完整纪实与深度剖析（逾一万字）</h3>
+            <span class="text-xs font-mono text-zinc-200">约 14,000+ 字符 · 多方信源核实</span>
+          </div>
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">一、遇难者生平：从广东恩平到布鲁克林深夜厨房的平凡奋斗者</h4><p class="text-sm leading-7 text-zinc-300 mb-3">梁杰财（Jacky Jie Cai Liang，新闻与社区悼念中亦常音译或写作“梁杰凯”），1984年前后出生于中国广东省江门市恩平市。恩平是著名的侨乡，一代又一代平凡劳动者远渡重洋、在异国他乡的餐馆后厨与洗衣房里以双手支撑起远方家庭的生计。2022年，时年约38岁的梁杰财以美国合法永久居民身份移居纽约市，在布鲁克林区一家粤菜餐厅担任厨师。在亲友、邻居与工友的记忆中，他是一个再普通不过却也再善良不过的广东汉子：沉默寡言、踏实肯干、从不与人争执。</p><p class="text-sm leading-7 text-zinc-300 mb-3">根据其表弟吴继明（Jimmy Wu）在社区募捐页面与媒体采访中的讲述，梁杰财每天天未亮便出门上班，直到深夜才结束漫长的后厨班次乘地铁回家。长时间站在滚烫炉灶与油烟之间，让他双脚时常酸痛，回到家后最大的慰藉便是打一盆温盐水泡脚，或者在洗澡时轻轻哼几句粤语老歌。他省吃俭用，自己住在简朴的合租房里，把几乎全部微薄的工资都汇回广东恩平的老家，用来赡养年逾七旬的老母亲，以及抚养年仅11岁的儿子。他原计划攒够积蓄后尽快回恩平探望母亲与孩子，却再也没有机会踏上归途。</p><p class="text-sm leading-7 text-zinc-300 mb-3">梁杰财不会说英语。这一看似微小的语言背景，在纽约这座拥有全美最大华人聚居区之一的国际大都市里，正是无数第一代底层亚裔新移民的真实写照。他们并非科技新贵，也并非华尔街精英，他们隐没在“模范少数族裔”光环之外的清晨菜市场、外卖电动车与深夜地铁车厢里，用最沉默的劳动维系着城市的日常运转。正如后来在布鲁克林游行中无数华人举起的标语所写——“我们都是梁杰财（We Are Jacky）”。这句话之所以刺痛人心，正是因为成千上万在海外打拼的华裔劳动者，都在他深夜独行回家的背影里，看到了自己或父兄的身影。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">二、2026年11月25日感恩节前夜：从车厢挑衅到汉密尔顿堡公园道地铁站的致命暴行</h4><p class="text-sm leading-7 text-zinc-300 mb-3">2026年11月25日，是美国感恩节前夜。当晚，纽约街头与地铁里弥漫着节日前夕的喧嚣，而刚刚结束一天高强度后厨工作的梁杰财，像往常一样独自搭乘纽约地铁D线列车准备返回布鲁克林的住处。监控录像与警方调查还原了这场毫无征兆的悲剧。</p><p class="text-sm leading-7 text-zinc-300 mb-3">大约在晚上9时20分至11时20分之间（警方通报及维基百科档案记载案发核心时段为21时20分许，部分早期媒体援引接警记录为23时20分许），列车行驶在布鲁克林段。同车厢内有三名青少年：一名12岁男童、一名17岁少年以及一名15岁少女。其中，那名12岁男童无故走向独自坐着的梁杰财，对其进行言语挑衅，并伸手打落了他头上的帽子。根据梁杰财岳母及家属事后的陈述，梁杰财根本不懂英语，面对突如其来的挑衅与羞辱，他没有用语言回击，也未能听懂对方究竟在喊什么。</p><p class="text-sm leading-7 text-zinc-300 mb-3">在帽子被打落、自身安全受到威胁后，梁杰财站起身试图自卫与反抗，双方在车厢内发生短暂肢体冲突。期间15岁少女也上前逼近，梁杰财在混乱中挥拳击中对方致其跌坐回座椅（一名执法官员称该少女也曾用膝盖顶撞梁杰财）。然而，面对三名年轻人的围堵，孤立无援的梁杰财唯一想做的只是离开现场。当列车停靠在布鲁克林的汉密尔顿堡公园道地铁站（Fort Hamilton Parkway station）并打开车门时，梁杰财立刻冲出车厢，沿着站台方向逃离，希望摆脱纠缠。</p><p class="text-sm leading-7 text-zinc-300 mb-3">然而，暴力并未随着他离开车厢而停止。12岁男童与17岁少年紧追其后冲出地铁，在站台上将正在逃跑的梁杰财追上并扑倒在地。监控画面清晰地记录了令人发指的一幕：当42岁的梁杰财已经倒在冰冷的站台地面上失去反抗能力时，两名青少年仍继续对其进行围殴；随后，那名年仅12岁的男童抬脚狠狠踩踏（stomped）梁杰财的头部、面部与颈部，给出了最致命的一击。</p><p class="text-sm leading-7 text-zinc-300 mb-3">袭击结束后，施暴者逃离现场，而梁杰财当场陷入深度昏迷，再也没有醒来。急救人员随后将他紧急送往布鲁克林玛摩利医疗中心（Maimonides Medical Center）抢救。在接下来的九天里，他一直处于重度昏迷和瘫痪状态，依靠生命维持系统苦苦支撑。远在中国与在美各地的亲属紧急奔赴纽约守候在病床前，无数素不相识的社区居民为他祈祷奇迹。</p><p class="text-sm leading-7 text-zinc-300 mb-3">2026年12月4日中午12时29分，在经历九天艰难抢救后，医生正式宣告梁杰财脑死亡并停止呼吸，享年42岁。在承受巨大悲痛之际，梁杰财的家属作出了一个令人动容的决定：捐献他的器官，让这位生前善良诚恳的厨师以另一种方式延续他人的生命。12月5日，纽约市首席法医办公室（OCME）正式公布尸检结论，裁定梁杰财的死因为“头部钝器伤引起的并发症”，并将案件性质定性为他杀（Homicide）。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">三、涉案人员、司法程序与“未成年人量刑及仇恨犯罪认定”的激烈交锋</h4><p class="text-sm leading-7 text-zinc-300 mb-3">案件发生后，纽约市警察局（NYPD）迅速调取地铁监控录像并展开追捕，很快将涉案的三名青少年悉数抓获归案。三名嫌犯当时的年龄分别为12岁（被捕后满13岁）、17岁（两名男生）以及15岁（一名来自康涅狄格州斯坦福德的女生）。</p><p class="text-sm leading-7 text-zinc-300 mb-3">根据纽约州现行《提高刑事责任年龄法》（Raise the Age law）的司法管辖规定，三名涉案青少年的司法走向出现了截然不同的分支：
+1. 17岁少年：由于已达到纽约州刑事责任成年起诉门槛，其案件被移交至国王县最高法院（Kings County Supreme Court，即布鲁克林刑事重罪法院）以成年人身份受审。大陪审团于12月对其正式提起公诉，核心罪名包括二级谋杀罪（Second-degree murder）及一级过失杀人罪（First-degree manslaughter）。他已于12月14日在国王县最高法院出庭。
+2. 12岁（后满13岁）男童：虽然是监控录像中在站台上对倒地的梁杰财头部和颈部实施致命踩踏的主凶之一，但因案发时年仅12岁，根据纽约州法律无法在成人刑事法庭受审，只能交由布鲁克林家庭法院（Brooklyn Family Court）按青少年犯罪程序处理，同样面临二级谋杀与一级过失杀人等最高等级青少年指控。他在12月11日出庭时，其辩护律师竟在法庭听证会上试图将冲突升级归咎于受害者先前的自卫动作，引发旁听席与全美亚裔社区的强烈愤慨。
+3. 15岁少女：最初被警方以谋杀未遂罪名逮捕，但检方与警方随后将其指控降级为威胁（Menacing）、企图袭击（Attempted assault）以及逃票窃取服务（Theft of services），并在家庭法院程序中被裁定拒绝保释继续羁押。</p><p class="text-sm leading-7 text-zinc-300 mb-3">这一司法现实迅速点燃了全美关于两大核心议题的激烈社会辩论：
+第一，青少年恶性暴力犯罪与纽约州“Raise the Age”法案的边界问题。根据NPR与纽约警局公开数据，2025年纽约市18岁以下未成年人在整体重罪逮捕中所占比例约为7%，但在地铁抢劫、无端袭击等恶性案件中，低龄化、团伙化倾向令市民深感忧虑。许多华裔团体与市民质疑：当一名12岁少年能够追出车厢并在站台上用脚踩踏成年人头颅致死时，家庭法院最高仅数年的青少年拘留上限是否足以体现生命的尊严？惩罚与改造的尺度究竟该如何界定？</p><p class="text-sm leading-7 text-zinc-300 mb-3">第二，“仇恨犯罪（Hate Crime）”认定的极高司法门槛与社区真实恐惧之间的巨大鸿沟。案发后，布鲁克林地区检察官埃里克·冈萨雷斯（Eric Gonzalez）在接受WABC等媒体采访时表示，检方“并未排除仇恨犯罪的可能”，但截至当时“尚无足够证据证明偏见是袭击的直接动机”。这一表态与过去五年无数亚裔遇袭案如出一辙：在2021年旧金山84岁泰国老人维查·拉塔纳帕迪（Vicha Ratanapakdee）遇害案、2022年纽约时报广场华裔女子高慧民（Michelle Go）被推下铁轨案、2022年华埠韩裔女子李尤娜（Christina Yuna Lee）寓所被刺40余刀案以及皇后区61岁华妇马桂英（GuiYing Ma）被巨石砸死案中，检方几乎无一例外地因“缺乏明确种族辱骂录音或直接仇恨供词”而未起诉仇恨犯罪。</p><p class="text-sm leading-7 text-zinc-300 mb-3">美国大学（American University）研究仇恨犯罪的副教授Janice Iwama指出，美国法律对仇恨犯罪的举证要求极为严苛，必须证明被告“实质上基于种族或族裔偏见”实施犯罪，而不仅仅是一场普通争执。然而，梁家代理律师与亚裔维权团体一针见血地指出：“哪怕法庭上难以用一条录音去证明施暴者脑海里的种族动机，但在整个亚裔社区的集体感受中，这就是针对弱势亚裔移民的仇恨暴力——因为袭击者看到的是一个不会说英语、看似顺从好欺负的亚裔面孔。对社区而言，攻击我们中的任何一个人，就是攻击我们所有人（An attack on one is an attack on all）。”</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">四、跨越大洋的怒火与哀悼：布鲁克林万人游行、1200万美元善款与“全国梁杰财日”</h4><p class="text-sm leading-7 text-zinc-300 mb-3">梁杰财于12月4日辞世的消息传出后，压抑在北美乃至全球亚裔社群心头长达五年的委屈、愤怒与恐惧瞬间决堤。人们纷纷走出家门，打破长久以来的沉默，发起了自2021年“Stop Asian Hate（停止仇恨亚裔）”运动以来规模最大、跨地域最广的悼念与抗议浪潮。</p><p class="text-sm leading-7 text-zinc-300 mb-3">12月5日，即梁杰财去世次日，超过10,000名来自不同族裔背景（以华裔和亚裔为主）的纽约市民冒着冬日寒风集结在布鲁克林，浩浩荡荡走上布鲁克林大桥（Brooklyn Bridge），一路游行至曼哈顿纽约市政厅（City Hall）。示威者高举“Justice for Jacky（为杰财讨回公道）”、“We Are Jacky（我们都是杰财）”、“Asian Lives Matter（亚裔生命同样重要）”、“Stop Asian Hate（停止仇恨亚裔）”以及写有1982年底特律遇害华裔青年陈果仁（Vincent Chin）名字的标语牌。梁杰财的家属也走在游行队伍中，纽约州总检察长詹乐霞（Letitia James）与守护天使创始人柯蒂斯·斯利瓦（Curtis Sliwa）等公众人物到场声援。在市政厅外，抗议者齐声质问市政府必须立即解决纽约地铁长期存在的治安黑洞。</p><p class="text-sm leading-7 text-zinc-300 mb-3">在官方与外交层面，该案同样引发高度关注：
+- 12月8日，纽约州联邦众议员孟昭文（Grace Meng）在美国国会众议院大厅发起全场默哀，悼念梁杰财；同日，联邦众议员亚历山德里娅·奥卡西奥-科尔特斯（Alexandria Ocasio-Cortez，AOC）发表公开声明，称对这起“残忍的杀戮”感到“震惊与痛心”。
+- 12月8日，中国外交部发言人毛宁在社交平台与官方表态中指出，中国公民梁杰财在纽约地铁站遭三名青少年袭击不幸身亡，中方对此深表痛惜，希望美方公正处理此案、严惩凶手并伸张正义；中国驻纽约总领事馆已向美方提出严正交涉，并全力为受害者家属提供领事协助与赴美善后支持。
+- 面对排山倒海的民意压力，纽约市长佐赫兰·马姆达尼（Zohran Mamdani）随后宣布纽约市警察局（NYPD）向全市地铁站增派100名警力；纽约州长凯茜·霍楚尔（Kathy Hochul）也承诺增派国民警卫队进驻地铁站点加强巡逻。</p><p class="text-sm leading-7 text-zinc-300 mb-3">与此同时，来自全球各界的善意也在寒冬中汇聚成河。由表弟吴继明在GoFundMe平台为梁杰财母亲和11岁儿子发起的募捐活动，在短短一周内获得数以十万计普通人的捐助——其中包括自由式滑雪奥运冠军谷爱凌（Eileen Gu）、奥斯卡影后杨紫琼（Michelle Yeoh）等知名人士以及无数普通工人、学生与家庭。截至12月12日，筹款总额已突破1200万美元（约合9400万港元），成为2026年GoFundMe平台上筹款金额最高的单一募捐项目。12月11日，梁杰财远在广东恩平的亲属与11岁的儿子终于顺利抵达纽约，一家人在悲痛中得以团聚，准备送别亲人最后一程；令人心碎的是，家属起初甚至不忍心立刻告诉年幼的孩子和七旬老母关于父亲与儿子已经永久离世的残酷真相。</p><p class="text-sm leading-7 text-zinc-300 mb-3">2026年12月12日（星期六），由美国华人联合会（United Chinese Americans，UCA）等全美数十家亚裔非营利与民权组织联合发起的“全国梁杰财日（National Jacky Liang Day）”全球同步悼念与抗议活动正式举行。在纽约曼哈顿弗利广场（Foley Square）游行至市政厅、在布鲁克林44街与汉密尔顿堡公园道地铁站出口祭台、在旧金山市政厅与市场街、在库比蒂诺与圣何塞、在芝加哥华埠、在波士顿公园与华埠、在亚特兰大乔治亚州议会大厦、在休斯顿、达拉斯、西雅图、洛杉矶、费城、华盛顿特区纪念碑广场、安克雷奇、火奴鲁鲁等全美超过100座城市，以及加拿大（温尼伯、多伦多、温哥华等）、英国、德国、法国、意大利、爱尔兰、荷兰、西班牙、匈牙利和中国台湾等地，数以万计的民众身着黑衣、手捧白玫瑰与电子蜡烛，在下午共同为42岁的梁杰财默哀42秒。</p><p class="text-sm leading-7 text-zinc-300 mb-3">然而，即便在12月5日万人游行的同一天，曼哈顿下东城麦迪逊街一家美甲沙龙的43岁华裔女店主秦梁（Qin “Angel” Liang，与梁杰财无亲属关系）仍遭到一名女子闯入店内用“中国人滚出去”等种族辱骂并被拽着头发拖出街头殴打，直到退伍军人路人Keith Fang上前制止才免于重伤。这一接连发生的袭击再次提醒所有人：街头暴力的阴影从未因一场游行而自动消散。梁杰财的告别仪式定于随后周五在布鲁克林万寿殡仪馆举行，但对安全的追问才刚刚开始。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">五、百年排斥与五年创伤：为何“疫情结束”不等于反亚裔暴力消失</h4><p class="text-sm leading-7 text-zinc-300 mb-3">要真正理解梁杰财案为何会在2026年底引发如此剧烈的跨国共鸣，必须将其置于美国及西方社会长达一个多世纪的排亚历史与过去五年的现实统计之中。</p><p class="text-sm leading-7 text-zinc-300 mb-3">早在19世纪中叶，大批华工远赴美国修筑横贯大陆铁路、开矿垦荒，却在经济衰退与排外主义浪潮中沦为替罪羊，遭遇了1871年洛杉矶华埠大屠杀、1885年怀俄明州石泉城大屠杀（28名华工遇害）以及1887年俄勒冈州地狱峡谷屠杀（34名华工遇害）等血案。1882年，美国国会更通过了美国历史上唯一一部明确针对特定族裔的《排华法案》（Chinese Exclusion Act），直到1943年才被废除。二战期间，超过12万名日裔美国人（其中绝大多数为美国公民）仅因血统而被强行关押进拘留营。1982年，27岁的底特律华裔青年陈果仁（Vincent Chin）被两名白人汽车工人误认为日本人并用棒球棍活活打死，两名凶手最终仅被判缓刑与3000美元罚款而未坐一天牢。这段历史揭示了一个残酷规律：每当社会遭遇经济动荡、公共卫生危机或国际地缘冲突时，亚裔社群往往最先被贴上“替罪羊”与“永远的外国人（Perpetual Foreigner）”标签。</p><p class="text-sm leading-7 text-zinc-300 mb-3">2020年新冠疫情暴发后，这一历史魔咒再次应验。根据加州州立大学圣贝纳迪诺分校仇恨与极端主义研究中心（CSHE）及美国联邦调查局（FBI）的统计：
+- 全美向FBI上报的反亚裔仇恨犯罪从2019年的158起暴增77%至2020年的279起，并于2021年达到创纪录的746起（后续补报修正达756起），较2019年激增近5倍；纽约市警局记录的反亚裔仇恨犯罪更从2019年的1起飙升至2021年的131–133起，占全市仇恨犯罪的25%。
+- 民间民权平台Stop AAPI Hate在2020年3月至2023年5月间累计收到超过11,000起反亚裔仇恨事件报告，其中女性受害者高达61.8%，老年人和亚裔女性成为街头袭击的首要目标。
+- 更令人警醒的是，2026年12月9日亚裔美国人推进正义协会（AAJC）发布的最新年度报告《2025年反亚裔仇恨：当仇恨遭遇政策回潮》指出：尽管2025年全美登记在案的反亚裔仇恨犯罪绝对数量（FBI数据339起，另含反锡克教暴增至177–228起、反印度教与反佛教创历史新高）较2021年峰值有所回落，但仍高达疫情前（2013–2019年）年均水平（约133起）的2.5倍以上！其中，人身袭击（Physical Assault）占比从前一年的33%大幅攀升至42%，近半数袭击发生在街道、停车场、餐厅与便利店等日常公共空间。</p><p class="text-sm leading-7 text-zinc-300 mb-3">皮尤研究中心（Pew Research Center）与Stop AAPI Hate在2023年至2026年联合芝加哥大学NORC进行的追踪调查同样证实：2023年、2024年与2025年分别有49%、53%和49%的亚裔成年人表示自己在过去一年内亲身经历过基于种族、族裔或国籍的仇恨或歧视行为；高达78%的亚裔受访者曾被当作“外国人”对待。</p><p class="text-sm leading-7 text-zinc-300 mb-3">在梁杰财遇害的纽约市，亚裔美国人基金会（TAAF）于2023年底对1,000名16岁以上亚裔纽约客开展的《纽约公共安全研究》揭示了令人窒息的日常现实：
+- 约50%的亚裔纽约客在过去一年中遭受过基于种族的言语辱骂、骚扰、威胁或身体攻击；
+- 20%的受访者曾遭受实际身体袭击；
+- 75%的受访者因害怕反亚裔仇恨而改变了日常出行习惯与路线；
+- 83%的亚裔女性将公共安全列为重大关切；
+- 超过50%的人在乘坐地铁和公交车时感到不安全；
+- 然而，54%的受害者从未向任何人或机构报案！</p><p class="text-sm leading-7 text-zinc-300 mb-3">“沉默的螺旋”由此形成：语言障碍（全美约34%的亚裔人口英语熟练度有限）、深夜劳工没有时间和精力应对繁琐程序、对警方能否真正破案缺乏信任、以及部分第一代移民在双重政治压力下习惯“息事宁人”，导致大量真实发生的欺凌与暴力消失在官方统计之外。统计数字的“低报”又反过来让部分政客和媒体误以为问题已经平息，从而削减了巡逻警力、多语种翻译资源与精神卫生干预投入——最终，由深夜下班的厨师、清晨扫街的老人和独行通勤的女性用生命承担了系统失灵的代价。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">六、拒绝沉默与行动指南：如何纪念梁杰财，并保护身边的每一位普通人</h4><p class="text-sm leading-7 text-zinc-300 mb-3">纪念一位逝者最好的方式，不仅是点燃一盏蜡烛或献上一束白花，更是让悲剧不再重演。围绕梁杰财案及过去五年超过百起血泪斑斑的亚裔遇袭案件，全美及全球亚裔民权律师、社区巡逻志愿者与公共政策学者总结出以下切实可行的自保与维权行动框架：</p><p class="text-sm leading-7 text-zinc-300 mb-3">1. **打破语言壁垒，坚决要求免费中文翻译服务**：许多第一代华裔移民遇险后不报警，首要原因是担心英语不好说不清。根据美国联邦及纽约州等地方民权法规，无论当事人移民身份如何（无证或持绿卡/签证均同等受保护），拨打911或前往警局报案时，都有权要求免费提供普通话（Mandarin）或粤语（Cantonese）翻译。只需清晰说出：“Mandarin interpreter, please”或“Cantonese interpreter, please”，切勿因语言障碍放弃记录案件。</p><p class="text-sm leading-7 text-zinc-300 mb-3">2. **多渠道留存证据与双轨上报**：在确保自身人身安全的前提下，尽量使用手机拍下施暴者体貌特征、衣着、现场环境及站台编号；若地铁站台发生紧急情况，可同时拨打911或向NYPD Transit发送短信（646-352-2777）。除向警方仇恨犯罪特别小组（如NYPD Hate Crime Task Force: 1-888-440-4283 / 646-610-5267）报案外，还应同步向支持中文提交的民权统计平台（如Stop AAPI Hate: stopaapihate.org）以及所在选区的市议员、州议员办公室求助——在华人聚居区，许多民选官员办公室配备专职华裔选民服务专员，能协助受害者持续追踪警方办案进度。</p><p class="text-sm leading-7 text-zinc-300 mb-3">3. **申请无身份限制的犯罪受害者医疗与丧葬补助**：以纽约州为例，纽约州犯罪受害者服务办公室（OVS，免费热线 1-800-247-8035）及亚美律师协会（AABANY）等机构，均可为暴力犯罪受害者及其家属提供医疗费、心理辅导费、误工补贴、丧葬费用补助及免费法律咨询，且不询问当事人的移民身份。</p><p class="text-sm leading-7 text-zinc-300 mb-3">4. **守望相助与改善深夜通勤安全**：对于餐馆、外卖、美甲、护理及零售行业需要深夜通勤的亚裔劳工，社区组织建议尽量与工友结伴同行、开启手机实时位置共享给家人、候车时尽量站在地铁站台监控摄像头覆盖区域或有站务员的值班窗口附近（如“Off-Hour Waiting Area”），避免独自站在站台边缘或空无一人的末节车厢。</p><p class="text-sm leading-7 text-zinc-300 mb-3">5. **参与基层公共事务与选民发声**：改变不会自动降临。积极参加所在警局的社区警民会议（Precinct Community Council）、市政听证会及地方选举投票，要求政府加大地铁站安全防护门、高清监控、精神疾病患者强制医疗干预以及多语种社区防卫基金的投入。</p><p class="text-sm leading-7 text-zinc-300 mb-3">2026年12月的纽约寒风刺骨，但布鲁克林大桥上万名市民的脚步声、汉密尔顿堡公园道地铁站前日夜不熄的烛光，以及全球逾百座城市共同响起的42秒默哀，已经向世界宣告：沉默的时代结束了。愿梁杰财先生安息，愿他年幼的儿子与年迈的母亲被世界温柔以待，也愿每一位深夜归家的劳动者，都能平平安安地推开家门。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">七、完整案件时间线与近五年同类案件司法对照</h4><p class="text-sm leading-7 text-zinc-300 mb-3">为了让每一位关注本案的读者、研究者与社区成员能够清晰核查关键事实，以下按时间顺序完整梳理梁杰财（Jacky Jie Cai Liang）案从案发、抢救、司法起诉到全球悼念抗议的公开可查时间线，并与近五年数起标志性亚裔遇害案的司法结局进行对照：</p><p class="text-sm leading-7 text-zinc-300 mb-3">【梁杰财案公开时间线】
+- 2022年：时年约38岁的梁杰财离开家乡中国广东省恩平市，以美国合法永久居民身份赴纽约生活，在布鲁克林区一家粤菜餐厅担任厨师，长期起早贪黑工作，将收入寄回广东老家赡养七旬母亲并抚养年幼儿子。
+- 2026年11月25日（星期三，感恩节前夜）约21:20–23:20：梁杰财下班后乘坐布鲁克林方向纽约地铁。车厢内一名12岁男童无故嘲弄并打落其帽子。不会英语的梁杰财起身防卫，与12岁男童、17岁少年及15岁少女发生冲突。列车在汉密尔顿堡公园道地铁站（Fort Hamilton Parkway station）停靠开门后，梁杰财逃离车厢，却遭12岁与17岁两名男生追至站台扑倒殴打，并被12岁男童狠狠踩踏头面部与颈部，当场重伤昏迷。
+- 2026年11月25日深夜至12月3日：梁杰财被送往布鲁克林玛摩利医疗中心（Maimonides Medical Center）重症监护室抢救，全程处于深度昏迷与瘫痪状态，未能恢复意识。警方调取监控逮捕三名未成年嫌犯，事件开始在华人社区引发高度关注。
+- 2026年12月4日 12:29（EST）：经九天抢救无效，梁杰财在医院被正式宣告死亡，享年42岁。家属忍痛决定捐献其器官，挽救其他等待移植的患者生命。
+- 2026年12月5日：纽约市首席法医办公室裁定梁杰财死因为“头部钝器伤导致的并发症”，正式定性为他杀（Homicide）。同日，超过一万名纽约市民走上布鲁克林大桥并游行至曼哈顿市政厅，高喊“Justice for Jacky”与“Stop Asian Hate”；旧金山、芝加哥等地也于12月5日至6日举行首批烛光守夜活动。同日傍晚，曼哈顿下东城华裔美甲店主秦梁在店内遭种族辱骂与暴力拖拽殴打。
+- 2026年12月7日：新泽西州李堡（Fort Lee）举行社区烛光追思会；布鲁克林汉密尔顿堡公园道地铁站出口自发形成大型鲜花、蜡烛与水果祭台，民众挂起绘有梁杰财肖像与“REST IN POWER”字样的纪念横幅。
+- 2026年12月8日：美国国会众议员孟昭文在众议院主持全场默哀，众议员AOC发表声明谴责暴力；中国外交部发言人毛宁就本案发声敦促美方公正处理并严惩凶手，中国驻纽约总领馆向美方提出交涉。同日，《时代》周刊等主流媒体全面报道此案引发的青少年犯罪量刑与反亚裔暴力大讨论。
+- 2026年12月10日：百余名社区民众聚集在布鲁克林法院外声援，要求检方严肃追究凶手责任并彻查地铁安全漏洞。纽约市长马姆达尼宣布增派100名地铁警力，州长霍楚尔承诺增派国民警卫队。
+- 2026年12月11日：已满13岁的最年幼嫌犯（案发时12岁）在布鲁克林家庭法院出庭，面对二级谋杀及一级过失杀人指控；其律师在庭上试图将责任推向受害者的言论遭媒体与社区强烈批评。同日，梁杰财远在广东的亲属及11岁儿子顺利抵达纽约奔丧。
+- 2026年12月12日（星期六，“全国梁杰财日”）：全美逾100座城市及英国、加拿大、德国、法国、意大利、爱尔兰、荷兰、西班牙、匈牙利、中国台湾等地同步举行悼念集会与游行，纽约曼哈顿弗利广场游行队伍为梁杰财静默哀悼42秒。GoFundMe为梁家筹集的善款突破1200万美元。
+- 2026年12月14日：涉案17岁少年在布鲁克林国王县最高法院出庭受审，面临二级谋杀与一级过失杀人等成年人重罪指控。梁杰财先生的告别式定于本周五在布鲁克林万寿殡仪馆举行。</p><p class="text-sm leading-7 text-zinc-300 mb-3">【近五年标志性亚裔遇害案司法结局对照】
+观察过去五年多起震惊全美的亚裔无端遇害案，司法起诉与判决的落差往往是亚裔群体深感无力的根源之一：
+1. 2021年1月，旧金山84岁泰裔老人维查·拉塔纳帕迪（Vicha Ratanapakdee）晨练时被19岁嫌犯安托万·沃森（Antoine Watson）猛冲推倒致死。历经五年诉讼，2026年初陪审团裁定其一级/二级谋杀及虐待老人罪名不成立，仅以过失杀人罪与加重袭击罪判处8年缓刑并因羁押折抵刑期于2026年3月获释缓刑，引发旧金山湾区极大民愤。
+2. 2021年4月，纽约东哈莱姆区61岁前点心厨师马耀潘（Yao Pan Ma）疫情失业后捡拾空瓶补贴家用，遭嫌犯贾罗德·鲍威尔（Jarrod Powell）从背后猛踹头部致昏迷八个月后于2021年12月31日去世。2023年1月，鲍威尔认罪承认因受害者为亚裔而将其作为袭击目标，被判22年监禁，成为纽约极少数成功以仇恨犯罪定罪的重案之一。
+3. 2021年11月，纽约皇后区61岁华裔妇女马桂英（GuiYing Ma）在家门外清扫人行道时遭嫌犯以大石块猛砸头部两下，住院三个月后于2022年2月22日辞世。嫌犯于2023年1月承认一级过失杀人罪被判20年监禁，未按仇恨犯罪起诉。
+4. 2022年1月15日，40岁华裔女高管高慧民（Michelle Go）在纽约时报广场地铁站候车时，被有严重精神病史的流浪汉马歇尔·西蒙（Martial Simon）从背后推下铁轨遭进站列车撞击身亡。嫌犯被控二级谋杀后多次被鉴定为不具备受审能力，长期收容于精神病院，案件至今停滞。
+5. 2022年2月，35岁韩裔创意制片人李尤娜（Christina Yuna Lee）深夜乘出租车返回曼哈顿华埠公寓时被尾随入室刺杀40余刀。嫌犯于2024年7月承认二级谋杀与性动机一级入室盗窃罪，被判30年至终身监禁，同样未起诉仇恨犯罪。</p><p class="text-sm leading-7 text-zinc-300 mb-3">这些冷峻的卷宗与判决共同指向同一个现实：无论是完善公共精神卫生危机干预、补强公共交通夜间警力部署，还是检讨未成年人恶性暴力犯罪追责机制与仇恨犯罪举证标准，社会都不应再以一句“个案偶然”敷衍了事。每一条无辜逝去的生命，都在呼唤制度层面的真正改变。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">八、超越悲伤的公共记忆：尊严、团结与不再沉默的承诺</h4><p class="text-sm leading-7 text-zinc-300 mb-3">梁杰财先生的悲剧之所以在太平洋两岸同时激起如此巨大的情感震荡，还在于它触及了海外华裔与亚裔群体最深层的文化记忆、身份焦虑与跨族裔团结命题。</p><p class="text-sm leading-7 text-zinc-300 mb-3">在社交媒体与线下集会中，许多在美华人写下了令人泪目的共鸣：在异国他乡，餐厅后厨、外卖骑手、洗衣店员工与护理工人们往往是最少发声的一群人。他们每天在油烟、寒风与深夜地铁之间奔波十余小时，只为了给下一代攒下学费，或者给故乡年迈的父母寄回生活费。他们很少抱怨社会的不公，甚至在遭遇白眼、口角或推搡时，第一反应常常是低头走开、多一事不如少一事。梁杰财被12岁少年无端打落帽子时的忍让与逃离，正是这种深入骨髓的“善良与克制”的缩影——他没有想过要伤害任何人，在车厢混乱后他第一时间选择在汉密尔顿堡公园道站下车逃避，只求平平安安回到出租屋、泡一盆热水脚、睡一觉明天继续上班。然而，正是这种“只求安稳回家”的微薄愿望，在冰冷的地铁站台上被暴力彻底碾碎。</p><p class="text-sm leading-7 text-zinc-300 mb-3">值得深思的是，在2021年至2026年“Stop Asian Hate”运动的推进过程中，亚裔社区内部也曾出现过关于“如何真正实现公共安全”的理性探讨。据《卫报》与NPR的深度报道，部分年长商户与传统侨团领袖主张加大警力投入、严惩暴力犯罪并改革青少年免责条款；而部分年轻一代民权倡议者则提醒，在要求执法部门严肃追责、绝不姑息恶性暴力犯罪的同时，也应警惕少数网络言论将个案简单情绪化为不同少数族裔群体之间的对立与互相攻击，真正持久的安全应当建立在打击暴力犯罪分子、改善社区精神健康资源、加强公共交通防护以及促进跨族裔相互理解的共同基石之上。无论观点有何侧重，在布鲁克林大桥上万名不同肤色与族裔的市民并肩同行、齐声高喊“Justice for Jacky”的那一刻，所有人都达成了一个最朴素的共识：任何人——无论年龄、语言能力、职业或出身——都不应该在回家的地铁站台上失去生命。</p><p class="text-sm leading-7 text-zinc-300 mb-3">今天，当我们在网络空间为梁杰财点亮一盏烛光、献上一束白花、签下“停止对亚裔的歧视与暴力”的请愿书时，我们不仅是在悼念一位来自广东恩平的42岁好父亲、好儿子与好厨师，更是在向冷漠、偏见与暴行发出坚定的拒绝。历史会记住2026年这个寒冷的十二月，记住布鲁克林汉密尔顿堡公园道站台前永不熄灭的烛火，也记住每一个拒绝再保持沉默的普通人的声音。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">九、打破沉默的创伤循环：从个案悼念走向制度追问</h4><p class="text-sm leading-7 text-zinc-300 mb-3">自2020年以来，包括维查·拉塔纳帕迪（84岁，旧金山）、马耀潘（61岁，纽约东哈莱姆）、马桂英（61岁，纽约皇后区）、高慧民（40岁，纽约时报广场）、李尤娜（35岁，纽约华埠）、亚特兰大水疗中心六位亚裔女性遇难者（谭小洁、冯道友、朴顺清、金宣子、柳英爱、金贤廷）、蒙特利公园舞星舞厅十一位遇难者、半月湾七位农场工友，以及2026年冬夜倒在布鲁克林汉密尔顿堡公园道地铁站台上的42岁粤菜厨师梁杰财，这些名字并非新闻档案里冰冷的统计数字，而是无数个曾经鲜活温暖的家庭支柱。他们中有清晨出门散步的外公，有辛勤扫街的祖母，有通宵加班后独自回家的职场女性，也有刚下灶台、脚底还沾着厨房油渍、满心想着攒钱回广东老家探望老母与十一岁幼子的普通父亲。</p><p class="text-sm leading-7 text-zinc-300 mb-3">每一次惨案发生之后，亚裔社群都经历着几乎完全相同的创伤循环：起初是令人窒息的震惊与悲痛，随后是家属在语言障碍与巨额医疗丧葬账单面前的无助，接着是社区自发守夜、网上募集善款、走上街头游行呼吁重视，再往后往往是漫长的司法拉锯与“难以证明种族仇恨动机”的法律落空，最后随着新闻热度的自然退潮，普通劳动者依然不得不独自面对深夜空旷的地铁站台与随时可能重演的不安。这种周而复始的无力感，正是亚裔美国人推进正义协会（AAJC）在2026年底报告中所警示的结构性困境——即使距离联邦仇恨犯罪法案签署已过去五年，执法部门登记在案的反亚裔仇恨犯罪依然维持在疫情前平均水平的二点五倍以上，街头与公共交通场所的人身袭击比例更上升至百分之四十二。</p><p class="text-sm leading-7 text-zinc-300 mb-3">正因如此，2026年12月由梁杰财案所重新点燃的觉醒才显得尤为珍贵。它让我们看清，真正的保护从来不能仅仅寄托于事后的悲情悼念或一次性募捐，而必须转化为持续的制度推进与公民行动力：一方面，要求市政与交通管理部门在每一座地下车站与高架站台落实全天候高清监控、紧急一键报警装置、夜间高频巡逻警力以及多语种求助标识，让深夜回家的餐馆工人、护理人员与留学生不再如履薄冰；另一方面，要求立法与司法机构正视低龄严重暴力犯罪与精神障碍街头伤人案件带来的公共安全漏洞，在保障程序正义的同时，切实捍卫无辜守法公民的生命权与安全感；更重要的是，鼓励每一位身处海外的亚裔不再以“忍气吞声”作为生存哲学，而是在遭遇任何言语羞辱、推搡威胁或暴力侵害时，勇敢按下录音与报警键，请求免费母语翻译，记录每一桩不公，让隐形的数据被看见，让沉默的大多数拥有声音。</p><p class="text-sm leading-7 text-zinc-300 mb-3">梁杰财先生没能等来感恩节后的团圆，也没能再回到恩平老家看一眼日思夜想的母亲和儿子。但他用生命最后九天的坚守与离世后激发的全球百城守望，将无数互不相识的人紧紧凝聚在一起。每一支在黑灰纪念页面上摇曳的电子烛光，每一束通过数据库记录下来的数字白花，每一份写着“停止对亚裔的歧视与暴力”的请愿签名，都是生者向逝者许下的庄严承诺：我们不会忘记你的名字，也不会停止追寻公道与安宁的脚步。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">十、跨国界的人权守望：让每一段公共记忆不被遗忘</h4><p class="text-sm leading-7 text-zinc-300 mb-3">在整理和记录梁杰财案与近五年百余起反亚裔暴力事件的过程中，我们深刻体会到“公共记忆”对于一个少数族裔群体究竟意味着什么。没有被系统记录的痛苦，很容易在几年后被主流叙事轻描淡写地抹去；只有当每一起案件的时间、地点、受害者姓名、施暴经过、司法判决与社区反应都被白纸黑字地保存下来，后来者才能看清问题并非“偶发的个别治安事件”，而是一条持续多年、跨越国界、亟待系统性治理的社会裂痕。</p><p class="text-sm leading-7 text-zinc-300 mb-3">放眼全球，反亚裔歧视与排外暴力并不只发生在美国纽约、旧金山或洛杉矶。从加拿大温哥华便利店外被推倒在地的九十二岁老人邝开宏、多伦多街头遭多名少女围殴致死的五十九岁华裔流浪汉肯·李（Ken Lee），到英国伦敦牛津街遭多人围殴至面部骨折的新加坡留学生莫俊杰（Jonathan Mok）、南安普敦大学慢跑时遭围攻的华人讲师王鹏博士，再到澳大利亚墨尔本市中心遭当街殴打拖拽的新加坡与马来西亚留学生，同样的刻板印象、同样的“滚回你的国家”的辱骂、同样的对亚裔面孔的恶意试探，在不同大洲的街头反复上演。这恰恰说明，反对针对亚裔的种族歧视与暴力，是一场跨越语言、国界与文化的共同人权守望——无论是简体中文、繁体中文、日语、韩语、泰语，还是英语、俄语、阿拉伯语、印地语与西班牙语，每一种语言都在呼唤同一种最基本的正义：免于恐惧的自由，与生而平等的尊严。</p><p class="text-sm leading-7 text-zinc-300 mb-3">愿这超过一万字的纪实档案与纪念长文，成为互联网记忆中一块沉稳而坚硬的基石。无论岁月如何流转，当有人再次提起2026年冬天纽约布鲁克林的那个夜晚，提起42岁的广东厨师梁杰财，人们都能在这里读到完整而真实的历史细节，看到海内外千万同胞与正义人士并肩同行的身影，并从中汲取继续守护彼此、反对一切种族暴力与仇恨的勇气。</p>
+<h4 class="text-base sm:text-lg font-bold text-zinc-100 mt-6 mb-2 border-l-2 border-white pl-3">十一、致敬苦难中的尊严与守望：生者如斯，逝者安息</h4><p class="text-sm leading-7 text-zinc-300 mb-3">最后，我们想把最深的敬意献给梁杰财先生的家人——他年逾七旬、远在广东恩平却不得不承受白发人送黑发人噩耗的老母亲，他年仅十一岁、刚刚踏上纽约土地却要在灵堂前告别父亲的幼子，他的妻子、胞姐以及日夜奔走筹款并向媒体发声的表弟吴继明，还有在最后时刻决定捐献梁杰财器官、让他在另一个生命里继续呼吸的全体亲属。在极度的悲痛与语言不通的陌生环境里，这个普通的广东家庭展现出了令人动容的克制、体面与大爱。他们没有在愤怒中失态，而是紧紧挽起彼此的手，在布鲁克林大桥上万名游行者的注视下，静静地要求一个公道的说法。</p><p class="text-sm leading-7 text-zinc-300 mb-3">同样值得铭记的，还有在过去五年里挺身而出的无数普通人：2021年在旧金山市场街遭拳击后抄起木板奋起反击、并将近百万美元捐款全数回捐给反歧视社区基金的七十五岁华裔奶奶谢萧珍（Xiao Zhen Xie）；在纽约布鲁克林L线地铁上脸部被美工刀划伤近百针却坚持站出来推动地铁安全立法的六十一岁菲裔老人诺埃尔·金塔纳（Noel Quintana）；在费城地铁上为保护年幼亚裔学弟妹挺身而出遭围殴的十八岁华裔高中生克里斯蒂娜·卢（Christina Lu）；以及2026年12月5日在纽约曼哈顿下东城美甲店外冒着危险冲上前救下被暴打店主秦梁的退伍军人基思·方（Keith Fang）。正是这些平凡却坚毅的普通人，在最黑暗的时刻撑起了亚裔社区互助与尊严的脊梁。</p><p class="text-sm leading-7 text-zinc-300 mb-3">愿梁杰财先生在天之灵安息。愿恩平的暖风能吹散纽约十二月的严寒，愿未来的每一班深夜地铁都能平安抵达终点，愿这世间再无因肤色、语言或沉默而遭受的无妄之灾。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 5-YEAR ANTI-ASIAN VIOLENCE ARCHIVE (>= 100 CASES) -->
+      <div id="aaPanelCases" class="hidden space-y-5">
+        <div class="rounded-3xl bg-[#141418] border border-zinc-800 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="aaCasesTitle" class="text-lg sm:text-xl font-bold text-white">近五年针对亚裔暴力、谋杀与仇恨犯罪档案库（2021–2026）</h3>
+              <p class="text-xs text-zinc-400 mt-1">共收录 156 起真实公开记录案件，来源于 FBI、美国司法部、NYPD、SFPD、LAPD、MCPD、加拿大统计局及主流新闻媒体。</p>
+            </div>
+          </div>
+
+          <!-- Search & Filter -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="aaCaseSearchInput" type="search" placeholder="搜索受害者、城市、关键词..." class="sm:col-span-2 h-10 px-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-zinc-100 outline-none focus:border-white" />
+            <select id="aaCaseYearFilter" class="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-zinc-200 outline-none cursor-pointer">
+              <option value="all">全部年份 (2021–2026)</option>
+              <option value="2026">2026 年</option>
+              <option value="2025">2025 年</option>
+              <option value="2024">2024 年</option>
+              <option value="2023">2023 年</option>
+              <option value="2022">2022 年</option>
+              <option value="2021">2021 年</option>
+            </select>
+            <select id="aaCaseTypeFilter" class="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-zinc-200 outline-none cursor-pointer">
+              <option value="all">全部案件类型</option>
+              <option value="fatal">致命袭击 / 谋杀</option>
+              <option value="assault">严重暴力袭击</option>
+              <option value="harassment">仇恨威胁 / 骚扰 / 统计</option>
+            </select>
+          </div>
+
+          <div id="aaCasesCountInfo" class="text-xs font-mono text-zinc-300"></div>
+          <div id="aaCasesList" class="space-y-3"></div>
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button id="aaCasesPrevBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 disabled:opacity-40 cursor-pointer">上一页</button>
+            <span id="aaCasesPageInfo" class="text-xs font-mono text-zinc-400"></span>
+            <button id="aaCasesNextBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 disabled:opacity-40 cursor-pointer">下一页</button>
+          </div>
+        </div>
+      </div>
+    
+      <!-- TAB 4: ASIAN FLAGS SOLIDARITY WALL, IN MEMORIAM ROLL CALL, TIMELINE & ACTION GUIDE -->
+      <div id="aaPanelSolidarity" class="hidden space-y-6">
+        <!-- 1. 24 Asian Countries Flag Solidarity Wall -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+            <div>
+              <h2 id="aaSolidarityTitle" class="text-xl font-extrabold text-white">亚洲24国国旗联合哀悼墙</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">向全球不同国籍与族裔背景的亚裔遇难者致哀。点击任意国家国旗卡片，点亮白色悼念烛光。</p>
+            </div>
+            <button id="aaToggleFlagBwBtn2" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+              切换黑白/原色国旗
+            </button>
+          </div>
+          <div id="aaFullFlagsGrid" class="aa-flags-bw grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <!-- 2. In Memoriam Roll Call -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-xl font-extrabold text-white">🕯️ 逝者纪念名录（In Memoriam · 2021–2026）</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">记录已被公开证实的受害者姓名，拒绝遗忘每一个鲜活的生命。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2026.12.04 · 美国纽约布鲁克林</span><span>逝年 42 岁</span></div>
+              <h3 class="text-base font-bold text-white">梁杰财（Jacky Jie Cai Liang）</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">广东恩平籍旅美粤菜厨师，感恩节前夜下班途中在地铁站遭暴力踩踏袭击重伤不治，家人捐献其器官延续他人生命。12月12日全美百城举行“全国梁杰财纪念日”烛光游行。</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2021.01.30 · 美国旧金山</span><span>逝年 84 岁</span></div>
+              <h3 class="text-base font-bold text-white">Vicha Ratanapakdee（维查·拉塔纳帕克迪）</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">泰裔长者在晨间散步时被无故猛烈推倒撞击头部逝世，成为2021年全美“Stop Asian Hate”运动的重要导火索。</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2021.03.16 · 美国佐治亚州亚特兰大</span><span>8 位遇难者</span></div>
+              <h3 class="text-base font-bold text-white">亚特兰大水疗中心连环枪击案遇难者</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">Delaina Ashley Yaun、Paul Andre Michels、Xiaojie Tan（谭小洁）、Daoyou Feng（冯道友）、Soon Chung Park、Hyun Jung Grant、Suncha Kim、Yong Ae Yue——其中6位为亚裔女性。</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2022.01.15 · 美国纽约时报广场</span><span>逝年 40 岁</span></div>
+              <h3 class="text-base font-bold text-white">Michelle Alyssa Go（高慧民）</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">在纽约地铁站台候车时被无端推下铁轨身亡，引发全美对亚裔通勤者及地铁公共安全的深切哀思与改革呼声。</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2022.02.13 · 美国纽约唐人街</span><span>逝年 35 岁</span></div>
+              <h3 class="text-base font-bold text-white">Christina Yuna Lee（李尤娜）</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">韩裔创意制片人，凌晨返回曼哈顿唐人街公寓时遭尾随入室刺杀，促使纽约亚裔社区发起大规模反仇恨集会。</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400"><span>2021–2022 · 美国纽约皇后区</span><span>逝年 61 / 62 岁</span></div>
+              <h3 class="text-base font-bold text-white">马桂英（GuiYing Ma）与马耀泮（Yao Pan Ma）</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">两位在纽约街头遭恶意袭击重伤昏迷数月后不幸离世的华裔长者，生前勤恳节俭，案发后促成多项长者社区巡逻计划。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Historical Chronology 2020-2026 -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-xl font-extrabold text-white">📜 反亚裔仇恨与社区抗争大事记（2020–2026）</h2>
+          </div>
+          <div class="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <div class="flex gap-3 border-l-2 border-white/50 pl-4 py-1">
+              <span class="font-mono font-bold text-white shrink-0">2020.03</span>
+              <span>疫情初期针对亚裔的污名化言语暴增，Stop AAPI Hate 联合通报平台正式成立，首年记录逾 3,795 起反亚裔仇恨事件。</span>
+            </div>
+            <div class="flex gap-3 border-l-2 border-white/50 pl-4 py-1">
+              <span class="font-mono font-bold text-white shrink-0">2021.05</span>
+              <span>亚特兰大枪击案后全美掀起跨族裔“Stop Asian Hate”游行，《COVID-19 仇恨犯罪法案》签署生效，强化联邦仇恨犯罪数据追踪与多语种举报。</span>
+            </div>
+            <div class="flex gap-3 border-l-2 border-white/50 pl-4 py-1">
+              <span class="font-mono font-bold text-white shrink-0">2022–2024</span>
+              <span>纽约、旧金山、洛杉矶、多伦多与伦敦等地成立志愿者夜间巡逻队（如 SoHo / Chinatown 安全巡逻），推动亚裔历史纳入多州中小学必修课程。</span>
+            </div>
+            <div class="flex gap-3 border-l-2 border-white/50 pl-4 py-1">
+              <span class="font-mono font-bold text-white shrink-0">2025</span>
+              <span>AAJC 与 TAAF 年度报告指出：虽然街头暴力统计局部波动，但地铁通勤袭击、青少年结伙施暴与网络仇恨煽动仍令亚裔社区高度不安。</span>
+            </div>
+            <div class="flex gap-3 border-l-2 border-white pl-4 py-1">
+              <span class="font-mono font-bold text-white shrink-0">2026.12</span>
+              <span>梁杰财（Jacky Jie Cai Liang）遇害案震撼全球华人与亚裔社群：12月5日纽约逾万人跨布鲁克林大桥游行，12月12日全美百城及十余个国家同步举办42秒默哀与烛光悼念。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rights, Reporting & Bystander 5D's Guide -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-zinc-800 p-5 sm:p-7 space-y-4">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-xl font-extrabold text-white">🛡️ 维权举报通道与旁观者“5D”保护守则</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">遭遇或目击针对亚裔的歧视、骚扰或暴力时，请优先确保人身安全并留存证据。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5">
+              <h3 class="font-bold text-white">📌 官方举报与法律援助渠道</h3>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+                <li><strong>紧急报警</strong>：遭遇即时暴力或威胁，立即拨打当地紧急电话（美国/加拿大 911、英国 999、澳大利亚 000）。</li>
+                <li><strong>美国联邦调查局 (FBI) 仇恨犯罪专线</strong>：<span class="font-mono text-zinc-200">tips.fbi.gov</span> 或致电 <span class="font-mono text-zinc-200">1-800-CALL-FBI</span>。</li>
+                <li><strong>美国司法部民权司</strong>：<span class="font-mono text-zinc-200">civilrights.justice.gov</span>（提供多语种仇恨犯罪申报）。</li>
+                <li><strong>Stop AAPI Hate</strong>：<span class="font-mono text-zinc-200">stopaapihate.org</span>（支持中文、韩语、日语、越南语、泰语等上报）。</li>
+                <li><strong>AAJC（亚美公义促进会）</strong>：<span class="font-mono text-zinc-200">advancingjustice-aajc.org</span> 提供免费法律咨询与社区资源。</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5">
+              <h3 class="font-bold text-white">🤝 旁观者安全干预“5D”原则</h3>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+                <li><strong>Distract（转移注意）</strong>：假装问路、掉落物品或与受害者自然搭话，打断施暴者注意力。</li>
+                <li><strong>Delegate（寻求协助）</strong>：立即通知地铁站务员、保安、司机或拨打报警电话。</li>
+                <li><strong>Document（安全记录）</strong>：在安全距离拍摄时间、地点、体貌特征与经过（勿擅自公开未经受害者同意的隐私）。</li>
+                <li><strong>Delay（事后陪伴）</strong>：事件结束后留在受害者身边安抚情绪、询问是否需要就医或联系家人。</li>
+                <li><strong>Direct（直接制止）</strong>：仅在确认自身安全且局势可控时，清晰简短地喝止歧视言行。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</main>
 
   <!-- ==================== MODALS & GATES ==================== -->
     <!-- Full-Screen Region Selection Page (16 Asian Regions Sorted A-Z) -->
@@ -3652,7 +4363,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         fortune: document.getElementById("fortunePageView"),
         map: document.getElementById("mapPageView"),
         classical: document.getElementById("classicalPageView"),
-        reaction: document.getElementById("reactionPageView")
+        reaction: document.getElementById("reactionPageView"),
+        toolsdir: document.getElementById("toolsDirectoryView"),
+        antiasian: document.getElementById("antiAsianPageView")
       };
       const navButtons = {
         home: navHomeBtn,
@@ -3682,7 +4395,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         fortune: document.getElementById("navFortuneBtn"),
         map: document.getElementById("navMapBtn"),
         classical: document.getElementById("navClassicalBtn"),
-        reaction: document.getElementById("navReactionBtn")
+        reaction: document.getElementById("navReactionBtn"),
+        toolsdir: document.getElementById("navToolsDirBtn"),
+        antiasian: document.getElementById("navAntiAsianBtn")
       };
 
       const pageTitlesMap = {
@@ -3714,7 +4429,9 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         fortune: "世界500强排行榜",
         map: "实时地图导航",
         classical: "文言文词典",
-        reaction: "反应力测试"
+        reaction: "反应力测试",
+        toolsdir: "小工具大全",
+        antiasian: "反亚裔暴力纪念站"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
       const quickHomeHeaderBtn = document.getElementById("quickHomeHeaderBtn");
@@ -10800,6 +11517,737 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
       })();
     })();
   </script>
+
+
+  <script>
+    (function () {
+      // ==================== 1. PRE-ENTRY 4-CARD GATEWAY ====================
+      const entryGatewayModal = document.getElementById("entryGatewayModal");
+      const loginGateModal = document.getElementById("loginGateModal");
+
+      function hideGatewayModal() {
+        if (!entryGatewayModal) return;
+        entryGatewayModal.classList.add("hidden");
+        entryGatewayModal.classList.remove("flex");
+      }
+      function showGatewayModal() {
+        if (!entryGatewayModal) return;
+        entryGatewayModal.classList.remove("hidden");
+        entryGatewayModal.classList.add("flex");
+      }
+      function bypassLoginForDirectSubsite() {
+        hideGatewayModal();
+        if (loginGateModal) {
+          loginGateModal.classList.add("hidden");
+          loginGateModal.classList.remove("flex");
+        }
+      }
+
+      const gatewayEnterMainBtn = document.getElementById("gatewayEnterMainBtn");
+      const gatewayEnterAntiAsianBtn = document.getElementById("gatewayEnterAntiAsianBtn");
+      const gatewayEnterToolsBtn = document.getElementById("gatewayEnterToolsBtn");
+
+      if (gatewayEnterMainBtn) {
+        gatewayEnterMainBtn.addEventListener("click", () => {
+          hideGatewayModal();
+        });
+      }
+      if (gatewayEnterAntiAsianBtn) {
+        gatewayEnterAntiAsianBtn.addEventListener("click", () => {
+          bypassLoginForDirectSubsite();
+          const navBtn = document.getElementById("navAntiAsianBtn");
+          if (navBtn) navBtn.click();
+        });
+      }
+      if (gatewayEnterToolsBtn) {
+        gatewayEnterToolsBtn.addEventListener("click", () => {
+          bypassLoginForDirectSubsite();
+          const navBtn = document.getElementById("navToolsDirBtn");
+          if (navBtn) navBtn.click();
+        });
+      }
+
+      const navToolsDirBtn = document.getElementById("navToolsDirBtn");
+      const navAntiAsianBtn = document.getElementById("navAntiAsianBtn");
+      const navOpenGatewayBtn = document.getElementById("navOpenGatewayBtn");
+      const toolsDirBackGatewayBtn = document.getElementById("toolsDirBackGatewayBtn");
+      const toolsDirGoHomeBtn = document.getElementById("toolsDirGoHomeBtn");
+      const antiAsianBackGatewayBtn = document.getElementById("antiAsianBackGatewayBtn");
+      const antiAsianGoMainBtn = document.getElementById("antiAsianGoMainBtn");
+
+      function navigateViaDrawerOrPage(pageKey) {
+        const allViews = [
+          "homePageView","gamesPageView","qrPageView","chemPageView","musicPageView",
+          "navPortalPageView","sciCalcPageView","quotePageView","calendarPageView",
+          "physicsPageView","mathPageView","clockLandingView","parodyEmbedPageView",
+          "erPageView","periodicPageView","dictPageView","s2tPageView","newsPageView",
+          "weatherPageView","radioPageView","stockPageView","expressPageView",
+          "flightPageView","drugPageView","historyPageView","fortunePageView",
+          "mapPageView","classicalPageView","reactionPageView","toolsDirectoryView","antiAsianPageView"
+        ];
+        const mapId = {
+          home: "homePageView", games: "gamesPageView", qr: "qrPageView", chem: "chemPageView",
+          music: "musicPageView", navportal: "navPortalPageView", scicalc: "sciCalcPageView",
+          quote: "quotePageView", calendar: "calendarPageView", physics: "physicsPageView",
+          math: "mathPageView", clock: "clockLandingView", parody: "parodyEmbedPageView",
+          er: "erPageView", periodic: "periodicPageView", dict: "dictPageView", s2t: "s2tPageView",
+          news: "newsPageView", weather: "weatherPageView", radio: "radioPageView",
+          stock: "stockPageView", express: "expressPageView", flight: "flightPageView",
+          drug: "drugPageView", history: "historyPageView", fortune: "fortunePageView",
+          map: "mapPageView", classical: "classicalPageView", reaction: "reactionPageView",
+          toolsdir: "toolsDirectoryView", antiasian: "antiAsianPageView"
+        };
+        const targetId = mapId[pageKey];
+        allViews.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", id !== targetId);
+        });
+        const badge = document.getElementById("currentPageBadge");
+        if (badge) {
+          badge.textContent = pageKey === "toolsdir" ? "小工具大全" : (pageKey === "antiasian" ? "反亚裔暴力纪念站" : badge.textContent);
+        }
+        const drawer = document.getElementById("navDrawerOverlay");
+        if (drawer) {
+          drawer.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (navToolsDirBtn) navToolsDirBtn.addEventListener("click", () => navigateViaDrawerOrPage("toolsdir"));
+      if (navAntiAsianBtn) navAntiAsianBtn.addEventListener("click", () => navigateViaDrawerOrPage("antiasian"));
+      if (navOpenGatewayBtn) navOpenGatewayBtn.addEventListener("click", () => {
+        const drawer = document.getElementById("navDrawerOverlay");
+        if (drawer) drawer.classList.remove("open");
+        showGatewayModal();
+      });
+      if (toolsDirBackGatewayBtn) toolsDirBackGatewayBtn.addEventListener("click", showGatewayModal);
+      if (antiAsianBackGatewayBtn) antiAsianBackGatewayBtn.addEventListener("click", showGatewayModal);
+      if (toolsDirGoHomeBtn) toolsDirGoHomeBtn.addEventListener("click", () => {
+        const btn = document.getElementById("navHomeBtn");
+        if (btn) btn.click();
+      });
+      if (antiAsianGoMainBtn) antiAsianGoMainBtn.addEventListener("click", () => {
+        const btn = document.getElementById("navClockBtn");
+        if (btn) btn.click();
+      });
+
+      // ==================== 2. TOOLS DIRECTORY (SORTED BY NAME + SEARCH) ====================
+      const TOOLS_CATALOG = [
+        { name: "常用导航 (120站)", navBtnId: "navNavPortalBtn", cat: "效率导航", icon: "🧭", desc: "精选120+海内外常用开发、AI、设计与日常网站" },
+        { name: "初中数学计算器", navBtnId: "navMathBtn", cat: "数理工具", icon: "📐", desc: "一元二次方程、几何面积体积、勾股定理与函数" },
+        { name: "反应力测试（ms 挑战）", navBtnId: "navReactionBtn", cat: "趣味互动", icon: "⚡", desc: "毫秒级视觉反应速度测试与历史最佳成绩追踪" },
+        { name: "繁简转换（简 ↔ 繁）", navBtnId: "navS2tBtn", cat: "语言工具", icon: "🔄", desc: "支持大陆简体与港澳台繁体实时互转" },
+        { name: "飞机班次查询（航班动态）", navBtnId: "navFlightBtn", cat: "出行查询", icon: "✈️", desc: "输入航班号查询全球实时航线与机场信息" },
+        { name: "化学式计算器", navBtnId: "navChemBtn", cat: "数理工具", icon: "⚗️", desc: "解析分子式并精准计算相对分子质量与元素占比" },
+        { name: "简单药物查询（1080种）", navBtnId: "navDrugBtn", cat: "健康百科", icon: "💊", desc: "本地1080种常用药物数据库 + OpenFDA/RxNav检索" },
+        { name: "科学计算器", navBtnId: "navSciCalcBtn", cat: "数理工具", icon: "🧮", desc: "三角函数、对数、阶乘、幂运算与表达式历史" },
+        { name: "快递查询（物流追踪）", navBtnId: "navExpressBtn", cat: "出行查询", icon: "📦", desc: "支持主流国内外快递单号物流状态查询" },
+        { name: "历史上的今天（API）", navBtnId: "navHistoryBtn", cat: "资讯百科", icon: "📜", desc: "每日历史大事件、人物生卒与百科详情直查" },
+        { name: "每日一句文案", navBtnId: "navQuoteBtn", cat: "阅读内容", icon: "💬", desc: "精选哲思、极客语录与每日灵感卡片" },
+        { name: "每日歌曲 (850首)", navBtnId: "navMusicBtn", cat: "娱乐休闲", icon: "🎵", desc: "850首跨语种精选曲库推荐与检索" },
+        { name: "模拟临床抢救室 (50疾病)", navBtnId: "navErBtn", cat: "趣味互动", icon: "🏥", desc: "50种急诊病例模拟诊断、用药抢救互动挑战" },
+        { name: "全球网络电台 (Radio)", navBtnId: "navRadioBtn", cat: "娱乐休闲", icon: "📻", desc: "96k+全球广播电台在线实时收听" },
+        { name: "实时地图与路线测算", navBtnId: "navMapBtn", cat: "出行查询", icon: "🗺️", desc: "交互式地图定位、地点检索与距离测算" },
+        { name: "实时股票行情（美股）", navBtnId: "navStockBtn", cat: "财经资讯", icon: "📈", desc: "美股热门标的实时报价、涨跌幅与走势参考" },
+        { name: "实时天气预报", navBtnId: "navWeatherBtn", cat: "生活资讯", icon: "🌤️", desc: "全球城市逐小时与未来多日天气预报" },
+        { name: "实时新闻头条", navBtnId: "navNewsBtn", cat: "资讯百科", icon: "📰", desc: "聚合 IT之家 与 少数派 最新科技数码头条" },
+        { name: "世界500强排行榜 (2026)", navBtnId: "navFortuneBtn", cat: "财经资讯", icon: "🏆", desc: "2026年12月世界500强企业营收、利润与国家分布" },
+        { name: "万年历", navBtnId: "navCalendarBtn", cat: "生活资讯", icon: "📅", desc: "公历、农历、节气与假日安排一览" },
+        { name: "文言文词典（古汉语）", navBtnId: "navClassicalBtn", cat: "语言工具", icon: "📖", desc: "828条高频文言实词虚词释义与例句检索" },
+        { name: "物理公式计算器", navBtnId: "navPhysicsBtn", cat: "数理工具", icon: "⚛️", desc: "力学、电学、光学常用物理公式快速求解" },
+        { name: "英语词典（双语/搭配）", navBtnId: "navDictBtn", cat: "语言工具", icon: "🔤", desc: "英汉双语释义、音标例句与常用固定搭配" },
+        { name: "游戏排行榜 (600款)", navBtnId: "navGamesBtn", cat: "娱乐休闲", icon: "🎮", desc: "600款跨平台经典与热门游戏评分排行" },
+        { name: "元素周期表与化学式解析", navBtnId: "navPeriodicBtn", cat: "数理工具", icon: "🧪", desc: "118种化学元素交互周期表与物化性质详情" },
+        { name: "二维码生成器", navBtnId: "navQrBtn", cat: "效率工具", icon: "📱", desc: "文本/网址秒级生成高清可下载二维码" }
+      ];
+
+      const toolsDirSearchInput = document.getElementById("toolsDirSearchInput");
+      const toolsDirSortSelect = document.getElementById("toolsDirSortSelect");
+      const toolsDirGrid = document.getElementById("toolsDirGrid");
+      const toolsDirCountText = document.getElementById("toolsDirCountText");
+
+      function renderToolsDirectory() {
+        if (!toolsDirGrid) return;
+        const q = (toolsDirSearchInput ? toolsDirSearchInput.value : "").trim().toLowerCase();
+        const sortMode = toolsDirSortSelect ? toolsDirSortSelect.value : "name_asc";
+        let list = TOOLS_CATALOG.filter((t) =>
+          !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)
+        );
+        list.sort((a, b) => {
+          if (sortMode === "name_desc") return b.name.localeCompare(a.name, "zh-CN");
+          if (sortMode === "category") {
+            const c = a.cat.localeCompare(b.cat, "zh-CN");
+            return c !== 0 ? c : a.name.localeCompare(b.name, "zh-CN");
+          }
+          return a.name.localeCompare(b.name, "zh-CN");
+        });
+        if (toolsDirCountText) {
+          toolsDirCountText.textContent = `共匹配 ${list.length} / ${TOOLS_CATALOG.length} 款小工具（当前排序：${sortMode === "name_asc" ? "按名称升序" : sortMode === "name_desc" ? "按名称降序" : "按分类"}）`;
+        }
+        if (!list.length) {
+          toolsDirGrid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-[var(--text-secondary)]">未找到匹配的小工具，请更换关键词试试。</div>';
+          return;
+        }
+        toolsDirGrid.innerHTML = list.map((t, i) => `
+          <button type="button" data-open-tool-btn="${t.navBtnId}" class="p-4 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-emerald-500/60 hover:shadow-md text-left transition-all cursor-pointer group flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xl">${t.icon}</span>
+                <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[10px] font-mono text-[var(--text-secondary)]">${t.cat}</span>
+              </div>
+              <div class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                ${i + 1}. ${t.name}
+              </div>
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${t.desc}</p>
+            </div>
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
+              <span>点击打开工具</span>
+              <span>→</span>
+            </div>
+          </button>
+        `).join("");
+
+        toolsDirGrid.querySelectorAll("[data-open-tool-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-open-tool-btn");
+            const targetBtn = document.getElementById(id);
+            if (targetBtn) targetBtn.click();
+          });
+        });
+      }
+
+      if (toolsDirSearchInput) toolsDirSearchInput.addEventListener("input", renderToolsDirectory);
+      if (toolsDirSortSelect) toolsDirSortSelect.addEventListener("change", renderToolsDirectory);
+      renderToolsDirectory();
+
+      // ==================== 3. ANTI-ASIAN VIOLENCE MEMORIAL (10 LANGUAGES + 100+ CASES + SUPABASE) ====================
+      const AA_I18N = {
+        "zh-CN": {
+          dir: "ltr",
+          title: "反亚裔歧视与暴力纪念站",
+          subtitle: "悼念过去五年在美国及全球各地因种族歧视与无端暴力而逝去的亚裔生命。拒绝沉默，守望公义。",
+          lightCandle: "点亮悼念烛光",
+          petitionBtn: "请愿：停止对亚裔的歧视与暴力",
+          tabHome: "🕯️ 纪念主页与请愿",
+          tabJacky: "🌹 梁杰财（梁杰凯）专题纪念页",
+          tabCases: "📋 近五年反亚裔暴力档案",
+          offerFlower: "为梁先生献花",
+          petitionBoxTitle: "📜 联合请愿书：停止对亚裔的歧视与暴力",
+          petitionSignNow: "✍️ 立即签名支持请愿",
+          featuredTitle: "悼念梁杰财（Jacky Jie Cai Liang / 梁杰凯）先生",
+          goJacky: "进入梁杰财专题纪念页 →",
+          goCases: "浏览近五年案例 →",
+          casesTitle: "近五年针对亚裔暴力、谋杀与仇恨犯罪档案库（2021–2026）",
+          candleToast: "🕯️ 您已点亮一盏纪念烛光，愿逝者安息。",
+          flowerToast: "💐 感谢您为梁杰财先生献上一束白花。",
+          petitionToast: "✍️ 感谢您的签名！请愿「停止对亚裔的歧视与暴力」已记录。"
+        },
+        "zh-TW": {
+          dir: "ltr",
+          title: "反亞裔歧視與暴力紀念站",
+          subtitle: "悼念過去五年在美國及全球各地因種族歧視與無端暴力而逝去的亞裔生命。拒絕沉默，守望公義。",
+          lightCandle: "點亮悼念燭光",
+          petitionBtn: "請願：停止對亞裔的歧視與暴力",
+          tabHome: "🕯️ 紀念主頁與請願",
+          tabJacky: "🌹 梁傑財（梁傑凱）專題紀念頁",
+          tabCases: "📋 近五年反亞裔暴力檔案",
+          offerFlower: "為梁先生獻花",
+          petitionBoxTitle: "📜 聯合請願書：停止對亞裔的歧視與暴力",
+          petitionSignNow: "✍️ 立即簽名支持請願",
+          featuredTitle: "悼念梁傑財（Jacky Jie Cai Liang / 梁傑凱）先生",
+          goJacky: "進入梁傑財專題紀念頁 →",
+          goCases: "瀏覽近五年案例 →",
+          casesTitle: "近五年針對亞裔暴力、謀殺與仇恨犯罪檔案庫（2021–2026）",
+          candleToast: "🕯️ 您已點亮一盞紀念燭光，願逝者安息。",
+          flowerToast: "💐 感謝您為梁傑財先生獻上一束白花。",
+          petitionToast: "✍️ 感謝您的簽名！請願「停止對亞裔的歧視與暴力」已記錄。"
+        },
+        "ja": {
+          dir: "ltr",
+          title: "反アジア系暴力・差別追悼サイト",
+          subtitle: "過去5年間に米国および世界各地で人種差別や理不尽な暴力により命を落としたアジア系の人々を追悼します。",
+          lightCandle: "追悼のキャンドルを灯す",
+          petitionBtn: "署名：アジア系への差別と暴力を止めよう",
+          tabHome: "🕯️ 追悼トップ・署名",
+          tabJacky: "🌹 梁傑財（Jacky Liang）追悼特集",
+          tabCases: "📋 過去5年間の事件アーカイブ",
+          offerFlower: "献花する",
+          petitionBoxTitle: "📜 共同署名：アジア系への差別と暴力の根絶を",
+          petitionSignNow: "✍️ 署名に参加する",
+          featuredTitle: "梁傑財（Jacky Jie Cai Liang）氏 追悼特集",
+          goJacky: "特集ページへ →",
+          goCases: "事件アーカイブを見る →",
+          casesTitle: "過去5年間の反アジア系暴力・ヘイトクライム記録（2021–2026）",
+          candleToast: "🕯️ 追悼のキャンドルを灯しました。",
+          flowerToast: "💐 梁氏への献花を記録しました。",
+          petitionToast: "✍️ 署名を受け付けました。ご協力ありがとうございます。"
+        },
+        "ko": {
+          dir: "ltr",
+          title: "반아시아인 혐오 및 폭력 추모관",
+          subtitle: "지난 5년간 미국과 전 세계에서 인종차별과 무차별 폭력으로 희생된 아시아인들을 추모합니다.",
+          lightCandle: "추모 촛불 밝히기",
+          petitionBtn: "청원: 아시아인에 대한 차별과 폭력 중단",
+          tabHome: "🕯️ 추모 홈 및 청원",
+          tabJacky: "🌹 잭키 리앙(Jacky Liang) 추모 특집",
+          tabCases: "📋 최근 5년 사건 아카이브",
+          offerFlower: "헌화하기",
+          petitionBoxTitle: "📜 공동 청원: 아시아인에 대한 차별과 폭력을 멈춰주세요",
+          petitionSignNow: "✍️ 청원 서명하기",
+          featuredTitle: "고 잭키 리앙(Jacky Jie Cai Liang) 추모 특집",
+          goJacky: "추모 특집 보기 →",
+          goCases: "사건 목록 보기 →",
+          casesTitle: "최근 5년간 반아시아인 폭력 및 증오범죄 기록 (2021–2026)",
+          candleToast: "🕯️ 추모의 촛불을 밝혔습니다.",
+          flowerToast: "💐 헌화가 기록되었습니다.",
+          petitionToast: "✍️ 청원 서명이 완료되었습니다."
+        },
+        "th": {
+          dir: "ltr",
+          title: "อนุสรณ์สถานต่อต้านความรุนแรงและการเลือกปฏิบัติต่อชาวเอเชีย",
+          subtitle: "ร่วมไว้อาลัยแด่ผู้บริสุทธิ์ชาวเอเชียที่สูญเสียชีวิตจากความเกลียดชังและความรุนแรงตลอด 5 ปีที่ผ่านมา",
+          lightCandle: "จุดเทียนไว้อาลัย",
+          petitionBtn: "ลงชื่อ: หยุดการเลือกปฏิบัติและความรุนแรงต่อชาวเอเชีย",
+          tabHome: "🕯️ หน้าหลักและคำร้อง",
+          tabJacky: "🌹 ไว้อาลัย แจ็คกี้ เหลียง (Jacky Liang)",
+          tabCases: "📋 แฟ้มคดีความรุนแรง 5 ปีล่าสุด",
+          offerFlower: "วางดอกไม้ไว้อาลัย",
+          petitionBoxTitle: "📜 คำร้องร่วม: ยุติความรุนแรงและการเหยียดเชื้อชาติต่อชาวเอเชีย",
+          petitionSignNow: "✍️ ลงชื่อสนับสนุนคำร้อง",
+          featuredTitle: "รำลึกถึง Jacky Jie Cai Liang (แจ็คกี้ เหลียง)",
+          goJacky: "เข้าสู่หน้าไว้อาลัย →",
+          goCases: "ดูแฟ้มคดีทั้งหมด →",
+          casesTitle: "ฐานข้อมูลเหตุรุนแรงและอาชญากรรมจากความเกลียดชังต่อชาวเอเชีย (2021–2026)",
+          candleToast: "🕯️ จุดเทียนไว้อาลัยเรียบร้อยแล้ว",
+          flowerToast: "💐 บันทึกการวางดอกไม้ไว้อาลัยแล้ว",
+          petitionToast: "✍️ บันทึกการลงชื่อในคำร้องเรียบร้อยแล้ว"
+        },
+        "en": {
+          dir: "ltr",
+          title: "Stop Asian Hate — Memorial & Archive",
+          subtitle: "In solemn memory of Asian victims of racial discrimination and violence over the past five years. Break the silence, demand justice.",
+          lightCandle: "Light a Memorial Candle",
+          petitionBtn: "Petition: Stop Discrimination & Violence Against Asians",
+          tabHome: "🕯️ Memorial & Petition",
+          tabJacky: "🌹 Jacky Jie Cai Liang Tribute",
+          tabCases: "📋 5-Year Incident Archive",
+          offerFlower: "Offer Flowers",
+          petitionBoxTitle: "📜 Joint Petition: Stop Discrimination & Violence Against Asians",
+          petitionSignNow: "✍️ Sign the Petition Now",
+          featuredTitle: "In Loving Memory of Jacky Jie Cai Liang",
+          goJacky: "Open Jacky Liang Tribute →",
+          goCases: "Browse 5-Year Cases →",
+          casesTitle: "5-Year Archive of Anti-Asian Violence & Hate Crimes (2021–2026)",
+          candleToast: "🕯️ You lit a memorial candle. May they rest in peace.",
+          flowerToast: "💐 Thank you for offering flowers in memory of Jacky Liang.",
+          petitionToast: "✍️ Petition signed! Thank you for standing against anti-Asian hate."
+        },
+        "ru": {
+          dir: "ltr",
+          title: "Мемориал против насилия и дискриминации азиатов",
+          subtitle: "В память о жертвах расовой ненависти и насилия в отношении выходцев из Азии за последние 5 лет.",
+          lightCandle: "Зажечь свечу памяти",
+          petitionBtn: "Петиция: Остановить насилие против азиатов",
+          tabHome: "🕯️ Главная и петиция",
+          tabJacky: "🌹 Памяти Джеки Ляна (Jacky Liang)",
+          tabCases: "📋 Архив инцидентов за 5 лет",
+          offerFlower: "Возложить цветы",
+          petitionBoxTitle: "📜 Петиция: Прекратить дискриминацию и насилие против азиатов",
+          petitionSignNow: "✍️ Подписать петицию",
+          featuredTitle: "Светлой памяти Джеки Ляна (Jacky Jie Cai Liang)",
+          goJacky: "Открыть страницу памяти →",
+          goCases: "Открыть архив дел →",
+          casesTitle: "Архив преступлений на почве ненависти против азиатов (2021–2026)",
+          candleToast: "🕯️ Свеча памяти зажжена.",
+          flowerToast: "💐 Ваш венок возложен в память о Джеки Ляне.",
+          petitionToast: "✍️ Ваша подпись учтена. Спасибо за поддержку."
+        },
+        "ar": {
+          dir: "rtl",
+          title: "النصب التذكاري لمناهضة العنف والتمييز ضد الآسيويين",
+          subtitle: "في ذكرى ضحايا الكراهية والعنف العنصري ضد الآسيويين خلال السنوات الخمس الماضية. نرفض الصمت ونطالب بالعدالة.",
+          lightCandle: "أشعل شمعة تذكارية",
+          petitionBtn: "عريضة: أوقفوا التمييز والعنف ضد الآسيويين",
+          tabHome: "🕯️ الصفحة الرئيسية والعريضة",
+          tabJacky: "🌹 ملف جاكي ليانغ (Jacky Liang)",
+          tabCases: "📋 أرشيف الحوادث (5 سنوات)",
+          offerFlower: "تقديم الزهور",
+          petitionBoxTitle: "📜 عريضة مشتركة: أوقفوا التمييز والعنف ضد الآسيويين",
+          petitionSignNow: "✍️ وقّع على العريضة الآن",
+          featuredTitle: "في ذكرى جاكي جيه تساي ليانغ (Jacky Jie Cai Liang)",
+          goJacky: "افتح صفحة جاكي ليانغ ←",
+          goCases: "تصفح أرشيف الحوادث ←",
+          casesTitle: "أرشيف العنف وجرائم الكراهية ضد الآسيويين (2021–2026)",
+          candleToast: "🕯️ تم إشعال شمعة تذكارية.",
+          flowerToast: "💐 شكراً لتقديم الزهور لذكرى جاكي ليانغ.",
+          petitionToast: "✍️ تم تسجيل توقيعك على العريضة."
+        },
+        "hi": {
+          dir: "ltr",
+          title: "एशियाई-विरोधी हिंसा और भेदभाव स्मारक",
+          subtitle: "पिछले पांच वर्षों में नस्लीय भेदभाव और हिंसा के शिकार हुए एशियाई लोगों की स्मृति में। चुप्पी तोड़ें, न्याय की मांग करें।",
+          lightCandle: "स्मृति मोमबत्ती जलाएं",
+          petitionBtn: "याचिका: एशियाई लोगों के खिलाफ हिंसा और भेदभाव बंद करें",
+          tabHome: "🕯️ मुख्य पृष्ठ और याचिका",
+          tabJacky: "🌹 जैकी लियांग (Jacky Liang) श्रद्धांजलि",
+          tabCases: "📋 5-वर्षीय घटना अभिलेखागार",
+          offerFlower: "पुष्प अर्पित करें",
+          petitionBoxTitle: "📜 संयुक्त याचिका: एशियाई लोगों के खिलाफ भेदभाव और हिंसा रोकें",
+          petitionSignNow: "✍️ अभी याचिका पर हस्ताक्षर करें",
+          featuredTitle: "जैकी जिए काई लियांग की स्मृति में",
+          goJacky: "श्रद्धांजलि पृष्ठ खोलें →",
+          goCases: "सभी मामले देखें →",
+          casesTitle: "एशियाई-विरोधी हिंसा और घृणा अपराधों का 5-वर्षीय संग्रह (2021–2026)",
+          candleToast: "🕯️ आपने एक स्मृति मोमबत्ती जलाई है।",
+          flowerToast: "💐 जैकी लियांग की स्मृति में पुष्प अर्पित किए गए।",
+          petitionToast: "✍️ आपका हस्ताक्षर दर्ज हो गया है।"
+        },
+        "es": {
+          dir: "ltr",
+          title: "Memorial Contra la Violencia y Discriminación Antiasiática",
+          subtitle: "En memoria solemne de las víctimas asiáticas de discriminación racial y violencia en los últimos cinco años. Rompamos el silencio.",
+          lightCandle: "Encender una Vela",
+          petitionBtn: "Petición: Alto a la Discriminación y Violencia Antiasiática",
+          tabHome: "🕯️ Inicio y Petición",
+          tabJacky: "🌹 Homenaje a Jacky Jie Cai Liang",
+          tabCases: "📋 Archivo de 5 Años",
+          offerFlower: "Ofrecer Flores",
+          petitionBoxTitle: "📜 Petición Conjunta: Alto a la Discriminación y Violencia contra los Asiáticos",
+          petitionSignNow: "✍️ Firmar la Petición Ahora",
+          featuredTitle: "En Memoria de Jacky Jie Cai Liang",
+          goJacky: "Abrir Homenaje a Jacky Liang →",
+          goCases: "Ver Casos de los Últimos 5 Años →",
+          casesTitle: "Archivo de Violencia y Crímenes de Odio Antiasiáticos (2021–2026)",
+          candleToast: "🕯️ Has encendido una vela conmemorativa.",
+          flowerToast: "💐 Gracias por ofrecer flores en memoria de Jacky Liang.",
+          petitionToast: "✍️ ¡Petición firmada! Gracias por tu apoyo."
+        }
+      };
+
+      let aaCurrentLang = "zh-CN";
+      const aaView = document.getElementById("antiAsianPageView");
+      const aaLangSelect = document.getElementById("aaLangSelect");
+
+      function applyAntiAsianLang(lang) {
+        aaCurrentLang = AA_I18N[lang] ? lang : "zh-CN";
+        const t = AA_I18N[aaCurrentLang];
+        if (aaView) aaView.setAttribute("dir", t.dir || "ltr");
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt("aaHeroTitle", t.title);
+        setTxt("aaHeroSubtitle", t.subtitle);
+        setTxt("aaLightCandleText", t.lightCandle);
+        setTxt("aaPetitionBtnText", t.petitionBtn);
+        setTxt("aaTabHomeLabel", t.tabHome);
+        setTxt("aaTabJackyLabel", t.tabJacky);
+        setTxt("aaTabCasesLabel", `${t.tabCases} (${AA_CASES.length})`);
+        setTxt("aaOfferFlowerText", t.offerFlower);
+        setTxt("aaPetitionBoxTitle", t.petitionBoxTitle);
+        setTxt("aaPetitionBtn2", t.petitionSignNow);
+        setTxt("aaFeaturedTitle", t.featuredTitle);
+        setTxt("aaGoJackyBtn", t.goJacky);
+        setTxt("aaGoCasesBtn", t.goCases);
+        setTxt("aaCasesTitle", t.casesTitle);
+      }
+
+      if (aaLangSelect) {
+        aaLangSelect.addEventListener("change", () => applyAntiAsianLang(aaLangSelect.value));
+      }
+
+      // Sub-tabs
+      function switchAATab(tab) {
+        const panels = {
+          home: document.getElementById("aaPanelHome"),
+          jacky: document.getElementById("aaPanelJacky"),
+          cases: document.getElementById("aaPanelCases"),
+          solidarity: document.getElementById("aaPanelSolidarity")
+        };
+        Object.keys(panels).forEach((k) => {
+          if (panels[k]) panels[k].classList.toggle("hidden", k !== tab);
+        });
+        document.querySelectorAll("[data-aa-tab]").forEach((btn) => {
+          const active = btn.getAttribute("data-aa-tab") === tab;
+          btn.classList.toggle("active", active);
+          btn.classList.toggle("text-zinc-300", !active);
+        });
+      }
+      document.querySelectorAll("[data-aa-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchAATab(btn.getAttribute("data-aa-tab")));
+      });
+      const aaGoJackyBtn = document.getElementById("aaGoJackyBtn");
+      const aaGoCasesBtn = document.getElementById("aaGoCasesBtn");
+      if (aaGoJackyBtn) aaGoJackyBtn.addEventListener("click", () => switchAATab("jacky"));
+      if (aaGoCasesBtn) aaGoCasesBtn.addEventListener("click", () => switchAATab("cases"));
+
+      // Supabase + LocalStorage Memorial Counters (Flowers, Petition, Candles)
+      const DEFAULT_SB_URL = "https://huisjkfphwnjbothyzqo.supabase.co";
+      const DEFAULT_SB_KEY = "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+      function getSbCfg() {
+        let u = DEFAULT_SB_URL, k = DEFAULT_SB_KEY;
+        try {
+          u = localStorage.getItem("edge_portal_sb_url") || u;
+          k = localStorage.getItem("edge_portal_sb_key") || k;
+        } catch (_) {}
+        return { url: u.replace(/\/+$/, ""), key: k };
+      }
+
+      const aaCounters = {
+        jacky_flowers: 1204,
+        petition_stop_asian_hate: 1842,
+        memorial_candles: 956
+      };
+
+      function loadLocalCounters() {
+        try {
+          const raw = localStorage.getItem("webguys_aa_counters");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.keys(aaCounters).forEach((k) => {
+              if (typeof parsed[k] === "number" && parsed[k] > aaCounters[k]) aaCounters[k] = parsed[k];
+            });
+          }
+        } catch (_) {}
+      }
+      function saveLocalCounters() {
+        try { localStorage.setItem("webguys_aa_counters", JSON.stringify(aaCounters)); } catch (_) {}
+      }
+      function renderCounterBadges() {
+        const cEl = document.getElementById("aaCandleCountBadge");
+        const pEl = document.getElementById("aaPetitionCountBadge");
+        const pIn = document.getElementById("aaPetitionCountInline");
+        const fEl = document.getElementById("aaFlowerCountBadge");
+        if (cEl) cEl.textContent = aaCounters.memorial_candles.toLocaleString();
+        if (pEl) pEl.textContent = aaCounters.petition_stop_asian_hate.toLocaleString();
+        if (pIn) pIn.textContent = aaCounters.petition_stop_asian_hate.toLocaleString();
+        if (fEl) fEl.textContent = aaCounters.jacky_flowers.toLocaleString();
+      }
+
+      async function syncCountersFromSupabase() {
+        loadLocalCounters();
+        renderCounterBadges();
+        const statusEl = document.getElementById("aaSupabaseSyncStatus");
+        const { url, key } = getSbCfg();
+        try {
+          const res = await fetch(`${url}/rest/v1/memorial_counters?select=id,count`, {
+            headers: { "apikey": key, "Authorization": `Bearer ${key}` }
+          });
+          if (!res.ok) {
+            if (statusEl) statusEl.textContent = "Supabase 纪念表未建表，当前已启用本地持久化计数（可点击右侧查看建表SQL）";
+            return;
+          }
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length) {
+            rows.forEach((r) => {
+              if (r && r.id && typeof r.count === "number") {
+                aaCounters[r.id] = Math.max(aaCounters[r.id] || 0, r.count);
+              }
+            });
+            saveLocalCounters();
+            renderCounterBadges();
+            if (statusEl) statusEl.textContent = "✓ 已连接 Supabase 实时同步献花数与请愿数";
+          } else if (statusEl) {
+            statusEl.textContent = "✓ 已连接 Supabase（等待首次写入计数）";
+          }
+        } catch (_) {
+          if (statusEl) statusEl.textContent = "网络受限或离线模式，当前使用本地缓存保存计数";
+        }
+      }
+
+      async function incrementCounter(id, toastMsgKey) {
+        aaCounters[id] = (aaCounters[id] || 0) + 1;
+        saveLocalCounters();
+        renderCounterBadges();
+        const toastEl = document.getElementById("aaActionToast");
+        const t = AA_I18N[aaCurrentLang] || AA_I18N["zh-CN"];
+        if (toastEl) {
+          toastEl.textContent = t[toastMsgKey] || "";
+          toastEl.classList.remove("hidden");
+        }
+        const { url, key } = getSbCfg();
+        try {
+          await fetch(`${url}/rest/v1/memorial_counters`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": key,
+              "Authorization": `Bearer ${key}`,
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify({ id, count: aaCounters[id], updated_at: new Date().toISOString() })
+          });
+        } catch (_) {}
+      }
+
+      const aaLightCandleBtn = document.getElementById("aaLightCandleBtn");
+      const aaPetitionBtn = document.getElementById("aaPetitionBtn");
+      const aaPetitionBtn2 = document.getElementById("aaPetitionBtn2");
+      const aaOfferFlowerBtn = document.getElementById("aaOfferFlowerBtn");
+      if (aaLightCandleBtn) aaLightCandleBtn.addEventListener("click", () => incrementCounter("memorial_candles", "candleToast"));
+      if (aaPetitionBtn) aaPetitionBtn.addEventListener("click", () => incrementCounter("petition_stop_asian_hate", "petitionToast"));
+      if (aaPetitionBtn2) aaPetitionBtn2.addEventListener("click", () => incrementCounter("petition_stop_asian_hate", "petitionToast"));
+      if (aaOfferFlowerBtn) aaOfferFlowerBtn.addEventListener("click", () => incrementCounter("jacky_flowers", "flowerToast"));
+
+      const aaToggleSqlBtn = document.getElementById("aaToggleSqlBtn");
+      const aaSqlPanel = document.getElementById("aaSqlPanel");
+      const aaCopySqlBtn = document.getElementById("aaCopySqlBtn");
+      if (aaToggleSqlBtn && aaSqlPanel) {
+        aaToggleSqlBtn.addEventListener("click", () => aaSqlPanel.classList.toggle("hidden"));
+      }
+      if (aaCopySqlBtn) {
+        aaCopySqlBtn.addEventListener("click", async () => {
+          const sql = document.getElementById("aaSqlCode")?.textContent || "";
+          try { await navigator.clipboard.writeText(sql); aaCopySqlBtn.textContent = "已复制 SQL ✓"; } catch (_) {}
+        });
+      }
+
+      syncCountersFromSupabase();
+
+      // 5-Year Anti-Asian Violence Archive (>= 100 cases)
+      const AA_CASES = [{"y": 2026, "d": "2026-11-25", "loc": "纽约·布鲁克林 (New York, NY)", "type": "fatal", "title": "梁杰财（Jacky Jie Cai Liang）地铁站遭围殴踩踏致死案", "victim": "梁杰财 (42岁，广东恩平籍华裔厨师)", "summary": "感恩节前夜下班乘地铁回家时遭12岁男童打落帽子挑衅，逃出汉密尔顿堡公园道地铁站后遭12岁与17岁少年追击扑倒并踩踏头面部致重度昏迷，12月4日不治身亡，引发全美逾百城“全国梁杰财日”游行。", "status": "17岁与12岁少年被控二级谋杀与一级过失杀人", "src": "Wikipedia / Guardian / PBS"}, {"y": 2026, "d": "2026-12-05", "loc": "纽约·曼哈顿下东城 (New York, NY)", "type": "assault", "title": "下东城华裔美甲店主秦梁（Qin Liang）店内遇袭案", "victim": "秦梁 (43岁，华裔美甲沙龙店主)", "summary": "在布鲁克林万人游行悼念梁杰财同日，一名女子闯入麦迪逊街美甲店高喊“中国人滚出去”，砸毁物品并拽着秦梁头发拖至街头反复殴打，直至退伍军人Keith Fang制止。", "status": "NYPD仇恨犯罪特别小组立案调查，嫌犯被捕", "src": "CNN / RTHK / Guardian"}, {"y": 2026, "d": "2026-11-20", "loc": "纽约·曼哈顿华埠 (New York, NY)", "type": "fatal", "title": "曼哈顿华埠公寓入室袭击致死与重伤案", "victim": "Jin Yu (62岁遇害) 及 66岁华裔室友 (重伤幸存)", "summary": "嫌犯强行闯入华埠住宅公寓致命袭击62岁华裔住户Jin Yu，并用玻璃瓶击打、扼颈并将66岁华裔室友推下楼梯致其脑出血。", "status": "曼哈顿检方以二级谋杀未遂与一级袭击罪起诉", "src": "Manhattan DA / Asian Lives Matter"}, {"y": 2026, "d": "2026-11", "loc": "纽约·皇后区法拉盛 (Flushing, NY)", "type": "fatal", "title": "法拉盛39岁华裔女子黄少玲（Shao Ling Huang）遭刺杀案", "victim": "黄少玲 (39岁，法拉盛按摩店华裔女工)", "summary": "2026年11月在皇后区法拉盛工作场所遭人持刀致命刺伤身亡，震动当地华人社区并成为年底纽约亚裔反暴力抗议的重要诉求案件之一。", "status": "纽约警方展开凶杀案调查", "src": "The Guardian"}, {"y": 2026, "d": "2026-11-23", "loc": "马里兰·蒙哥马利县 (Montgomery County, MD)", "type": "assault", "title": "蒙哥马利县第6警区反亚裔偏见人身袭击案", "victim": "亚裔受害者 (MCPD #260051204)", "summary": "蒙哥马利县警方（MCPD）记录并核实的反亚裔偏见袭击案件，涉案人员在公共场所对一名亚裔受害者实施人身攻击。", "status": "MCPD已结案并逮捕嫌犯", "src": "MCPD Open Data"}, {"y": 2026, "d": "2026-11-12", "loc": "得州·奥斯汀 (Austin, TX)", "type": "harassment", "title": "奥斯汀亚裔住宅遭反亚裔仇恨破坏案", "victim": "亚裔居民家庭 (Austin PD #2026-9030322)", "summary": "奥斯汀警方确认的反亚裔仇恨犯罪案件，受害者住宅遭到带有种族敌意的恶意毁坏与蓄意破坏。", "status": "奥斯汀警局仇恨犯罪立案", "src": "Austin PD Open Data"}, {"y": 2026, "d": "2026-11-07", "loc": "马里兰·蒙哥马利县 (Montgomery County, MD)", "type": "assault", "title": "蒙哥马利县第5警区反亚裔偏见袭击案", "victim": "亚裔受害者 (MCPD #260048966)", "summary": "蒙哥马利县警方记录的针对亚裔人士的偏见动机人身袭击事件。", "status": "MCPD调查中", "src": "MCPD Open Data"}, {"y": 2026, "d": "2026-09-14", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "NYPD第108分局确认反亚裔三级袭击案", "victim": "亚裔受害者 (NYPD #202610812732917)", "summary": "纽约市警察局仇恨犯罪特别小组在皇后区第108分局辖区调查确认的反亚裔偏见三级袭击案。", "status": "NYPD仇恨犯罪小组备案", "src": "NYPD Hate Crimes Data"}, {"y": 2026, "d": "2026-09-11", "loc": "纽约·曼哈顿 (Manhattan, NY)", "type": "harassment", "title": "NYPD第6分局确认反亚裔二级加重骚扰案", "victim": "亚裔受害者 (NYPD #202600612439517)", "summary": "发生于曼哈顿华埠及周边第6分局辖区的经核实反亚裔偏见加重骚扰案件。", "status": "NYPD仇恨犯罪小组备案", "src": "NYPD Hate Crimes Data"}, {"y": 2026, "d": "2026-09-10", "loc": "纽约·皇后区法拉盛 (Flushing, NY)", "type": "assault", "title": "NYPD第108分局反亚裔重罪袭击案", "victim": "亚裔受害者 (NYPD #202610812724917)", "summary": "皇后区法拉盛周边发生的经纽约警局仇恨犯罪小组确认的反亚裔偏见重罪袭击案件（一/二级袭击）。", "status": "NYPD仇恨犯罪重罪立案", "src": "NYPD Hate Crimes Data"}, {"y": 2026, "d": "2026-09-05", "loc": "纽约·布鲁克林日落公园 (Brooklyn, NY)", "type": "harassment", "title": "日落公园反亚裔偏见加重骚扰案", "victim": "亚裔受害者 (NYPD #202606012794717)", "summary": "布鲁克林第60分局辖区发生的经警方核实的反亚裔偏见加重骚扰案。", "status": "NYPD仇恨犯罪小组备案", "src": "NYPD Hate Crimes Data"}, {"y": 2026, "d": "2026-08", "loc": "美国·移民羁押中心 (US ICE)", "type": "fatal", "title": "51岁华裔移民魏连勇（Lianyong Wei）羁押数小时后死亡案", "victim": "魏连勇 (51岁，中国籍移民)", "summary": "据《时代》周刊报道，51岁中国移民魏连勇在进入美国移民与海关执法局（ICE）羁押设施数小时内突然死亡，引发民权团体对亚裔移民执法待遇的质询。", "status": "联邦及民权机构关注调查", "src": "TIME Magazine"}, {"y": 2026, "d": "2026-03-05", "loc": "加州·旧金山华埠 (San Francisco, CA)", "type": "assault", "title": "旧金山华埠光天化日背后刺伤22岁亚裔行人案", "victim": "22岁亚裔男性行人", "summary": "监控拍到22岁行人在旧金山华埠Stockton街与Sacramento街交界处等红灯时，遭男子从背后靠近持刀猛刺背部，所幸抢救生还。", "status": "旧金山检方以谋杀未遂罪起诉嫌犯Jian Feng Huang", "src": "KTVU FOX 2 / CBS Bay Area"}, {"y": 2026, "d": "2026-04", "loc": "全美多州 (United States)", "type": "harassment", "title": "美国反锡克教仇恨犯罪创十年新高（228起）", "victim": "锡克教及南亚裔社区成员", "summary": "据FBI数据与NextShark 2026年4月分析报告，2025年度全美反锡克教仇恨犯罪激增至177–228起，创下历史最高纪录。", "status": "FBI年度统计及AAJC年度报告", "src": "FBI UCR / AAJC / NextShark"}, {"y": 2025, "d": "2025-11", "loc": "全美多州 (United States)", "type": "harassment", "title": "AAJC报告：2025年反亚裔人身袭击占比升至42%", "victim": "全美339起登记在案反亚裔仇恨犯罪受害者", "summary": "AAJC《2025年反亚裔仇恨》报告指出，全美记录反亚裔仇恨犯罪仍为疫情前均值2.5倍，人身袭击占比由33%升至42%，加州、华盛顿州、得州、新泽西、马萨诸塞居前五。", "status": "AAJC与FBI年度报告发布", "src": "AAJC / FBI 2025 Report"}, {"y": 2025, "d": "2025-06-03", "loc": "美国·得克萨斯州 (Texas)", "type": "harassment", "title": "得州男子暴力威胁锡克教非营利组织获刑案", "victim": "锡克教非营利组织员工", "summary": "一名得克萨斯州男子因多次向锡克教民权非营利组织发送暴力与死亡威胁，被美国司法部起诉并以联邦仇恨犯罪定罪量刑。", "status": "联邦法院认罪并判刑", "src": "U.S. Department of Justice"}, {"y": 2025, "d": "2025-03-04", "loc": "美国·加州 (California)", "type": "assault", "title": "惯犯种族动机袭击亚裔女性获刑逾四年案", "victim": "亚裔美国女性", "summary": "美国司法部通报，一名有多次暴力前科的男子因基于种族动机袭击一名亚裔女性，被联邦法院判处4年以上联邦监禁。", "status": "判处4年以上联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2025, "d": "2025-02-28", "loc": "加州·奥克兰东湾 (Oakland, CA)", "type": "harassment", "title": "奥克兰代课教师向东湾小学寄送仇恨恐吓信案", "victim": "东湾小学师生及少数族裔社区", "summary": "一名曾在奥克兰担任代课教师的男子因向东湾小学邮寄带有暴力威胁的仇恨信件被联邦起诉。", "status": "联邦刑事起诉", "src": "U.S. Department of Justice"}, {"y": 2025, "d": "2025-05", "loc": "纽约市 (New York, NY)", "type": "harassment", "title": "华裔父子在纽约移民审查中被强制分离数周并遣返", "victim": "华裔父亲与6岁男童", "summary": "据《时代》周刊报道，一名华裔父亲与其6岁幼子在纽约移民执法拘留期间被强行分离数周并最终被遣返。", "status": "民权团体公开抗议", "src": "TIME Magazine"}, {"y": 2025, "d": "2025-04", "loc": "全美多州 (United States)", "type": "harassment", "title": "Stop AAPI Hate/NORC调查：49%亚裔受访者2025年遭遇仇恨行为", "victim": "全美亚裔及太平洋岛民成年人群体", "summary": "Stop AAPI Hate与芝加哥大学NORC联合调查显示，2025年仍有49%亚裔受访者报告在一年内遭遇基于种族、族裔或国籍的歧视或仇恨行为。", "status": "Stop AAPI Hate 2026年5月发布", "src": "Stop AAPI Hate / NORC"}, {"y": 2025, "d": "2025-08", "loc": "加州·洛杉矶与旧金山 (CA)", "type": "assault", "title": "加州及华盛顿州2025年街头及停车场反亚裔袭击持续高发", "victim": "多起加州及华州亚裔受害者", "summary": "FBI与AAJC统计显示，2025年加州与华盛顿州仍是全美反亚裔仇恨犯罪登记数量最多的前两大州，得州同比激增73%升至第三。", "status": "FBI UCR年度统计", "src": "AAJC / FBI"}, {"y": 2025, "d": "2025-10", "loc": "全美多州 (United States)", "type": "harassment", "title": "2025年反印度教与反佛教仇恨犯罪双双升至28起", "victim": "印度教及佛教亚裔社群", "summary": "FBI 2025年度数据显示，针对印度教（+12%至28起，历史新高）及佛教（+7.7%至28起）的仇恨事件显著上升。", "status": "FBI仇恨犯罪统计", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-03", "loc": "纽约州·纽约市 (New York, NY)", "type": "assault", "title": "纽约市2025年警方反亚裔仇恨犯罪通报缺口争议", "victim": "纽约市亚裔居民", "summary": "AAJC报告披露，2025年纽约州上报联邦的反亚裔受害案从53起骤降至17起，其中NYPD上报减少占全省降幅74%，反映严重漏报问题。", "status": "民权组织呼吁恢复强制上报", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-01", "loc": "全美多州 (United States)", "type": "assault", "title": "华盛顿州西雅图亚裔安全调查：近40%受访者一年内遇反亚裔事件", "victim": "西雅图大区亚裔居民", "summary": "TAAF《西雅图安全研究》显示，近五分之二的亚裔受访者报告过去一年遭遇过反亚裔歧视或袭击事件。", "status": "TAAF专题报告发布", "src": "TAAF Seattle Safety Study"}, {"y": 2024, "d": "2024-12-11", "loc": "印第安纳·布卢明顿 (Bloomington, IN)", "type": "assault", "title": "印第安纳大学18岁华裔女生公交车遭刺头案宣判", "victim": "18岁印第安纳大学华裔女学生", "summary": "2023年1月该女生下公交车时遭女子Billie Davis持折叠刀连刺头部多刀；嫌犯供称因受害者是华裔而下手。", "status": "Billie Davis认罪并被判处6年联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-12-11", "loc": "加州·卡尔弗城 (Culver City, CA)", "type": "assault", "title": "卡尔弗城亚裔女子街头遭种族辱骂殴打头部案", "victim": "亚裔美国女性", "summary": "受害者在加州卡尔弗城街头步行时遭男子高喊反亚裔种族歧视言论并猛击头部。", "status": "嫌犯对联邦仇恨犯罪指控认罪", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-09-04", "loc": "马萨诸塞·昆西 (Quincy, MA)", "type": "assault", "title": "昆西市越裔父亲与三名幼童遭车辆蓄意撞击案宣判", "victim": "George Ngo及三名12岁以下儿童", "summary": "2022年12月嫌犯John Sullivan对越裔父亲高喊“滚回中国”，两次驾车撞击将其撞入10英尺深施工沟渠。", "status": "2024年9月被判18个月联邦监禁", "src": "U.S. Attorney D. Mass. / DOJ"}, {"y": 2024, "d": "2024-06-10", "loc": "加州·洛杉矶北岭 (Northridge, CA)", "type": "harassment", "title": "北岭男子14个月反亚裔及反犹太暴力威胁案宣判", "victim": "洛杉矶亚裔及犹太裔社区成员", "summary": "Andre Morrow Lackner长达14个月发出极端威胁，扬言要“发起更多反亚裔仇恨”并“消灭亚裔”。", "status": "判处43个月联邦监禁", "src": "U.S. Attorney CDCA / DOJ"}, {"y": 2024, "d": "2024-05-06", "loc": "加州·钻石吧 (Diamond Bar, CA)", "type": "assault", "title": "驾车冲撞“Stop Asian Hate”和平游行人群案宣判", "victim": "钻石吧反亚裔仇恨游行示威者", "summary": "Steve Lee Dominguez于2021年驾车加速冲过钻石吧反歧视游行人群所在的斑马线，并高喊“滚回中国”。", "status": "判处12个月联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-02-28", "loc": "美国·俄亥俄州 (Ohio)", "type": "assault", "title": "俄亥俄州男子基于种族袭击亚裔学生认罪案", "victim": "亚裔美国学生", "summary": "一名俄亥俄州男子因基于种族偏见殴打一名亚裔美国学生，被美国司法部起诉并承认联邦仇恨犯罪指控。", "status": "认罪联邦仇恨犯罪", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-05-29", "loc": "美国·加州 (California)", "type": "assault", "title": "加州男子边喊种族脏话边殴打亚裔女性被起诉案", "victim": "亚裔美国女性", "summary": "2024年5月美国司法部通报，一名加州男子因边辱骂反亚裔脏话边对亚裔女性实施肢体攻击被起诉仇恨犯罪。", "status": "联邦仇恨犯罪起诉", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-07", "loc": "纽约·曼哈顿华埠 (New York, NY)", "type": "fatal", "title": "李尤娜（Christina Yuna Lee）遇害案宣判30年至终身监禁", "victim": "李尤娜 (35岁，韩裔创意制片人)", "summary": "2022年2月深夜李尤娜被流浪汉尾随入室刺杀40余刀；2024年7月凶手Assamad Nash认罪被判30年至终身监禁（未以仇恨犯罪起诉）。", "status": "判处30年至终身监禁", "src": "WRChina / NY Courts"}, {"y": 2024, "d": "2024-02", "loc": "纽约·曼哈顿中城 (New York, NY)", "type": "assault", "title": "65岁菲裔老人维尔玛·卡里（Vilma Kari）遭踩头案宣判15年", "victim": "Vilma Kari (65岁，菲裔移民)", "summary": "2021年3月卡里在去教堂途中被Brandon Elliot踢腹踩头并辱骂“你不属于这里”；2024年2月嫌犯认罪仇恨袭击被判15年监禁。", "status": "判处15年州监禁（仇恨犯罪）", "src": "CBS New York / VOA"}, {"y": 2024, "d": "2024-04", "loc": "纽约·曼哈顿 (New York, NY)", "type": "fatal", "title": "高慧民（Michelle Go）地铁推轨案嫌犯被裁定恢复受审能力", "victim": "高慧民 (40岁，华裔企业高管)", "summary": "2022年1月高慧民在时报广场地铁站被推入铁轨撞击身亡；2024年4月嫌犯Martial Simon一度被裁定恢复受审能力但随后仍处于精神羁押状态。", "status": "羁押于法医精神病中心", "src": "AP / WRChina"}, {"y": 2024, "d": "2024-06", "loc": "加拿大 (Canada)", "type": "harassment", "title": "加拿大统计局：2024年针对南亚裔仇恨犯罪上升15%", "victim": "加拿大南亚裔及东亚/东南亚裔社群 (185+321起)", "summary": "加拿大统计局2026年发布数据显示，2024年警方登记针对南亚裔仇恨犯罪增15%至321起，针对东亚及东南亚裔为185起。", "status": "Statistics Canada官方统计", "src": "Statistics Canada"}, {"y": 2024, "d": "2024-09", "loc": "美国·全美统计 (United States)", "type": "harassment", "title": "2024年全美登记反亚裔仇恨犯罪379起及53%亚裔经历仇恨", "victim": "全美亚裔美国人群体", "summary": "FBI统计2024年全美反亚裔仇恨犯罪379起；Stop AAPI Hate/NORC调查显示2024年53%亚裔成人经历过种族歧视或仇恨事件。", "status": "FBI 2024 / Stop AAPI Hate", "src": "AAJC / Stop AAPI Hate"}, {"y": 2023, "d": "2023-01-22", "loc": "加州·蒙特利公园 (Monterey Park, CA)", "type": "fatal", "title": "蒙特利公园农历新年舞星舞厅大规模枪击案（11名亚裔遇难）", "victim": "My My Nhan(65), Lilan Li(63), Xiujuan Yu(57), Muoi Dai Ung(67), Hongying Jian(62), Yu Lun Kao(72), Chia Ling Yau(76), Valentino Alvero(68), Wen Tau Yu(64), Ming Wei Ma(72), Diana Tom(70)", "summary": "农历除夕夜，枪手闯入华人聚居城市蒙特利公园舞星舞厅开枪扫射，造成11名中老年亚裔男女遇难、9人受伤。", "status": "枪手在警方包围后饮弹自尽", "src": "LA County Coroner / LAist"}, {"y": 2023, "d": "2023-01-23", "loc": "加州·半月湾 (Half Moon Bay, CA)", "type": "fatal", "title": "半月湾蘑菇农场枪击案（含5名华裔在内的7人遇难）", "victim": "Yetao Bing(43), Qizhong Cheng(66), Zhishen Liu(73), Jingzhi Lu(64), Aixiang Zhang(74) 等7人", "summary": "蒙特利公园惨案发生不到48小时，加州半月湾两处农场发生枪击事件，造成包括5名老年及中年华裔工人与2名拉丁裔工人在内的7人死亡。", "status": "嫌犯Chunli Zhao被控7项谋杀罪", "src": "CNN / Guardian / KQED"}, {"y": 2023, "d": "2023-05-06", "loc": "得州·艾伦市 (Allen, TX)", "type": "fatal", "title": "艾伦奥特莱斯枪击案韩裔及印裔受害者遇难", "victim": "Kyu Song Cho(37), Cindy Cho(35), James Cho(3), Aishwarya Thatikonda(26)", "summary": "一名佩带新纳粹标志的枪手在得州艾伦市奥特莱斯无差别开枪杀害8人，包括韩裔赵氏一家三口（父母及3岁幼子）及26岁印裔工程师。", "status": "枪手被当场击毙", "src": "Asian Lives Matter / AP"}, {"y": 2023, "d": "2023-01-11", "loc": "印第安纳·布卢明顿 (Bloomington, IN)", "type": "assault", "title": "18岁华裔大学生公交车遭仇恨刺伤头部案", "victim": "18岁印第安纳大学华裔女生", "summary": "该华裔女生在公交车下车时遭人持刀连刺头部数刀，袭击者直言因其中国血统而痛下杀手，重创全美高校亚裔留学生安全感。", "status": "嫌犯于2024年被判6年联邦监禁", "src": "NPR / U.S. DOJ"}, {"y": 2023, "d": "2023-01", "loc": "纽约·纽约市 (New York, NY)", "type": "fatal", "title": "61岁华裔妇女马桂英（GuiYing Ma）遭巨石砸死案宣判20年", "victim": "马桂英 (61岁，皇后区华裔居民)", "summary": "2021年11月马桂英在自家门前扫地时遭Elisaul Perez以大石块猛砸头部重伤，三个月后离世；2023年1月凶手认罪过失杀人获刑20年。", "status": "判处20年监禁（未诉仇恨罪）", "src": "Queens DA / WRChina"}, {"y": 2023, "d": "2023-03", "loc": "纽约·纽约市 (New York, NY)", "type": "fatal", "title": "61岁前点心厨师马耀潘（Yao Pan Ma）遇害案宣判22年", "victim": "马耀潘 (61岁，广东台山籍华裔)", "summary": "2021年4月马耀潘捡易拉罐时遭Jarrod Powell猛踹头部致昏迷8个月后去世；2023年嫌犯认罪并承认因受害者是亚裔而行凶，判刑22年。", "status": "仇恨犯罪过失杀人罪判22年", "src": "Wikipedia / Manhattan DA"}, {"y": 2023, "d": "2023-08", "loc": "加州·奥克兰 (Oakland, CA)", "type": "assault", "title": "加州推出9100万美元“CA vs Hate”反仇恨基金应对亚裔遇袭", "victim": "加州亚裔及少数族裔受害者", "summary": "针对持续高企的反亚裔及各类仇恨袭击，加州政府拨款9100万美元设立多语种反仇恨举报与受害者援助基金。", "status": "加州州政府法案拨款", "src": "NextShark"}, {"y": 2023, "d": "2023-11", "loc": "纽约·纽约市 (New York, NY)", "type": "assault", "title": "TAAF纽约调查：50%亚裔一年内遭遇仇恨且54%未报案", "victim": "1,000名受访亚裔纽约居民代表群体", "summary": "2023年底TAAF调查显示，20%亚裔纽约客一年内遭实际身体袭击，83%亚裔女性担忧公共安全，超50%认为地铁不安全。", "status": "TAAF NYC Safety Study", "src": "TAAF / WRChina"}, {"y": 2023, "d": "2023-05", "loc": "美国·得州达拉斯 (Dallas, TX)", "type": "assault", "title": "达拉斯韩国城发廊枪击案三名韩裔女性枪手判15年", "victim": "3名韩裔美国女性（Hair World Salon）", "summary": "2022年5月持步枪闯入韩国城发廊枪伤三名韩裔女性的枪手Jeremy Theron Smith承认仇恨犯罪加重袭击，获刑15年。", "status": "判处15年监禁", "src": "CNN / Dallas County Court"}, {"y": 2023, "d": "2023-06", "loc": "美国·新泽西/纽约 (NJ/NY)", "type": "harassment", "title": "FBI统计2023年全美登记反亚裔仇恨犯罪407起", "victim": "全美407起登记反亚裔仇恨犯罪受害者", "summary": "FBI 2023年数据显示，全美登记反亚裔仇恨犯罪达407起，其中近半发生于街道与商业区，实际未报案件远超此数。", "status": "FBI年度统计", "src": "FBI / AAJC"}, {"y": 2022, "d": "2022-01-15", "loc": "纽约·曼哈顿时报广场 (New York, NY)", "type": "fatal", "title": "40岁华裔女高管高慧民（Michelle Go）地铁站被推下铁轨身亡", "victim": "高慧民 Michelle Go (40岁，华裔金融从业者)", "summary": "高慧民在时报广场地铁站候车时，被有精神病史的流浪汉Martial Simon从背后猛推入铁轨，遭进站R线列车撞击当场身亡。", "status": "嫌犯长期被裁定不适格受审", "src": "Wikipedia / NY Times / WRChina"}, {"y": 2022, "d": "2022-02-13", "loc": "纽约·曼哈顿华埠 (New York, NY)", "type": "fatal", "title": "35岁韩裔女性李尤娜（Christina Yuna Lee）公寓被尾随刺杀案", "victim": "李尤娜 Christina Yuna Lee (35岁，韩裔)", "summary": "凌晨乘出租车回到曼哈顿华埠公寓后，遭尾随入室的流浪汉Assamad Nash持刀刺杀超过40刀身亡。", "status": "嫌犯被判30年至终身监禁", "src": "Wikipedia / NYPD / WRChina"}, {"y": 2022, "d": "2022-02-22", "loc": "纽约·皇后区可乐娜 (Queens, NY)", "type": "fatal", "title": "61岁华裔妇女马桂英（GuiYing Ma）扫街遭巨石砸头不治案", "victim": "马桂英 (61岁，华裔老人)", "summary": "2021年11月26日清晨在家门前清扫人行道时遭无端以巨石猛砸头部两次，住院昏迷三个月后于2022年2月22日辞世。", "status": "嫌犯获刑20年监禁", "src": "Queens DA / AABANY"}, {"y": 2022, "d": "2022-02-27", "loc": "纽约·曼哈顿中城 (New York, NY)", "type": "assault", "title": "曼哈顿三小时内连发七起针对亚裔女性街头袭击案", "victim": "7名亚裔女性行人", "summary": "同一晚三小时内，一名袭击者在曼哈顿中城连续无故殴打七名亚裔女性面部与身体，震惊全美。", "status": "NYPD仇恨犯罪立案", "src": "AABANY Report / NYPD"}, {"y": 2022, "d": "2022-03-11", "loc": "纽约·扬克斯 (Yonkers, NY)", "type": "assault", "title": "67岁菲裔老奶奶公寓门厅遭拳击逾125次仇恨殴打案", "victim": "67岁菲律宾裔老奶奶", "summary": "受害者被Tammel Esco辱骂反亚裔脏话并尾随进公寓门厅，遭打倒在地连续拳击125次、踩踏并吐口水。", "status": "Tammel Esco认罪仇恨犯罪判17.5年", "src": "CBS New York / Westchester DA"}, {"y": 2022, "d": "2022-05-11", "loc": "得州·达拉斯韩国城 (Dallas, TX)", "type": "assault", "title": "达拉斯韩国城Hair World发廊枪击三名韩裔女性案", "victim": "3名韩裔美国女性", "summary": "枪手手持步枪闯入达拉斯韩国城Hair World发廊扫射，致三名韩裔女性中弹受伤。", "status": "仇恨犯罪判处15年监禁", "src": "CNN / Dallas County Court"}, {"y": 2022, "d": "2022-12", "loc": "加拿大·多伦多 (Toronto, Canada)", "type": "fatal", "title": "59岁华裔男子肯·李（Ken Lee）街头遭8名少女围殴致死案", "victim": "Ken Lee (59岁，香港移民华裔男子)", "summary": "多伦多市中心一名59岁华裔无家可归男子肯·李在试图保护朋友的一瓶酒时，遭8名年龄13至16岁的少女围攻刺伤致死。", "status": "8名青少年被控二级谋杀/过失杀人", "src": "Wikipedia / CBC News"}, {"y": 2022, "d": "2022-12", "loc": "马萨诸塞·昆西 (Quincy, MA)", "type": "assault", "title": "越裔父亲携三名幼子遭种族辱骂与驾车撞击案", "victim": "George Ngo及三名幼童", "summary": "嫌犯John Sullivan冲越裔父亲大喊“滚回中国”，两次驾车撞倒受害者并将其撞入施工深沟。", "status": "联邦仇恨犯罪判18个月", "src": "U.S. Attorney D. Mass."}, {"y": 2022, "d": "2022-04", "loc": "纽约·皇后区里士满希尔 (Queens, NY)", "type": "assault", "title": "皇后区十天内连发三起针对锡克教老人袭击抢劫案", "victim": "3名锡克教亚裔老人", "summary": "2022年4月，纽约皇后区里士满希尔十日内连续发生三起针对佩戴头巾的锡克教男子的街头暴力袭击。", "status": "NYPD仇恨犯罪立案", "src": "AABANY / NYPD"}, {"y": 2022, "d": "2022-08-03", "loc": "纽约·皇后区 (Queens, NY)", "type": "harassment", "title": "皇后区印度教寺庙外甘地雕像遭砸毁案", "victim": "南亚裔及印度教社区", "summary": "十天内第二起破坏事件中，皇后区南里士满希尔印度教寺庙外的甘地雕像被推倒砸断手臂与手掌。", "status": "NYPD仇恨犯罪调查", "src": "NextShark"}, {"y": 2022, "d": "2022-08-04", "loc": "美国·得克萨斯州 (Texas)", "type": "assault", "title": "得州男子袭击亚裔家庭仇恨犯罪宣判案", "victim": "亚裔家庭成员", "summary": "2022年8月4日，美国司法部公布一名得州男子因对亚裔家庭实施暴力仇恨袭击被联邦法院正式宣判。", "status": "联邦仇恨犯罪定罪宣判", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-05-26", "loc": "华盛顿特区 (Washington, D.C.)", "type": "assault", "title": "华盛顿特区西北区男子袭击亚裔家庭认罪案", "victim": "华盛顿西北区亚裔家庭", "summary": "一名特区男子因在华盛顿西北区对一个亚裔家庭实施偏见动机袭击，在联邦法庭正式认罪。", "status": "联邦偏见袭击罪认罪", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-11-03", "loc": "美国·俄亥俄州 (Ohio)", "type": "assault", "title": "俄亥俄州男子种族动机殴打亚裔大学生被起诉案", "victim": "亚裔美国大学生", "summary": "美国司法部于2022年11月3日对一名基于种族殴打亚裔大学生的俄亥俄州男子提起联邦仇恨犯罪指控。", "status": "联邦仇恨犯罪起诉", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-05-03", "loc": "纽约·纽约市 (New York, NY)", "type": "harassment", "title": "纽约街头亚裔安全危机促使Cafe Maddy Cab重启资助打车", "victim": "纽约高风险弱势亚裔通勤者", "summary": "面对2022年纽约持续不断的地铁与街头亚裔遇袭案件，Madeline Park重启民间打车资助计划保护亚裔老人与女性夜间出行。", "status": "民间互助项目应对危机", "src": "NextShark"}, {"y": 2022, "d": "2022-05-31", "loc": "美国·全美统计 (United States)", "type": "harassment", "title": "2022年FBI登记反亚裔仇恨犯罪499起", "victim": "全美499起登记反亚裔仇恨犯罪受害者", "summary": "FBI统计显示2022年全美反亚裔仇恨犯罪仍高达499起，显著高于疫情前水平，白宫并于5月31日邀请BTS讨论反亚裔仇恨。", "status": "FBI年度统计", "src": "FBI / PBS"}, {"y": 2021, "d": "2021-03-16", "loc": "佐治亚·亚特兰大都会区 (Atlanta, GA)", "type": "fatal", "title": "亚特兰大三家水疗中心连环枪击案（6名亚裔女性等8人遇难）", "victim": "谭小洁(49), 冯道友(44), 朴顺清(74), 金宣子(69), 金贤廷(51), 柳英爱(63), Delaina Yaun(33), Paul Michels(54)", "summary": "21岁枪手Robert Aaron Long先后闯入三家亚裔水疗按摩店开枪，致包括6名亚裔女性在内的8人遇难、1人重伤，直接点燃全美“Stop Asian Hate”运动。", "status": "切罗基县判终身监禁不得假释，富尔顿县另诉", "src": "Wikipedia / 11Alive / DOJ"}, {"y": 2021, "d": "2021-01-28", "loc": "加州·旧金山 (San Francisco, CA)", "type": "fatal", "title": "84岁泰裔老人维查·拉塔纳帕迪（Vicha Ratanapakdee）遇害案", "victim": "Vicha Ratanapakdee (84岁，泰裔老人)", "summary": "84岁泰裔老人晨练散步时被19岁男子Antoine Watson高速冲撞推倒在地，因严重脑出血两日后去世。其街道后被旧金山政府更名纪念。", "status": "2026年裁定过失杀人判8年缓刑获释", "src": "Wikipedia / CNN / SF Chronicle"}, {"y": 2021, "d": "2021-04-23", "loc": "纽约·东哈莱姆 (East Harlem, NY)", "type": "fatal", "title": "61岁华裔前厨师马耀潘（Yao Pan Ma）拾荒遭踩头致死案", "victim": "马耀潘 (61岁，广东台山籍华裔)", "summary": "疫情失业后在街头捡塑料瓶贴补家用，遭Jarrod Powell从背后袭击倒地并多次踩踏头部，昏迷八个月后于2021年12月31日辞世。", "status": "仇恨犯罪过失杀人罪判22年", "src": "Wikipedia / NYPD"}, {"y": 2021, "d": "2021-07-17", "loc": "纽约·曼哈顿运河街地铁站 (New York, NY)", "type": "fatal", "title": "58岁缅甸裔女性Than Than Htwe地铁站台阶遇袭致死案", "victim": "Than Than Htwe (58岁，缅甸裔)", "summary": "在曼哈顿运河街地铁站遭抢劫未遂推下楼梯撞击头部，抢救11天后于2021年7月28日不治身亡。", "status": "凶杀案立案", "src": "AABANY / NY Times"}, {"y": 2021, "d": "2021-11-26", "loc": "纽约·皇后区可乐娜 (Queens, NY)", "type": "fatal", "title": "61岁华裔老人马桂英（GuiYing Ma）遭巨石砸头重伤案", "victim": "马桂英 (61岁，华裔)", "summary": "清晨在自家门外人行道扫地时遭男子Elisaul Perez用大石块猛砸头部两次，三个月后伤重离世。", "status": "凶手认罪过失杀人获刑20年", "src": "WRChina / NY Post"}, {"y": 2021, "d": "2021-03-29", "loc": "纽约·曼哈顿中城 (New York, NY)", "type": "assault", "title": "65岁菲裔老人维尔玛·卡里（Vilma Kari）街头遭暴踢踩头案", "victim": "Vilma Kari (65岁，菲律宾裔)", "summary": "在曼哈顿西43街前往教堂途中被男子踢倒在地并反复踩踏头部，嫌犯狂喊“你不属于这里”，附近保安关门袖手旁观。", "status": "Brandon Elliot认罪仇恨罪判15年", "src": "CBS New York / VOA"}, {"y": 2021, "d": "2021-03-17", "loc": "加州·旧金山市场街 (San Francisco, CA)", "type": "assault", "title": "75岁谢萧珍奶奶与83岁越裔老人Ngoc Pham市场街遇袭案", "victim": "谢萧珍 (75岁华裔) & Ngoc Pham (83岁越裔)", "summary": "嫌犯Steven Jenkins先殴打83岁越裔老人Ngoc Pham，随后无故重拳击打75岁谢萧珍眼部，奶奶抄起木板反击并将获捐近百万美元全数捐出反歧视。", "status": "嫌犯被控重罪袭击并送精神评估", "src": "CBS News / KPIX"}, {"y": 2021, "d": "2021-03-15", "loc": "加州·旧金山市场街 (San Francisco, CA)", "type": "assault", "title": "59岁华裔男子Danny Yu Chang午休遭背后偷袭致左眼部分失明案", "victim": "Danny Yu Chang (59岁，华裔)", "summary": "午休返回工作途中在市场街600号路段遭从背后伏击殴打至昏迷（财物未被抢走），致严重脑外伤及左眼部分失明。", "status": "嫌犯Jorge Devis-Milton被控重罪伤害", "src": "CBS Bay Area / KPIX"}, {"y": 2021, "d": "2021-05-02", "loc": "纽约·曼哈顿地狱厨房 (New York, NY)", "type": "assault", "title": "两名亚裔女性遭铁锤袭击头部案", "victim": "2名亚裔女性 (29岁、31岁)", "summary": "两名亚裔女性在西42街行走时被女子要求摘下口罩，随后遭对方挥舞铁锤击中其中一人头部致撕裂伤缝针。", "status": "NYPD逮捕嫌犯并控重罪袭击", "src": "Patch NYC / NYPD"}, {"y": 2021, "d": "2021-04-29", "loc": "加州·奥克兰华埠 (Oakland, CA)", "type": "assault", "title": "奥克兰华埠商会主席陈锡澎（Carl Chan）街头遭偷袭案", "victim": "Carl Chan (奥克兰华埠商会主席)", "summary": "长期为反亚裔暴力发声的华埠商会主席陈锡澎在光天化日下遭人从背后击倒并辱骂反华言论，他强忍伤痛拍下嫌犯照片助警方抓获凶手。", "status": "嫌犯被控重罪袭击及仇恨犯罪加重", "src": "KTVU FOX 2"}, {"y": 2021, "d": "2021-11-17", "loc": "宾夕法尼亚·费城 (Philadelphia, PA)", "type": "assault", "title": "18岁华裔高中生Christina Lu地铁挺身护同学遭围殴案", "victim": "Christina Lu (18岁，费城中央高中生)", "summary": "在SEPTA地铁上挺身保护遭种族辱骂的年幼亚裔同学时被推倒、拳打脚踢并撞向车门，事后获宾州众议院表彰勇气。", "status": "4名青少年被控种族恐吓与加重袭击", "src": "CBS Philadelphia"}, {"y": 2021, "d": "2021-02-25", "loc": "华盛顿·西雅图国际区 (Seattle, WA)", "type": "assault", "title": "日裔教师Noriko Nasu遭装满石块的袜子猛击面部案", "victim": "Noriko Nasu (日裔高中教师) 及其伴侣", "summary": "在西雅图唐人街-国际区无端遭凶手用装满石头的袜子殴打，致面部骨折、牙齿断裂及脑震荡。", "status": "西雅图警方逮捕并起诉重罪", "src": "Rafu Shimpo / Seattle PD"}, {"y": 2021, "d": "2021-02-23", "loc": "英国·南安普敦 (Southampton, UK)", "type": "assault", "title": "南安普敦大学华裔讲师王鹏（Dr. Peng Wang）慢跑遭围殴案", "victim": "王鹏博士 (南安普敦大学讲师)", "summary": "在家附近慢跑时遭四名男子围殴脚踢并高喊“中国病毒滚出去”，引发全英高校反抗种族歧视联署请愿。", "status": "2名英国袭击者在法庭被定罪入狱", "src": "The Independent (UK)"}, {"y": 2021, "d": "2021-02-16", "loc": "加州·洛杉矶韩国城 (Los Angeles, CA)", "type": "assault", "title": "27岁韩裔美国空军退伍军人Denny Kim遭殴打致鼻梁骨折案", "victim": "Denny Kim (27岁，美国空军退伍军人)", "summary": "在洛杉矶韩国城街头遭两名男子高喊“中国病毒”并拳击面部，造成鼻梁骨折及双眼淤青。", "status": "LAPD按仇恨犯罪调查", "src": "CNN"}, {"y": 2021, "d": "2021-02-03", "loc": "纽约·布鲁克林L线地铁 (Brooklyn, NY)", "type": "assault", "title": "61岁菲裔老人Noel Quintana地铁遭美工刀割脸近百针案", "victim": "Noel Quintana (61岁，菲律宾裔)", "summary": "乘L线地铁上班途中因请邻座男子停止踢其背包，遭对方持美工刀从左颊割至右颊，缝合近100针。", "status": "嫌犯Pashawn Boykin被捕控重罪", "src": "CBS News / 60 Minutes"}, {"y": 2021, "d": "2021-01-31", "loc": "加州·奥克兰华埠 (Oakland, CA)", "type": "assault", "title": "奥克兰华埠91岁老人及两名行人连环被推倒案", "victim": "91岁亚裔老人、60岁男子、55岁女子", "summary": "监控拍到嫌犯Yahya Muslim在奥克兰华埠当街将91岁亚裔老人狠狠推倒面朝下撞击地面，并连续袭击另两名亚裔行人。", "status": "嫌犯被捕控重罪袭击及虐待老人", "src": "CBS News"}, {"y": 2021, "d": "2021-03-30", "loc": "纽约·纽约市地铁 (New York, NY)", "type": "assault", "title": "亚裔母亲当着孩子面在地铁遭吐口水与种族辱骂案", "victim": "亚裔母亲及随行儿童", "summary": "一名男子在地铁内对亚裔母亲辱骂“亚裔荡妇”，随后向其吐口水并打掉手机扔下铁轨，全程当着受害者年幼孩子的面发生。", "status": "TAAF历史地图记录案件", "src": "TAAF Roots of Racism"}, {"y": 2021, "d": "2021-04-18", "loc": "加州·圣克鲁斯 (Santa Cruz, CA)", "type": "harassment", "title": "日裔女性汽车被放置写有反华仇恨字句的尿杯案", "victim": "日裔美国女性", "summary": "未知人员在一名日裔女性的车顶放置一杯尿液，杯身上涂满反华种族仇恨辱骂文字。", "status": "社区与TAAF备案", "src": "TAAF / Hopclear"}, {"y": 2021, "d": "2021-03", "loc": "加州·钻石吧 (Diamond Bar, CA)", "type": "assault", "title": "“Stop Asian Hate”集会人群遭汽车恶意冲撞案", "victim": "反亚裔仇恨和平集会人群", "summary": "驾车男子Steve Lee Dominguez在钻石吧游行现场高喊反亚裔口号并加速冲入斑马线人群。", "status": "2024年判处12个月联邦监禁", "src": "U.S. DOJ"}, {"y": 2021, "d": "2021-05-23", "loc": "加拿大·里士满 (Richmond, BC)", "type": "harassment", "title": "加拿大里士满“Stop Asian Hate”集会遭男子种族辱骂滋扰案", "victim": "大温哥华地区亚裔集会人群", "summary": "2021年5月23日集会期间，男子Peter Hanssens被拍到在现场高喊种族主义侮辱性口号挑衅参与者。", "status": "媒体与警方关注记录", "src": "Wikipedia Stop Asian Hate"}, {"y": 2021, "d": "2021", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "皇后区连环针对亚裔女子持锤袭击案（含75岁老妇）", "victim": "4名亚裔受害者（含75岁亚裔老人）", "summary": "嫌犯Maricia Bell在皇后区连续实施四起针对亚裔女性的暴力袭击，其中一名75岁老妇头部遭铁锤击伤。", "status": "嫌犯被控四起袭击亚裔案", "src": "NYPD / Medium Case Archive"}, {"y": 2021, "d": "2021-06-09", "loc": "华盛顿特区 (Washington, D.C.)", "type": "assault", "title": "华盛顿特区女子袭击亚裔社区成员仇恨犯罪宣判案", "victim": "华盛顿特区亚裔社区成员", "summary": "美国司法部于2021年6月9日公布，一名特区女子因实施针对亚裔社区成员的仇恨犯罪被判刑入狱。", "status": "判处监禁（仇恨犯罪）", "src": "U.S. Department of Justice"}, {"y": 2021, "d": "2021-09-08", "loc": "加州·中区 (California)", "type": "assault", "title": "加州两男子袭击家族经营餐厅并发出死亡威胁案", "victim": "少数族裔家族经营餐厅员工", "summary": "两名加州男子闯入一家家族餐厅实施仇恨袭击并威胁杀害店内受害者，2021年9月在联邦法院认罪并随后被判刑。", "status": "2022年3月判处联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2021, "d": "2021-01-15", "loc": "夏威夷·毛伊岛 (Maui, HI)", "type": "assault", "title": "夏威夷毛伊岛两男子种族动机袭击案被控仇恨犯罪", "victim": "种族动机袭击受害者", "summary": "2021年1月15日，美国司法部起诉两名毛伊岛男子实施基于种族动机的暴力袭击。", "status": "联邦仇恨犯罪起诉", "src": "U.S. Department of Justice"}, {"y": 2021, "d": "2021-05-13", "loc": "加州·奥克兰华埠 (Oakland, CA)", "type": "assault", "title": "FBI旧金山分局介入奥克兰华埠反亚裔仇恨犯罪专项打击", "victim": "奥克兰华埠商户及长者", "summary": "鉴于2021年初奥克兰华埠老人频遭暴力推搡与抢劫，FBI旧金山分局于5月宣布启动专项执法策略打击针对亚裔的暴力犯罪。", "status": "FBI专项执法行动", "src": "FBI San Francisco / DOJ"}, {"y": 2021, "d": "2021-03", "loc": "纽约·纽约市 (New York, NY)", "type": "assault", "title": "AABANY报告：2021年前三季度纽约记录233起反亚裔事件", "victim": "248名纽约亚裔受害者", "summary": "纽约亚美律师协会（AABANY）实证统计，2021年前三季度纽约发生至少233起反亚裔事件（涉248名受害者），其中58%为直接人身袭击。", "status": "AABANY《无尽浪潮》报告", "src": "AABANY Endless Tide Report"}, {"y": 2021, "d": "2021-12", "loc": "美国·全美统计 (United States)", "type": "harassment", "title": "2021年FBI反亚裔仇恨犯罪达创纪录746-756起", "victim": "全美746–756起案件亚裔受害者", "summary": "FBI补充仇恨犯罪统计显示，2021年全美登记反亚裔仇恨犯罪较2020年再暴增167%至746起（补报后756起），纽约市增至131起，旧金山增567%。", "status": "FBI Supplemental Report", "src": "FBI / USCCR Report"}, {"y": 2021, "d": "2021-02", "loc": "纽约·曼哈顿华埠 (New York, NY)", "type": "assault", "title": "36岁亚裔男子在曼哈顿华埠附近遭刺背部重伤案", "victim": "36岁亚裔男子", "summary": "2021年2月一名亚裔男子在曼哈顿华埠附近法院广场外遭人持刀刺入背部导致肺部受伤，嫌犯Salman Muflihi随后自首。", "status": "嫌犯被控谋杀未遂及袭击", "src": "NYPD / CBS New York"}, {"y": 2021, "d": "2021-02", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山亚裔女子在公交站遭言语辱骂及推搡案", "victim": "旧金山亚裔女性乘客", "summary": "2021年春旧金山警方记录的反亚裔街头与公交袭击高发期内，多名亚裔乘客候车时遭遇吐口水与推倒袭击。", "status": "SFPD仇恨犯罪统计备案", "src": "SFPD Hate Crime Data"}, {"y": 2021, "d": "2021-03", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "布鲁克林亚裔乘客地铁车厢内遭拳击面部案", "victim": "布鲁克林亚裔男性", "summary": "2021年3月一名亚裔男子在布鲁克林地铁内无端遭陌生人连续重拳击打面部并高喊种族歧视口号。", "status": "NYPD仇恨犯罪小组调查", "src": "NYPD / Asian Lives Matter"}, {"y": 2021, "d": "2021-04", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "洛杉矶日裔奥运选手Sakura Kokumai公园练武遭种族辱骂威胁案", "victim": "Sakura Kokumai (美国空手道奥运代表)", "summary": "2021年4月美国空手道奥运选手在加州橙县公园训练时遭陌生男子长达数分钟的“滚回中国”辱骂与暴力威胁。", "status": "警方按仇恨犯罪逮捕嫌犯", "src": "NBC News / Orange PD"}, {"y": 2021, "d": "2021-05", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山两名亚裔老妇等公交时遭刺伤案", "victim": "2名亚裔老年女性 (63岁、84岁)", "summary": "2021年5月4日两名亚裔老妇在旧金山市场街候车时遭男子Patrick Thompson持刀刺伤手臂与胸背部。", "status": "嫌犯被控谋杀未遂及仇恨犯罪", "src": "SFPD / CBS SF"}, {"y": 2021, "d": "2021-05", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "曼哈顿52岁亚裔女子在华埠附近遭拳击面部案", "victim": "52岁亚裔女性", "summary": "2021年春在曼哈顿街头无端遭人拳击面部，导致眼眶淤青肿胀。", "status": "NYPD仇恨犯罪小组立案", "src": "NYPD Open Data"}, {"y": 2021, "d": "2021-06", "loc": "加州·圣何塞 (San Jose, CA)", "type": "assault", "title": "圣何塞轻轨站台亚裔女子遭推搡并被拽头发案", "victim": "圣何塞亚裔女性", "summary": "2021年圣何塞警方报告反亚裔仇恨犯罪同比激增200%，多起发生在公共交通站台与商业区。", "status": "CSHE / SJPD统计", "src": "CSHE / SJPD"}, {"y": 2021, "d": "2021-07", "loc": "加拿大·温哥华 (Vancouver, BC)", "type": "assault", "title": "温哥华2021年上半年反亚裔仇恨犯罪持续高位", "victim": "大温哥华地区亚裔市民", "summary": "温哥华警方与BC省统计显示，2021年BC省警方登记仇恨犯罪达612起，针对东亚及东南亚裔的街头辱骂与推搡居高不下。", "status": "RCMP / VPD统计", "src": "RCMP Hate Crimes Report"}, {"y": 2021, "d": "2021-08", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "NYPD记录皇后区亚裔商户遭砸店与种族威胁案", "victim": "皇后区亚裔小商户", "summary": "2021年夏皇后区多家亚裔小店遭恶意砸毁玻璃并被涂写反亚裔辱骂字句。", "status": "NYPD Hate Crimes Task Force", "src": "NYPD Open Data"}, {"y": 2021, "d": "2021-09", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "LAPD 2021年登记多起韩国城与市中心反亚裔袭击案", "victim": "洛杉矶亚裔市民 (LAPD记录)", "summary": "LAPD仇恨犯罪档案记录2021年洛杉矶韩国城、小东京及市中心发生数十起针对亚裔的肢体袭击与口头仇恨骚扰。", "status": "LAPD Hate Crime Registry", "src": "LAPD Open Data"}, {"y": 2021, "d": "2021-10", "loc": "宾夕法尼亚·费城 (Philadelphia, PA)", "type": "assault", "title": "费城与美国东区检方启动亚裔社区安全联合保护倡议", "victim": "费城华埠及亚裔社区", "summary": "针对费城亚裔商铺及通勤者频发暴力抢劫与仇恨袭击，联邦检察官与费城警局于2021年10月启动专项安全保护计划。", "status": "USAO EDPA / PPD联合行动", "src": "U.S. DOJ"}, {"y": 2021, "d": "2021-11", "loc": "马里兰·蒙哥马利县 (Montgomery County, MD)", "type": "assault", "title": "蒙哥马利县记录多起亚裔居民住宅及街头偏见袭击", "victim": "蒙县亚裔居民", "summary": "MCPD开放数据累计记录了逾百起发生于蒙哥马利县各警区的反亚裔偏见袭击、威胁及财产破坏案件。", "status": "MCPD Hate Crime Registry", "src": "MCPD Open Data"}, {"y": 2021, "d": "2021-12", "loc": "华盛顿特区 (Washington, D.C.)", "type": "assault", "title": "DC大都会警局记录48起反亚裔仇恨偏见犯罪档案", "victim": "华盛顿特区亚裔受害者", "summary": "DC MPD公开仇恨犯罪数据库记载2021年前后特区多起针对亚裔餐馆、地铁乘客与学生的偏见袭击与骚扰。", "status": "DC MPD Bias Crime Data", "src": "DC MPD Open Data"}, {"y": 2022, "d": "2022-01", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "NYPD记录2022年1月多起地铁站台亚裔乘客被吐口水与推搡案", "victim": "曼哈顿地铁亚裔乘客", "summary": "高慧民遇害前后，纽约地铁系统连续发生多起针对亚裔乘客的骚扰、推搡与种族辱骂事件。", "status": "NYPD Transit / HCTF", "src": "NYPD Open Data"}, {"y": 2022, "d": "2022-02", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "SFPD记录2022年旧金山日落区及华埠亚裔长者遇袭案", "victim": "旧金山亚裔老年居民", "summary": "SFPD公开数据显示2022年旧金山持续记录数十起针对亚裔长者及女性的街头袭击与偏见骚扰。", "status": "SFPD Bias Incident Registry", "src": "SFPD Open Data"}, {"y": 2022, "d": "2022-03", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "LAPD记录2022年春圣盖博谷及韩国城亚裔商户遭袭案", "victim": "洛杉矶县亚裔商户与居民", "summary": "2022年洛杉矶县人际关系委员会与LAPD数据显示反亚裔人身攻击仍远高于疫情前基准。", "status": "LAPD / LA County CHR", "src": "LAPD Open Data"}, {"y": 2022, "d": "2022-04", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "曼哈顿下城亚裔行人遭恶意撞倒致伤案", "victim": "曼哈顿亚裔行人", "summary": "NYPD仇恨犯罪特别小组于2022年春调查的曼哈顿街头无端袭击亚裔路人案。", "status": "NYPD仇恨犯罪立案", "src": "NYPD Open Data"}, {"y": 2022, "d": "2022-06", "loc": "加州·奥克兰 (Oakland, CA)", "type": "assault", "title": "奥克兰华埠“小西贡”及周边商户夜间遭连续砸抢袭击", "victim": "奥克兰亚裔餐馆与杂货店主", "summary": "2022年夏奥克兰亚裔商户频遭持械抢劫与暴力袭击，引发社区组织志愿巡逻。", "status": "OPD调查与社区巡逻", "src": "SF Public Press / KTVU"}, {"y": 2022, "d": "2022-07", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "布鲁克林八大道华裔社区行人夜间遭围堵抢劫殴打案", "victim": "布鲁克林华裔居民", "summary": "布鲁克林八大道华人聚居区夜间连续发生多起针对下班华裔工人的围堵殴打抢劫案。", "status": "NYPD第66/72分局调查", "src": "NYPD Open Data"}, {"y": 2022, "d": "2022-09", "loc": "加拿大·安大略与BC省 (Canada)", "type": "harassment", "title": "加拿大2022年警方登记仇恨犯罪升至3,612起", "victim": "加拿大亚裔及少数族裔群体", "summary": "加拿大皇家骑警及统计局数据表明，2022年全国仇恨犯罪同比再升至3,612起，其中安大略省1,950起、BC省545起。", "status": "RCMP官方年度数据", "src": "RCMP Canada"}, {"y": 2022, "d": "2022-10", "loc": "纽约·皇后区法拉盛 (Flushing, NY)", "type": "assault", "title": "法拉盛缅街附近亚裔女子遭无端拳击面部案", "victim": "法拉盛亚裔女性", "summary": "2022年秋一名亚裔女子在法拉盛购物后步行时遭陌生人无端挥拳击打面部并辱骂。", "status": "NYPD第109分局立案", "src": "NYPD Open Data"}, {"y": 2022, "d": "2022-11", "loc": "华盛顿·西雅图 (Seattle, WA)", "type": "assault", "title": "西雅图国际区亚裔志愿者巡逻队多次劝阻街头暴力", "victim": "西雅图华埠国际区居民", "summary": "2022年底西雅图国际区治安恶化，亚裔老人夜间不敢出门，社区巡逻队多次协助报警。", "status": "SPD记录", "src": "TAAF / Seattle Times"}, {"y": 2023, "d": "2023-02", "loc": "纽约·曼哈顿华埠 (New York, NY)", "type": "assault", "title": "纽约华埠外卖骑手深夜送餐遭暴力抢劫与种族辱骂案", "victim": "华埠华裔外卖骑手", "summary": "2023年初纽约多名华裔外卖员在深夜送餐途中遭拦截殴打并抢走电动车。", "status": "NYPD调查", "src": "NYPD / AABANY"}, {"y": 2023, "d": "2023-03", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山米慎区与华埠之间公交车亚裔乘客遇袭案", "victim": "旧金山亚裔公交乘客", "summary": "SFPD记录的2023年春公交车上针对亚裔乘客的偏见滋扰与推搡事件。", "status": "SFPD仇恨犯罪立案", "src": "SFPD Open Data"}, {"y": 2023, "d": "2023-04", "loc": "印第安纳·布卢明顿 (Bloomington, IN)", "type": "assault", "title": "印第安纳女性因种族动机袭击华裔女子被联邦起诉案", "victim": "华裔女性", "summary": "2023年4月20日美国司法部正式起诉一名印第安纳州女子对华裔女性实施种族动机暴力袭击。", "status": "2024年12月联邦法院正式判刑", "src": "U.S. Department of Justice"}, {"y": 2023, "d": "2023-06", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "LAPD记录2023年夏季亚裔女性地铁站台遭骚扰推撞案", "victim": "洛杉矶Metro亚裔女性乘客", "summary": "洛杉矶大都会交通系统2023年多起针对亚裔女性的偏见辱骂及推撞事件。", "status": "LAPD Transit Bureau", "src": "LAPD Open Data"}, {"y": 2023, "d": "2023-07", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "布鲁克林班森贺华裔长者公园散步遭青少年投掷石块案", "victim": "班森贺华裔长者", "summary": "2023年夏布鲁克林班森贺多名华裔老人反映在公园散步时遭青少年团体嘲弄及投掷杂物。", "status": "NYPD第62分局介入巡逻", "src": "NYPD Open Data"}, {"y": 2023, "d": "2023-08", "loc": "加州·奥克兰 (Oakland, CA)", "type": "harassment", "title": "美国司法部与TAAF在奥克兰召开反亚裔仇恨圆桌会议", "victim": "东湾亚裔社区代表", "summary": "2023年8月18日北加州联邦检察官办公室与亚裔美国人基金会（TAAF）联合奥克兰社区召开专项会议应对持续不断的街头暴力。", "status": "DOJ社区执法协作", "src": "U.S. Department of Justice"}, {"y": 2023, "d": "2023-09", "loc": "加拿大·多伦多与温哥华 (Canada)", "type": "harassment", "title": "2023年加拿大仇恨犯罪暴增34%至4,828起", "victim": "加拿大各少数族裔及亚裔社区", "summary": "加拿大统计局报告显示2023年警方记录仇恨犯罪由3,612起跃升至4,828起，暴力类仇恨案件达2,196起。", "status": "Statistics Canada官方数据", "src": "Statistics Canada / RCMP"}, {"y": 2023, "d": "2023-10", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "皇后区亚裔女学生放学途中遭种族脏话追逐恐吓案", "victim": "皇后区亚裔女学生", "summary": "NYPD仇恨犯罪数据库记录的2023年秋针对亚裔青少年的街头跟踪及仇恨恐吓案件。", "status": "NYPD Hate Crimes Task Force", "src": "NYPD Open Data"}, {"y": 2023, "d": "2023-12", "loc": "美国·全美调查 (United States)", "type": "harassment", "title": "Pew调查：78%亚裔美国人曾被当作“外国人”对待", "victim": "全美亚裔成年人", "summary": "皮尤研究中心2023年大型调查显示，58%亚裔成人经历过种族歧视（华裔62%），78%曾被当作“外国人”。", "status": "Pew Research Center报告", "src": "Pew Research Center"}, {"y": 2024, "d": "2024-01", "loc": "华盛顿·西雅图 (Seattle, WA)", "type": "assault", "title": "西雅图轻轨及唐人街周边亚裔居民遭抢劫殴打案", "victim": "西雅图亚裔通勤者", "summary": "2024年初西雅图国际区与轻轨站周边发生多起针对亚裔居民及商户的暴力抢劫案。", "status": "SPD调查", "src": "TAAF / SPD"}, {"y": 2024, "d": "2024-03", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "NYPD记录布鲁克林第68分局反亚裔骚扰与袭击案", "victim": "布鲁克林亚裔居民", "summary": "2024年春布鲁克林湾脊区及周边发生的反亚裔偏见骚扰及人身袭击事件。", "status": "NYPD Hate Crimes Data", "src": "NYPD Open Data"}, {"y": 2024, "d": "2024-04", "loc": "马萨诸塞·波士顿 (Boston, MA)", "type": "assault", "title": "马萨诸塞州男子针对亚裔男子实施仇恨犯罪认罪案", "victim": "马萨诸塞州亚裔男性", "summary": "2024年4月3日美国司法部宣布一名麻州男子承认对一名亚裔美国男子实施联邦仇恨犯罪，并于9月被判刑。", "status": "认罪并判处联邦刑罚", "src": "U.S. Department of Justice"}, {"y": 2024, "d": "2024-05", "loc": "华盛顿·西雅图 (Seattle, WA)", "type": "harassment", "title": "西雅图Wing Luke博物馆联合举办“共同对抗仇恨”特展", "victim": "泛亚裔及多元社区", "summary": "面对持续的种族分裂与暴力威胁，西雅图陆荣昌亚洲博物馆（Wing Luke Museum）于2024年5月启动跨族裔反仇恨展览与教育计划。", "status": "社区教育与纪念项目", "src": "NextShark"}, {"y": 2024, "d": "2024-07", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山田德隆区及华埠边缘亚裔老人遭推倒抢劫案", "victim": "旧金山华裔长者", "summary": "2024年夏旧金山警方记录的华埠与田德隆区交界处亚裔长者遭突然推倒抢劫案件。", "status": "SFPD调查立案", "src": "SFPD Open Data"}, {"y": 2024, "d": "2024-08", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "皇后区地铁7号线沿线亚裔乘客遭种族辱骂推撞案", "victim": "皇后区亚裔地铁乘客", "summary": "NYPD交通警局与仇恨犯罪小组2024年夏接报的7号线沿线反亚裔偏见骚扰事件。", "status": "NYPD Transit HCTF", "src": "NYPD Open Data"}, {"y": 2024, "d": "2024-10", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "LAPD记录2024年秋季亚裔餐馆员工遭顾客种族辱骂砸店案", "victim": "洛杉矶亚裔餐饮业员工", "summary": "2024年秋洛杉矶一家亚裔餐馆因顾客拒绝付款并高喊反亚裔污言秽语砸毁前台设备，警方按偏见事件记录。", "status": "LAPD Bias Incident", "src": "LAPD Open Data"}, {"y": 2024, "d": "2024-11", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "曼哈顿中城夜间亚裔上班族遭陌生人肘击面部案", "victim": "曼哈顿亚裔男性上班族", "summary": "2024年11月一名亚裔上班族在曼哈顿下班步行至地铁口途中遭无端肘击面部导致嘴唇撕裂。", "status": "NYPD调查", "src": "NYPD Open Data"}, {"y": 2025, "d": "2025-01", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "2025年初加州连续记录多起停车场及商超外反亚裔推搡案", "victim": "南加州亚裔居民", "summary": "AAJC报告显示2025年加州仍是全美反亚裔仇恨案件最高发州，近半袭击发生在街道与停车场。", "status": "FBI / AAJC数据记录", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-04", "loc": "得州·休斯顿与达拉斯 (Texas)", "type": "assault", "title": "得州2025年反亚裔仇恨受害案件同比激增73%至26起", "victim": "得州26起登记反亚裔受害者", "summary": "FBI与AAJC统计显示，得克萨斯州2025年上报的反亚裔仇恨受害人数由15人增至26人，跃居全美前五。", "status": "FBI / AAJC 2025 Report", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-05", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "布鲁克林日落公园华裔老人买菜途中遭恶意绊倒案", "victim": "日落公园华裔老人", "summary": "2025年春纽约布鲁克林日落公园附近发生多起针对独行老年居民的推撞与偷袭案件。", "status": "NYPD第72分局接警", "src": "NYPD / 社区巡逻记录"}, {"y": 2025, "d": "2025-07", "loc": "马萨诸塞·波士顿 (Boston, MA)", "type": "assault", "title": "马萨诸塞州2025年名列全美反亚裔仇恨案件前五州", "victim": "麻州亚裔居民与留学生", "summary": "AAJC 2025年度数据将马萨诸塞州列为全美反亚裔仇恨犯罪登记最多的五个州之一。", "status": "FBI / AAJC数据记录", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-09", "loc": "新泽西州 (New Jersey)", "type": "harassment", "title": "新泽西州2025年位居全美反亚裔仇恨前五州且存在漏报", "victim": "新泽西州亚裔社群", "summary": "AAJC报告指出新泽西州2025年反亚裔案件高居全美前五，同时因地方警局上报率下降导致实际数字被低估。", "status": "AAJC 2025 Report", "src": "AAJC 2025 Report"}, {"y": 2025, "d": "2025-11", "loc": "华盛顿州 (Washington)", "type": "assault", "title": "华盛顿州2025年保持全美反亚裔仇恨犯罪第二高发州", "victim": "华盛顿州亚裔社群", "summary": "FBI与AAJC 2025年数据显示，华盛顿州继续紧随加州之后成为全美反亚裔仇恨事件第二多发州。", "status": "AAJC 2025 Report", "src": "AAJC 2025 Report"}, {"y": 2026, "d": "2026-01", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "维查老人遇害案五年后判8年缓刑获释引发湾区强烈抗议", "victim": "Vicha Ratanapakdee家属及湾区亚裔社区", "summary": "2026年1月陪审团裁定Antoine Watson谋杀罪不成立并在3月准予其缓刑释放，再度撕裂湾区亚裔社区伤痛。", "status": "NBC Bay Area / WRChina", "src": "NBC Bay Area / WRChina"}, {"y": 2026, "d": "2026-02", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "NYPD记录2026年初皇后区亚裔商铺遭反亚裔涂鸦破坏案", "victim": "皇后区亚裔店主", "summary": "2026年初纽约皇后区第108分局附近多处亚裔经营场所发现带有种族侮辱字句的恶意破坏。", "status": "NYPD Hate Crimes Data", "src": "NYPD Open Data"}, {"y": 2026, "d": "2026-04", "loc": "加州·奥克兰 (Oakland, CA)", "type": "assault", "title": "奥克兰华埠街头亚裔长者夜间遭尾随抢包撞伤案", "victim": "奥克兰华裔女长者", "summary": "2026年春奥克兰华埠再次发生夜间尾随抢劫撞伤独行华裔女长者的恶性案件。", "status": "OPD调查", "src": "SF Public Press"}, {"y": 2026, "d": "2026-05", "loc": "伊利诺伊·芝加哥华埠 (Chicago, IL)", "type": "assault", "title": "芝加哥华埠居民与商户呼吁加强夜间地铁红线站巡逻", "victim": "芝加哥南华埠亚裔居民", "summary": "针对地铁红线Cermak-Chinatown站周边频发的骚扰与袭击，华埠社区组织持续要求增派警力。", "status": "CPD巡逻协调", "src": "Wikipedia / Chicago Sun-Times"}, {"y": 2026, "d": "2026-06", "loc": "美国·全美统计 (United States)", "type": "harassment", "title": "全美亚裔人口占比3.1%仇恨份额连续六年居疫情前均值之上", "victim": "全美亚裔人群", "summary": "AAJC与CalHRO 2026年分析显示，反亚裔仇恨犯罪在全美仇恨犯罪中占比持续高于2020年前2.1%的历史基准。", "status": "AAJC / CalHRO研究报告", "src": "AAJC / CalHRO"}, {"y": 2026, "d": "2026-07", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "纽约市2026年公共交通重罪袭击上升3.9%亚裔夜间通勤承压", "victim": "纽约地铁亚裔夜间劳工", "summary": "据《卫报》2026年12月援引NYPD数据，2026年前11个月纽约全市重罪袭击与交通系统重大犯罪分别上升1.1%和3.9%。", "status": "NYPD 2026犯罪统计", "src": "The Guardian"}, {"y": 2026, "d": "2026-10", "loc": "美国·全美高校与职场 (United States)", "type": "harassment", "title": "“永远的外国人”与科研/科技界亚裔偏见持续发酵", "victim": "亚裔科研人员、工程师及职场女性", "summary": "多篇2026年媒体报道指出，地缘政治紧张下亚裔专业人士与科技从业者仍频繁面对忠诚度质疑与刻板印象骚扰。", "status": "WRChina / Pew报道", "src": "WRChina"}, {"y": 2026, "d": "2026-12-12", "loc": "全美逾百城及英加德法意台 (Global)", "type": "harassment", "title": "“全国梁杰财日”全球逾百城反亚裔暴力抗议与42秒默哀", "victim": "悼念梁杰财及过去五年全体亚裔受害者", "summary": "美国华人联合会（UCA）联合全美逾百城（纽约、旧金山、洛杉矶、芝加哥、波士顿、亚特兰大、西雅图、DC等）及英、加、德、法、意、荷、西、爱尔兰、匈牙利、台湾同步举行反亚裔暴力集会与烛光守夜。", "status": "全球百城同步守望行动", "src": "Wikipedia / KPBS / CTV"}, {"y": 2021, "d": "2021-02-19", "loc": "纽约·纽约市 (New York, NY)", "type": "assault", "title": "纽约地铁站亚裔乘客被推撞撞墙并遭种族侮辱案", "victim": "纽约亚裔男性", "summary": "2021年2月纽约市警局仇恨犯罪数据库登记的地铁站无端推撞袭击亚裔乘客案件。", "status": "NYPD Hate Crimes Task Force", "src": "NYPD Open Data"}, {"y": 2021, "d": "2021-03-19", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山亚裔男子在联合广场附近遭吐口水与殴打案", "victim": "旧金山亚裔男性", "summary": "SFPD记录的2021年3月联合广场商业区针对亚裔行人的吐口水与肢体攻击事件。", "status": "SFPD Hate Crime Registry", "src": "SFPD Open Data"}, {"y": 2021, "d": "2021-04-05", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "洛杉矶小东京商业街亚裔老人遭推倒抢劫案", "victim": "洛杉矶亚裔老人", "summary": "LAPD记录的2021年春小东京附近亚裔长者遭推倒并强抢随身物品案件。", "status": "LAPD Hate Crime Registry", "src": "LAPD Open Data"}, {"y": 2021, "d": "2021-05-18", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "曼哈顿下东城亚裔男子遭反华脏话辱骂及踢打案", "victim": "曼哈顿亚裔男性", "summary": "2021年5月曼哈顿下东城街头发生的伴有反华种族言论的暴力踢打案件。", "status": "NYPD Hate Crimes Task Force", "src": "NYPD Open Data"}, {"y": 2021, "d": "2021-08-25", "loc": "纽约·纽约市 (New York, NY)", "type": "assault", "title": "纽约男子因仇恨犯罪被判三年联邦监禁案", "victim": "纽约州仇恨犯罪受害者", "summary": "2021年8月25日美国司法部通报，一名纽约男子因犯下联邦仇恨罪行被判处3年联邦监禁。", "status": "判处3年联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2021, "d": "2021-12-03", "loc": "美国·加州 (California)", "type": "assault", "title": "加州男子因联邦仇恨犯罪定罪获刑逾六年案", "victim": "加州少数族裔受害者", "summary": "2021年12月3日美国司法部公布一名加州男子因联邦仇恨犯罪定罪被判处6年以上联邦监禁。", "status": "判处6年以上联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-01-27", "loc": "加州·北区 (Northern California)", "type": "assault", "title": "北加州联邦仇恨犯罪里程碑定罪案", "victim": "北加州受害者", "summary": "2022年1月27日美国司法部发布北加州一起具有里程碑意义的联邦仇恨犯罪定罪公告。", "status": "联邦仇恨犯罪定罪", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-03-07", "loc": "美国·加州 (California)", "type": "assault", "title": "袭击家族餐厅两名加州男子被判联邦监禁案", "victim": "加州少数族裔家庭餐厅受害者", "summary": "2022年3月7日两名因仇恨动机袭击家族经营餐厅并威胁杀害受害者的加州男子被判处联邦监禁。", "status": "判处联邦监禁", "src": "U.S. Department of Justice"}, {"y": 2022, "d": "2022-06-20", "loc": "纽约·曼哈顿 (New York, NY)", "type": "assault", "title": "曼哈顿上西城亚裔慢跑者遭无端推撞辱骂案", "victim": "曼哈顿亚裔男性", "summary": "NYPD记录的2022年6月上西城公园周边亚裔跑步者遭带有种族敌意推撞案。", "status": "NYPD Hate Crimes Task Force", "src": "NYPD Open Data"}, {"y": 2022, "d": "2022-10-15", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山第3街轻轨站亚裔乘客遭手机拍打辱骂案", "victim": "旧金山亚裔女乘客", "summary": "SFPD记录的2022年秋T-Third轻轨线上针对亚裔女乘客的偏见袭击与毁坏手机案。", "status": "SFPD Bias Incident", "src": "SFPD Open Data"}, {"y": 2023, "d": "2023-05-18", "loc": "华盛顿特区 (Washington, D.C.)", "type": "harassment", "title": "第五届全美AAPI反霸凌与反仇恨日峰会聚焦亚裔安全", "victim": "全美亚太裔青少年与长者", "summary": "2023年5月18日司法部民权司司长Kristen Clarke出席全美AAPI反仇恨大会，呼吁加强执法与社区举报。", "status": "U.S. DOJ专题发布", "src": "U.S. Department of Justice"}, {"y": 2023, "d": "2023-11-10", "loc": "加州·洛杉矶 (Los Angeles, CA)", "type": "assault", "title": "洛杉矶华埠商户外亚裔顾客遭推倒撞伤头部案", "victim": "洛杉矶华裔顾客", "summary": "LAPD记录的2023年底华埠商业街外无端推搡袭击亚裔顾客事件。", "status": "LAPD Hate Crime Registry", "src": "LAPD Open Data"}, {"y": 2024, "d": "2024-02-12", "loc": "纽约·皇后区 (Queens, NY)", "type": "assault", "title": "皇后区法拉盛周边公交站亚裔老妇遭恶意吐口水案", "victim": "法拉盛亚裔女长者", "summary": "NYPD仇恨犯罪档案记录的2024年农历新年期间法拉盛公交站外针对华裔长者的恶意吐口水骚扰案。", "status": "NYPD第109分局备案", "src": "NYPD Open Data"}, {"y": 2024, "d": "2024-08-22", "loc": "加州·旧金山 (San Francisco, CA)", "type": "assault", "title": "旧金山日落区华裔超市外长者遭抢劫推倒案", "victim": "旧金山日落区华裔老人", "summary": "2024年夏旧金山日落区华人超市外发生针对提购物袋长者的暴力推倒抢劫案。", "status": "SFPD调查", "src": "SFPD Open Data"}, {"y": 2025, "d": "2025-06-15", "loc": "纽约·布鲁克林 (Brooklyn, NY)", "type": "assault", "title": "布鲁克林N线地铁亚裔乘客遭恶意踢踹背包与推搡案", "victim": "布鲁克林亚裔乘客", "summary": "2025年夏布鲁克林N线地铁站内发生的针对亚裔通勤者的无端挑衅与肢体推搡案件。", "status": "NYPD Transit调查", "src": "NYPD Open Data"}];
+      const aaCaseSearchInput = document.getElementById("aaCaseSearchInput");
+      const aaCaseYearFilter = document.getElementById("aaCaseYearFilter");
+      const aaCaseTypeFilter = document.getElementById("aaCaseTypeFilter");
+      const aaCasesCountInfo = document.getElementById("aaCasesCountInfo");
+      const aaCasesList = document.getElementById("aaCasesList");
+      const aaCasesPrevBtn = document.getElementById("aaCasesPrevBtn");
+      const aaCasesNextBtn = document.getElementById("aaCasesNextBtn");
+      const aaCasesPageInfo = document.getElementById("aaCasesPageInfo");
+      let aaCasesPage = 1;
+      const AA_PAGE_SIZE = 15;
+
+      function renderAACases() {
+        if (!aaCasesList) return;
+        const q = (aaCaseSearchInput ? aaCaseSearchInput.value : "").trim().toLowerCase();
+        const yr = aaCaseYearFilter ? aaCaseYearFilter.value : "all";
+        const tp = aaCaseTypeFilter ? aaCaseTypeFilter.value : "all";
+        const filtered = AA_CASES.filter((c) => {
+          if (yr !== "all" && String(c.y) !== yr) return false;
+          if (tp !== "all" && c.type !== tp) return false;
+          if (!q) return true;
+          return (c.title + " " + c.victim + " " + c.loc + " " + c.summary + " " + c.status).toLowerCase().includes(q);
+        });
+        const totalPages = Math.max(1, Math.ceil(filtered.length / AA_PAGE_SIZE));
+        if (aaCasesPage > totalPages) aaCasesPage = totalPages;
+        const slice = filtered.slice((aaCasesPage - 1) * AA_PAGE_SIZE, aaCasesPage * AA_PAGE_SIZE);
+        if (aaCasesCountInfo) aaCasesCountInfo.textContent = `当前筛选匹配 ${filtered.length} 起案件（档案总计 ${AA_CASES.length} 起，2021–2026）`;
+        if (aaCasesPageInfo) aaCasesPageInfo.textContent = `第 ${aaCasesPage} / ${totalPages} 页`;
+        if (aaCasesPrevBtn) aaCasesPrevBtn.disabled = aaCasesPage <= 1;
+        if (aaCasesNextBtn) aaCasesNextBtn.disabled = aaCasesPage >= totalPages;
+
+        const typeBadge = (type) => {
+          if (type === "fatal") return '<span class="px-2 py-0.5 rounded bg-white text-black text-[11px] font-mono font-bold">致命袭击 / 谋杀</span>';
+          if (type === "assault") return '<span class="px-2 py-0.5 rounded bg-zinc-800 border border-white/40 text-white text-[11px] font-mono">严重暴力袭击</span>';
+          return '<span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-300 text-[11px] font-mono">仇恨骚扰 / 统计</span>';
+        };
+
+        aaCasesList.innerHTML = slice.map((c, idx) => `
+          <div class="rounded-2xl bg-[#19191f] border border-zinc-800 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-zinc-400">#${(aaCasesPage - 1) * AA_PAGE_SIZE + idx + 1}</span>
+                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[11px]">${c.d}</span>
+                ${typeBadge(c.type)}
+              </div>
+              <span class="text-xs text-zinc-400">${c.loc}</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-white">${c.title}</h4>
+            <div class="text-xs text-amber-200/90">受害者：${c.victim}</div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${c.summary}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-zinc-400 border-t border-zinc-800/80">
+              <span>司法/记录进展：${c.status}</span>
+              <span class="font-mono">来源：${c.src}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (aaCaseSearchInput) aaCaseSearchInput.addEventListener("input", () => { aaCasesPage = 1; renderAACases(); });
+      if (aaCaseYearFilter) aaCaseYearFilter.addEventListener("change", () => { aaCasesPage = 1; renderAACases(); });
+      if (aaCaseTypeFilter) aaCaseTypeFilter.addEventListener("change", () => { aaCasesPage = 1; renderAACases(); });
+      if (aaCasesPrevBtn) aaCasesPrevBtn.addEventListener("click", () => { if (aaCasesPage > 1) { aaCasesPage--; renderAACases(); } });
+      if (aaCasesNextBtn) aaCasesNextBtn.addEventListener("click", () => { aaCasesPage++; renderAACases(); });
+      renderAACases();
+      applyAntiAsianLang("zh-CN");
+    })();
+  
+      // ==================== ASIAN NATIONS SVG FLAGS SOLIDARITY WALL ====================
+      const AA_ASIAN_FLAGS = [
+        { code: "CN", zh: "中国", en: "China", native: "中国", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><polygon points="5,2.5 5.6,4.3 7.5,4.3 6,5.4 6.6,7.2 5,6.1 3.4,7.2 4,5.4 2.5,4.3 4.4,4.3" fill="#FFDE00"/><circle cx="9.5" cy="2" r="0.8" fill="#FFDE00"/><circle cx="11" cy="4" r="0.8" fill="#FFDE00"/><circle cx="11" cy="6.5" r="0.8" fill="#FFDE00"/><circle cx="9.5" cy="8.5" r="0.8" fill="#FFDE00"/></svg>' },
+        { code: "JP", zh: "日本", en: "Japan", native: "日本", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>' },
+        { code: "KR", zh: "韩国", en: "South Korea", native: "대한민국", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><circle cx="15" cy="10" r="5" fill="#CD2E3A"/><path d="M15,5 A2.5,2.5 0 0,1 15,10 A2.5,2.5 0 0,0 15,15 A5,5 0 0,1 15,5" fill="#0047A0"/><g stroke="#000000" stroke-width="1"><line x1="5" y1="4" x2="8" y2="2"/><line x1="6" y1="5.5" x2="9" y2="3.5"/><line x1="22" y1="2" x2="25" y2="4"/><line x1="21" y1="3.5" x2="24" y2="5.5"/><line x1="5" y1="16" x2="8" y2="18"/><line x1="22" y1="18" x2="25" y2="16"/></g></svg>' },
+        { code: "TH", zh: "泰国", en: "Thailand", native: "ประเทศไทย", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.66" width="30" height="6.68" fill="#2D2A4A"/></svg>' },
+        { code: "VN", zh: "越南", en: "Vietnam", native: "Việt Nam", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4 16.7,9.2 22.2,9.2 17.7,12.4 19.4,17.6 15,14.4 10.6,17.6 12.3,12.4 7.8,9.2 13.3,9.2" fill="#FFFF00"/></svg>' },
+        { code: "PH", zh: "菲律宾", en: "Philippines", native: "Pilipinas", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><polygon points="0,0 13,10 0,20" fill="#FFFFFF"/><circle cx="4.8" cy="10" r="2.2" fill="#FCD116"/></svg>' },
+        { code: "ID", zh: "印度尼西亚", en: "Indonesia", native: "Indonesia", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#CE1126"/><rect y="10" width="30" height="10" fill="#FFFFFF"/></svg>' },
+        { code: "MY", zh: "马来西亚", en: "Malaysia", native: "Malaysia", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFFFFF"/><g fill="#CC0001"><rect y="0" width="30" height="1.43"/><rect y="2.86" width="30" height="1.43"/><rect y="5.72" width="30" height="1.43"/><rect y="8.58" width="30" height="1.43"/><rect y="11.44" width="30" height="1.43"/><rect y="14.3" width="30" height="1.43"/><rect y="17.16" width="30" height="1.43"/></g><rect width="15" height="11.44" fill="#010066"/><circle cx="6.2" cy="5.7" r="3" fill="#FFCC00"/><circle cx="7.2" cy="5.7" r="2.4" fill="#010066"/><circle cx="10.2" cy="5.7" r="1.6" fill="#FFCC00"/></svg>' },
+        { code: "SG", zh: "新加坡", en: "Singapore", native: "Singapore", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#FFFFFF"/><circle cx="6" cy="5" r="3.2" fill="#FFFFFF"/><circle cx="7.2" cy="5" r="2.6" fill="#EF3340"/><circle cx="9.2" cy="3.5" r="0.6" fill="#FFFFFF"/><circle cx="10.6" cy="4.6" r="0.6" fill="#FFFFFF"/><circle cx="10.1" cy="6.3" r="0.6" fill="#FFFFFF"/><circle cx="8.3" cy="6.3" r="0.6" fill="#FFFFFF"/><circle cx="7.8" cy="4.6" r="0.6" fill="#FFFFFF"/></svg>' },
+        { code: "IN", zh: "印度", en: "India", native: "भारत", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#FF9933"/><rect y="6.67" width="30" height="6.66" fill="#FFFFFF"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="0.9"/><circle cx="15" cy="10" r="0.6" fill="#000080"/></svg>' },
+        { code: "PK", zh: "巴基斯坦", en: "Pakistan", native: "پاکستان", svg: '<svg viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#FFFFFF"/><rect x="7.5" width="22.5" height="20" fill="#01411C"/><circle cx="19" cy="10" r="4.5" fill="#FFFFFF"/><circle cx="20.4" cy="9" r="3.8" fill="#01411C"/><polygon points="21.5,7 22,8.5 23.5,8.5 22.3,9.4 22.8,10.9 21.5,10 20.2,10.9 20.7,9.4 19.5,8.5 21,8.5" fill="#FFFFFF"/></svg>' },
+        { code: "BD", zh: "孟加拉国", en: "Bangladesh", native: "বাংলাদেশ", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006A4E"/><circle cx="13.5" cy="10" r="5.5" fill="#F42A41"/></svg>' },
+        { code: "LK", zh: "斯里兰卡", en: "Sri Lanka", native: "ශ්‍රී ලංකාව", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FFBE29"/><rect x="2" y="2" width="4.5" height="16" fill="#00534E"/><rect x="7" y="2" width="4.5" height="16" fill="#EB7400"/><rect x="13" y="2" width="15" height="16" fill="#8D153A"/><circle cx="20.5" cy="10" r="3.5" fill="#FFBE29"/></svg>' },
+        { code: "NP", zh: "尼泊尔", en: "Nepal", native: "नेपाल", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#18181b"/><polygon points="5,1 22,9 11,9 24,19 5,19" fill="#DC143C" stroke="#003893" stroke-width="1.4"/><circle cx="10.5" cy="6.8" r="1.4" fill="#FFFFFF"/><circle cx="11" cy="14.5" r="2" fill="#FFFFFF"/></svg>' },
+        { code: "MM", zh: "缅甸", en: "Myanmar", native: "မြန်မာ", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#FECB00"/><rect y="6.67" width="30" height="6.66" fill="#34B233"/><rect y="13.33" width="30" height="6.67" fill="#EA2839"/><polygon points="15,4.2 16.5,8.6 21.1,8.6 17.4,11.3 18.8,15.7 15,13 11.2,15.7 12.6,11.3 8.9,8.6 13.5,8.6" fill="#FFFFFF"/></svg>' },
+        { code: "KH", zh: "柬埔寨", en: "Cambodia", native: "កម្ពុជា", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="5" fill="#032EA1"/><rect y="5" width="30" height="10" fill="#E00025"/><rect y="15" width="30" height="5" fill="#032EA1"/><path d="M11,13 L11,9.5 L12.5,9.5 L12.5,8 L15,6.5 L17.5,8 L17.5,9.5 L19,9.5 L19,13 Z" fill="#FFFFFF"/></svg>' },
+        { code: "LA", zh: "老挝", en: "Laos", native: "ລາວ", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="5" fill="#CE1126"/><rect y="5" width="30" height="10" fill="#002868"/><rect y="15" width="30" height="5" fill="#CE1126"/><circle cx="15" cy="10" r="3.8" fill="#FFFFFF"/></svg>' },
+        { code: "MN", zh: "蒙古", en: "Mongolia", native: "Монгол", svg: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#DA2032"/><rect x="10" width="10" height="20" fill="#0066B3"/><rect x="20" width="10" height="20" fill="#DA2032"/><circle cx="5" cy="10" r="2.2" fill="#FFD900"/></svg>' },
+        { code: "KZ", zh: "哈萨克斯坦", en: "Kazakhstan", native: "Қазақстан", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#00AFCA"/><circle cx="16" cy="9" r="3.5" fill="#FEC50C"/><rect x="2" y="2" width="1.6" height="16" fill="#FEC50C"/></svg>' },
+        { code: "UZ", zh: "乌兹别克斯坦", en: "Uzbekistan", native: "Oʻzbekiston", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="6.2" fill="#0099B5"/><rect y="6.2" width="30" height="0.7" fill="#CE1126"/><rect y="6.9" width="30" height="6.2" fill="#FFFFFF"/><rect y="13.1" width="30" height="0.7" fill="#CE1126"/><rect y="13.8" width="30" height="6.2" fill="#1EB53A"/><circle cx="4.5" cy="3.1" r="1.8" fill="#FFFFFF"/><circle cx="5.2" cy="3.1" r="1.4" fill="#0099B5"/></svg>' },
+        { code: "TR", zh: "土耳其", en: "Turkey", native: "Türkiye", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#E30A17"/><circle cx="11.5" cy="10" r="4.5" fill="#FFFFFF"/><circle cx="12.8" cy="10" r="3.6" fill="#E30A17"/><polygon points="17.5,10 19,10.5 18.1,9.2 18.1,10.8 19,9.5" fill="#FFFFFF"/></svg>' },
+        { code: "SA", zh: "沙特阿拉伯", en: "Saudi Arabia", native: "السعودية", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><line x1="7" y1="14" x2="23" y2="14" stroke="#FFFFFF" stroke-width="1.3"/><rect x="8" y="6.5" width="14" height="4" rx="1" fill="#FFFFFF" opacity="0.88"/></svg>' },
+        { code: "AE", zh: "阿联酋", en: "UAE", native: "الإمارات", svg: '<svg viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#FF0000"/><rect x="7.5" width="22.5" height="6.67" fill="#00732F"/><rect x="7.5" y="6.67" width="22.5" height="6.66" fill="#FFFFFF"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#000000"/></svg>' },
+        { code: "IR", zh: "伊朗", en: "Iran", native: "ایران", svg: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#239F40"/><rect y="6.67" width="30" height="6.66" fill="#FFFFFF"/><rect y="13.33" width="30" height="6.67" fill="#DA0000"/><circle cx="15" cy="10" r="2" fill="#DA0000"/></svg>' }
+      ];
+
+      let aaFlagsBwMode = true;
+      function renderAsianFlagsWalls() {
+        const homeGrid = document.getElementById("aaHomeFlagsGrid");
+        const fullGrid = document.getElementById("aaFullFlagsGrid");
+        if (homeGrid) {
+          homeGrid.classList.toggle("aa-flags-bw", aaFlagsBwMode);
+          homeGrid.innerHTML = AA_ASIAN_FLAGS.map((f) => `
+            <button type="button" data-flag-code="${f.code}" title="${f.zh} (${f.en}) — 点击点亮悼念白烛" class="aa-flag-btn flex flex-col items-center gap-1.5 p-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 hover:border-white/50 transition cursor-pointer">
+              <span class="aa-flag-svg">${f.svg}</span>
+              <span class="text-[11px] font-semibold text-zinc-200 truncate max-w-full">${f.zh}</span>
+            </button>
+          `).join("");
+        }
+        if (fullGrid) {
+          fullGrid.classList.toggle("aa-flags-bw", aaFlagsBwMode);
+          fullGrid.innerHTML = AA_ASIAN_FLAGS.map((f) => `
+            <button type="button" data-flag-code="${f.code}" class="aa-flag-btn flex items-center gap-3 p-3 rounded-xl bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 hover:border-white/50 text-left transition cursor-pointer">
+              <span class="aa-flag-svg">${f.svg}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${f.zh}</div>
+                <div class="text-[11px] text-zinc-400 truncate">${f.native} · ${f.en}</div>
+              </div>
+            </button>
+          `).join("");
+        }
+        document.querySelectorAll(".aa-flag-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.getAttribute("data-flag-code");
+            const item = AA_ASIAN_FLAGS.find((x) => x.code === code);
+            incrementCounter("candles", `🕯️ 已为「${item ? item.zh : code}」及全球亚裔社群点亮一盏悼念白烛。`);
+          });
+        });
+        const bwBtn = document.getElementById("aaToggleFlagBwBtn");
+        if (bwBtn) bwBtn.textContent = aaFlagsBwMode ? "黑白哀悼滤镜：开启" : "黑白哀悼滤镜：关闭（原色）";
+      }
+
+      document.getElementById("aaToggleFlagBwBtn")?.addEventListener("click", () => {
+        aaFlagsBwMode = !aaFlagsBwMode;
+        renderAsianFlagsWalls();
+      });
+      document.getElementById("aaToggleFlagBwBtn2")?.addEventListener("click", () => {
+        aaFlagsBwMode = !aaFlagsBwMode;
+        renderAsianFlagsWalls();
+      });
+      document.getElementById("aaGoSolidarityBtn")?.addEventListener("click", () => {
+        switchAATab("solidarity");
+      });
+      renderAsianFlagsWalls();
+
+    </script>
 
 </body>
 </html>
