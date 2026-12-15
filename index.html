@@ -171,8 +171,9 @@
 
     .glass-card {
       background: var(--card-bg);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      contain: layout style;
       border: 1px solid var(--card-border);
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
@@ -256,12 +257,12 @@
     .clock-flow-surface {
       background: linear-gradient(145deg, #d5dae0 0%, #e7eaef 50%, #d1d6dd 100%);
       background-size: 200% 200%;
-      animation: clockFlowBg 18s ease infinite;
+      /* clockFlowBg disabled for smooth 60fps performance */
     }
     html.dark .clock-flow-surface {
       background: linear-gradient(145deg, #0f172a 0%, #162033 50%, #0f1a2b 100%);
       background-size: 200% 200%;
-      animation: clockFlowBg 18s ease infinite;
+      /* clockFlowBg disabled for smooth 60fps performance */
     }
 
 
@@ -984,11 +985,34 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         <div id="guestLoginErrorMsg" class="hidden text-[11px] text-rose-600 dark:text-rose-400 font-medium"></div>
       </div>
 
+      <!-- 6-Char Passkey Cross-Device Login -->
+      <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2 text-left">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-[var(--text-secondary)]">
+          <span>通行密钥登录（另一台已登录手机生成）</span>
+          <span class="font-mono text-[10px] opacity-75">6位字符</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="passkeyCodeInput" type="text" maxlength="6" placeholder="输入6位通行密钥，如 A7K9P2" class="flex-1 h-9 px-3 rounded-xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] outline-none focus:border-indigo-500" />
+          <button id="passkeyVerifyBtn" type="button" class="px-4 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
+            密钥登录
+          </button>
+        </div>
+        <div id="passkeyLoginErrorMsg" class="hidden text-[11px] text-rose-600 dark:text-rose-400 font-medium"></div>
+      </div>
+
+      <!-- Admin Entry moved to Login Page -->
+      <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+        <span class="text-[11px] text-[var(--text-secondary)]">站长运维管理</span>
+        <button id="loginOpenAdminBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-[11px] font-semibold transition cursor-pointer">
+          管理员后台
+        </button>
+      </div>
+
     </div>
   </div>
 
   <!-- Top Glass Navigation Bar -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--nav-bg)] backdrop-blur-xl">
+  <header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--nav-bg)] backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Left: Drawer Trigger + Brand + Current Page -->
       <div class="flex items-center gap-2.5 min-w-0">
@@ -1153,11 +1177,24 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               <span>文言文词典（古汉语）</span>
             </button>
             <button id="navCangshugeBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
-              <span>📚 藏书阁 · 书目索引</span>
+              <span>藏书阁 · 书目索引</span>
             </button>
             <button id="navReactionBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>反应力测试（ms 挑战）</span>
             </button>
+            <button id="navMbtiBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>MBTI 16型人格测试</span>
+            </button>
+            <button id="navMuskGameBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>花光马斯克的钱（小游戏）</span>
+            </button>
+            <button id="navCheckinBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>每日签到 · 抽签</span>
+            </button>
+            <button id="navForumBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>极简论坛（广场）</span>
+            </button>
+
           </div>
 
           <div class="space-y-1">
@@ -1172,7 +1209,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               <span>每日歌曲 (850首)</span>
             </button>
             <button id="navJayChouBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
-              <span>🎹 周杰伦音乐纪念页</span>
+              <span>周杰伦音乐纪念页</span>
             </button>
             <button id="navRadioBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>全球网络电台 (Radio)</span>
@@ -1193,10 +1230,13 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-7 sm:py-10 space-y-10">
     <!-- ==================== HOME PAGE VIEW ==================== -->
+    <!-- ==================== GLOBAL ANNOUNCEMENT BAR ==================== -->
+    <div id="globalAnnouncementBar" class="hidden space-y-2 mb-4"></div>
+
     <!-- ==================== CLOCK LANDING VIEW ==================== -->
     <div id="clockLandingView" class="space-y-6">
       <div class="clock-flow-surface rounded-[2.25rem] p-6 sm:p-12 md:p-16 border border-zinc-900/15 dark:border-white/15 shadow-2xl relative overflow-hidden min-h-[72vh] flex flex-col items-center justify-center text-center">
-        <div class="w-full max-w-2xl rounded-[2rem] bg-[#f4f6f8]/88 dark:bg-slate-900/65 backdrop-blur-2xl border border-zinc-900/15 dark:border-white/15 shadow-xl p-6 sm:p-10 space-y-6">
+        <div class="w-full max-w-2xl rounded-[2rem] bg-[#f4f6f8]/88 dark:bg-slate-900/65 backdrop-blur-md border border-zinc-900/15 dark:border-white/15 shadow-xl p-6 sm:p-10 space-y-6">
           <div class="geek-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-zinc-900 text-emerald-400 dark:bg-zinc-800 border border-zinc-900/15">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>北京时间 · Asia/Shanghai (UTC+8)</span>
@@ -1246,6 +1286,29 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           </div>
         </div>
       </div>
+
+      <!-- Below Clock Page: Minimalist Forum Entry Card -->
+      <section class="pt-1">
+        <button id="clockGoForumCardBtn" type="button" class="w-full glass-card parody-card rounded-[2rem] p-5 sm:p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-teal-500/25 cursor-pointer group">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center text-xl shadow-lg shrink-0">💬</div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-base sm:text-lg font-bold">WebGuys 极简论坛</span>
+                <span class="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 font-mono text-[10px] font-bold">FORUM · 广场</span>
+                <span id="homeForumPostCountBadge" class="text-[11px] text-[var(--text-secondary)] font-mono">4 篇讨论</span>
+              </div>
+              <p id="homeForumLatestPreview" class="text-xs text-[var(--text-secondary)] line-clamp-1">
+                日常吐槽、技术交流、好物分享与提问求助 — 无需繁琐注册，发帖即聊。
+              </p>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-teal-600 group-hover:bg-teal-700 text-white text-xs font-semibold shrink-0 self-start sm:self-center transition">
+            <span>进入极简论坛</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+      </section>
     </div>
 
     <div id="homePageView" class="hidden space-y-6">
@@ -1340,13 +1403,28 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             文言文词典
           </button>
           <button id="heroGoCangshugeBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs font-semibold transition cursor-pointer">
-            📚 藏书阁
+            藏书阁
           </button>
           <button id="heroGoJayChouBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-700 dark:text-pink-300 text-xs font-semibold transition cursor-pointer">
-            🎹 周杰伦纪念页
+            周杰伦纪念页
           </button>
           <button id="heroGoReactionBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-700 dark:text-violet-300 text-xs font-semibold transition cursor-pointer">
             反应力测试
+          </button>
+          <button id="heroGoMbtiBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition cursor-pointer">
+            MBTI 测试
+          </button>
+          <button id="heroGoMuskGameBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-semibold transition cursor-pointer">
+            花光马斯克的钱
+          </button>
+          <button id="heroGoCheckinBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">
+            签到抽签
+          </button>
+          <button id="homeOpenPasskeyBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition cursor-pointer">
+            通行密钥登录（生成6位码）
+          </button>
+          <button id="heroGoForumBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-teal-500/15 hover:bg-teal-500/25 text-teal-700 dark:text-teal-300 text-xs font-semibold transition cursor-pointer">
+            极简论坛
           </button>
           <button id="heroGoChatBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">
             💬 即时通信
@@ -1764,6 +1842,39 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 </div>
               </button>
 
+              <button id="homeGoMbtiCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-base shadow">🧠</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">MBTI 人格测试</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">20题四维测评 · 16型人格全图鉴</p>
+                </div>
+              </button>
+
+              <button id="homeGoMuskGameCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-base shadow">💸</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">花光马斯克的钱</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">4000亿模拟资金 · 倒计时连击 · 结算评级</p>
+                </div>
+              </button>
+
+              <button id="homeGoCheckinCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center text-base shadow">🎋</div>
+                  <span class="text-xs font-medium text-blue-600 dark:text-blue-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">每日签到 · 抽签</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">连续打卡领积分 · 摇一摇求签测今日宜忌</p>
+                </div>
+              </button>
+
               <button id="homeGoChatCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
                 <div class="flex items-center justify-between">
                   <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-indigo-600 text-white flex items-center justify-center text-base shadow">💬</div>
@@ -1977,6 +2088,559 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             </button>
           </div>
         </aside>
+      </div>
+
+
+    </div>
+
+    <!-- ==================== EXTRA PAGE: ADMIN CONTROL PANEL ==================== -->
+    <div id="adminPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
+              <span>ADMIN CONSOLE · 站长管理后台</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 管理员页面</h2>
+            <p class="text-xs text-[var(--text-secondary)]">管理全站公告、审核删除论坛帖子，以及暂时开放或关闭指定功能模块。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="adminLockBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">锁定退出</button>
+            <button id="backHomeFromAdminBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Password Gate -->
+        <form id="adminAuthBox" class="max-w-sm mx-auto py-8 space-y-4 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-mono font-bold">ADMIN</div>
+          <div class="space-y-1">
+            <h3 class="text-base font-bold">请输入管理员密码</h3>
+            <p class="text-xs text-[var(--text-secondary)]">验证通过后可管理公告、帖子及全站功能开关</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="adminPasswordInput" type="password" placeholder="输入管理员密码..." class="flex-1 px-4 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">解锁</button>
+          </div>
+          <p id="adminAuthError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium">密码错误，请重试。</p>
+        </form>
+
+        <!-- Admin Dashboard (Unlocked) -->
+        <div id="adminDashboard" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs">
+            <span id="adminCloudStatusBadge" class="font-mono text-[11px] text-[var(--text-secondary)]">正在检测 Supabase 全站同步...</span>
+            <div class="flex items-center gap-2">
+              <button id="adminSaveApplyNowBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">保存并立即生效</button>
+              <button id="adminToggleSqlBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold cursor-pointer">全站同步 SQL</button>
+            </div>
+          </div>
+          <div id="adminSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-emerald-300">在 Supabase SQL Editor 运行以下语句后，公告与功能开关将实时同步到所有访问者的网站：</span>
+              <button id="adminCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
+            </div>
+            <pre id="adminSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.site_admin_config (
+  id TEXT PRIMARY KEY,
+  announcements JSONB NOT NULL DEFAULT '[]'::jsonb,
+  feature_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE public.site_admin_config ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "site_admin_config_all" ON public.site_admin_config;
+CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING (true) WITH CHECK (true);</pre>
+          </div>
+          <div id="adminSubTabs" class="flex flex-wrap gap-2">
+            <button type="button" data-atab="ann" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">公告管理</button>
+            <button type="button" data-atab="posts" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">帖子管理</button>
+            <button type="button" data-atab="flags" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">功能开关</button>
+          </div>
+
+          <!-- Panel 1: Announcements -->
+          <div id="adminPanelAnn" class="space-y-4">
+            <form id="adminAddAnnForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <input id="adminAnnTitleInput" type="text" maxlength="60" placeholder="公告标题（如：系统维护通知）" class="sm:col-span-8 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+                <select id="adminAnnLevelInput" class="sm:col-span-4 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
+                  <option value="info">普通公告</option>
+                  <option value="warn">重要提醒</option>
+                  <option value="ok">新功能上线</option>
+                </select>
+              </div>
+              <textarea id="adminAnnBodyInput" rows="2" maxlength="300" placeholder="公告正文内容..." class="w-full px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">+ 发布公告</button>
+              </div>
+            </form>
+            <div id="adminAnnList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 2: Forum Posts Moderation -->
+          <div id="adminPanelPosts" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>当前论坛共有 <b id="adminPostTotal">0</b> 篇帖子</span>
+              <button id="adminRefreshPostsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">刷新列表</button>
+            </div>
+            <div id="adminPostsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 3: Feature Toggles -->
+          <div id="adminPanelFlags" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>关闭后用户点击对应入口将提示「功能暂未开放 / 维护中」</span>
+              <button id="adminEnableAllFlagsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">全部恢复开放</button>
+            </div>
+            <div id="adminFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: MINIMALIST FORUM ==================== -->
+    <div id="forumPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-700 dark:text-teal-300 text-[11px] font-mono font-bold">
+              <span>MINIMALIST FORUM · 极简交流广场</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 极简论坛</h2>
+            <p class="text-xs text-[var(--text-secondary)]">发帖、点赞、盖楼回复，支持本地持久化与可选 Supabase 云端同步。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="forumSyncBadge" class="px-3 py-1.5 rounded-2xl bg-black/5 dark:bg-white/10 text-[11px] font-mono text-[var(--text-secondary)]">本地模式</span>
+            <button id="forumToggleSqlBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">云同步 SQL</button>
+            <button id="backHomeFromForumBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Optional Supabase SQL Panel -->
+        <div id="forumSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-teal-300">可选：在 Supabase SQL Editor 运行以下幂等建表语句即可开启全站实时云同步</span>
+            <button id="forumCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
+          </div>
+          <pre id="forumSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.forum_posts (
+  id TEXT PRIMARY KEY,
+  author TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT '日常吐槽',
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  likes INTEGER NOT NULL DEFAULT 0,
+  replies JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE public.forum_posts ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "forum_posts_all" ON public.forum_posts;
+CREATE POLICY "forum_posts_all" ON public.forum_posts FOR ALL USING (true) WITH CHECK (true);</pre>
+        </div>
+
+        <!-- Composer -->
+        <form id="forumPostForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="forumTitleInput" type="text" maxlength="80" placeholder="帖子标题（必填，简明扼要）..." class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-teal-500" required>
+            <select id="forumCatInput" class="sm:col-span-3 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
+              <option value="日常吐槽">日常吐槽</option>
+              <option value="技术交流">技术交流</option>
+              <option value="好物分享">好物分享</option>
+              <option value="提问求助">提问求助</option>
+            </select>
+            <input id="forumAuthorInput" type="text" maxlength="24" placeholder="昵称（默认当前账号）" class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-teal-500">
+          </div>
+          <textarea id="forumContentInput" rows="3" maxlength="1000" placeholder="说点什么吧..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-teal-500 resize-y" required></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-[var(--text-secondary)]">支持纯文本发帖，点击帖子下方即可点赞或回复。</span>
+            <button type="submit" class="px-5 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition cursor-pointer">发布帖子</button>
+          </div>
+        </form>
+
+        <!-- Filter & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="forumCatTabs" class="flex flex-wrap gap-1.5">
+            <button type="button" data-fcat="全部" class="forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white cursor-pointer">全部</button>
+            <button type="button" data-fcat="日常吐槽" class="forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">日常吐槽</button>
+            <button type="button" data-fcat="技术交流" class="forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">技术交流</button>
+            <button type="button" data-fcat="好物分享" class="forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">好物分享</button>
+            <button type="button" data-fcat="提问求助" class="forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">提问求助</button>
+          </div>
+          <input id="forumSearchInput" type="search" placeholder="搜索帖子标题或内容..." class="w-full sm:w-60 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-teal-500">
+        </div>
+
+        <!-- Posts List -->
+        <div id="forumPostsList" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: MBTI PERSONALITY TEST ==================== -->
+    <div id="mbtiPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-[11px] font-mono font-bold">
+              <span>MBTI 16-TYPE ASSESSMENT · 人格测试</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">MBTI 16型人格测试</h2>
+            <p class="text-xs text-[var(--text-secondary)]">20道四维（E/I、S/N、T/F、J/P）五级倾向测评，附全16型人格图鉴速查。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="mbtiQuickDemoBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition cursor-pointer">随机快测</button>
+            <button id="mbtiRestartBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">重新测试</button>
+            <button id="backHomeFromMbtiBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="mbtiQuizSection" class="space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="mbtiProgressText" class="font-semibold text-indigo-600 dark:text-indigo-400">第 1 / 20 题</span>
+              <span id="mbtiDimBadge" class="px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[11px]">能量来源 · E / I</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+              <div id="mbtiProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 5%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-5 sm:p-6 space-y-5">
+            <h3 id="mbtiQuestionPrompt" class="text-base sm:text-lg font-bold leading-relaxed">—</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)]">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">选项 A</div>
+                <p id="mbtiOptionAText" class="leading-relaxed">—</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)]">
+                <div class="font-bold text-purple-600 dark:text-purple-400 mb-1">选项 B</div>
+                <p id="mbtiOptionBText" class="leading-relaxed">—</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] text-center text-[var(--text-secondary)]">请选择你的倾向程度（点击即自动进入下一题）</div>
+              <div id="mbtiScaleButtons" class="grid grid-cols-5 gap-2">
+                <button type="button" data-val="2" class="mbti-scale-btn py-2.5 px-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-indigo-500 text-[11px] font-semibold transition cursor-pointer">强烈倾向 A</button>
+                <button type="button" data-val="1" class="mbti-scale-btn py-2.5 px-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-indigo-500 text-[11px] font-semibold transition cursor-pointer">偏向 A</button>
+                <button type="button" data-val="0" class="mbti-scale-btn py-2.5 px-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-zinc-400 text-[11px] font-semibold transition cursor-pointer">中立</button>
+                <button type="button" data-val="-1" class="mbti-scale-btn py-2.5 px-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-purple-500 text-[11px] font-semibold transition cursor-pointer">偏向 B</button>
+                <button type="button" data-val="-2" class="mbti-scale-btn py-2.5 px-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-purple-500 text-[11px] font-semibold transition cursor-pointer">强烈倾向 B</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)]">
+              <button id="mbtiPrevBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium disabled:opacity-40 cursor-pointer">← 上一题</button>
+              <button id="mbtiNextBtn" type="button" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-semibold cursor-pointer">下一题 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Container -->
+        <div id="mbtiResultSection" class="hidden space-y-5">
+          <div class="rounded-3xl bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-transparent border border-indigo-500/30 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <span id="mbtiResGroupBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-bold">分析家</span>
+                <div class="flex items-baseline gap-3">
+                  <h3 id="mbtiResCode" class="text-3xl sm:text-4xl font-black font-mono tracking-wider">INTJ</h3>
+                  <span id="mbtiResName" class="text-xl font-bold">建筑师</span>
+                </div>
+                <p id="mbtiResTagline" class="text-xs sm:text-sm text-[var(--text-secondary)]">—</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button id="mbtiCopyResBtn" type="button" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">复制结果</button>
+              </div>
+            </div>
+
+            <!-- 4 Dimension Bars -->
+            <div id="mbtiDimBars" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+
+            <!-- Detailed Traits -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">核心优势</div>
+                <p id="mbtiResStrengths" class="text-[var(--text-secondary)] leading-relaxed">—</p>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+                <div class="font-bold text-amber-600 dark:text-amber-400">潜在盲点</div>
+                <p id="mbtiResBlindspots" class="text-[var(--text-secondary)] leading-relaxed">—</p>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400">适合方向 &amp; 默契搭档</div>
+                <p id="mbtiResCareers" class="text-[var(--text-secondary)] leading-relaxed">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16 Types Encyclopedia Grid -->
+        <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold">16 型人格图鉴速查（点击任意人格查看详情）</h4>
+            <span class="text-[11px] text-[var(--text-secondary)]">NT 分析家 · NF 外交家 · SJ 守护者 · SP 探险家</span>
+          </div>
+          <div id="mbtiAllGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PASSKEY 6-CHAR MODAL ==================== -->
+    <div id="passkeyGenModal" class="fixed inset-0 z-[76] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="通行密钥登录">
+      <div class="w-full max-w-md rounded-[2rem] bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-6 space-y-4 relative text-center">
+        <button id="closePasskeyGenBtn" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer" aria-label="关闭">✕</button>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm font-mono font-bold">KEY</div>
+        <div class="space-y-1">
+          <h3 class="text-lg font-bold">通行密钥登录（跨设备免密）</h3>
+          <p class="text-xs text-[var(--text-secondary)]">在另一台未登录手机的登录界面输入下方 6 位字符，即可直接登录当前账号。</p>
+        </div>
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2">
+          <div id="passkeyGenCodeDisplay" class="font-mono text-3xl sm:text-4xl font-black tracking-[0.28em] text-emerald-600 dark:text-emerald-400 select-all">------</div>
+          <div id="passkeyGenStatusText" class="text-[11px] font-mono text-[var(--text-secondary)]">正在生成 6 位通行密钥...</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="passkeyCopyCodeBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">复制 6 位密钥</button>
+          <button id="passkeyRefreshCodeBtn" type="button" class="px-4 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">重新生成</button>
+          <button id="passkeyToggleSqlBtn" type="button" class="px-3 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-[11px] text-[var(--text-secondary)] cursor-pointer">跨设备 SQL</button>
+        </div>
+        <div id="passkeySqlPanel" class="hidden text-left rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-3 space-y-2 text-[11px]">
+          <div class="flex items-center justify-between">
+            <span class="text-emerald-300 font-semibold">Supabase 跨设备同步表（幂等）</span>
+            <button id="passkeyCopySqlBtn" type="button" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] cursor-pointer">复制</button>
+          </div>
+          <pre id="passkeySqlCode" class="overflow-x-auto font-mono text-[10px] leading-relaxed text-zinc-300">CREATE TABLE IF NOT EXISTS public.passkey_login_sessions (
+  code TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE public.passkey_login_sessions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "passkey_all" ON public.passkey_login_sessions;
+CREATE POLICY "passkey_all" ON public.passkey_login_sessions FOR ALL USING (true) WITH CHECK (true);</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: SPEND ELON MUSK'S MONEY GAME ==================== -->
+    <div id="muskGamePageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5 relative overflow-hidden">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-[11px] font-mono font-bold">
+              <span>SPEND SIMULATOR · 纯娱乐模拟数字</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">花光马斯克的钱（4000亿模拟挑战）</h2>
+            <p class="text-xs text-[var(--text-secondary)]">限时倒计时内疯狂买买买！支持连击加成、随机事件、成就系统与最终消费结算评级（金额仅为娱乐模拟数字）。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="muskDurationSel" class="px-3 py-2 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-semibold outline-none cursor-pointer">
+              <option value="60">60 秒极速</option>
+              <option value="90" selected>90 秒标准</option>
+              <option value="120">120 秒畅爽</option>
+            </select>
+            <button id="muskRestartBtn" type="button" class="px-4 py-2 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition cursor-pointer">重新开始</button>
+            <button id="backHomeFromMuskBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Sticky HUD -->
+        <div class="rounded-3xl bg-gradient-to-r from-zinc-900 via-slate-900 to-zinc-900 text-white p-4 sm:p-5 border border-amber-500/30 shadow-xl space-y-3 relative">
+          <div id="muskFloatLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
+            <div>
+              <div class="text-[11px] text-zinc-400">剩余模拟资金</div>
+              <div id="muskBalanceDisplay" class="font-mono text-lg sm:text-2xl font-black text-emerald-400 tabular-nums">$400,000,000,000</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">已花金额</div>
+              <div id="muskSpentDisplay" class="font-mono text-lg sm:text-2xl font-black text-amber-400 tabular-nums">$0</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">剩余倒计时</div>
+              <div id="muskTimerDisplay" class="font-mono text-lg sm:text-2xl font-black text-rose-400 tabular-nums">01:30</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">购买连击 / 折扣</div>
+              <div class="flex items-center gap-2">
+                <span id="muskComboDisplay" class="font-mono text-base sm:text-xl font-black text-fuchsia-400">x0</span>
+                <span id="muskDiscountBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">限时5折</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1 relative z-10">
+            <div class="flex justify-between text-[11px] font-mono text-zinc-300">
+              <span>消费进度</span>
+              <span id="muskProgressPct">0.00%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden">
+              <div id="muskProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="muskEventBanner" class="hidden relative z-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 px-3.5 py-2 text-xs text-amber-200 font-semibold"></div>
+        </div>
+
+        <!-- Active Play Area -->
+        <div id="muskPlayArea" class="space-y-5">
+          <!-- Controls: Multiplier + Category Filter + Achievements -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="muskCatTabs" class="flex flex-wrap gap-1.5">
+              <button type="button" data-mcat="全部" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white cursor-pointer">全部</button>
+              <button type="button" data-mcat="豪车" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">豪车</button>
+              <button type="button" data-mcat="豪宅" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">豪宅</button>
+              <button type="button" data-mcat="私人飞机" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">私人飞机</button>
+              <button type="button" data-mcat="火箭发射" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">火箭发射</button>
+              <button type="button" data-mcat="慈善项目" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">慈善项目</button>
+              <button type="button" data-mcat="离谱脑洞" class="musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">离谱脑洞</button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[11px] text-[var(--text-secondary)]">单次购买倍率：</span>
+              <button type="button" data-mmult="1" class="musk-mult-btn px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 cursor-pointer">×1</button>
+              <button type="button" data-mmult="10" class="musk-mult-btn px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-black/5 dark:bg-white/10 cursor-pointer">×10</button>
+              <button type="button" data-mmult="100" class="musk-mult-btn px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-black/5 dark:bg-white/10 cursor-pointer">×100</button>
+            </div>
+          </div>
+
+          <!-- Items Grid + Sidebar (History & Achievements) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div id="muskItemsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+            <aside class="lg:col-span-4 space-y-4">
+              <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <h4 class="text-xs font-bold flex items-center justify-between">
+                  <span>成就徽章</span>
+                  <span id="muskAchCount" class="font-mono text-[11px] text-amber-600 dark:text-amber-400">0 / 6</span>
+                </h4>
+                <div id="muskAchList" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <h4 class="text-xs font-bold flex items-center justify-between">
+                  <span>实时购买记录</span>
+                  <button id="muskFinishNowBtn" type="button" class="text-[11px] text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">提前结算</button>
+                </h4>
+                <div id="muskHistoryList" class="space-y-1.5 max-h-72 overflow-y-auto text-xs">
+                  <div class="text-[11px] text-[var(--text-secondary)]">点击左侧任意商品开始疯狂消费！</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Settlement Screen -->
+        <div id="muskSettlementArea" class="hidden space-y-5">
+          <div class="rounded-3xl bg-gradient-to-br from-amber-500/15 via-rose-500/10 to-transparent border border-amber-500/35 p-6 space-y-5 text-center">
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">消费挑战结算</div>
+            <div class="space-y-1">
+              <div id="muskFinalGrade" class="text-4xl sm:text-5xl font-black text-amber-500">S+</div>
+              <div id="muskFinalTitle" class="text-lg font-bold">宇宙级败家之神</div>
+              <p class="text-[11px] text-[var(--text-secondary)]">（提示：以上金额仅为娱乐模拟数字）</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5">
+                <div class="text-[11px] text-[var(--text-secondary)]">总花费</div>
+                <div id="muskSettleSpent" class="font-mono text-base font-bold text-amber-600 dark:text-amber-400">$0</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5">
+                <div class="text-[11px] text-[var(--text-secondary)]">剩余模拟金额</div>
+                <div id="muskSettleRemain" class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">$0</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5">
+                <div class="text-[11px] text-[var(--text-secondary)]">最贵单笔消费</div>
+                <div id="muskSettleTopItem" class="text-sm font-bold truncate">—</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 text-left space-y-2.5">
+              <h4 class="text-xs font-bold">消费分类占比</h4>
+              <div id="muskSettleBreakdown" class="space-y-2 text-xs"></div>
+            </div>
+
+            <button id="muskPlayAgainBtn" type="button" class="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-lg transition cursor-pointer">再来一局</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: DAILY CHECK-IN & FORTUNE STICK ==================== -->
+    <div id="checkinPageView" class="hidden space-y-6">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
+              <span>DAILY CHECK-IN &amp; FORTUNE · 签到与灵签</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">每日签到 · 幸运抽签</h2>
+            <p class="text-xs text-[var(--text-secondary)]">坚持每日打卡累积虚拟积分，摇一摇签筒抽取今日专属灵签与宜忌指南。</p>
+          </div>
+          <button id="backHomeFromCheckinBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer self-start sm:self-center">← 返回主页</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Daily Check-in -->
+          <div class="lg:col-span-5 rounded-3xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">每日打卡</h3>
+              <span id="checkinTodayBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">今日未签到</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3">
+                <div id="checkinStreakVal" class="font-mono text-xl font-black text-rose-600 dark:text-rose-400">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)]">连续天数</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3">
+                <div id="checkinTotalVal" class="font-mono text-xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)]">累计签到</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3">
+                <div id="checkinPointsVal" class="font-mono text-xl font-black text-amber-600 dark:text-amber-400">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)]">我的积分</div>
+              </div>
+            </div>
+            <div id="checkin7DayGrid" class="grid grid-cols-7 gap-1.5 text-center text-[10px]"></div>
+            <button id="checkinActionBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:opacity-95 text-white text-xs font-bold shadow-lg transition cursor-pointer">
+              立即签到 (+10 积分)
+            </button>
+          </div>
+
+          <!-- Right: Fortune Stick Drawing -->
+          <div class="lg:col-span-7 rounded-3xl bg-gradient-to-br from-amber-500/10 via-rose-500/5 to-transparent border border-amber-500/30 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">灵签求签</h3>
+              <button id="checkinDrawAgainBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-semibold transition cursor-pointer">再抽一签</button>
+            </div>
+
+            <div id="fortuneTubeBox" class="py-6 text-center space-y-3">
+              <div id="fortuneTubeIcon" class="text-5xl inline-block transition-transform duration-300">🎋</div>
+              <p class="text-xs text-[var(--text-secondary)]">静心默念所求之事，点击下方按钮摇动签筒</p>
+              <button id="fortuneDrawBtn" type="button" class="px-6 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow transition cursor-pointer">
+                摇一摇抽签
+              </button>
+            </div>
+
+            <div id="fortuneResultBox" class="hidden rounded-2xl bg-[var(--tab-active)] border border-amber-500/35 p-4 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="fortuneLevelBadge" class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-xs font-bold">上上签</span>
+                  <span id="fortuneTitleText" class="text-base font-bold">万事顺遂</span>
+                </div>
+                <span id="fortuneNumberText" class="font-mono text-[11px] text-[var(--text-secondary)]">第 01 签</span>
+              </div>
+              <blockquote id="fortunePoemText" class="text-sm font-semibold italic text-amber-800 dark:text-amber-300 border-l-2 border-amber-500 pl-3 py-0.5">
+                —
+              </blockquote>
+              <p id="fortuneExplainText" class="text-xs text-[var(--text-secondary)] leading-relaxed">—</p>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-3 py-2">
+                  <span class="font-bold text-emerald-700 dark:text-emerald-300">宜：</span>
+                  <span id="fortuneYiText">—</span>
+                </div>
+                <div class="rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-2">
+                  <span class="font-bold text-rose-700 dark:text-rose-300">忌：</span>
+                  <span id="fortuneJiText">—</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)] pt-1">
+                <span>幸运色：<b id="fortuneColorText">—</b></span>
+                <span>幸运数字：<b id="fortuneNumText">—</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2714,14 +3378,14 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
               <span>CANGSHUGE · 中文在售书目与影像索引</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
-              <span>📚 藏书阁 · 书目与高分影像</span>
+              <span>藏书阁 · 书目与高分影像</span>
             </h2>
             <p class="text-xs text-[var(--text-secondary)]">
               收录十堂分类图书与 200 部豆瓣高分影片，支持国家、诺贝尔/茅盾/布克国际奖筛选、作家索引与本地书架收藏。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="cgRandomBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition cursor-pointer">🎲 随手翻一本</button>
+            <button id="cgRandomBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition cursor-pointer">随手翻一本</button>
             <button id="backHomeFromCangshugeBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
           </div>
         </div>
@@ -2860,7 +3524,7 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
           </div>
           <div class="space-y-3">
             <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-              <h4 class="text-sm font-bold">🎬 影像 · 高分片单</h4>
+              <h4 class="text-sm font-bold">影像 · 高分片单</h4>
               <button type="button" data-cg-jump="电影" class="text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">进入电影分类 →</button>
             </div>
             <div id="cg-film-chips" class="flex flex-wrap gap-1.5"></div>
@@ -2868,7 +3532,7 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
           </div>
           <div class="space-y-3 pt-2">
             <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-              <h4 class="text-sm font-bold">🎭 剧本 · <span id="cg-sc-drama-count">—</span></h4>
+              <h4 class="text-sm font-bold">剧本 · <span id="cg-sc-drama-count">—</span></h4>
               <button type="button" data-cg-jump="剧本" class="text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">进入剧本分类 →</button>
             </div>
             <div id="cg-screen-drama" class="cg-grid"></div>
@@ -5118,9 +5782,65 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
         <div class="space-y-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v3.7</span>
-            <span class="font-semibold text-sm text-[var(--text-primary)]">登录界面前置 · 入口网关卡片调整</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v4.2</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">界面精简 · 管理员保存即生效</span>
             <span class="ml-auto text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">最新</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">界面视觉精简</strong>：清理导航栏、按钮与标签中的冗余 Emoji，文字排版更清爽。</li>
+            <li><strong class="text-[var(--text-primary)]">管理员保存即生效</strong>：新增「保存并立即生效」与跨标签/云端实时同步，开关功能与公告改动即刻生效。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v4.1</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">签到抽签 · 侧边栏修复 · 性能大幅优化</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">每日签到与抽签</strong>：新增连续签到领积分、7日进度条与「摇一摇」灵签求签（含签诗、解签与今日宜忌）。</li>
+            <li><strong class="text-[var(--text-primary)]">侧边栏修复 &amp; 管理员迁移</strong>：修复侧边栏新功能无法点击问题，并将管理员入口移至登录界面底部。</li>
+            <li><strong class="text-[var(--text-primary)]">流畅度优化</strong>：大幅降低多层高斯模糊与背景动画重绘开销，提升滚动与切页响应速度。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v4.0</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">6位通行密钥登录 · 花光马斯克的钱小游戏</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">6位通行密钥登录</strong>：已登录设备可在主页一键生成 6 位字符密钥，另一台未登录手机在登录界面输入即可免密直登。</li>
+            <li><strong class="text-[var(--text-primary)]">花光马斯克的钱小游戏</strong>：4000 亿模拟资金、6 大类 24 项脑洞/豪奢消费、倒计时连击、随机事件、成就徽章与结算评级。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.9</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">时钟页论坛入口 · 管理员后台</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">时钟页论坛入口</strong>：将「WebGuys 极简论坛」入口卡片移至北京时间时钟桌面下方。</li>
+            <li><strong class="text-[var(--text-primary)]">管理员控制面板</strong>：新增密码验证后台，支持动态增删全站公告、删除论坛帖子与一键暂时开放/关闭各功能模块。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.8</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">极简论坛广场 · MBTI 16型人格测试</span>
+          </div>
+          <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
+            <li><strong class="text-[var(--text-primary)]">极简论坛（主页底部入口）</strong>：新增极简交流广场，支持分类发帖、点赞、盖楼回复与本地/Supabase 双模式持久化。</li>
+            <li><strong class="text-[var(--text-primary)]">MBTI 16型人格测试</strong>：内置 20 题四维五级倾向测评、百分比维度条及全 16 型人格图鉴速查。</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-800 dark:bg-white/10 dark:text-zinc-200 font-mono text-[11px] font-bold">v3.7</span>
+            <span class="font-semibold text-sm text-[var(--text-primary)]">登录界面前置 · 入口网关卡片调整</span>
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li><strong class="text-[var(--text-primary)]">登录界面前置</strong>：进入站点时优先展示账号/游客登录界面，登录完成后再弹出 8 卡片极客入口网关选择目标模块。</li>
@@ -5532,6 +6252,11 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
 
       const pageViews = {
         home: document.getElementById("homePageView"),
+        admin: document.getElementById("adminPageView"),
+        forum: document.getElementById("forumPageView"),
+        checkin: document.getElementById("checkinPageView"),
+        muskgame: document.getElementById("muskGamePageView"),
+        mbti: document.getElementById("mbtiPageView"),
         games: document.getElementById("gamesPageView"),
         qr: document.getElementById("qrPageView"),
         chem: document.getElementById("chemPageView"),
@@ -5569,6 +6294,10 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       };
       const navButtons = {
         home: navHomeBtn,
+        checkin: document.getElementById("navCheckinBtn"),
+        mbti: document.getElementById("navMbtiBtn"),
+        muskgame: document.getElementById("navMuskGameBtn"),
+        forum: document.getElementById("navForumBtn"),
         games: navGamesBtn,
         qr: navQrBtn,
         chem: navChemBtn,
@@ -5672,12 +6401,15 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       });
 
       function switchPage(page) {
+        if (typeof window.__webguysIsFeatureEnabled === "function" && !window.__webguysIsFeatureEnabled(page)) {
+          if (typeof showToast === "function") showToast("⚠️ 该功能已被管理员暂时关闭，请稍后再试");
+          return;
+        }
         Object.keys(pageViews).forEach((k) => {
           const isTarget = k === page;
+          if (!pageViews[k]) return;
           pageViews[k].classList.toggle("hidden", !isTarget);
           if (isTarget) {
-            pageViews[k].classList.remove("page-enter");
-            void pageViews[k].offsetWidth;
             pageViews[k].classList.add("page-enter");
           }
           if (navButtons[k]) {
@@ -5691,7 +6423,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           quickHomeHeaderBtn.classList.toggle("inline-flex", page !== "home");
         }
         closeNavDrawer();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       }
       window.__webguysSwitchPage = switchPage;
 
@@ -5700,6 +6432,10 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       document.getElementById("navCangshugeBtn")?.addEventListener("click", () => switchPage("cangshuge"));
       document.getElementById("navCasinoBtn")?.addEventListener("click", () => switchPage("casino"));
       document.getElementById("navChatBtn")?.addEventListener("click", () => { switchPage("chat"); window.dispatchEvent(new CustomEvent("webguys-chat-opened")); });
+      document.getElementById("navCheckinBtn")?.addEventListener("click", () => switchPage("checkin"));
+      document.getElementById("navMbtiBtn")?.addEventListener("click", () => switchPage("mbti"));
+      document.getElementById("navMuskGameBtn")?.addEventListener("click", () => switchPage("muskgame"));
+      document.getElementById("navForumBtn")?.addEventListener("click", () => switchPage("forum"));
       navGamesBtn.addEventListener("click", () => switchPage("games"));
       navQrBtn.addEventListener("click", () => switchPage("qr"));
       navChemBtn.addEventListener("click", () => switchPage("chem"));
@@ -12866,7 +13602,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           drawer.classList.remove("open");
           drawer.setAttribute("aria-hidden", "true");
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       }
 
       if (navToolsDirBtn) navToolsDirBtn.addEventListener("click", () => navigateViaDrawerOrPage("toolsdir"));
@@ -15851,7 +16587,1542 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         });
       })();
 
-    </script>
+    
+      // ==================== MINIMALIST FORUM ENGINE ====================
+      (function () {
+        const LS_KEY = "webguys_forum_posts_v1";
+        const SUPA_URL = typeof DEFAULT_SUPABASE_URL !== "undefined" ? DEFAULT_SUPABASE_URL : "https://huisjkfphwnjbothyzqo.supabase.co";
+        const SUPA_KEY = typeof DEFAULT_SUPABASE_ANON_KEY !== "undefined" ? DEFAULT_SUPABASE_ANON_KEY : "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+
+        const SEED_POSTS = [
+          {
+            id: "seed_1",
+            author: "WebGuys 站长",
+            category: "日常吐槽",
+            title: "欢迎来到 WebGuys 极简论坛！",
+            content: "没有广告、没有算法推荐、不用绑定手机号。想到什么就发一帖，支持日常吐槽、技术摸鱼和好物分享。",
+            likes: 18,
+            created_at: "2026-12-15T10:00:00.000Z",
+            replies: [
+              { id: "r1", author: "路过的游客", content: "界面挺清爽的，终于有个能安静水帖的地方了。", created_at: "2026-12-15T10:15:00.000Z" }
+            ]
+          },
+          {
+            id: "seed_2",
+            author: "藏书阁馆员",
+            category: "好物分享",
+            title: "藏书阁上线了，大家最近在读什么书或看什么电影？",
+            content: "新加入了十堂分类和 200 部豆瓣高分电影片单，欢迎在评论区安利你心目中的年度 Top 1。",
+            likes: 12,
+            created_at: "2026-12-15T12:30:00.000Z",
+            replies: []
+          },
+          {
+            id: "seed_3",
+            author: "摸鱼工程师",
+            category: "技术交流",
+            title: "纯单文件 HTML 能做到这种程度也太离谱了",
+            content: "从虚拟赌场到藏书阁再到 MBTI 测试和论坛，居然全塞在一个 HTML 文件里还能跑得飞快。",
+            likes: 9,
+            created_at: "2026-12-15T15:20:00.000Z",
+            replies: []
+          },
+          {
+            id: "seed_4",
+            author: "夜猫子",
+            category: "提问求助",
+            title: "MBTI 测试测出来是 INTJ 的人多吗？",
+            content: "刚测完发现自己是建筑师，想知道论坛里还有多少同款或者 ENFP 快乐小狗。",
+            likes: 7,
+            created_at: "2026-12-15T18:10:00.000Z",
+            replies: []
+          }
+        ];
+
+        let posts = [];
+        let activeCat = "全部";
+        let searchQ = "";
+        let cloudEnabled = false;
+        const expandedReplies = new Set(["seed_1"]);
+
+        function loadLocal() {
+          try {
+            const raw = localStorage.getItem(LS_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length) return parsed;
+            }
+          } catch (_) {}
+          return JSON.parse(JSON.stringify(SEED_POSTS));
+        }
+        function saveLocal() {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(posts)); } catch (_) {}
+        }
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        }
+        function fmtTime(iso) {
+          try {
+            const d = new Date(iso);
+            const pad = n => String(n).padStart(2, "0");
+            return `${d.getMonth()+1}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+          } catch (_) { return "刚刚"; }
+        }
+
+        async function tryFetchCloud() {
+          const badge = document.getElementById("forumSyncBadge");
+          try {
+            const res = await fetch(`${SUPA_URL}/rest/v1/forum_posts?select=*&order=created_at.desc&limit=100`, {
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` }
+            });
+            if (!res.ok) throw new Error("not ready");
+            const data = await res.json();
+            cloudEnabled = true;
+            if (badge) badge.textContent = "Supabase 云同步已连接";
+            if (Array.isArray(data) && data.length > 0) {
+              posts = data;
+              saveLocal();
+            } else if (posts.length > 0) {
+              // Seed cloud if empty
+              for (const p of posts.slice(0, 4)) {
+                await fetch(`${SUPA_URL}/rest/v1/forum_posts`, {
+                  method: "POST",
+                  headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates" },
+                  body: JSON.stringify(p)
+                }).catch(() => {});
+              }
+            }
+            render();
+          } catch (_) {
+            cloudEnabled = false;
+            if (badge) badge.textContent = "本地模式（可点右侧开启云同步）";
+          }
+        }
+
+        async function syncPostToCloud(post) {
+          if (!cloudEnabled) return;
+          try {
+            await fetch(`${SUPA_URL}/rest/v1/forum_posts`, {
+              method: "POST",
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+              body: JSON.stringify(post)
+            });
+          } catch (_) {}
+        }
+
+        async function patchPostCloud(id, patchObj) {
+          if (!cloudEnabled) return;
+          try {
+            await fetch(`${SUPA_URL}/rest/v1/forum_posts?id=eq.${encodeURIComponent(id)}`, {
+              method: "PATCH",
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json" },
+              body: JSON.stringify(patchObj)
+            });
+          } catch (_) {}
+        }
+
+        function updateHomeSummary() {
+          const badge = document.getElementById("homeForumPostCountBadge");
+          const prev = document.getElementById("homeForumLatestPreview");
+          if (badge) badge.textContent = `${posts.length} 篇讨论`;
+          if (prev && posts[0]) prev.textContent = `最新热帖：「${posts[0].title}」 — ${posts[0].author}`;
+        }
+
+        function render() {
+          updateHomeSummary();
+          const listEl = document.getElementById("forumPostsList");
+          if (!listEl) return;
+          const q = searchQ.trim().toLowerCase();
+          const filtered = posts.filter(p => {
+            if (activeCat !== "全部" && p.category !== activeCat) return false;
+            if (q && !(p.title + " " + p.content + " " + p.author).toLowerCase().includes(q)) return false;
+            return true;
+          });
+
+          if (!filtered.length) {
+            listEl.innerHTML = '<div class="text-center py-10 text-xs text-[var(--text-secondary)]">暂无匹配帖子，快来发第一帖吧！</div>';
+            return;
+          }
+
+          listEl.innerHTML = filtered.map(p => {
+            const reps = Array.isArray(p.replies) ? p.replies : [];
+            const isOpen = expandedReplies.has(p.id);
+            return `
+              <article class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-700 dark:text-teal-300 text-[10px] font-semibold">${esc(p.category)}</span>
+                    <span class="text-xs font-bold">${esc(p.author)}</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-[var(--text-secondary)]">${fmtTime(p.created_at)}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold">${esc(p.title)}</h3>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">${esc(p.content)}</p>
+                <div class="flex items-center gap-3 pt-1">
+                  <button type="button" data-forum-like="${esc(p.id)}" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-teal-500/15 text-xs font-medium transition cursor-pointer">赞 ${p.likes || 0}</button>
+                  <button type="button" data-forum-toggle-reply="${esc(p.id)}" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">回复 (${reps.length})</button>
+                </div>
+                ${isOpen ? `
+                  <div class="pt-3 mt-2 border-t border-[var(--border-subtle)] space-y-2.5">
+                    ${reps.length ? reps.map(r => `
+                      <div class="rounded-xl bg-black/5 dark:bg-white/5 px-3 py-2 text-xs space-y-0.5">
+                        <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
+                          <span class="font-semibold text-[var(--text-primary)]">${esc(r.author)}</span>
+                          <span class="font-mono">${fmtTime(r.created_at)}</span>
+                        </div>
+                        <p class="leading-relaxed">${esc(r.content)}</p>
+                      </div>
+                    `).join("") : '<div class="text-[11px] text-[var(--text-secondary)]">暂无回复，抢个沙发？</div>'}
+                    <form data-forum-reply-form="${esc(p.id)}" class="flex gap-2">
+                      <input type="text" maxlength="300" placeholder="写下你的回复..." class="flex-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs outline-none focus:border-teal-500" required>
+                      <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer">发送</button>
+                    </form>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("");
+        }
+
+        posts = loadLocal();
+        render();
+
+        document.getElementById("forumPostForm")?.addEventListener("submit", async e => {
+          e.preventDefault();
+          const titleEl = document.getElementById("forumTitleInput");
+          const catEl = document.getElementById("forumCatInput");
+          const authorEl = document.getElementById("forumAuthorInput");
+          const contentEl = document.getElementById("forumContentInput");
+          const title = (titleEl?.value || "").trim();
+          const content = (contentEl?.value || "").trim();
+          if (!title || !content) return;
+          const accName = document.getElementById("headerUserLabel")?.textContent?.trim() || "匿名网友";
+          const author = (authorEl?.value || "").trim() || accName;
+          const newPost = {
+            id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            author,
+            category: catEl?.value || "日常吐槽",
+            title,
+            content,
+            likes: 0,
+            replies: [],
+            created_at: new Date().toISOString()
+          };
+          posts.unshift(newPost);
+          saveLocal();
+          expandedReplies.add(newPost.id);
+          titleEl.value = "";
+          contentEl.value = "";
+          render();
+          await syncPostToCloud(newPost);
+        });
+
+        document.getElementById("forumCatTabs")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-fcat]");
+          if (!btn) return;
+          activeCat = btn.dataset.fcat;
+          document.querySelectorAll("#forumCatTabs .forum-cat-btn").forEach(b => {
+            const on = b.dataset.fcat === activeCat;
+            b.className = "forum-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer " + (on ? "bg-teal-600 text-white" : "bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]");
+          });
+          render();
+        });
+
+        document.getElementById("forumSearchInput")?.addEventListener("input", e => {
+          searchQ = e.target.value;
+          render();
+        });
+
+        document.getElementById("forumPostsList")?.addEventListener("click", async e => {
+          const likeBtn = e.target.closest("[data-forum-like]");
+          if (likeBtn) {
+            const p = posts.find(x => x.id === likeBtn.dataset.forumLike);
+            if (p) {
+              p.likes = (p.likes || 0) + 1;
+              saveLocal();
+              render();
+              await patchPostCloud(p.id, { likes: p.likes });
+            }
+            return;
+          }
+          const repBtn = e.target.closest("[data-forum-toggle-reply]");
+          if (repBtn) {
+            const id = repBtn.dataset.forumToggleReply;
+            if (expandedReplies.has(id)) expandedReplies.delete(id);
+            else expandedReplies.add(id);
+            render();
+          }
+        });
+
+        document.getElementById("forumPostsList")?.addEventListener("submit", async e => {
+          const form = e.target.closest("[data-forum-reply-form]");
+          if (!form) return;
+          e.preventDefault();
+          const id = form.dataset.forumReplyForm;
+          const input = form.querySelector("input");
+          const text = (input?.value || "").trim();
+          if (!text) return;
+          const p = posts.find(x => x.id === id);
+          if (!p) return;
+          const accName = document.getElementById("headerUserLabel")?.textContent?.trim() || "匿名网友";
+          p.replies = Array.isArray(p.replies) ? p.replies : [];
+          p.replies.push({
+            id: "rep_" + Date.now(),
+            author: accName,
+            content: text,
+            created_at: new Date().toISOString()
+          });
+          saveLocal();
+          render();
+          await patchPostCloud(p.id, { replies: p.replies });
+        });
+
+        document.getElementById("forumToggleSqlBtn")?.addEventListener("click", () => {
+          document.getElementById("forumSqlPanel")?.classList.toggle("hidden");
+        });
+        document.getElementById("forumCopySqlBtn")?.addEventListener("click", () => {
+          const txt = document.getElementById("forumSqlCode")?.textContent || "";
+          navigator.clipboard?.writeText(txt).then(() => {
+            if (typeof showToast === "function") showToast("已复制 Supabase 建表 SQL");
+          }).catch(() => {});
+        });
+
+        const openForum = () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("forum");
+          else document.getElementById("navForumBtn")?.click();
+          tryFetchCloud();
+        };
+        document.getElementById("heroGoForumBtn")?.addEventListener("click", openForum);
+        document.getElementById("clockGoForumCardBtn")?.addEventListener("click", openForum);
+        document.getElementById("backHomeFromForumBtn")?.addEventListener("click", () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("home");
+          else document.getElementById("navHomeBtn")?.click();
+        });
+
+        window.__webguysForumApi = {
+          getPosts: () => posts.slice(),
+          deletePost: async (id) => {
+            posts = posts.filter(p => p.id !== id);
+            saveLocal();
+            render();
+            if (cloudEnabled) {
+              try {
+                await fetch(`${SUPA_URL}/rest/v1/forum_posts?id=eq.${encodeURIComponent(id)}`, {
+                  method: "DELETE",
+                  headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` }
+                });
+              } catch (_) {}
+            }
+          }
+        };
+      })();
+
+      // ==================== MBTI 16-TYPE PERSONALITY TEST ENGINE ====================
+      (function () {
+        const QUESTIONS = [
+          // E vs I (axis 0)
+          { dim: 0, dimLabel: "能量来源 · E / I", q: "忙碌了一周后的周末，你更想怎么恢复精力？", a: "约上三两好友出门聚餐、聊天或探索新地方", b: "一个人待在房间里追剧、看书、打游戏或发呆" },
+          { dim: 0, dimLabel: "能量来源 · E / I", q: "走进一个大部分人都不认识的聚会场合时：", a: "很容易主动找话题破冰，越聊越兴奋", b: "倾向于待在角落或只和熟人待在一起" },
+          { dim: 0, dimLabel: "能量来源 · E / I", q: "遇到一个复杂问题需要理清思路时，你通常：", a: "找人当面讨论，说着说着思路就清晰了", b: "先自己安静想透彻或写下来，再和别人沟通" },
+          { dim: 0, dimLabel: "能量来源 · E / I", q: "在团队合作中，你更喜欢哪种状态？", a: "热烈的头脑风暴和即时语音/线下沟通", b: "各自独立完成负责部分，再异步同步结果" },
+          { dim: 0, dimLabel: "能量来源 · E / I", q: "别人对你的第一印象通常是：", a: "热情健谈、容易熟络", b: "沉稳安静、有点慢热" },
+          // S vs N (axis 1: positive = S, negative = N)
+          { dim: 1, dimLabel: "信息获取 · S / N", q: "学习一项新技能或阅读新说明书时，你更看重：", a: "具体的操作步骤、实际案例和立竿见影的效果", b: "背后的底层逻辑、整体框架与未来延伸可能" },
+          { dim: 1, dimLabel: "信息获取 · S / N", q: "聊天时，你更容易被哪类话题吸引？", a: "具体的生活趣事、美食攻略、真实发生的新闻", b: "脑洞大开的假设、哲学思辨、隐喻和未来趋势" },
+          { dim: 1, dimLabel: "信息获取 · S / N", q: "描述一件刚发生的事时，你习惯：", a: "按时间顺序交代清楚细节、人物和经过", b: "先抛核心印象或总结规律，细节经常一笔带过" },
+          { dim: 1, dimLabel: "信息获取 · S / N", q: "面对一项成熟但略显枯燥的常规任务：", a: "踏实按标准流程一步步做完，注重准确无误", b: "总忍不住想能不能换个更巧、更创新的做法" },
+          { dim: 1, dimLabel: "信息获取 · S / N", q: "你更相信哪种判断依据？", a: "眼见为实的经验、数据和过往先例", b: "直觉灵感、潜台词以及事物之间的隐性关联" },
+          // T vs F (axis 2: positive = T, negative = F)
+          { dim: 2, dimLabel: "决策方式 · T / F", q: "朋友向你倾诉烦心事时，你的第一反应更接近：", a: "帮他/她客观分析利弊，找出问题根源和解法", b: "先共情安抚情绪，站在对方角度表达理解与支持" },
+          { dim: 2, dimLabel: "决策方式 · T / F", q: "做重要决定（如换工作、买大件）时，最终拍板靠：", a: "理性列出优缺点和性价比清单，算清楚再选", b: "内心的真实感受、价值观以及是否让自己舒服" },
+          { dim: 2, dimLabel: "决策方式 · T / F", q: "在团队发生意见分歧时，你更看重：", a: "谁的方案逻辑更严密、效率更高、对事不对人", b: "大家的关系是否和谐，照顾到每个人的感受" },
+          { dim: 2, dimLabel: "决策方式 · T / F", q: "看到一部评价很高的电影，打动你的往往是：", a: "精密的叙事结构、逻辑反转或深刻的社会议题", b: "细腻的人物情感、氛围渲染与共鸣时刻" },
+          { dim: 2, dimLabel: "决策方式 · T / F", q: "被别人指出工作或作品中的不足时：", a: "只要说得有道理，哪怕语气直接也能接受", b: "更在意对方的表达方式，生硬批评会让人很受伤" },
+          // J vs P (axis 3: positive = J, negative = P)
+          { dim: 3, dimLabel: "生活节奏 · J / P", q: "准备一次三天两夜的旅行前，你通常会：", a: "提前做好日程表、订好酒店车票并列好清单", b: "定个大概方向和往返时间，到了当地看心情探索" },
+          { dim: 3, dimLabel: "生活节奏 · J / P", q: "面对截止日期（Deadline），你的习惯是：", a: "尽量提前规划好进度，留出充足缓冲时间", b: "越临近截止越有灵感，常常最后冲刺一把搞定" },
+          { dim: 3, dimLabel: "生活节奏 · J / P", q: "对于待办事项（To-do List）和计划表：", a: "喜欢把事情一件件划掉带来的掌控感", b: "列了也经常随情况变动，不喜欢被计划死死框住" },
+          { dim: 3, dimLabel: "生活节奏 · J / P", q: "房间或电脑桌面的日常状态更接近：", a: "分类明确、井井有条，用完尽量放回原位", b: "看似有点乱但自己知道东西在哪，定期集中收拾" },
+          { dim: 3, dimLabel: "生活节奏 · J / P", q: "周末突然被朋友约出门，而你原本另有安排：", a: "会有点被打乱节奏的不适，更喜欢提前约好", b: "说走就走！临时起意的惊喜往往更好玩" }
+        ];
+
+        const TYPES = {
+          INTJ: { name: "建筑师", group: "NT 分析家", tag: "独立深邃的战略规划者，用长远眼光构建系统。", str: "逻辑严密、极度独立、擅长远景规划与复杂问题拆解。", blind: "有时显得过于冷静疏离，容易对低效或不合逻辑的事缺乏耐心。", career: "系统架构师、战略顾问、科研学者、产品总监 · 最佳搭档：ENFP / ENTP" },
+          INTP: { name: "逻辑学家", group: "NT 分析家", tag: "永不满足的思考者，痴迷于探寻万物背后的原理。", str: "思维敏捷、求知欲强、擅长抽象推理与独立创新。", blind: "容易陷入过度思考而拖延落地，不擅长处理琐碎人情。", career: "算法工程师、理论研究者、数据分析师、独立开发者 · 最佳搭档：ENTJ / ENFJ" },
+          ENTJ: { name: "指挥官", group: "NT 分析家", tag: "果断有力的天生领导者，总能把愿景变成现实。", str: "行动力强、目标清晰、擅长统筹资源与带领团队突破。", blind: "可能过于强势或急躁，忽略他人情绪感受。", career: "企业高管、创业者、投资人、项目总监 · 最佳搭档：INTP / INFP" },
+          ENTP: { name: "辩论家", group: "NT 分析家", tag: "脑洞大开的灵感制造机，喜欢用智识挑战常规。", str: "创意爆发、口才出众、适应力极强且善于跨界破局。", blind: "三分钟热度，开局惊艳但后续收尾容易乏力。", career: "创意总监、产品经理、自媒体人、律师 · 最佳搭档：INFJ / INTJ" },
+          INFJ: { name: "提倡者", group: "NF 外交家", tag: "安静坚定的理想主义者，总能看穿人心深处的微光。", str: "洞察力极强、富有共情力、追求深层意义与长期价值。", blind: "容易过度内耗或承担过多他人情绪，理想化期待较高。", career: "心理咨询师、作家、UX设计师、教育工作者 · 最佳搭档：ENFP / ENTP" },
+          INFP: { name: "调停者", group: "NF 外交家", tag: "温柔浪漫的诗意灵魂，忠于内心最真实的价值观。", str: "共情细腻、想象力丰富、真诚善良且极具创作潜能。", blind: "面对现实冲突容易逃避，容易自我怀疑或拖延。", career: "插画师、文字工作者、心理辅导师、独立音乐人 · 最佳搭档：ENFJ / ENTJ" },
+          ENFJ: { name: "主人公", group: "NF 外交家", tag: "极具感染力的鼓舞者，天生懂得凝聚与成就他人。", str: "沟通共情双高、热情靠谱、善于激发团队潜能。", blind: "容易过度操心别人而忽略自己，难以拒绝他人请求。", career: "讲师培训师、人力资源总监、公关传播、社群主理人 · 最佳搭档：INFP / ISFP" },
+          ENFP: { name: "竞选者", group: "NF 外交家", tag: "永远对世界充满好奇的快乐能量体，自由而热烈。", str: "热情洋溢、人缘极佳、富有感染力与无限创意。", blind: "注意力容易分散，不喜欢枯燥重复的细节工作。", career: "品牌策划、导演编剧、市场营销、活动主理人 · 最佳搭档：INTJ / INFJ" },
+          ISTJ: { name: "物流师", group: "SJ 守护者", tag: "踏实可靠的秩序基石，说到做到从不掉链子。", str: "责任心极强、严谨细致、尊重事实与规则。", blind: "面对突发变化容易紧张，有时显得过于保守固执。", career: "审计师、法务合规、运维工程师、行政管理 · 最佳搭档：ESFP / ESTP" },
+          ISFJ: { name: "守卫者", group: "SJ 守护者", tag: "温暖细致的守护者，默默记住身边人的每件小事。", str: "体贴周到、耐心可靠、执行力强且极具奉献精神。", blind: "不善表达拒绝，委屈常常自己咽下去。", career: "医生护士、教师、行政主管、客户成功专家 · 最佳搭档：ESFP / ESTP" },
+          ESTJ: { name: "总经理", group: "SJ 守护者", tag: "雷厉风行的实干管理者，讲究效率与明确标准。", str: "组织力强、务实高效、敢于拍板并推进落地。", blind: "习惯按规矩办事，有时难以理解天马行空的想法。", career: "运营总监、银行高管、供应链管理、项目经理 · 最佳搭档：ISTP / INTP" },
+          ESFJ: { name: "执政官", group: "SJ 守护者", tag: "热心周到的社交粘合剂，最懂得营造温暖氛围。", str: "热情体贴、善于协调人际关系、责任感强。", blind: "非常在意他人评价，容易为维持表面和谐而委屈自己。", career: "公关礼仪、活动策划、教育管理、客户关系 · 最佳搭档：ISFP / ISTP" },
+          ISTP: { name: "鉴赏家", group: "SP 探险家", tag: "冷静酷飒的动手派极客，擅长在危机中拆解与修复。", str: "动手能力强、临危不乱、务实高效且不爱废话。", blind: "不喜欢被长期承诺束缚，情绪表达较为内敛。", career: "机械/硬件工程师、安全专家、摄影师、外科医生 · 最佳搭档：ESTJ / ESFJ" },
+          ISFP: { name: "探险家", group: "SP 探险家", tag: "敏感温柔的美学践行者，活在当下每一刻感官体验。", str: "审美在线、温和包容、活在当下且行动力灵活。", blind: "不擅长长远规划，面对竞争压力容易退缩。", career: "平面/服装设计师、咖啡师、摄影师、自由职业 · 最佳搭档：ENFJ / ESFJ" },
+          ESTP: { name: "企业家", group: "SP 探险家", tag: "精力充沛的行动派玩家，越是刺激的局面越兴奋。", str: "反应极快、敢闯敢干、社交敏锐且极具应变力。", blind: "容易冲动决策，对枯燥理论与长远条框缺乏耐心。", career: "商务拓展、销售冠军、创业者、极限运动教练 · 最佳搭档：ISFJ / ISTJ" },
+          ESFP: { name: "表演者", group: "SP 探险家", tag: "天生的聚光灯焦点，把平凡生活过成一场派对。", str: "乐观开朗、极富表现力、善于带动气氛与感知当下。", blind: "容易逃避沉重问题，存钱和长期规划相对薄弱。", career: "演艺主持、带货主播、旅游博主、潮流买手 · 最佳搭档：ISFJ / ISTJ" }
+        };
+
+        let curIdx = 0;
+        const answers = new Array(QUESTIONS.length).fill(null);
+
+        function renderQuestion() {
+          const item = QUESTIONS[curIdx];
+          document.getElementById("mbtiProgressText").textContent = `第 ${curIdx + 1} / ${QUESTIONS.length} 题`;
+          document.getElementById("mbtiDimBadge").textContent = item.dimLabel;
+          document.getElementById("mbtiProgressBar").style.width = `${((curIdx + 1) / QUESTIONS.length) * 100}%`;
+          document.getElementById("mbtiQuestionPrompt").textContent = `${curIdx + 1}. ${item.q}`;
+          document.getElementById("mbtiOptionAText").textContent = item.a;
+          document.getElementById("mbtiOptionBText").textContent = item.b;
+
+          const curAns = answers[curIdx];
+          document.querySelectorAll("#mbtiScaleButtons .mbti-scale-btn").forEach(btn => {
+            const v = Number(btn.dataset.val);
+            const active = curAns === v;
+            btn.className = "mbti-scale-btn py-2.5 px-1 rounded-xl border text-[11px] font-semibold transition cursor-pointer " +
+              (active ? "border-indigo-500 bg-indigo-600 text-white shadow" : "border-[var(--border-subtle)] bg-[var(--tab-active)] hover:border-indigo-500");
+          });
+
+          const prevBtn = document.getElementById("mbtiPrevBtn");
+          const nextBtn = document.getElementById("mbtiNextBtn");
+          if (prevBtn) prevBtn.disabled = curIdx === 0;
+          if (nextBtn) nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? "查看结果 ✓" : "下一题 →";
+        }
+
+        function computeResult() {
+          const scores = [0, 0, 0, 0]; // positive => E, S, T, J; negative => I, N, F, P
+          QUESTIONS.forEach((item, idx) => {
+            scores[item.dim] += (answers[idx] == null ? 0 : answers[idx]);
+          });
+          const letters = [
+            scores[0] >= 0 ? "E" : "I",
+            scores[1] >= 0 ? "S" : "N",
+            scores[2] >= 0 ? "T" : "F",
+            scores[3] >= 0 ? "J" : "P"
+          ];
+          const code = letters.join("");
+          const pcts = scores.map(s => {
+            const leftPct = Math.round(((s + 10) / 20) * 100);
+            return [leftPct, 100 - leftPct];
+          });
+          showResult(code, pcts);
+        }
+
+        function showResult(code, pcts) {
+          const info = TYPES[code] || TYPES.INTJ;
+          document.getElementById("mbtiQuizSection")?.classList.add("hidden");
+          document.getElementById("mbtiResultSection")?.classList.remove("hidden");
+          document.getElementById("mbtiResGroupBadge").textContent = info.group;
+          document.getElementById("mbtiResCode").textContent = code;
+          document.getElementById("mbtiResName").textContent = info.name;
+          document.getElementById("mbtiResTagline").textContent = info.tag;
+          document.getElementById("mbtiResStrengths").textContent = info.str;
+          document.getElementById("mbtiResBlindspots").textContent = info.blind;
+          document.getElementById("mbtiResCareers").textContent = info.career;
+
+          const axes = [
+            ["外向 E", "内向 I"],
+            ["实感 S", "直觉 N"],
+            ["理智 T", "情感 F"],
+            ["判断 J", "感知 P"]
+          ];
+          const barsEl = document.getElementById("mbtiDimBars");
+          if (barsEl) {
+            barsEl.innerHTML = axes.map(([l, r], i) => {
+              const [lp, rp] = pcts ? pcts[i] : (code[i] === l.slice(-1) ? [72, 28] : [28, 72]);
+              return `
+                <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3 space-y-1.5 text-xs">
+                  <div class="flex justify-between font-semibold">
+                    <span class="${lp >= rp ? 'text-indigo-600 dark:text-indigo-400' : 'text-[var(--text-secondary)]'}">${l} ${lp}%</span>
+                    <span class="${rp > lp ? 'text-purple-600 dark:text-purple-400' : 'text-[var(--text-secondary)]'}">${rp}% ${r}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-purple-500/25 overflow-hidden">
+                    <div class="h-full bg-indigo-600 rounded-full" style="width:${lp}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+
+        function renderAllGrid() {
+          const grid = document.getElementById("mbtiAllGrid");
+          if (!grid) return;
+          grid.innerHTML = Object.entries(TYPES).map(([code, info]) => `
+            <button type="button" data-mbti-pick="${code}" class="rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-indigo-500/15 border border-[var(--border-subtle)] p-2.5 text-left transition cursor-pointer">
+              <div class="font-mono text-xs font-black text-indigo-600 dark:text-indigo-400">${code}</div>
+              <div class="text-[11px] font-semibold truncate">${info.name}</div>
+            </button>
+          `).join("");
+        }
+
+        document.getElementById("mbtiScaleButtons")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-val]");
+          if (!btn) return;
+          answers[curIdx] = Number(btn.dataset.val);
+          if (curIdx < QUESTIONS.length - 1) {
+            curIdx++;
+            renderQuestion();
+          } else {
+            computeResult();
+          }
+        });
+
+        document.getElementById("mbtiPrevBtn")?.addEventListener("click", () => {
+          if (curIdx > 0) { curIdx--; renderQuestion(); }
+        });
+        document.getElementById("mbtiNextBtn")?.addEventListener("click", () => {
+          if (curIdx < QUESTIONS.length - 1) { curIdx++; renderQuestion(); }
+          else computeResult();
+        });
+        document.getElementById("mbtiRestartBtn")?.addEventListener("click", () => {
+          curIdx = 0;
+          answers.fill(null);
+          document.getElementById("mbtiResultSection")?.classList.add("hidden");
+          document.getElementById("mbtiQuizSection")?.classList.remove("hidden");
+          renderQuestion();
+        });
+        document.getElementById("mbtiQuickDemoBtn")?.addEventListener("click", () => {
+          const pool = [-2, -1, 1, 2];
+          for (let i = 0; i < answers.length; i++) answers[i] = pool[Math.floor(Math.random() * pool.length)];
+          computeResult();
+        });
+        document.getElementById("mbtiAllGrid")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-mbti-pick]");
+          if (btn) showResult(btn.dataset.mbtiPick, null);
+        });
+        document.getElementById("mbtiCopyResBtn")?.addEventListener("click", () => {
+          const code = document.getElementById("mbtiResCode")?.textContent || "";
+          const name = document.getElementById("mbtiResName")?.textContent || "";
+          const tag = document.getElementById("mbtiResTagline")?.textContent || "";
+          navigator.clipboard?.writeText(`我的 MBTI 人格测试结果：${code}（${name}）— ${tag}`).then(() => {
+            if (typeof showToast === "function") showToast("已复制 MBTI 测试结果");
+          }).catch(() => {});
+        });
+
+        const openMbti = () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("mbti");
+          else document.getElementById("navMbtiBtn")?.click();
+        };
+        document.getElementById("heroGoMbtiBtn")?.addEventListener("click", openMbti);
+        document.getElementById("homeGoMbtiCardBtn")?.addEventListener("click", openMbti);
+        document.getElementById("backHomeFromMbtiBtn")?.addEventListener("click", () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("home");
+          else document.getElementById("navHomeBtn")?.click();
+        });
+
+        renderQuestion();
+        renderAllGrid();
+      })();
+
+
+      // ==================== ADMIN CONTROL PANEL ENGINE ====================
+      (function () {
+        const ADMIN_PWD = "12344321";
+        const ANN_LS_KEY = "webguys_announcements_v1";
+        const FLAGS_LS_KEY = "webguys_feature_flags_v1";
+
+        const MANAGED_FEATURES = [
+          { key: "cangshuge", name: "藏书阁 · 书目索引", icon: "📚" },
+          { key: "forum", name: "极简论坛广场", icon: "💬" },
+          { key: "mbti", name: "MBTI 16型人格测试", icon: "🧠" },
+          { key: "muskgame", name: "花光马斯克的钱小游戏", icon: "💸" },
+          { key: "checkin", name: "每日签到与抽签", icon: "🎋" },
+          { key: "casino", name: "拉斯维加斯虚拟赌场", icon: "🎰" },
+          { key: "chat", name: "阅后即焚即时通信", icon: "🔥" },
+          { key: "reaction", name: "反应力测试", icon: "⚡" },
+          { key: "jaychou", name: "周杰伦音乐纪念页", icon: "🎹" },
+          { key: "express", name: "快递查询", icon: "📦" },
+          { key: "antiasian", name: "反亚裔暴力纪念站", icon: "🕯️" }
+        ];
+
+        let isAuthed = false;
+        let announcements = [];
+        let flags = {};
+
+        try {
+          const rawA = localStorage.getItem(ANN_LS_KEY);
+          if (rawA) announcements = JSON.parse(rawA) || [];
+        } catch (_) {}
+        try {
+          const rawF = localStorage.getItem(FLAGS_LS_KEY);
+          if (rawF) flags = JSON.parse(rawF) || {};
+        } catch (_) {}
+
+        const SUPA_URL = typeof DEFAULT_SUPABASE_URL !== "undefined" ? DEFAULT_SUPABASE_URL : "https://huisjkfphwnjbothyzqo.supabase.co";
+        const SUPA_KEY = typeof DEFAULT_SUPABASE_ANON_KEY !== "undefined" ? DEFAULT_SUPABASE_ANON_KEY : "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+        let adminCloudOk = false;
+
+        async function pushAdminConfigToCloud() {
+          const badge = document.getElementById("adminCloudStatusBadge");
+          try {
+            const res = await fetch(`${SUPA_URL}/rest/v1/site_admin_config`, {
+              method: "POST",
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+              body: JSON.stringify({ id: "global", announcements, feature_flags: flags, updated_at: new Date().toISOString() })
+            });
+            if (!res.ok) throw new Error("push failed");
+            adminCloudOk = true;
+            if (badge) badge.textContent = "已同步至 Supabase 云端（全站实时生效）";
+          } catch (_) {
+            adminCloudOk = false;
+            if (badge) badge.textContent = "本地已生效（点击「全站同步 SQL」建表后可同步所有人）";
+          }
+        }
+
+        async function pullAdminConfigFromCloud() {
+          const badge = document.getElementById("adminCloudStatusBadge");
+          try {
+            const res = await fetch(`${SUPA_URL}/rest/v1/site_admin_config?id=eq.global&select=*`, {
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` }
+            });
+            if (!res.ok) throw new Error("pull failed");
+            const rows = await res.json();
+            adminCloudOk = true;
+            if (badge) badge.textContent = "已连接 Supabase 云端（公告与开关全站同步）";
+            if (Array.isArray(rows) && rows.length) {
+              const row = rows[0];
+              if (Array.isArray(row.announcements)) {
+                announcements = row.announcements;
+                try { localStorage.setItem(ANN_LS_KEY, JSON.stringify(announcements)); } catch (_) {}
+              }
+              if (row.feature_flags && typeof row.feature_flags === "object") {
+                flags = row.feature_flags;
+                try { localStorage.setItem(FLAGS_LS_KEY, JSON.stringify(flags)); } catch (_) {}
+              }
+              renderGlobalAnnouncements();
+              if (isAuthed) { renderAdminAnns(); renderAdminFlags(); }
+            }
+          } catch (_) {
+            adminCloudOk = false;
+            if (badge) badge.textContent = "本地模式（点击「全站同步 SQL」建表后可同步所有人）";
+          }
+        }
+
+        const adminBc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("webguys_admin_sync") : null;
+        const FEATURE_BTN_MAP = {
+          cangshuge: ["navCangshugeBtn", "heroGoCangshugeBtn", "homeGoCangshugeCardBtn", "gatewayEnterCangshugeBtn"],
+          forum: ["navForumBtn", "heroGoForumBtn", "clockGoForumCardBtn"],
+          mbti: ["navMbtiBtn", "heroGoMbtiBtn", "homeGoMbtiCardBtn"],
+          muskgame: ["navMuskGameBtn", "heroGoMuskGameBtn", "homeGoMuskGameCardBtn"],
+          checkin: ["navCheckinBtn", "heroGoCheckinBtn", "homeGoCheckinCardBtn"],
+          casino: ["navCasinoBtn", "heroGoCasinoBtn", "homeGoCasinoCardBtn", "gatewayEnterCasinoBtn"],
+          chat: ["navChatBtn", "heroGoChatBtn", "homeGoChatCardBtn", "gatewayEnterChatBtn"],
+          reaction: ["navReactionBtn", "heroGoReactionBtn", "homeGoReactionCardBtn", "gatewayEnterReactionBtn"],
+          jaychou: ["navJayChouBtn", "heroGoJayChouBtn", "homeGoJayChouCardBtn"],
+          express: ["navExpressBtn", "heroGoExpressBtn", "homeGoExpressCardBtn"],
+          antiasian: ["navAntiAsianBtn", "gatewayEnterAntiAsianBtn"]
+        };
+
+        function applyAllAdminChangesImmediately() {
+          renderGlobalAnnouncements();
+          Object.entries(FEATURE_BTN_MAP).forEach(([key, ids]) => {
+            const disabled = flags[key] === false;
+            ids.forEach(id => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              el.classList.toggle("opacity-45", disabled);
+              el.setAttribute("data-feature-disabled", disabled ? "1" : "0");
+            });
+          });
+        }
+
+        function broadcastLocalSync() {
+          if (adminBc) {
+            try { adminBc.postMessage({ announcements, feature_flags: flags }); } catch (_) {}
+          }
+        }
+
+        function saveAnns() {
+          try { localStorage.setItem(ANN_LS_KEY, JSON.stringify(announcements)); } catch (_) {}
+          applyAllAdminChangesImmediately();
+          broadcastLocalSync();
+          pushAdminConfigToCloud();
+        }
+        function saveFlags() {
+          try { localStorage.setItem(FLAGS_LS_KEY, JSON.stringify(flags)); } catch (_) {}
+          applyAllAdminChangesImmediately();
+          broadcastLocalSync();
+          pushAdminConfigToCloud();
+        }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        }
+
+        window.__webguysIsFeatureEnabled = function (key) {
+          if (!key || key === "home" || key === "admin" || key === "clock") return true;
+          return flags[key] !== false;
+        };
+
+        function renderGlobalAnnouncements() {
+          const bar = document.getElementById("globalAnnouncementBar");
+          if (!bar) return;
+          if (!announcements.length) {
+            bar.classList.add("hidden");
+            bar.innerHTML = "";
+            return;
+          }
+          bar.classList.remove("hidden");
+          const styles = {
+            info: "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:text-blue-200",
+            warn: "border-rose-500/35 bg-rose-500/10 text-rose-800 dark:text-rose-200",
+            ok: "border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
+          };
+          const icons = { info: "[公告]", warn: "[提醒]", ok: "[上新]" };
+          bar.innerHTML = announcements.map(a => `
+            <div class="glass-card rounded-2xl px-4 py-2.5 border ${styles[a.level] || styles.info} flex items-start justify-between gap-3 text-xs">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="shrink-0">${icons[a.level] || "[公告]"}</span>
+                <div class="min-w-0">
+                  <strong class="font-bold mr-1.5">${esc(a.title)}</strong>
+                  <span class="opacity-90">${esc(a.body)}</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono opacity-65 shrink-0">${esc(a.time || "")}</span>
+            </div>
+          `).join("");
+        }
+
+        function renderAdminAnns() {
+          const list = document.getElementById("adminAnnList");
+          if (!list) return;
+          if (!announcements.length) {
+            list.innerHTML = '<div class="text-center py-6 text-xs text-[var(--text-secondary)]">暂无全站公告，上方可新增发布。</div>';
+            return;
+          }
+          list.innerHTML = announcements.map(a => `
+            <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 flex items-start justify-between gap-3 text-xs">
+              <div class="space-y-0.5 min-w-0">
+                <div class="font-bold flex items-center gap-2">
+                  <span>${esc(a.title)}</span>
+                  <span class="text-[10px] font-mono opacity-60">${esc(a.time || "")}</span>
+                </div>
+                <p class="text-[var(--text-secondary)] leading-relaxed">${esc(a.body)}</p>
+              </div>
+              <button type="button" data-admin-del-ann="${esc(a.id)}" class="px-3 py-1.5 rounded-xl bg-rose-600/15 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 text-[11px] font-semibold shrink-0 transition cursor-pointer">删除</button>
+            </div>
+          `).join("");
+        }
+
+        function renderAdminPosts() {
+          const list = document.getElementById("adminPostsList");
+          const totalEl = document.getElementById("adminPostTotal");
+          const posts = window.__webguysForumApi ? window.__webguysForumApi.getPosts() : [];
+          if (totalEl) totalEl.textContent = posts.length;
+          if (!list) return;
+          if (!posts.length) {
+            list.innerHTML = '<div class="text-center py-6 text-xs text-[var(--text-secondary)]">当前论坛没有帖子。</div>';
+            return;
+          }
+          list.innerHTML = posts.map(p => `
+            <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 flex items-start justify-between gap-3 text-xs">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-700 dark:text-teal-300 text-[10px] font-semibold">${esc(p.category)}</span>
+                  <span class="font-bold truncate">${esc(p.title)}</span>
+                </div>
+                <div class="text-[11px] text-[var(--text-secondary)]">作者：${esc(p.author)} · 赞 ${p.likes || 0} · 💬 ${(p.replies || []).length}</div>
+              </div>
+              <button type="button" data-admin-del-post="${esc(p.id)}" class="px-3 py-1.5 rounded-xl bg-rose-600/15 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 text-[11px] font-semibold shrink-0 transition cursor-pointer">删除帖子</button>
+            </div>
+          `).join("");
+        }
+
+        function renderAdminFlags() {
+          const grid = document.getElementById("adminFlagsGrid");
+          if (!grid) return;
+          grid.innerHTML = MANAGED_FEATURES.map(f => {
+            const on = flags[f.key] !== false;
+            return `
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${f.icon} ${esc(f.name)}</div>
+                  <div class="text-[11px] font-mono mt-0.5 ${on ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${on ? '已开放' : '已暂时关闭'}</div>
+                </div>
+                <button type="button" data-admin-toggle-flag="${f.key}" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition cursor-pointer ${on ? 'bg-rose-600/15 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">${on ? '暂时关闭' : '恢复开放'}</button>
+              </div>
+            `;
+          }).join("");
+        }
+
+        function setAuthState(authed) {
+          isAuthed = authed;
+          document.getElementById("adminAuthBox")?.classList.toggle("hidden", authed);
+          document.getElementById("adminDashboard")?.classList.toggle("hidden", !authed);
+          document.getElementById("adminLockBtn")?.classList.toggle("hidden", !authed);
+          if (authed) {
+            renderAdminAnns();
+            renderAdminPosts();
+            renderAdminFlags();
+          }
+        }
+
+        document.getElementById("adminAuthBox")?.addEventListener("submit", e => {
+          e.preventDefault();
+          const inp = document.getElementById("adminPasswordInput");
+          const err = document.getElementById("adminAuthError");
+          if ((inp?.value || "").trim() === ADMIN_PWD) {
+            err?.classList.add("hidden");
+            inp.value = "";
+            setAuthState(true);
+            if (typeof showToast === "function") showToast("管理员身份验证成功");
+          } else {
+            err?.classList.remove("hidden");
+          }
+        });
+
+        document.getElementById("adminLockBtn")?.addEventListener("click", () => {
+          setAuthState(false);
+          if (typeof showToast === "function") showToast("已锁定管理员后台");
+        });
+
+        document.getElementById("adminSubTabs")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-atab]");
+          if (!btn) return;
+          const tab = btn.dataset.atab;
+          document.querySelectorAll("#adminSubTabs .admin-tab-btn").forEach(b => {
+            const on = b.dataset.atab === tab;
+            b.className = "admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold cursor-pointer " + (on ? "bg-rose-600 text-white" : "bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]");
+          });
+          document.getElementById("adminPanelAnn")?.classList.toggle("hidden", tab !== "ann");
+          document.getElementById("adminPanelPosts")?.classList.toggle("hidden", tab !== "posts");
+          document.getElementById("adminPanelFlags")?.classList.toggle("hidden", tab !== "flags");
+          if (tab === "posts") renderAdminPosts();
+        });
+
+        document.getElementById("adminAddAnnForm")?.addEventListener("submit", e => {
+          e.preventDefault();
+          const titleEl = document.getElementById("adminAnnTitleInput");
+          const levelEl = document.getElementById("adminAnnLevelInput");
+          const bodyEl = document.getElementById("adminAnnBodyInput");
+          const title = (titleEl?.value || "").trim();
+          const body = (bodyEl?.value || "").trim();
+          if (!title || !body) return;
+          const d = new Date();
+          const pad = n => String(n).padStart(2, "0");
+          announcements.unshift({
+            id: "ann_" + Date.now(),
+            title,
+            body,
+            level: levelEl?.value || "info",
+            time: `${d.getMonth()+1}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+          });
+          saveAnns();
+          titleEl.value = "";
+          bodyEl.value = "";
+          renderAdminAnns();
+          renderGlobalAnnouncements();
+          if (typeof showToast === "function") showToast("已发布全站公告");
+        });
+
+        document.getElementById("adminAnnList")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-admin-del-ann]");
+          if (!btn) return;
+          announcements = announcements.filter(a => a.id !== btn.dataset.adminDelAnn);
+          saveAnns();
+          renderAdminAnns();
+          renderGlobalAnnouncements();
+        });
+
+        document.getElementById("adminRefreshPostsBtn")?.addEventListener("click", renderAdminPosts);
+        document.getElementById("adminPostsList")?.addEventListener("click", async e => {
+          const btn = e.target.closest("[data-admin-del-post]");
+          if (!btn) return;
+          if (window.__webguysForumApi) {
+            await window.__webguysForumApi.deletePost(btn.dataset.adminDelPost);
+            renderAdminPosts();
+            if (typeof showToast === "function") showToast("已删除该帖子");
+          }
+        });
+
+        document.getElementById("adminFlagsGrid")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-admin-toggle-flag]");
+          if (!btn) return;
+          const k = btn.dataset.adminToggleFlag;
+          flags[k] = flags[k] === false;
+          saveFlags();
+          renderAdminFlags();
+        });
+
+        document.getElementById("adminEnableAllFlagsBtn")?.addEventListener("click", () => {
+          flags = {};
+          saveFlags();
+          renderAdminFlags();
+          if (typeof showToast === "function") showToast("已恢复全部功能开放");
+        });
+
+        let openedFromLogin = false;
+        document.getElementById("loginOpenAdminBtn")?.addEventListener("click", () => {
+          openedFromLogin = true;
+          const gate = document.getElementById("loginGateModal");
+          gate?.classList.add("hidden");
+          gate?.classList.remove("flex");
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("admin");
+        });
+        document.getElementById("backHomeFromAdminBtn")?.addEventListener("click", () => {
+          if (openedFromLogin) {
+            openedFromLogin = false;
+            const gate = document.getElementById("loginGateModal");
+            gate?.classList.remove("hidden");
+            gate?.classList.add("flex");
+          } else if (typeof window.__webguysSwitchPage === "function") {
+            window.__webguysSwitchPage("home");
+          } else {
+            document.getElementById("navHomeBtn")?.click();
+          }
+        });
+
+        document.getElementById("adminToggleSqlBtn")?.addEventListener("click", () => {
+          document.getElementById("adminSqlPanel")?.classList.toggle("hidden");
+        });
+        document.getElementById("adminCopySqlBtn")?.addEventListener("click", () => {
+          const txt = document.getElementById("adminSqlCode")?.textContent || "";
+          navigator.clipboard?.writeText(txt).then(() => {
+            if (typeof showToast === "function") showToast("已复制全站同步建表 SQL");
+          }).catch(() => {});
+        });
+
+        document.getElementById("adminSaveApplyNowBtn")?.addEventListener("click", async () => {
+          try {
+            localStorage.setItem(ANN_LS_KEY, JSON.stringify(announcements));
+            localStorage.setItem(FLAGS_LS_KEY, JSON.stringify(flags));
+          } catch (_) {}
+          applyAllAdminChangesImmediately();
+          broadcastLocalSync();
+          await pushAdminConfigToCloud();
+          if (typeof showToast === "function") showToast("已保存并立即生效");
+        });
+
+        if (adminBc) {
+          adminBc.onmessage = (ev) => {
+            if (!ev.data) return;
+            if (Array.isArray(ev.data.announcements)) announcements = ev.data.announcements;
+            if (ev.data.feature_flags) flags = ev.data.feature_flags;
+            applyAllAdminChangesImmediately();
+            if (isAuthed) { renderAdminAnns(); renderAdminFlags(); }
+          };
+        }
+        window.addEventListener("storage", (e) => {
+          if (e.key === ANN_LS_KEY && e.newValue) {
+            try { announcements = JSON.parse(e.newValue) || []; applyAllAdminChangesImmediately(); } catch (_) {}
+          }
+          if (e.key === FLAGS_LS_KEY && e.newValue) {
+            try { flags = JSON.parse(e.newValue) || {}; applyAllAdminChangesImmediately(); } catch (_) {}
+          }
+        });
+        let lastCloudPull = 0;
+        window.addEventListener("focus", () => {
+          if (Date.now() - lastCloudPull > 15000) {
+            lastCloudPull = Date.now();
+            pullAdminConfigFromCloud();
+          }
+        });
+
+        applyAllAdminChangesImmediately();
+        pullAdminConfigFromCloud();
+      })();
+
+
+      // ==================== 6-CHAR PASSKEY CROSS-DEVICE LOGIN ====================
+      (function () {
+        const LS_KEY = "webguys_passkey_sessions_v1";
+        const SUPA_URL = typeof DEFAULT_SUPABASE_URL !== "undefined" ? DEFAULT_SUPABASE_URL : "https://huisjkfphwnjbothyzqo.supabase.co";
+        const SUPA_KEY = typeof DEFAULT_SUPABASE_ANON_KEY !== "undefined" ? DEFAULT_SUPABASE_ANON_KEY : "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
+        const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+        function gen6() {
+          let out = "";
+          for (let i = 0; i < 6; i++) out += CHARS[Math.floor(Math.random() * CHARS.length)];
+          return out;
+        }
+        function readLocal() {
+          try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (_) { return {}; }
+        }
+        function saveLocal(map) {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(map)); } catch (_) {}
+        }
+
+        async function createPasskey() {
+          const code = gen6();
+          const dispEl = document.getElementById("passkeyGenCodeDisplay");
+          const stEl = document.getElementById("passkeyGenStatusText");
+          if (dispEl) dispEl.textContent = code;
+
+          let email = "guest@webguys.local";
+          let dname = document.getElementById("headerUserLabel")?.textContent?.trim() || "游客";
+          try {
+            const sess = JSON.parse(localStorage.getItem("webguys_supabase_session") || "null");
+            if (sess && sess.email) email = sess.email;
+          } catch (_) {}
+
+          const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+          const map = readLocal();
+          map[code] = { code, email, display_name: dname, expires_at: expiresAt };
+          saveLocal(map);
+
+          try {
+            const res = await fetch(`${SUPA_URL}/rest/v1/passkey_login_sessions`, {
+              method: "POST",
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+              body: JSON.stringify({ code, email, display_name: dname, expires_at: expiresAt })
+            });
+            if (!res.ok) throw new Error("supa");
+            if (stEl) stEl.textContent = "🟢 已同步至云端（5分钟内有效），可在另一台手机输入登录";
+          } catch (_) {
+            if (stEl) stEl.textContent = "💾 本地已生成（5分钟内有效；如需跨手机请先运行下方 SQL）";
+          }
+        }
+
+        document.getElementById("homeOpenPasskeyBtn")?.addEventListener("click", () => {
+          const m = document.getElementById("passkeyGenModal");
+          m?.classList.remove("hidden");
+          m?.classList.add("flex");
+          createPasskey();
+        });
+        document.getElementById("closePasskeyGenBtn")?.addEventListener("click", () => {
+          const m = document.getElementById("passkeyGenModal");
+          m?.classList.add("hidden");
+          m?.classList.remove("flex");
+        });
+        document.getElementById("passkeyGenModal")?.addEventListener("click", e => {
+          if (e.target.id === "passkeyGenModal") {
+            e.target.classList.add("hidden");
+            e.target.classList.remove("flex");
+          }
+        });
+        document.getElementById("passkeyRefreshCodeBtn")?.addEventListener("click", createPasskey);
+        document.getElementById("passkeyCopyCodeBtn")?.addEventListener("click", () => {
+          const code = document.getElementById("passkeyGenCodeDisplay")?.textContent || "";
+          navigator.clipboard?.writeText(code).then(() => {
+            if (typeof showToast === "function") showToast("已复制 6 位通行密钥：" + code);
+          }).catch(() => {});
+        });
+        document.getElementById("passkeyToggleSqlBtn")?.addEventListener("click", () => {
+          document.getElementById("passkeySqlPanel")?.classList.toggle("hidden");
+        });
+        document.getElementById("passkeyCopySqlBtn")?.addEventListener("click", () => {
+          const sql = document.getElementById("passkeySqlCode")?.textContent || "";
+          navigator.clipboard?.writeText(sql).then(() => {
+            if (typeof showToast === "function") showToast("已复制通行密钥建表 SQL");
+          }).catch(() => {});
+        });
+
+        async function verifyPasskey() {
+          const inp = document.getElementById("passkeyCodeInput");
+          const err = document.getElementById("passkeyLoginErrorMsg");
+          const code = (inp?.value || "").trim().toUpperCase();
+          if (code.length !== 6) {
+            if (err) { err.textContent = "请输入完整的 6 位通行密钥字符"; err.classList.remove("hidden"); }
+            return;
+          }
+          if (err) err.classList.add("hidden");
+
+          let found = null;
+          try {
+            const res = await fetch(`${SUPA_URL}/rest/v1/passkey_login_sessions?code=eq.${encodeURIComponent(code)}&select=*`, {
+              headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` }
+            });
+            if (res.ok) {
+              const rows = await res.json();
+              if (Array.isArray(rows) && rows.length) found = rows[0];
+            }
+          } catch (_) {}
+
+          if (!found) {
+            const map = readLocal();
+            if (map[code]) found = map[code];
+          }
+
+          if (!found) {
+            if (err) { err.textContent = "通行密钥无效或未同步，请核对后重试"; err.classList.remove("hidden"); }
+            return;
+          }
+          if (found.expires_at && new Date(found.expires_at).getTime() < Date.now()) {
+            if (err) { err.textContent = "该通行密钥已过期，请在已登录设备重新生成"; err.classList.remove("hidden"); }
+            return;
+          }
+
+          try {
+            localStorage.setItem("webguys_supabase_session", JSON.stringify({ email: found.email, access_token: "passkey_verified" }));
+            if (found.display_name) localStorage.setItem("webguys_name_" + found.email, found.display_name);
+          } catch (_) {}
+
+          const gate = document.getElementById("loginGateModal");
+          gate?.classList.add("hidden");
+          gate?.classList.remove("flex");
+          if (typeof window.__webguysShowGateway === "function") window.__webguysShowGateway();
+          if (typeof showToast === "function") showToast("通行密钥验证成功，欢迎回来 " + (found.display_name || ""));
+        }
+
+        document.getElementById("passkeyVerifyBtn")?.addEventListener("click", verifyPasskey);
+        document.getElementById("passkeyCodeInput")?.addEventListener("keydown", e => {
+          if (e.key === "Enter") { e.preventDefault(); verifyPasskey(); }
+        });
+      })();
+
+      // ==================== SPEND ELON MUSK'S MONEY SIMULATOR ====================
+      (function () {
+        const INITIAL_MONEY = 400000000000; // $400B simulated
+        const CATALOG = [
+          { id: "m1", cat: "豪车", icon: "🏎️", name: "布加迪 Chiron 定制版", price: 3500000 },
+          { id: "m2", cat: "豪车", icon: "🚘", name: "黄金劳斯莱斯幻影", price: 12000000 },
+          { id: "m3", cat: "豪车", icon: "🏁", name: "法拉利 250 GTO 典藏", price: 70000000 },
+          { id: "m4", cat: "豪车", icon: "🏭", name: "买下整条超跑生产线", price: 850000000 },
+          { id: "m5", cat: "豪宅", icon: "🏙️", name: "一线江景顶层复式", price: 28000000 },
+          { id: "m6", cat: "豪宅", icon: "🏰", name: "比弗利山庄超级庄园", price: 165000000 },
+          { id: "m7", cat: "豪宅", icon: "🏝️", name: "热带私人度假岛屿", price: 500000000 },
+          { id: "m8", cat: "豪宅", icon: "🏯", name: "重建中世纪奇幻古堡", price: 1200000000 },
+          { id: "m9", cat: "私人飞机", icon: "✈️", name: "湾流 G700 旗舰公务机", price: 78000000 },
+          { id: "m10", cat: "私人飞机", icon: "🛫", name: "定制波音 747 空中行宫", price: 420000000 },
+          { id: "m11", cat: "私人飞机", icon: "🛩️", name: "组建 10 架私人机队", price: 1800000000 },
+          { id: "m12", cat: "火箭发射", icon: "🚀", name: "猎鹰 9 号单次发射", price: 67000000 },
+          { id: "m13", cat: "火箭发射", icon: "🛰️", name: "星舰 Starship 整箭发射", price: 150000000 },
+          { id: "m14", cat: "火箭发射", icon: "🌕", name: "月球环绕包机船票", price: 1500000000 },
+          { id: "m15", cat: "火箭发射", icon: "🪐", name: "火星殖民基地首期工程", price: 45000000000 },
+          { id: "m16", cat: "慈善项目", icon: "🏫", name: "捐建 1000 所希望小学", price: 500000000 },
+          { id: "m17", cat: "慈善项目", icon: "💧", name: "全球清洁饮用水计划", price: 3500000000 },
+          { id: "m18", cat: "慈善项目", icon: "🌳", name: "热带雨林永久保护基金", price: 8000000000 },
+          { id: "m19", cat: "慈善项目", icon: "🧬", name: "攻克罕见病百亿科研基金", price: 15000000000 },
+          { id: "m20", cat: "离谱脑洞", icon: "🧋", name: "请全地球人喝一杯奶茶", price: 18000000000 },
+          { id: "m21", cat: "离谱脑洞", icon: "📱", name: "在月球表面刻巨型二维码", price: 32000000000 },
+          { id: "m22", cat: "离谱脑洞", icon: "🐱", name: "给每只流浪猫配智能豪宅", price: 12000000000 },
+          { id: "m23", cat: "离谱脑洞", icon: "🐦", name: "买下一家社交平台再改名", price: 44000000000 },
+          { id: "m24", cat: "离谱脑洞", icon: "🌊", name: "太平洋建造浮动科幻之城", price: 80000000000 }
+        ];
+
+        const ACHIEVEMENTS = [
+          { id: "first", name: "初尝挥霍", check: st => st.totalClicks >= 1 },
+          { id: "combo5", name: "手速狂飙 (5连击)", check: st => st.maxCombo >= 5 },
+          { id: "rocket", name: "航天大亨", check: st => (st.catSpent["火箭发射"] || 0) >= 1000000000 },
+          { id: "charity", name: "全球大慈善家", check: st => (st.catSpent["慈善项目"] || 0) >= 5000000000 },
+          { id: "weird", name: "脑洞之王", check: st => (st.catSpent["离谱脑洞"] || 0) >= 30000000000 },
+          { id: "half", name: "千亿清零大师", check: st => st.spent >= 200000000000 }
+        ];
+
+        let state = {};
+        let timerHandle = null;
+
+        function fmtMoney(n) {
+          return "$" + Math.max(0, Math.round(n)).toLocaleString("en-US");
+        }
+        function fmtShort(n) {
+          if (n >= 1e9) return "$" + (n / 1e9).toFixed(2).replace(/\.00$/, "") + "B";
+          if (n >= 1e6) return "$" + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+          return fmtMoney(n);
+        }
+
+        function resetGame() {
+          if (timerHandle) clearInterval(timerHandle);
+          const dur = Number(document.getElementById("muskDurationSel")?.value || 90);
+          state = {
+            balance: INITIAL_MONEY,
+            spent: 0,
+            timeLeft: dur,
+            started: false,
+            ended: false,
+            cat: "全部",
+            mult: 1,
+            combo: 0,
+            maxCombo: 0,
+            lastBuyTs: 0,
+            totalClicks: 0,
+            discountUntil: 0,
+            nextEventAt: 10,
+            counts: {},
+            catSpent: {},
+            history: [],
+            topPurchase: { name: "暂无", cost: 0 },
+            unlocked: new Set()
+          };
+          document.getElementById("muskPlayArea")?.classList.remove("hidden");
+          document.getElementById("muskSettlementArea")?.classList.add("hidden");
+          document.getElementById("muskEventBanner")?.classList.add("hidden");
+          renderHUD();
+          renderItems();
+          renderAchievements();
+          renderHistory();
+        }
+
+        function startTimerIfNeeded() {
+          if (state.started || state.ended) return;
+          state.started = true;
+          timerHandle = setInterval(() => {
+            if (state.ended) return;
+            state.timeLeft--;
+            if (Date.now() - state.lastBuyTs > 2500 && state.combo > 0) state.combo = 0;
+            if (state.totalClicks >= state.nextEventAt) {
+              triggerRandomEvent();
+              state.nextEventAt += 12;
+            }
+            renderHUD();
+            if (state.timeLeft <= 0) finishGame();
+          }, 1000);
+        }
+
+        function triggerRandomEvent() {
+          const banner = document.getElementById("muskEventBanner");
+          if (!banner) return;
+          const r = Math.random();
+          let msg = "";
+          if (r < 0.45) {
+            state.discountUntil = Date.now() + 8000;
+            msg = "随机事件【黑五狂欢】：未来 8 秒全场商品限时 5 折，抓紧扫货！";
+          } else if (r < 0.75) {
+            const bonus = 15000000000;
+            state.balance += bonus;
+            msg = "随机事件【股价暴涨】：你的模拟账户又多了 $15B，花钱难度升级！";
+          } else {
+            const fee = Math.min(state.balance, 20000000000);
+            state.balance -= fee;
+            state.spent += fee;
+            msg = "随机事件【太空发射加急费】：系统自动扣除 $20B 推进剂加急费！";
+          }
+          banner.textContent = msg;
+          banner.classList.remove("hidden");
+          setTimeout(() => banner.classList.add("hidden"), 6000);
+        }
+
+        function spawnFloatText(text) {
+          const layer = document.getElementById("muskFloatLayer");
+          if (!layer) return;
+          const el = document.createElement("div");
+          el.textContent = text;
+          el.className = "absolute font-mono text-sm sm:text-base font-black text-rose-400 animate-bounce";
+          el.style.left = (15 + Math.random() * 65) + "%";
+          el.style.top = (15 + Math.random() * 55) + "%";
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), 750);
+        }
+
+        function buyItem(id) {
+          if (state.ended) return;
+          startTimerIfNeeded();
+          const item = CATALOG.find(x => x.id === id);
+          if (!item) return;
+          const isHalf = Date.now() < state.discountUntil;
+          const unitPrice = isHalf ? Math.round(item.price * 0.5) : item.price;
+          const totalCost = unitPrice * state.mult;
+          if (state.balance < totalCost) {
+            if (typeof showToast === "function") showToast("模拟余额不足！可调低购买倍率或买其他商品");
+            return;
+          }
+
+          state.balance -= totalCost;
+          state.spent += totalCost;
+          state.totalClicks++;
+          const now = Date.now();
+          state.combo = (now - state.lastBuyTs <= 2500) ? state.combo + 1 : 1;
+          state.lastBuyTs = now;
+          if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+
+          state.counts[item.id] = (state.counts[item.id] || 0) + state.mult;
+          state.catSpent[item.cat] = (state.catSpent[item.cat] || 0) + totalCost;
+          if (totalCost > state.topPurchase.cost) {
+            state.topPurchase = { name: `${item.name} (×${state.mult})`, cost: totalCost };
+          }
+          state.history.unshift({ name: item.name, mult: state.mult, cost: totalCost, icon: item.icon });
+          if (state.history.length > 30) state.history.pop();
+
+          ACHIEVEMENTS.forEach(a => {
+            if (!state.unlocked.has(a.id) && a.check(state)) {
+              state.unlocked.add(a.id);
+              if (typeof showToast === "function") showToast("解锁成就：" + a.name);
+            }
+          });
+
+          spawnFloatText("-" + fmtShort(totalCost) + (state.combo >= 3 ? ` 🔥x${state.combo}` : ""));
+          renderHUD();
+          renderItems();
+          renderAchievements();
+          renderHistory();
+
+          if (state.balance <= 0) finishGame();
+        }
+
+        function renderHUD() {
+          const pct = Math.min(100, (state.spent / INITIAL_MONEY) * 100);
+          document.getElementById("muskBalanceDisplay").textContent = fmtMoney(state.balance);
+          document.getElementById("muskSpentDisplay").textContent = fmtMoney(state.spent);
+          const m = Math.floor(state.timeLeft / 60);
+          const s = state.timeLeft % 60;
+          document.getElementById("muskTimerDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+          document.getElementById("muskComboDisplay").textContent = "x" + state.combo;
+          document.getElementById("muskDiscountBadge")?.classList.toggle("hidden", Date.now() >= state.discountUntil);
+          document.getElementById("muskProgressPct").textContent = pct.toFixed(2) + "%";
+          document.getElementById("muskProgressBar").style.width = pct + "%";
+        }
+
+        function renderItems() {
+          const grid = document.getElementById("muskItemsGrid");
+          if (!grid) return;
+          const isHalf = Date.now() < state.discountUntil;
+          const list = state.cat === "全部" ? CATALOG : CATALOG.filter(x => x.cat === state.cat);
+          grid.innerHTML = list.map(item => {
+            const unit = isHalf ? Math.round(item.price * 0.5) : item.price;
+            const cost = unit * state.mult;
+            const cantAfford = state.balance < cost;
+            const owned = state.counts[item.id] || 0;
+            return `
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 flex flex-col justify-between gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-2xl">${item.icon}</div>
+                  <div class="flex items-center gap-1">
+                    <span class="px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 text-[10px]">${item.cat}</span>
+                    ${owned ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono text-[10px] font-bold">×${owned}</span>` : ""}
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold">${item.name}</div>
+                  <div class="font-mono text-sm font-black text-amber-600 dark:text-amber-400 mt-0.5">${fmtShort(unit)} ${isHalf ? '<span class="text-[10px] text-rose-500">5折</span>' : ''}</div>
+                </div>
+                <button type="button" data-musk-buy="${item.id}" ${cantAfford ? "disabled" : ""} class="w-full py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${cantAfford ? 'bg-black/5 dark:bg-white/5 text-[var(--text-secondary)] opacity-50 cursor-not-allowed' : 'bg-amber-600 hover:bg-amber-700 text-white'}">
+                  购买 ×${state.mult}
+                </button>
+              </div>
+            `;
+          }).join("");
+        }
+
+        function renderAchievements() {
+          const el = document.getElementById("muskAchList");
+          const cnt = document.getElementById("muskAchCount");
+          if (cnt) cnt.textContent = `${state.unlocked.size} / ${ACHIEVEMENTS.length}`;
+          if (!el) return;
+          el.innerHTML = ACHIEVEMENTS.map(a => {
+            const on = state.unlocked.has(a.id);
+            return `<span class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border ${on ? 'bg-amber-500/20 border-amber-500/40 text-amber-700 dark:text-amber-300' : 'bg-black/5 dark:bg-white/5 border-[var(--border-subtle)] opacity-45'}">${on ? '✓' : '·'} ${a.name}</span>`;
+          }).join("");
+        }
+
+        function renderHistory() {
+          const el = document.getElementById("muskHistoryList");
+          if (!el) return;
+          if (!state.history.length) {
+            el.innerHTML = '<div class="text-[11px] text-[var(--text-secondary)]">点击左侧任意商品开始疯狂消费！</div>';
+            return;
+          }
+          el.innerHTML = state.history.map(h => `
+            <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--border-subtle)]">
+              <span class="truncate">${h.icon} ${h.name} ×${h.mult}</span>
+              <span class="font-mono text-rose-600 dark:text-rose-400 shrink-0">-${fmtShort(h.cost)}</span>
+            </div>
+          `).join("");
+        }
+
+        function finishGame() {
+          state.ended = true;
+          if (timerHandle) clearInterval(timerHandle);
+          document.getElementById("muskPlayArea")?.classList.add("hidden");
+          document.getElementById("muskSettlementArea")?.classList.remove("hidden");
+
+          const pct = (state.spent / INITIAL_MONEY) * 100;
+          let grade = "C", title = "根本花不完 · 佛系首富";
+          if (state.balance <= 0 || pct >= 98) { grade = "S+"; title = "宇宙级败家之神（清零成功！）"; }
+          else if (pct >= 70) { grade = "S"; title = "火星首富体验官"; }
+          else if (pct >= 40) { grade = "A"; title = "豪横消费大玩家"; }
+          else if (pct >= 15) { grade = "B"; title = "理性消费派富豪"; }
+
+          document.getElementById("muskFinalGrade").textContent = grade;
+          document.getElementById("muskFinalTitle").textContent = title;
+          document.getElementById("muskSettleSpent").textContent = fmtMoney(state.spent);
+          document.getElementById("muskSettleRemain").textContent = fmtMoney(state.balance);
+          document.getElementById("muskSettleTopItem").textContent = state.topPurchase.cost ? `${state.topPurchase.name} (${fmtShort(state.topPurchase.cost)})` : "暂无";
+
+          const bd = document.getElementById("muskSettleBreakdown");
+          if (bd) {
+            const entries = Object.entries(state.catSpent).sort((a, b) => b[1] - a[1]);
+            bd.innerHTML = entries.length ? entries.map(([cat, val]) => {
+              const p = state.spent ? ((val / state.spent) * 100).toFixed(1) : "0.0";
+              return `
+                <div class="space-y-1">
+                  <div class="flex justify-between"><span>${cat}</span><span class="font-mono">${fmtShort(val)} (${p}%)</span></div>
+                  <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${p}%"></div></div>
+                </div>
+              `;
+            }).join("") : '<div class="text-[var(--text-secondary)]">本局尚未产生消费记录。</div>';
+          }
+        }
+
+        document.getElementById("muskItemsGrid")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-musk-buy]");
+          if (btn) buyItem(btn.dataset.muskBuy);
+        });
+        document.getElementById("muskCatTabs")?.addEventListener("click", e => {
+          const btn = e.target.closest("[data-mcat]");
+          if (!btn) return;
+          state.cat = btn.dataset.mcat;
+          document.querySelectorAll("#muskCatTabs .musk-cat-btn").forEach(b => {
+            const on = b.dataset.mcat === state.cat;
+            b.className = "musk-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer " + (on ? "bg-amber-600 text-white" : "bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]");
+          });
+          renderItems();
+        });
+        document.querySelectorAll("[data-mmult]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.mult = Number(btn.dataset.mmult);
+            document.querySelectorAll("[data-mmult]").forEach(b => {
+              const on = Number(b.dataset.mmult) === state.mult;
+              b.className = "musk-mult-btn px-2.5 py-1 rounded-xl text-xs font-mono font-bold cursor-pointer " + (on ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "bg-black/5 dark:bg-white/10");
+            });
+            renderItems();
+          });
+        });
+        document.getElementById("muskRestartBtn")?.addEventListener("click", resetGame);
+        document.getElementById("muskPlayAgainBtn")?.addEventListener("click", resetGame);
+        document.getElementById("muskDurationSel")?.addEventListener("change", resetGame);
+        document.getElementById("muskFinishNowBtn")?.addEventListener("click", finishGame);
+
+        const openMusk = () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("muskgame");
+          else document.getElementById("navMuskGameBtn")?.click();
+        };
+        document.getElementById("heroGoMuskGameBtn")?.addEventListener("click", openMusk);
+        document.getElementById("homeGoMuskGameCardBtn")?.addEventListener("click", openMusk);
+        document.getElementById("backHomeFromMuskBtn")?.addEventListener("click", () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("home");
+          else document.getElementById("navHomeBtn")?.click();
+        });
+
+        resetGame();
+      })();
+
+
+      // ==================== DAILY CHECK-IN & FORTUNE STICK ENGINE ====================
+      (function () {
+        const LS_KEY = "webguys_checkin_v1";
+        const FORTUNES = [
+          { no: "01", lv: "上上签", title: "青云直上", poem: "春风得意马蹄疾，一日看尽长安花。", exp: "今日思路清晰、行动力拉满，适合推进搁置已久的重要计划或主动出击。", yi: "开启新项目、表白、提交方案", ji: "犹豫不决、熬夜刷手机", color: "翠玉绿", num: "8" },
+          { no: "02", lv: "上上签", title: "锦鲤附体", poem: "山重水复疑无路，柳暗花明又一村。", exp: "原本卡壳的小难题很快会有意外转机，保持好心情，幸运就在转角。", yi: "买杯奶茶、整理桌面、联系老友", ji: "钻牛角尖、暴饮暴食", color: "珊瑚橙", num: "6" },
+          { no: "03", lv: "上签", title: "贵人相助", poem: "莫愁前路无知己，天下谁人不识君。", exp: "今天在团队协作或社交中容易遇到靠谱帮手，多沟通会有意想不到的收获。", yi: "请教前辈、参加聚会、分享成果", ji: "闭门造车、推卸责任", color: "晴空蓝", num: "3" },
+          { no: "04", lv: "上签", title: "摸鱼大吉", poem: "偷得浮生半日闲，人间有味是清欢。", exp: "劳逸结合才能走得更远，今天允许自己适度放空，灵感往往在放松时到来。", yi: "午休小憩、散步听歌、逛藏书阁", ji: "过度内卷、强行加班", color: "薄荷青", num: "5" },
+          { no: "05", lv: "中平签", title: "稳中求进", poem: "千淘万漉虽辛苦，吹尽狂沙始到金。", exp: "按部就班完成手头任务即是胜利，不急于求成，沉淀积累正悄悄发挥作用。", yi: "复盘总结、按清单办事、早睡", ji: "盲目跟风、冲动消费", color: "米白色", num: "4" },
+          { no: "06", lv: "中平签", title: "心静自然凉", poem: "行到水穷处，坐看云起时。", exp: "遇到小插曲不必烦躁，退一步海阔天空，保持平常心反而能看清全局。", yi: "泡茶读书、清理待办、深呼吸", ji: "情绪上头、当场争执", color: "雾霾蓝", num: "2" },
+          { no: "07", lv: "上上签", title: "财源广进", poem: "大鹏一日同风起，扶摇直上九万里。", exp: "偏财运与正财运均在线，适合理财规划、争取加薪或开启副业灵感。", yi: "记账理财、展示才华、玩一局花光马斯克", ji: "乱买无用小物、借钱不还", color: "琥珀金", num: "9" },
+          { no: "08", lv: "上签", title: "文思泉涌", poem: "读书破万卷，下笔如有神。", exp: "表达欲与创造力旺盛，无论是写代码、写文案还是发论坛帖子都很顺滑。", yi: "写作创作、学习新技能、发帖互动", ji: "拖延症发作、三分钟热度", color: "曜石黑", num: "7" },
+          { no: "09", lv: "中平签", title: "小确幸日", poem: "晚来天欲雪，能饮一杯无。", exp: "平淡日常里藏着微小的快乐，一顿好吃的饭或一句问候就足够治愈。", yi: "吃顿好的、撸猫撸狗、看高分电影", ji: "苛责自己、过度比较", color: "樱花粉", num: "1" },
+          { no: "10", lv: "下签", title: "宜休养生息", poem: "留得青山在，不怕没柴烧。", exp: "精力值偏低，今天不适合硬碰硬或做重大决定，早点休息把电量充满再战。", yi: "早睡早起、喝热水、减少社交", ji: "重大决策、熬夜赶工", color: "深海蓝", num: "0" }
+        ];
+
+        function todayStr() {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+        }
+        function yesterdayStr() {
+          const d = new Date(Date.now() - 86400000);
+          return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+        }
+
+        let data = { streak: 0, total: 0, points: 0, lastDate: "", fortuneDate: "", fortune: null };
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) data = Object.assign(data, JSON.parse(raw));
+        } catch (_) {}
+
+        function save() {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (_) {}
+        }
+
+        function renderCheckin() {
+          const td = todayStr();
+          const checkedToday = data.lastDate === td;
+          document.getElementById("checkinStreakVal").textContent = data.streak;
+          document.getElementById("checkinTotalVal").textContent = data.total;
+          document.getElementById("checkinPointsVal").textContent = data.points;
+
+          const badge = document.getElementById("checkinTodayBadge");
+          const btn = document.getElementById("checkinActionBtn");
+          if (badge) {
+            badge.textContent = checkedToday ? "✓ 今日已签到" : "今日未签到";
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold " + (checkedToday ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/15 text-amber-700 dark:text-amber-300");
+          }
+          if (btn) {
+            btn.textContent = checkedToday ? "✓ 今日已完成打卡（明日再来）" : "立即签到 (+10 积分)";
+            btn.disabled = checkedToday;
+            btn.className = "w-full py-3 rounded-2xl text-xs font-bold shadow-lg transition " + (checkedToday ? "bg-black/10 dark:bg-white/10 text-[var(--text-secondary)] cursor-not-allowed" : "bg-gradient-to-r from-rose-600 to-amber-600 hover:opacity-95 text-white cursor-pointer");
+          }
+
+          const grid = document.getElementById("checkin7DayGrid");
+          if (grid) {
+            const activeDays = data.streak % 7 === 0 && data.streak > 0 ? 7 : (data.streak % 7);
+            grid.innerHTML = [1,2,3,4,5,6,7].map(d => {
+              const done = d <= activeDays;
+              return `<div class="rounded-xl py-2 border ${done ? 'bg-rose-500/15 border-rose-500/40 text-rose-700 dark:text-rose-300 font-bold' : 'bg-[var(--tab-active)] border-[var(--border-subtle)] text-[var(--text-secondary)]'}"><div>Day${d}</div><div>${done ? '✓' : '+10'}</div></div>`;
+            }).join("");
+          }
+
+          if (data.fortune && data.fortuneDate === td) {
+            showFortune(data.fortune);
+          }
+        }
+
+        function showFortune(f) {
+          document.getElementById("fortuneTubeBox")?.classList.add("hidden");
+          document.getElementById("fortuneResultBox")?.classList.remove("hidden");
+          const lvEl = document.getElementById("fortuneLevelBadge");
+          lvEl.textContent = f.lv;
+          lvEl.className = "px-2.5 py-0.5 rounded-lg text-white text-xs font-bold " + (f.lv === "上上签" ? "bg-rose-600" : f.lv === "上签" ? "bg-amber-600" : f.lv === "下签" ? "bg-zinc-600" : "bg-emerald-600");
+          document.getElementById("fortuneTitleText").textContent = f.title;
+          document.getElementById("fortuneNumberText").textContent = `第 ${f.no} 签`;
+          document.getElementById("fortunePoemText").textContent = f.poem;
+          document.getElementById("fortuneExplainText").textContent = f.exp;
+          document.getElementById("fortuneYiText").textContent = f.yi;
+          document.getElementById("fortuneJiText").textContent = f.ji;
+          document.getElementById("fortuneColorText").textContent = f.color;
+          document.getElementById("fortuneNumText").textContent = f.num;
+        }
+
+        function drawFortune() {
+          const tube = document.getElementById("fortuneTubeIcon");
+          document.getElementById("fortuneResultBox")?.classList.add("hidden");
+          document.getElementById("fortuneTubeBox")?.classList.remove("hidden");
+          if (tube) tube.style.transform = "rotate(-18deg) scale(1.15)";
+          setTimeout(() => { if (tube) tube.style.transform = "rotate(18deg) scale(1.15)"; }, 150);
+          setTimeout(() => { if (tube) tube.style.transform = "rotate(-12deg) scale(1.1)"; }, 300);
+          setTimeout(() => {
+            if (tube) tube.style.transform = "";
+            const picked = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+            data.fortune = picked;
+            data.fortuneDate = todayStr();
+            save();
+            showFortune(picked);
+          }, 480);
+        }
+
+        document.getElementById("checkinActionBtn")?.addEventListener("click", () => {
+          const td = todayStr();
+          if (data.lastDate === td) return;
+          data.streak = (data.lastDate === yesterdayStr()) ? data.streak + 1 : 1;
+          data.total += 1;
+          const bonus = data.streak % 7 === 0 ? 30 : 10;
+          data.points += bonus;
+          data.lastDate = td;
+          save();
+          renderCheckin();
+          if (typeof showToast === "function") showToast(`签到成功！获得 +${bonus} 积分（连续 ${data.streak} 天）`);
+        });
+
+        document.getElementById("fortuneDrawBtn")?.addEventListener("click", drawFortune);
+        document.getElementById("checkinDrawAgainBtn")?.addEventListener("click", drawFortune);
+
+        const openCheckin = () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("checkin");
+          else document.getElementById("navCheckinBtn")?.click();
+          renderCheckin();
+        };
+        document.getElementById("heroGoCheckinBtn")?.addEventListener("click", openCheckin);
+        document.getElementById("homeGoCheckinCardBtn")?.addEventListener("click", openCheckin);
+        document.getElementById("backHomeFromCheckinBtn")?.addEventListener("click", () => {
+          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("home");
+          else document.getElementById("navHomeBtn")?.click();
+        });
+
+        renderCheckin();
+      })();
+
+</script>
 
 </body>
 </html>
