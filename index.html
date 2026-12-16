@@ -1294,6 +1294,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
               <span>随机决策器 ./decide.sh</span>
               <span class="text-[10px] font-mono text-fuchsia-400">SH</span>
             </button>
+            <button id="navSokobanBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>推箱子小游戏 ./sokoban.sh</span>
+              <span class="text-[10px] font-mono text-amber-400">SH</span>
+            </button>
 
           </div>
 
@@ -1434,13 +1438,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
         </div>
       </div>
 
-      <div id="browserRecommendBanner" class="glass-card rounded-2xl px-4 py-3 border border-amber-500/30 bg-amber-500/10 flex items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="shrink-0">💡</span>
-          <span>推荐使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 浏览器访问，微信内置浏览器打开可能无法正常进入。</span>
-        </div>
-        <button id="closeBrowserBannerBtn" type="button" class="w-7 h-7 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 flex items-center justify-center text-xs shrink-0 cursor-pointer" aria-label="关闭提示">✕</button>
-      </div>
       <!-- Compact Top Welcome & Quick Launch Strip -->
       <section class="glass-card hero-mesh rounded-[2rem] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-1.5">
@@ -1986,10 +1983,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 </div>
               </button>
 
-              <button id="homeGoCheckinCardBtn" type="button" class="glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-rose-500/30">
+              <button id="homeGoCheckinCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-rose-500/30">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-rose-400 font-mono text-[10px] border border-rose-500/30">// ./checkin.sh</span>
-                  <span id="homeCheckinStatusBadge" class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 font-mono text-[10px] font-semibold">今日未签</span>
+                  <span id="homeCheckinStatusBadge" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 font-mono text-[10px] font-semibold">今日未签</span>
                 </div>
                 <div>
                   <div class="text-sm font-semibold">打卡签到 · 抽签</div>
@@ -1997,7 +1994,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 </div>
               </button>
 
-              <button id="homeGoDecideCardBtn" type="button" class="glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-fuchsia-500/30">
+              <button id="homeGoDecideCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-fuchsia-500/30">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-fuchsia-400 font-mono text-[10px] border border-fuchsia-500/30">// ./decide.sh</span>
                   <span class="text-xs font-medium text-fuchsia-500">→</span>
@@ -2007,7 +2004,18 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                   <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">吃啥/玩啥/先干嘛 · 霓虹滚动决策 + 历史记录</p>
                 </div>
               </button>
-              <button id="homeGoWorkbenchCardBtn" type="button" class="glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-emerald-500/30">
+
+              <button id="homeGoSokobanCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-amber-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-amber-400 font-mono text-[10px] border border-amber-500/30">// ./sokoban.sh</span>
+                  <span class="text-xs font-medium text-amber-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">推箱子小游戏</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">6 大经典关卡 · 支持撤销/键盘/触控方向键</p>
+                </div>
+              </button>
+              <button id="homeGoWorkbenchCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-emerald-500/30">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-emerald-400 font-mono text-[10px] border border-emerald-500/30">// ./workbench.sh</span>
                   <span class="text-xs font-medium text-emerald-500">→</span>
@@ -2018,10 +2026,10 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
                 </div>
               </button>
 
-              <button id="homeGoNotesCardBtn" type="button" class="glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-cyan-500/30">
+              <button id="homeGoNotesCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-cyan-500/30">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-cyan-400 font-mono text-[10px] border border-cyan-500/30">// ./notes.sh</span>
-                  <span id="homeTodayTodoCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-500 font-mono text-[10px] font-semibold">今日待办 0</span>
+                  <span id="homeTodayTodoCountBadge" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-500 font-mono text-[10px] font-semibold">今日待办 0</span>
                 </div>
                 <div>
                   <div class="text-sm font-semibold">便签 + 待办</div>
@@ -2612,6 +2620,67 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
               <button id="decideClearHistBtn" type="button" class="text-[11px] font-mono text-[var(--text-secondary)] hover:text-rose-400 cursor-pointer">清空历史</button>
             </div>
             <div id="decideHistoryList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: SOKOBAN ./sokoban.sh ==================== -->
+    <div id="sokobanPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-[2rem] p-5 sm:p-6 border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-900 text-amber-400 text-[11px] font-mono border border-amber-500/35 mb-1">
+            <span>// 06 · SOKOBAN · ./sokoban.sh</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">终端推箱子</h2>
+          <p class="text-xs text-[var(--text-secondary)] mt-0.5">支持方向键 / WASD 移动，Z 键撤销，R 键重玩，把所有箱子推入绿色目标点即可过关。</p>
+        </div>
+        <button id="sokobanBackHomeBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer self-start sm:self-auto">返回主页</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Board -->
+        <div class="lg:col-span-8 glass-card rounded-3xl p-5 border border-amber-500/25 flex flex-col items-center gap-4">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--text-secondary)]">关卡:</span>
+              <select id="sokobanLevelSelect" class="h-8 px-2.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-semibold outline-none cursor-pointer"></select>
+            </div>
+            <div class="flex items-center gap-3">
+              <span>步数: <strong id="sokobanStepsVal" class="text-amber-400">0</strong></span>
+              <span>推箱: <strong id="sokobanPushesVal" class="text-emerald-400">0</strong></span>
+              <span>最佳: <strong id="sokobanBestVal" class="text-cyan-400">--</strong></span>
+            </div>
+          </div>
+
+          <div id="sokobanBoard" class="p-3 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-inner select-none"></div>
+
+          <div id="sokobanWinBanner" class="hidden w-full rounded-2xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-emerald-400">恭喜通关！所有箱子已归位。</span>
+            <button id="sokobanNextBtn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">下一关 →</button>
+          </div>
+        </div>
+
+        <!-- Controls & Legend -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 border border-[var(--border-subtle)] space-y-4">
+          <h3 class="text-xs font-mono font-bold text-amber-400">// CONTROLS</h3>
+          <div class="grid grid-cols-3 gap-2 max-w-[180px] mx-auto">
+            <div></div>
+            <button type="button" data-soko-dir="up" class="h-11 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-sm font-bold cursor-pointer">↑</button>
+            <div></div>
+            <button type="button" data-soko-dir="left" class="h-11 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-sm font-bold cursor-pointer">←</button>
+            <button type="button" data-soko-dir="down" class="h-11 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-sm font-bold cursor-pointer">↓</button>
+            <button type="button" data-soko-dir="right" class="h-11 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-sm font-bold cursor-pointer">→</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="sokobanUndoBtn" type="button" class="py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer">撤销一步 (Z)</button>
+            <button id="sokobanResetBtn" type="button" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-semibold cursor-pointer">重玩本关 (R)</button>
+          </div>
+          <div class="pt-3 border-t border-[var(--border-subtle)] space-y-1.5 text-[11px] text-[var(--text-secondary)] font-mono">
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-amber-500 inline-block"></span><span>玩家（推箱手）</span></div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-orange-500 inline-block"></span><span>普通箱子</span></div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span><span>已归位箱子</span></div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded border-2 border-emerald-400 inline-block"></span><span>目标点</span></div>
           </div>
         </div>
       </div>
@@ -3578,7 +3647,7 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
               🎰 拉斯维加斯虚拟赌场模拟器
             </h1>
             <p class="text-xs sm:text-sm text-zinc-400">
-              五大经典桌面与机台游戏 · 完整规则与赔率说明 · 虚拟筹码实时结算
+              七大经典桌面与机台游戏 · 完整规则与赔率说明 · 实时流水与虚拟筹码结算
             </p>
           </div>
 
@@ -3624,6 +3693,8 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
           <button type="button" data-casino-tab="roulette" class="vegas-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">🎡 3. 欧式轮盘</button>
           <button type="button" data-casino-tab="baccarat" class="vegas-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">🎴 4. 百家乐 Baccarat</button>
           <button type="button" data-casino-tab="sicbo" class="vegas-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">🎲 5. 骰宝 Sic Bo</button>
+          <button type="button" data-casino-tab="mines" class="vegas-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">💎 6. 幸运扫雷 Mines</button>
+          <button type="button" data-casino-tab="hilo" class="vegas-tab-btn px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-300 transition cursor-pointer">🃏 7. 高低连胜 Hi-Lo</button>
         </div>
 
         <!-- GAME 1: SLOTS -->
@@ -3789,7 +3860,88 @@ CREATE POLICY "Allow all chat_friends" ON public.chat_friends
             </ul>
           </div>
         </div>
-      </div>
+      
+        <!-- GAME 6: MINES -->
+        <div id="casinoPanelMines" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 vegas-felt rounded-3xl p-5 sm:p-6 flex flex-col items-center gap-4">
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex items-center gap-2">
+                <span class="text-amber-300">地雷数量:</span>
+                <select id="minesCountSelect" class="h-8 px-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white outline-none cursor-pointer">
+                  <option value="3">3 颗雷 (稳健)</option>
+                  <option value="5" selected>5 颗雷 (标准)</option>
+                  <option value="8">8 颗雷 (高倍)</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-3">
+                <span>当前倍率: <strong id="minesMultEl" class="text-emerald-400">1.00x</strong></span>
+                <span>可兑现: <strong id="minesPayoutEl" class="text-amber-300">0 VC</strong></span>
+              </div>
+            </div>
+
+            <div id="minesGrid" class="grid grid-cols-5 gap-2 w-full max-w-[340px]"></div>
+
+            <div id="minesStatusMsg" class="text-xs font-mono text-zinc-300">选择地雷数并点击「开始下注」，翻出钻石即可累乘倍率</div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="minesStartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer">开始下注</button>
+              <button id="minesCashoutBtn" type="button" disabled class="px-5 py-2.5 rounded-xl bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-400 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">立即兑现 (Cash Out)</button>
+            </div>
+          </div>
+          <div class="rounded-3xl bg-black/50 border border-zinc-800 p-5 space-y-3 text-xs text-zinc-300">
+            <h3 class="text-sm font-bold text-amber-300">幸运扫雷 Mines 规则</h3>
+            <ul class="space-y-1.5 leading-relaxed">
+              <li>• 5×5 共 25 格，内含选定数量的地雷，其余全部为钻石。</li>
+              <li>• 每安全翻开 1 颗钻石，组合概率倍率实时递增。</li>
+              <li>• 你可以在<strong>任意时刻</strong>点击「立即兑现」把当前奖金落袋为安；若不幸踩雷，本局筹码清零。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GAME 7: HI-LO STREAK -->
+        <div id="casinoPanelHilo" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 vegas-felt rounded-3xl p-6 flex flex-col items-center gap-5 text-center">
+            <div class="flex items-center gap-4 text-xs font-mono">
+              <span>当前连胜: <strong id="hiloStreakEl" class="text-emerald-400">0</strong></span>
+              <span>当前倍率: <strong id="hiloMultEl" class="text-amber-300">1.00x</strong></span>
+              <span>可兑现: <strong id="hiloPayoutEl" class="text-amber-300">0 VC</strong></span>
+            </div>
+
+            <div id="hiloCardBox" class="w-28 h-40 rounded-2xl bg-white text-zinc-900 border-4 border-amber-400 shadow-2xl flex flex-col items-center justify-center font-mono">
+              <div id="hiloCardRank" class="text-4xl font-black">?</div>
+              <div id="hiloCardSuit" class="text-xl">♠</div>
+            </div>
+
+            <div id="hiloStatusMsg" class="text-xs font-mono text-zinc-200">点击「发底牌下注」开始猜下一张牌比当前牌更高或更低</div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button id="hiloStartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer">发底牌下注</button>
+              <button id="hiloHigherBtn" type="button" disabled class="px-4 py-2.5 rounded-xl bg-emerald-600 disabled:bg-zinc-700 disabled:text-zinc-400 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">更高 (≥)</button>
+              <button id="hiloLowerBtn" type="button" disabled class="px-4 py-2.5 rounded-xl bg-rose-600 disabled:bg-zinc-700 disabled:text-zinc-400 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">更低 (≤)</button>
+              <button id="hiloCashoutBtn" type="button" disabled class="px-4 py-2.5 rounded-xl bg-cyan-600 disabled:bg-zinc-700 disabled:text-zinc-400 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">落袋为安</button>
+            </div>
+          </div>
+          <div class="rounded-3xl bg-black/50 border border-zinc-800 p-5 space-y-3 text-xs text-zinc-300">
+            <h3 class="text-sm font-bold text-amber-300">高低连胜 Hi-Lo 规则</h3>
+            <ul class="space-y-1.5 leading-relaxed">
+              <li>• 点数大小：<code class="text-amber-300">A(1) &lt; 2 &lt; ... &lt; Q(12) &lt; K(13)</code>。</li>
+              <li>• 系统根据当前牌面实时计算「更高 / 更低」的真实概率与动态赔率（平局算赢）。</li>
+              <li>• 连猜连中倍率持续累乘，可随时点击「落袋为安」结算奖金。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Live Casino Bet Log -->
+        <div class="rounded-2xl bg-black/45 border border-zinc-800 px-4 py-3 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+            <span>// CASINO_RECENT_LOGS（本场实时流水）</span>
+            <span id="casinoInlineHint" class="text-amber-300"></span>
+          </div>
+          <div id="casinoBetHistoryBar" class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-300">
+            <span class="text-zinc-500">暂无本场下注记录</span>
+          </div>
+        </div>
+</div>
     </div>
 
     <!-- ==================== CANGSHUGE LIBRARY (UNIFIED STYLE) ==================== -->
@@ -6204,31 +6356,66 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
 
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs leading-relaxed">
         <div class="space-y-2">
-          <div class="rounded-2xl bg-[var(--tab-active)] border border-emerald-500/30 p-3.5 space-y-1">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-fuchsia-500/30 p-3.5 space-y-1">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-emerald-500/30 p-3.5 space-y-1">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono text-emerald-400">v4.6 · 登录隐私政策确认</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">登录页新增《WebGuys 隐私政策》勾选确认，支持点击查看完整本地存储与云端同步说明弹窗并一键同意。</p>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-amber-500/30 p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold gap-2">
+              <span class="font-mono text-amber-400">v4.11 · 推箱子、赌场双新玩法与页面精简</span>
+              <span class="px-2 py-0.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-mono text-[10px]">最新</span>
             </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">新增推箱子小游戏 ./sokoban.sh（6大关卡+撤销+触控方向键）；赌场新增「幸运扫雷 Mines」与「高低连胜 Hi-Lo」及实时战绩流水，修复筹码不足弹窗阻塞并精简首页顶部横幅。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold gap-2">
+              <span class="font-mono">v4.10 · 极简黑白双栏登录</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">登录页重构为极简黑白双栏设计，保留邮箱/注册/扫码/通行密钥四模式切换与右下角独立运维入口。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
             <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono text-fuchsia-400">v4.5 · 打卡签到升级 &amp; 随机决策器</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">升级 ./checkin.sh（本月签到日历点亮、3/7/30天徽章、随机梗文案与首页实时状态标签），并新增随机决策器 ./decide.sh（霓虹滚动动画、再来一次与历史记录）。</p>
+              <span class="font-mono">v4.9 · 登录四标签整合与游客折叠优化</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
             </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">将「通行密钥」整合进顶部四模式切换栏（邮箱 / 注册 / 扫码 / 密钥），游客登录精简为点击展开输入密码。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
             <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono text-emerald-400">v4.4 · 终端效率套件上线</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">新增全局终端搜索 ./search.sh（支持 / 快捷键与最近 5 条记录）、个人工作台 ./workbench.sh、便签与待办 ./notes.sh（首页实时显示今日待办数），以及工具大全内嵌文本处理工具箱 ./textkit.sh。</p>
+              <span class="font-mono">v4.8 · 登录页横向双栏重构</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
             </div>
-            <div class="flex items-center gap-2">
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">加宽登录弹窗至横向双栏布局，大幅压缩纵向高度，移动端自动保持单栏适配。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="font-mono text-cyan-400">v4.7 · 界面质感与视觉精修</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">优化暗色氛围网格背景、玻璃卡片高光与悬停微交互、终端搜索窗口标识及全局细滚动条。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="font-mono text-emerald-400">v4.6 · 登录隐私政策确认</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">登录页新增《WebGuys 隐私政策》勾选确认，支持点击查看完整本地存储与云端同步说明弹窗。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="font-mono text-fuchsia-400">v4.5 · 打卡签到升级 &amp; 随机决策器</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">升级 ./checkin.sh（本月签到日历点亮、3/7/30天徽章、随机梗文案与首页实时状态），并新增随机决策器 ./decide.sh。</p>
+          </div>
+          <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="font-mono text-emerald-400">v4.4 · 终端效率套件上线</span>
+              <span class="text-[var(--text-secondary)] font-mono">2026-12-15</span>
+            </div>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">新增全局终端搜索 ./search.sh、个人工作台 ./workbench.sh、便签与待办 ./notes.sh 及文本处理工具箱 ./textkit.sh。</p>
+          </div>
+          <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-emerald-400 dark:bg-emerald-600 dark:text-white font-mono text-[11px] font-bold">v4.3</span>
             <span class="font-semibold text-sm text-[var(--text-primary)]">极简论坛重构 · 开发者模式升级</span>
-            <span class="ml-auto text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">最新</span>
+            
           </div>
           <ul class="space-y-1.5 text-[var(--text-secondary)] list-disc list-inside pl-1">
             <li><strong class="text-[var(--text-primary)]">极简论坛重构</strong>：改版为折叠式发帖栏，新增「最新发布 / 最多点赞」排序、点赞状态记忆、刷新与删帖功能。</li>
@@ -6713,6 +6900,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         notes: document.getElementById("notesPageView"),
         textkit: document.getElementById("textkitPageView"),
         decide: document.getElementById("decidePageView"),
+        sokoban: document.getElementById("sokobanPageView"),
         checkin: document.getElementById("checkinPageView"),
         muskgame: document.getElementById("muskGamePageView"),
         mbti: document.getElementById("mbtiPageView"),
@@ -6761,6 +6949,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         notes: document.getElementById("navNotesBtn"),
         textkit: document.getElementById("navTextkitBtn"),
         decide: document.getElementById("navDecideBtn"),
+        sokoban: document.getElementById("navSokobanBtn"),
         games: navGamesBtn,
         qr: navQrBtn,
         chem: navChemBtn,
@@ -6836,7 +7025,12 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         workbench: "个人工作台",
         notes: "便签与待办",
         textkit: "文本处理工具箱",
-        decide: "随机决策器"
+        decide: "随机决策器",
+        sokoban: "推箱子小游戏",
+        mbti: "MBTI 人格测试",
+        muskgame: "花光马斯克的钱",
+        checkin: "每日签到 · 抽签",
+        admin: "管理员后台"
       };
       const currentPageBadge = document.getElementById("currentPageBadge");
       const quickHomeHeaderBtn = document.getElementById("quickHomeHeaderBtn");
@@ -6909,6 +7103,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       document.getElementById("navNotesBtn")?.addEventListener("click", () => switchPage("notes"));
       document.getElementById("navTextkitBtn")?.addEventListener("click", () => switchPage("textkit"));
       document.getElementById("navDecideBtn")?.addEventListener("click", () => switchPage("decide"));
+      document.getElementById("navSokobanBtn")?.addEventListener("click", () => switchPage("sokoban"));
       navGamesBtn.addEventListener("click", () => switchPage("games"));
       navQrBtn.addEventListener("click", () => switchPage("qr"));
       navChemBtn.addEventListener("click", () => switchPage("chem"));
@@ -14149,7 +14344,8 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         { name: "文本处理工具箱 ./textkit.sh", navBtnId: "navTextkitBtn", cat: "效率工具", icon: "SH", desc: "字数统计、去重行、清空格、大小写、JSON 格式化、简繁转换" },
         { name: "便签与待办 ./notes.sh", navBtnId: "navNotesBtn", cat: "效率工具", icon: "SH", desc: "自动保存彩色便签、置顶、今日待办提醒" },
         { name: "个人工作台 ./workbench.sh", navBtnId: "navWorkbenchBtn", cat: "效率工具", icon: "SH", desc: "最近使用、我的收藏、我的帖子、账号设置" },
-        { name: "随机决策器 ./decide.sh", navBtnId: "navDecideBtn", cat: "效率工具", icon: "SH", desc: "吃啥玩啥随机滚动决策 + 霓虹发光动效 + 历史记录" }
+        { name: "随机决策器 ./decide.sh", navBtnId: "navDecideBtn", cat: "效率工具", icon: "SH", desc: "吃啥玩啥随机滚动决策 + 霓虹发光动效 + 历史记录" },
+        { name: "推箱子小游戏 ./sokoban.sh", navBtnId: "navSokobanBtn", cat: "休闲娱乐", icon: "SH", desc: "6大经典推箱子关卡，支持撤销与触控方向键" }
       ];
 
       const toolsDirSearchInput = document.getElementById("toolsDirSearchInput");
@@ -15354,15 +15550,31 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           }
         }
 
+        const casinoLogs = [];
+        function addCasinoLog(label, delta) {
+          casinoLogs.unshift({ label, delta });
+          if (casinoLogs.length > 8) casinoLogs.pop();
+          const bar = document.getElementById("casinoBetHistoryBar");
+          if (bar) {
+            bar.innerHTML = casinoLogs.map(x => {
+              const cls = x.delta > 0 ? "text-emerald-400 border-emerald-500/30" : x.delta < 0 ? "text-rose-400 border-rose-500/30" : "text-zinc-300 border-zinc-700";
+              return `<span class="px-2 py-0.5 rounded-lg bg-zinc-900 border ${cls}">${x.label}: ${x.delta >= 0 ? "+" : ""}${x.delta} VC</span>`;
+            }).join("");
+          }
+        }
+
         function placeBet(customAmount) {
           const amt = customAmount != null ? customAmount : (selectedChip === "all" ? vcBalance : selectedChip);
           if (amt <= 0 || vcBalance < amt) {
-            alert("⚠️ 虚拟筹码不足！请点击右上角「领取 2,000 虚拟币」或降低下注额。");
+            const hint = document.getElementById("casinoInlineHint");
+            if (hint) hint.textContent = "筹码不足，请点击右上角领取 2,000 虚拟币或调小下注额";
+            if (typeof showToast === "function") showToast("虚拟筹码不足，请先领取免费虚拟币或调小筹码");
             return 0;
           }
           vcBalance -= amt;
           netProfit -= amt;
           saveAndRenderBankroll();
+          addCasinoLog("下注", -amt);
           return amt;
         }
 
@@ -15371,7 +15583,16 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           vcBalance += w;
           netProfit += w;
           saveAndRenderBankroll();
+          if (w > 0) addCasinoLog("派彩", w);
         }
+
+        window.__webguysCasinoApi = {
+          placeBet,
+          creditWin,
+          addLog: addCasinoLog,
+          getBetAmount,
+          getBalance: () => vcBalance
+        };
 
         document.querySelectorAll(".casino-chip-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -15407,7 +15628,9 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           blackjack: document.getElementById("casinoPanelBlackjack"),
           roulette: document.getElementById("casinoPanelRoulette"),
           baccarat: document.getElementById("casinoPanelBaccarat"),
-          sicbo: document.getElementById("casinoPanelSicbo")
+          sicbo: document.getElementById("casinoPanelSicbo"),
+          mines: document.getElementById("casinoPanelMines"),
+          hilo: document.getElementById("casinoPanelHilo")
         };
         document.querySelectorAll("[data-casino-tab]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -17087,6 +17310,21 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       (function () {
         const LS_KEY = "webguys_forum_posts_v1";
         const LIKED_KEY = "webguys_forum_liked_v1";
+        const MY_POST_IDS_KEY = "webguys_forum_my_post_ids_v1";
+        function getMyPostIds() {
+          try { return new Set(JSON.parse(localStorage.getItem(MY_POST_IDS_KEY) || "[]")); } catch (_) { return new Set(); }
+        }
+        function addMyPostId(id) {
+          const s = getMyPostIds();
+          s.add(id);
+          try { localStorage.setItem(MY_POST_IDS_KEY, JSON.stringify([...s])); } catch (_) {}
+        }
+        function canDeletePost(p) {
+          if (!p) return false;
+          const me = currentUserName();
+          if (getMyPostIds().has(p.id)) return true;
+          return Boolean(me && me !== "游客" && p.author === me);
+        }
         const SUPA_URL = typeof DEFAULT_SUPABASE_URL !== "undefined" ? DEFAULT_SUPABASE_URL : "https://huisjkfphwnjbothyzqo.supabase.co";
         const SUPA_KEY = typeof DEFAULT_SUPABASE_ANON_KEY !== "undefined" ? DEFAULT_SUPABASE_ANON_KEY : "sb_publishable_zELRqAWLPgS-eYvcALbd0Q_eBhoEmK0";
 
@@ -17263,7 +17501,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
             const reps = Array.isArray(p.replies) ? p.replies : [];
             const isOpen = expandedReplies.has(p.id);
             const liked = likedIds.has(p.id);
-            const canDel = p.author === me || !String(p.id).startsWith("seed_");
+            const canDel = canDeletePost(p);
             return `
               <article class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -17339,6 +17577,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
             created_at: new Date().toISOString()
           };
           posts.unshift(newPost);
+          addMyPostId(newPost.id);
           saveLocal();
           expandedReplies.add(newPost.id);
           titleEl.value = "";
@@ -17386,6 +17625,12 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           const delBtn = e.target.closest("[data-forum-del]");
           if (delBtn) {
             const id = delBtn.dataset.forumDel;
+            const targetPost = posts.find(x => x.id === id);
+            if (!canDeletePost(targetPost)) {
+              if (typeof showToast === "function") showToast("仅发帖作者本人或管理员可删除该帖子");
+              return;
+            }
+            if (!confirm("确定删除这条帖子吗？")) return;
             posts = posts.filter(x => x.id !== id);
             saveLocal();
             render();
@@ -18779,25 +19024,1095 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
     })();
   </script>
 
+
+  <script id="webguysMasterModulesScript">
+    (function () {
+      if (window.__webguysMasterModulesLoaded) return;
+      window.__webguysMasterModulesLoaded = true;
+
+      const LS_RECENT = "webguys_recent_pages_v1";
+      const LS_FAV = "webguys_favorites_v1";
+      const LS_SEARCH_HIST = "webguys_search_history_v1";
+      const LS_NOTES = "webguys_notes_v1";
+      const LS_TODOS = "webguys_todos_v1";
+      const CHECKIN_LS = "webguys_checkin_v1";
+      const DECIDE_HIST_LS = "webguys_decide_history_v1";
+      const SOKO_BEST_LS = "webguys_sokoban_best_v1";
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) { return fallback; }
+      }
+      function safeWrite(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+      function esc(str) {
+        return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      // ---- Track Recent Pages ----
+      const SKIP_RECENT = new Set(["home", "admin"]);
+      window.addEventListener("webguys-page-changed", (e) => {
+        const { page, title } = e.detail || {};
+        if (!page || SKIP_RECENT.has(page)) return;
+        let rec = safeRead(LS_RECENT, []);
+        rec = rec.filter(x => x.page !== page);
+        rec.unshift({ page, title: title || page, ts: Date.now() });
+        safeWrite(LS_RECENT, rec.slice(0, 10));
+        if (page === "workbench") renderWorkbench();
+        if (page === "notes") renderNotesAndTodos();
+        if (page === "checkin" || page === "home") enhanceCheckinUI(false);
+      });
+
+      // ---- Navigation Buttons ----
+      document.getElementById("homeGoWorkbenchCardBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("workbench"));
+      document.getElementById("homeGoNotesCardBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("notes"));
+      document.getElementById("homeGoDecideCardBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("decide"));
+      document.getElementById("homeGoSokobanCardBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("sokoban"));
+      document.getElementById("wbOpenNotesBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("notes"));
+      document.getElementById("wbOpenForumBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("forum"));
+      document.getElementById("wbBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("notesBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("tkBackToolsBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("toolsdir"));
+      document.getElementById("tkBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("decideBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("sokobanBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+
+      // ==================== 1. GLOBAL TERMINAL SEARCH ./search.sh ====================
+      const searchInput = document.getElementById("globalTerminalSearchInput");
+      const searchDropdown = document.getElementById("globalTerminalSearchDropdown");
+      const searchList = document.getElementById("globalTerminalSearchList");
+      const searchClearBtn = document.getElementById("globalTerminalSearchClearBtn");
+      const clearHistBtn = document.getElementById("globalTerminalClearHistBtn");
+      const searchMeta = document.getElementById("globalTerminalSearchMeta");
+
+      const STATIC_TOOLS = [
+        { type: "TOOL", title: "文本处理工具箱 ./textkit.sh", desc: "字数统计、去重行、清空格、大小写、JSON 格式化、简繁转换", page: "textkit" },
+        { type: "TOOL", title: "便签与待办 ./notes.sh", desc: "彩色便签自动保存、置顶与今日待办", page: "notes" },
+        { type: "TOOL", title: "个人工作台 ./workbench.sh", desc: "最近使用、我的收藏、我的帖子、账号设置", page: "workbench" },
+        { type: "TOOL", title: "随机决策器 ./decide.sh", desc: "多选项霓虹滚动决策 + 历史记录", page: "decide" },
+        { type: "TOOL", title: "推箱子小游戏 ./sokoban.sh", desc: "6大经典益智推箱子关卡", page: "sokoban" },
+        { type: "TOOL", title: "小工具大全", desc: "全部效率、计算、查询工具按名称索引", page: "toolsdir" },
+        { type: "TOOL", title: "极简论坛", desc: "吐槽交流、发帖互动与点赞", page: "forum" },
+        { type: "TOOL", title: "阅后即焚聊天", desc: "端到端临时加密聊天室", page: "chat" },
+        { type: "TOOL", title: "拉斯维加斯虚拟赌场", desc: "七大经典机台与桌面游戏", page: "casino" },
+        { type: "TOOL", title: "藏书阁", desc: "中外经典名著与豆瓣高分影视库", page: "cangshuge" },
+        { type: "TOOL", title: "花光马斯克的钱", desc: "4000亿模拟消费小游戏", page: "muskgame" },
+        { type: "TOOL", title: "每日签到 · 抽签", desc: "连续打卡与每日灵签", page: "checkin" },
+        { type: "TOOL", title: "MBTI 16型人格测试", desc: "20题快速测评与人格图鉴", page: "mbti" },
+        { type: "TOOL", title: "二维码生成器", desc: "文本/网址秒级生成高清二维码", page: "qr" },
+        { type: "TOOL", title: "简繁中文互转", desc: "简体与繁体中文词组级精准转换", page: "s2t" },
+        { type: "TOOL", title: "科学计算器", desc: "支持三角函数与对数运算", page: "scicalc" },
+        { type: "TOOL", title: "物理公式大全", desc: "力学、电磁学、热学常用公式", page: "physics" },
+        { type: "TOOL", title: "数学公式速查", desc: "微积分、几何与概率统计公式", page: "math" },
+        { type: "TOOL", title: "实时天气查询", desc: "全球城市天气与空气质量", page: "weather" },
+        { type: "TOOL", title: "世界500强 & 股票", desc: "财经行情与企业榜单查询", page: "stock" },
+        { type: "TOOL", title: "全球实时航班", desc: "航班动态与航线查询", page: "flight" },
+        { type: "TOOL", title: "中文现代汉语词典", desc: "汉字拼音、释义与组词查询", page: "dict" },
+        { type: "TOOL", title: "药物说明书查询", desc: "常见药品成分与用法用量", page: "drug" },
+        { type: "TOOL", title: "实时新闻资讯", desc: "全网热点与科技头条", page: "news" },
+        { type: "TOOL", title: "反应力测试", desc: "毫秒级手速与反应测试", page: "reaction" }
+      ];
+
+      function collectSearchCorpus() {
+        const items = [...STATIC_TOOLS];
+        document.querySelectorAll("#sectionParody a[href], #sectionParody button").forEach(el => {
+          const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+          if (!text) return;
+          const href = el.getAttribute("href");
+          items.push({
+            type: "PARODY",
+            title: text.slice(0, 42),
+            desc: href ? `恶搞站点 · ${href}` : "站内恶搞体验",
+            href: href || null,
+            el: href ? null : el
+          });
+        });
+
+        const posts = safeRead("webguys_forum_posts_v1", []);
+        const seenUsers = new Set();
+        posts.forEach(p => {
+          items.push({
+            type: "POST",
+            title: p.title || "无标题帖子",
+            desc: `${p.author || "匿名"} · ${(p.content || "").slice(0, 40)}`,
+            page: "forum"
+          });
+          if (p.author && !seenUsers.has(p.author)) {
+            seenUsers.add(p.author);
+            items.push({ type: "USER", title: p.author, desc: "论坛活跃用户 · 点击查看论坛", page: "forum" });
+          }
+        });
+
+        const sess = window.__webguysGetSession?.();
+        if (sess?.name) {
+          items.push({ type: "USER", title: sess.name, desc: `当前登录用户 (${sess.email || "访客"})`, page: "workbench" });
+        }
+        safeRead(LS_RECENT, []).forEach(r => items.push({ type: "RECENT", title: r.title, desc: "最近使用页面", page: r.page }));
+        safeRead(LS_FAV, []).forEach(f => items.push({ type: "FAV", title: f.title, desc: f.desc || "我的收藏", page: f.page }));
+        return items;
+      }
+
+      function fuzzyScore(text, query) {
+        const t = text.toLowerCase();
+        const q = query.toLowerCase();
+        if (t.includes(q)) return 100 - t.indexOf(q);
+        let qi = 0;
+        for (let i = 0; i < t.length && qi < q.length; i++) {
+          if (t[i] === q[qi]) qi++;
+        }
+        return qi === q.length ? 30 : 0;
+      }
+
+      let currentMatches = [];
+      function openSearchItem(item, queryUsed) {
+        if (!item) return;
+        if (queryUsed) {
+          let hist = safeRead(LS_SEARCH_HIST, []);
+          hist = [queryUsed, ...hist.filter(x => x !== queryUsed)].slice(0, 5);
+          safeWrite(LS_SEARCH_HIST, hist);
+        }
+        searchDropdown?.classList.add("hidden");
+        if (item.page) {
+          window.__webguysSwitchPage?.(item.page);
+        } else if (item.href) {
+          window.open(item.href, "_blank", "noopener");
+        } else if (item.el) {
+          item.el.click();
+        }
+      }
+
+      function renderSearchDropdown() {
+        if (!searchInput || !searchList || !searchDropdown) return;
+        const q = searchInput.value.trim();
+        searchClearBtn?.classList.toggle("hidden", !q);
+
+        if (!q) {
+          const hist = safeRead(LS_SEARCH_HIST, []);
+          currentMatches = [];
+          clearHistBtn?.classList.toggle("hidden", hist.length === 0);
+          if (searchMeta) searchMeta.firstElementChild.textContent = "// RECENT_SEARCHES (最近 5 条)";
+          if (hist.length === 0) {
+            searchList.innerHTML = '<div class="px-4 py-3 text-xs font-mono text-zinc-500">输入关键词搜索全站工具、恶搞站点、帖子、用户或收藏...</div>';
+          } else {
+            searchList.innerHTML = hist.map((h, i) => `
+              <button type="button" data-hist="${esc(h)}" class="w-full px-4 py-2.5 text-left hover:bg-emerald-500/10 flex items-center gap-3 text-xs font-mono cursor-pointer">
+                <span class="text-emerald-400">0${i + 1}</span>
+                <span class="text-zinc-200 flex-1 truncate">${esc(h)}</span>
+                <span class="text-[10px] text-zinc-500">历史</span>
+              </button>
+            `).join("");
+          }
+          searchDropdown.classList.remove("hidden");
+          return;
+        }
+
+        clearHistBtn?.classList.add("hidden");
+        const corpus = collectSearchCorpus();
+        const scored = [];
+        const seenKey = new Set();
+        for (const it of corpus) {
+          const score = Math.max(fuzzyScore(it.title, q), fuzzyScore(it.desc || "", q));
+          if (score > 0) {
+            const k = it.type + "::" + it.title;
+            if (!seenKey.has(k)) {
+              seenKey.add(k);
+              scored.push({ ...it, score });
+            }
+          }
+        }
+        scored.sort((a, b) => b.score - a.score);
+        currentMatches = scored.slice(0, 12);
+        if (searchMeta) searchMeta.firstElementChild.textContent = `// MATCHED (${currentMatches.length})`;
+
+        if (currentMatches.length === 0) {
+          searchList.innerHTML = `<div class="px-4 py-3 text-xs font-mono text-zinc-500">未找到与 "${esc(q)}" 匹配的结果</div>`;
+        } else {
+          searchList.innerHTML = currentMatches.map((m, idx) => `
+            <button type="button" data-idx="${idx}" class="w-full px-4 py-2.5 text-left hover:bg-emerald-500/10 flex items-center gap-3 text-xs font-mono cursor-pointer">
+              <span class="text-emerald-400 shrink-0">${String(idx + 1).padStart(2, "0")}</span>
+              <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-cyan-300 text-[10px] shrink-0">${esc(m.type)}</span>
+              <span class="text-zinc-100 font-semibold truncate">${esc(m.title)}</span>
+              <span class="text-zinc-500 text-[11px] truncate ml-auto hidden sm:inline">${esc(m.desc || "")}</span>
+            </button>
+          `).join("");
+        }
+        searchDropdown.classList.remove("hidden");
+      }
+
+      searchInput?.addEventListener("focus", renderSearchDropdown);
+      searchInput?.addEventListener("input", renderSearchDropdown);
+      searchInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && currentMatches.length > 0) {
+          e.preventDefault();
+          openSearchItem(currentMatches[0], searchInput.value.trim());
+        } else if (e.key === "Escape") {
+          searchDropdown?.classList.add("hidden");
+          searchInput.blur();
+        }
+      });
+      searchClearBtn?.addEventListener("click", () => {
+        if (searchInput) { searchInput.value = ""; searchInput.focus(); renderSearchDropdown(); }
+      });
+      clearHistBtn?.addEventListener("click", () => {
+        safeWrite(LS_SEARCH_HIST, []);
+        renderSearchDropdown();
+      });
+      searchList?.addEventListener("click", (e) => {
+        const histBtn = e.target.closest("[data-hist]");
+        if (histBtn && searchInput) {
+          searchInput.value = histBtn.dataset.hist;
+          renderSearchDropdown();
+          return;
+        }
+        const itemBtn = e.target.closest("[data-idx]");
+        if (itemBtn) {
+          const idx = Number(itemBtn.dataset.idx);
+          openSearchItem(currentMatches[idx], searchInput?.value.trim());
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#globalSearchWrapper")) searchDropdown?.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const tag = (document.activeElement?.tagName || "").toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          const homeView = document.getElementById("homePageView");
+          if (homeView && !homeView.classList.contains("hidden") && searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+
+      // ==================== 2. PERSONAL WORKBENCH ./workbench.sh ====================
+      function initFavSelect() {
+        const sel = document.getElementById("wbFavAddSelect");
+        if (!sel || sel.options.length > 1) return;
+        STATIC_TOOLS.forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t.page;
+          opt.textContent = t.title;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderWorkbench() {
+        initFavSelect();
+        const sess = window.__webguysGetSession?.() || { name: "游客", email: "未登录" };
+        const name = sess.name || "游客";
+        const email = sess.email || "未登录";
+        const isLoggedIn = Boolean(sess.token) || email !== "未登录";
+
+        const avatarEl = document.getElementById("wbAvatarBadge");
+        const nameEl = document.getElementById("wbUserName");
+        const emailEl = document.getElementById("wbUserEmail");
+        const nickInput = document.getElementById("wbNicknameInput");
+        const promptCard = document.getElementById("wbLoginPromptCard");
+        const gridEl = document.getElementById("wbGrid");
+
+        if (avatarEl) avatarEl.textContent = name.slice(0, 1).toUpperCase() || "W";
+        if (nameEl) nameEl.textContent = name;
+        if (emailEl) emailEl.textContent = email;
+        if (nickInput) nickInput.value = name;
+        if (promptCard) promptCard.classList.toggle("hidden", isLoggedIn);
+        if (gridEl) gridEl.classList.toggle("opacity-60", !isLoggedIn);
+
+        const recentEl = document.getElementById("wbRecentList");
+        const rec = safeRead(LS_RECENT, []);
+        if (recentEl) {
+          recentEl.innerHTML = rec.length === 0
+            ? '<p class="text-[var(--text-secondary)]">暂无最近使用记录</p>'
+            : rec.slice(0, 6).map(r => `
+                <button type="button" data-wbpage="${esc(r.page)}" class="w-full px-3 py-2 rounded-xl bg-[var(--tab-active)] hover:bg-emerald-500/15 flex items-center justify-between cursor-pointer">
+                  <span class="font-medium">${esc(r.title)}</span>
+                  <span class="font-mono text-[10px] text-emerald-400">打开 →</span>
+                </button>
+              `).join("");
+        }
+
+        const favEl = document.getElementById("wbFavList");
+        const favs = safeRead(LS_FAV, [
+          { page: "textkit", title: "文本处理工具箱 ./textkit.sh", desc: "全本地文本处理" },
+          { page: "notes", title: "便签与待办 ./notes.sh", desc: "彩色便签与待办" }
+        ]);
+        if (favEl) {
+          favEl.innerHTML = favs.length === 0
+            ? '<p class="text-[var(--text-secondary)]">暂无收藏内容，可在右上角添加</p>'
+            : favs.map((f, i) => `
+                <div class="px-3 py-2 rounded-xl bg-[var(--tab-active)] flex items-center justify-between gap-2">
+                  <button type="button" data-wbpage="${esc(f.page)}" class="text-left flex-1 font-medium hover:text-cyan-400 cursor-pointer truncate">${esc(f.title)}</button>
+                  <button type="button" data-rmfav="${i}" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer shrink-0">移除</button>
+                </div>
+              `).join("");
+        }
+
+        const myPostsEl = document.getElementById("wbMyPostsList");
+        const allPosts = safeRead("webguys_forum_posts_v1", []);
+        const myPosts = allPosts.filter(p => p.author === name || p.author === email);
+        if (myPostsEl) {
+          myPostsEl.innerHTML = myPosts.length === 0
+            ? '<p class="text-[var(--text-secondary)]">你还没有发布过帖子，去极简论坛发一条吧。</p>'
+            : myPosts.map(p => `
+                <button type="button" data-wbpage="forum" class="w-full text-left px-3 py-2 rounded-xl bg-[var(--tab-active)] hover:bg-violet-500/15 space-y-0.5 cursor-pointer">
+                  <div class="font-semibold truncate">${esc(p.title)}</div>
+                  <div class="text-[11px] text-[var(--text-secondary)] font-mono">点赞 ${p.likes || 0} · 回复 ${(p.replies || []).length}</div>
+                </button>
+              `).join("");
+        }
+      }
+
+      document.getElementById("wbTriggerLoginBtn")?.addEventListener("click", () => window.__webguysOpenLogin?.());
+      document.getElementById("wbGoChatBtn")?.addEventListener("click", () => {
+        window.__webguysSwitchPage?.("chat");
+        window.dispatchEvent(new CustomEvent("webguys-chat-opened"));
+      });
+      document.getElementById("wbGoForumBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("forum"));
+      document.getElementById("wbClearRecentBtn")?.addEventListener("click", () => {
+        safeWrite(LS_RECENT, []);
+        renderWorkbench();
+      });
+      document.getElementById("wbFavAddSelect")?.addEventListener("change", (e) => {
+        const page = e.target.value;
+        if (!page) return;
+        const found = STATIC_TOOLS.find(t => t.page === page);
+        if (found) {
+          const favs = safeRead(LS_FAV, []);
+          if (!favs.some(x => x.page === page)) {
+            favs.unshift({ page: found.page, title: found.title, desc: found.desc });
+            safeWrite(LS_FAV, favs);
+          }
+        }
+        e.target.value = "";
+        renderWorkbench();
+      });
+      document.getElementById("workbenchPageView")?.addEventListener("click", (e) => {
+        const goBtn = e.target.closest("[data-wbpage]");
+        if (goBtn) {
+          window.__webguysSwitchPage?.(goBtn.dataset.wbpage);
+          return;
+        }
+        const rmBtn = e.target.closest("[data-rmfav]");
+        if (rmBtn) {
+          const favs = safeRead(LS_FAV, []);
+          favs.splice(Number(rmBtn.dataset.rmfav), 1);
+          safeWrite(LS_FAV, favs);
+          renderWorkbench();
+        }
+      });
+      document.getElementById("wbSaveNicknameBtn")?.addEventListener("click", () => {
+        const val = document.getElementById("wbNicknameInput")?.value.trim();
+        if (!val) { window.showToast?.("昵称不能为空"); return; }
+        const mainInput = document.getElementById("displayNameInput");
+        const mainSave = document.getElementById("saveDisplayNameBtn");
+        if (mainInput && mainSave) {
+          mainInput.value = val;
+          mainSave.click();
+        }
+        renderWorkbench();
+        window.showToast?.("昵称已更新");
+      });
+      document.getElementById("wbLogoutBtn")?.addEventListener("click", () => {
+        document.getElementById("logoutBtn")?.click();
+      });
+
+      // ==================== 3. NOTES & TODOS ./notes.sh ====================
+      let editingNoteId = null;
+      let activeNoteColor = "emerald";
+      let noteTimer = null;
+
+      const COLOR_CLASSES = {
+        emerald: "border-l-4 border-l-emerald-500",
+        cyan: "border-l-4 border-l-cyan-500",
+        amber: "border-l-4 border-l-amber-500",
+        rose: "border-l-4 border-l-rose-500",
+        violet: "border-l-4 border-l-violet-500"
+      };
+
+      function updateTodoCountBadges() {
+        const todos = safeRead(LS_TODOS, []);
+        const tStr = todayStr();
+        const todayPending = todos.filter(t => !t.done && (!t.date || t.date === tStr)).length;
+        const homeBadge = document.getElementById("homeTodayTodoCountBadge");
+        const notesBadge = document.getElementById("notesTodoSummary");
+        if (homeBadge) homeBadge.textContent = `今日待办 ${todayPending}`;
+        if (notesBadge) notesBadge.textContent = `今日待办 ${todayPending}`;
+      }
+
+      function saveCurrentNote() {
+        const title = document.getElementById("noteTitleInput")?.value.trim() || "";
+        const body = document.getElementById("noteBodyInput")?.value.trim() || "";
+        const pinned = Boolean(document.getElementById("notePinnedCheckbox")?.checked);
+        const status = document.getElementById("noteSaveStatus");
+        if (!title && !body) return;
+
+        let notes = safeRead(LS_NOTES, []);
+        if (!editingNoteId) {
+          editingNoteId = "note_" + Date.now();
+          notes.unshift({ id: editingNoteId, title: title || "无标题便签", body, color: activeNoteColor, pinned, updated_at: Date.now() });
+        } else {
+          const idx = notes.findIndex(n => n.id === editingNoteId);
+          const obj = { id: editingNoteId, title: title || "无标题便签", body, color: activeNoteColor, pinned, updated_at: Date.now() };
+          if (idx >= 0) notes[idx] = obj;
+          else notes.unshift(obj);
+        }
+        safeWrite(LS_NOTES, notes);
+        if (status) status.textContent = "已自动保存";
+        renderNotesList();
+      }
+
+      function renderNotesList() {
+        const grid = document.getElementById("notesListGrid");
+        if (!grid) return;
+        const notes = safeRead(LS_NOTES, []).slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updated_at - a.updated_at);
+        if (notes.length === 0) {
+          grid.innerHTML = '<div class="sm:col-span-2 glass-card rounded-2xl p-5 text-center text-xs text-[var(--text-secondary)]">暂无便签，在上方输入即可自动保存</div>';
+          return;
+        }
+        grid.innerHTML = notes.map(n => `
+          <div class="glass-card rounded-2xl p-4 ${COLOR_CLASSES[n.color] || COLOR_CLASSES.emerald} space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <button type="button" data-editnote="${esc(n.id)}" class="text-left font-bold text-sm hover:text-cyan-400 cursor-pointer flex-1 truncate">
+                ${n.pinned ? '<span class="text-[10px] font-mono text-amber-400 mr-1">[置顶]</span>' : ""}${esc(n.title)}
+              </button>
+              <button type="button" data-delnote="${esc(n.id)}" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer shrink-0">删除</button>
+            </div>
+            <p class="text-xs text-[var(--text-secondary)] whitespace-pre-wrap line-clamp-3">${esc(n.body)}</p>
+          </div>
+        `).join("");
+      }
+
+      function renderTodosList() {
+        const container = document.getElementById("todoListContainer");
+        if (!container) return;
+        const todos = safeRead(LS_TODOS, []);
+        const tStr = todayStr();
+        if (todos.length === 0) {
+          container.innerHTML = '<p class="text-xs text-[var(--text-secondary)] text-center py-4">暂无待办事项</p>';
+        } else {
+          container.innerHTML = todos.map(t => `
+            <div class="px-3 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+              <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                <input type="checkbox" data-toggletodo="${esc(t.id)}" ${t.done ? "checked" : ""} class="rounded accent-emerald-500 shrink-0" />
+                <span class="text-xs truncate ${t.done ? "line-through text-[var(--text-secondary)]" : "font-medium"}">${esc(t.text)}</span>
+              </label>
+              <div class="flex items-center gap-2 shrink-0">
+                ${t.date ? `<span class="text-[10px] font-mono ${t.date === tStr ? "text-emerald-400" : "text-[var(--text-secondary)]"}">${esc(t.date)}</span>` : ""}
+                <button type="button" data-deltodo="${esc(t.id)}" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">删除</button>
+              </div>
+            </div>
+          `).join("");
+        }
+        updateTodoCountBadges();
+      }
+
+      function renderNotesAndTodos() {
+        const dInput = document.getElementById("todoDateInput");
+        if (dInput && !dInput.value) dInput.value = todayStr();
+        renderNotesList();
+        renderTodosList();
+      }
+
+      ["noteTitleInput", "noteBodyInput"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", () => {
+          const status = document.getElementById("noteSaveStatus");
+          if (status) status.textContent = "保存中...";
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(saveCurrentNote, 250);
+        });
+      });
+      document.getElementById("notePinnedCheckbox")?.addEventListener("change", saveCurrentNote);
+      document.getElementById("noteColorPicker")?.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-ncolor]");
+        if (!dot) return;
+        activeNoteColor = dot.dataset.ncolor;
+        document.querySelectorAll("#noteColorPicker .note-color-dot").forEach(d => {
+          d.classList.toggle("ring-2", d === dot);
+          d.classList.toggle("ring-white", d === dot);
+        });
+        saveCurrentNote();
+      });
+      document.getElementById("noteNewBtn")?.addEventListener("click", () => {
+        editingNoteId = null;
+        document.getElementById("noteTitleInput").value = "";
+        document.getElementById("noteBodyInput").value = "";
+        document.getElementById("notePinnedCheckbox").checked = false;
+        document.getElementById("noteTitleInput").focus();
+      });
+      document.getElementById("notesListGrid")?.addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-editnote]");
+        if (editBtn) {
+          const n = safeRead(LS_NOTES, []).find(x => x.id === editBtn.dataset.editnote);
+          if (n) {
+            editingNoteId = n.id;
+            activeNoteColor = n.color || "emerald";
+            document.getElementById("noteTitleInput").value = n.title || "";
+            document.getElementById("noteBodyInput").value = n.body || "";
+            document.getElementById("notePinnedCheckbox").checked = Boolean(n.pinned);
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-delnote]");
+        if (delBtn) {
+          if (!confirm("确定删除这条便签吗？")) return;
+          const id = delBtn.dataset.delnote;
+          safeWrite(LS_NOTES, safeRead(LS_NOTES, []).filter(x => x.id !== id));
+          if (editingNoteId === id) editingNoteId = null;
+          renderNotesList();
+        }
+      });
+
+      document.getElementById("todoAddForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const textEl = document.getElementById("todoTextInput");
+        const dateEl = document.getElementById("todoDateInput");
+        const text = textEl?.value.trim();
+        if (!text) return;
+        const todos = safeRead(LS_TODOS, []);
+        todos.unshift({ id: "todo_" + Date.now(), text, date: dateEl?.value || todayStr(), done: false });
+        safeWrite(LS_TODOS, todos);
+        textEl.value = "";
+        renderTodosList();
+      });
+      document.getElementById("todoListContainer")?.addEventListener("change", (e) => {
+        const cb = e.target.closest("[data-toggletodo]");
+        if (!cb) return;
+        const todos = safeRead(LS_TODOS, []);
+        const item = todos.find(t => t.id === cb.dataset.toggletodo);
+        if (item) item.done = cb.checked;
+        safeWrite(LS_TODOS, todos);
+        renderTodosList();
+      });
+      document.getElementById("todoListContainer")?.addEventListener("click", (e) => {
+        const del = e.target.closest("[data-deltodo]");
+        if (!del) return;
+        if (!confirm("确定删除这条待办吗？")) return;
+        safeWrite(LS_TODOS, safeRead(LS_TODOS, []).filter(t => t.id !== del.dataset.deltodo));
+        renderTodosList();
+      });
+      updateTodoCountBadges();
+
+      // ==================== 4. TEXT TOOLKIT ./textkit.sh ====================
+      const tkInput = document.getElementById("tkInput");
+      const tkOutput = document.getElementById("tkOutput");
+      const tkLog = document.getElementById("tkTerminalLog");
+
+      function logTk(cmd, msg, isErr) {
+        if (!tkLog) return;
+        tkLog.className = "rounded-2xl bg-zinc-950 border px-4 py-2.5 font-mono text-xs " + (isErr ? "border-rose-500/40 text-rose-400" : "border-emerald-500/30 text-emerald-400");
+        tkLog.textContent = `[textkit.sh] $ ${cmd} -> ${msg}`;
+      }
+
+      document.getElementById("textkitPageView")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tk]");
+        if (!btn || !tkInput || !tkOutput) return;
+        const op = btn.dataset.tk;
+        const raw = tkInput.value;
+        const t0 = performance.now();
+
+        if (op === "stats") {
+          const chars = raw.length;
+          const noSpace = raw.replace(/\s/g, "").length;
+          const lines = raw ? raw.split(/\r?\n/).length : 0;
+          const words = (raw.trim().match(/[\u4e00-\u9fa5]|[A-Za-z0-9_]+/g) || []).length;
+          const bytes = new Blob([raw]).size;
+          tkOutput.value = `总字符数: ${chars}\n非空字符: ${noSpace}\n词/汉字数: ${words}\n总行数: ${lines}\nUTF-8 字节: ${bytes}`;
+          logTk("wc --all", `统计完成 (${(performance.now() - t0).toFixed(1)}ms)`);
+        } else if (op === "dedupe") {
+          const lines = raw.split(/\r?\n/);
+          const uniq = Array.from(new Set(lines));
+          tkOutput.value = uniq.join("\n");
+          logTk("uniq --lines", `原 ${lines.length} 行 -> 去重后 ${uniq.length} 行 (移除 ${lines.length - uniq.length} 行)`);
+        } else if (op === "trimspace") {
+          const res = raw.split(/\r?\n/).map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n");
+          tkOutput.value = res;
+          logTk("sed 's/ +/ /g'", `已清理多余空格 (${(performance.now() - t0).toFixed(1)}ms)`);
+        } else if (op === "upper") {
+          tkOutput.value = raw.toUpperCase();
+          logTk("tr a-z A-Z", "已转换为全大写");
+        } else if (op === "lower") {
+          tkOutput.value = raw.toLowerCase();
+          logTk("tr A-Z a-z", "已转换为全小写");
+        } else if (op === "title") {
+          tkOutput.value = raw.replace(/\b([a-zA-Z])([a-zA-Z]*)/g, (_, a, b) => a.toUpperCase() + b.toLowerCase());
+          logTk("titlecase", "已转换为单词首字母大写");
+        } else if (op === "json") {
+          try {
+            const parsed = JSON.parse(raw);
+            tkOutput.value = JSON.stringify(parsed, null, 2);
+            logTk("jq .", "JSON 格式化成功");
+          } catch (err) {
+            tkOutput.value = "";
+            logTk("jq .", `JSON 解析失败: ${err.message}`, true);
+          }
+        } else if (op === "s2t" || op === "t2s") {
+          if (typeof window.__webguysS2TConvert === "function") {
+            tkOutput.value = window.__webguysS2TConvert(raw, op);
+            logTk(`opencc --${op}`, op === "s2t" ? "已转换为繁体中文" : "已转换为简体中文");
+          } else {
+            logTk(`opencc --${op}`, "转换引擎未就绪", true);
+          }
+        }
+      });
+
+      document.getElementById("tkCopyBtn")?.addEventListener("click", async () => {
+        if (!tkOutput || !tkOutput.value) { logTk("pbcopy", "输出区为空，无可复制内容", true); return; }
+        try {
+          await navigator.clipboard.writeText(tkOutput.value);
+          logTk("pbcopy", "已复制结果到剪贴板");
+          window.showToast?.("已复制结果");
+        } catch (_) {
+          tkOutput.select();
+          document.execCommand("copy");
+          logTk("pbcopy", "已复制结果到剪贴板");
+        }
+      });
+
+      document.getElementById("tkClearBtn")?.addEventListener("click", () => {
+        if (tkInput) tkInput.value = "";
+        if (tkOutput) tkOutput.value = "";
+        logTk("clear", "已清空输入与输出区");
+      });
+
+      // ==================== 5. CHECKIN ENHANCEMENT ./checkin.sh ====================
+      const MEME_QUOTES = [
+        "系统提示：今日摸鱼能量已充能 100%，建议先喝口水再写代码。",
+        "终端播报：连续打卡的你，已经击败了全站 99% 的拖延症选手。",
+        "彩蛋解锁：今天宜提交 PR，忌在周五下午五点改数据库。",
+        "系统日记：今日运势——Bug 见你绕道走，咖啡永远刚好温热。",
+        "终端广播：坚持签到是一种赛博修行，积分 +10 已入账。"
+      ];
+
+      function enhanceCheckinUI(justSigned) {
+        let data = safeRead(CHECKIN_LS, { streak: 0, total: 0, points: 0, lastDate: "", historyDates: [] });
+        if (!Array.isArray(data.historyDates)) data.historyDates = [];
+        if (data.lastDate && !data.historyDates.includes(data.lastDate)) {
+          data.historyDates.push(data.lastDate);
+          safeWrite(CHECKIN_LS, data);
+        }
+        const td = todayStr();
+        const checkedToday = data.lastDate === td;
+
+        const homeBadge = document.getElementById("homeCheckinStatusBadge");
+        if (homeBadge) {
+          homeBadge.textContent = checkedToday ? "今日已签 ✓" : "今日未签";
+          homeBadge.className = "whitespace-nowrap px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold " + (checkedToday ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-500");
+        }
+
+        const streak = Number(data.streak || 0);
+        [["badgeStreak3", 3, "3天 · 新手"], ["badgeStreak7", 7, "7天 · 坚持"], ["badgeStreak30", 30, "30天 · 传说"]].forEach(([id, req, label]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const ok = streak >= req;
+          el.textContent = ok ? `✓ ${label}` : label;
+          el.className = "rounded-xl py-1.5 px-2 border font-mono text-[10px] " + (ok ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-400 font-bold" : "border-[var(--border-subtle)] bg-[var(--tab-active)] text-[var(--text-secondary)]");
+        });
+
+        const calGrid = document.getElementById("checkin7DayGrid");
+        const mLabel = document.getElementById("checkinMonthLabel");
+        if (calGrid) {
+          const now = new Date();
+          const y = now.getFullYear();
+          const m = now.getMonth();
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          if (mLabel) mLabel.textContent = `// ${y}年${m + 1}月 签到日历`;
+          let cells = "";
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            const lit = data.historyDates.includes(ds);
+            const isToday = ds === td;
+            cells += `<div class="rounded-lg py-1 border ${lit ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-400 font-bold" : (isToday ? "border-amber-500/60 text-amber-400" : "border-[var(--border-subtle)] text-[var(--text-secondary)]")}">${d}</div>`;
+          }
+          calGrid.innerHTML = cells;
+        }
+
+        const termEl = document.getElementById("checkinTerminalMsg");
+        if (termEl && (justSigned || checkedToday)) {
+          const quote = MEME_QUOTES[(data.total || 0) % MEME_QUOTES.length];
+          termEl.textContent = `[checkin.sh] $ sign --today -> ${quote}`;
+        }
+      }
+      document.getElementById("checkinActionBtn")?.addEventListener("click", () => setTimeout(() => enhanceCheckinUI(true), 60));
+      enhanceCheckinUI(false);
+
+      // ==================== 6. RANDOM DECIDER ./decide.sh ====================
+      const DECIDE_PRESETS = {
+        eat: ["沙县小吃", "麻辣烫", "黄焖鸡米饭", "麦当劳", "轻食沙拉", "火锅"],
+        play: ["打两把游戏", "逛藏书阁看书", "出门散步", "看一部豆瓣高分电影", "听歌发呆"],
+        study: ["先写数学作业", "先背英语单词", "先整理错题本", "先写代码项目"]
+      };
+      let decideOptions = [...DECIDE_PRESETS.eat];
+      let isSpinning = false;
+
+      function renderDecideOptions() {
+        const list = document.getElementById("decideOptionsList");
+        if (!list) return;
+        list.innerHTML = decideOptions.map((opt, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--tab-active)] border border-fuchsia-500/30 text-xs font-medium">
+            <span>${esc(opt)}</span>
+            <button type="button" data-rmdopt="${idx}" class="text-rose-400 hover:text-rose-300 cursor-pointer">✕</button>
+          </span>
+        `).join("");
+      }
+
+      function renderDecideHistory() {
+        const box = document.getElementById("decideHistoryList");
+        if (!box) return;
+        const hist = safeRead(DECIDE_HIST_LS, []);
+        box.innerHTML = hist.length === 0
+          ? '<p class="text-[var(--text-secondary)]">暂无决策记录</p>'
+          : hist.map(h => `
+              <div class="px-3 py-1.5 rounded-xl bg-[var(--tab-active)] flex items-center justify-between gap-2">
+                <span class="font-semibold text-fuchsia-400 truncate">${esc(h.result)}</span>
+                <span class="font-mono text-[10px] text-[var(--text-secondary)] shrink-0">${esc(h.time)}</span>
+              </div>
+            `).join("");
+      }
+
+      function spinDecide() {
+        if (isSpinning) return;
+        if (decideOptions.length < 2) { window.showToast?.("请至少保留 2 个候选选项"); return; }
+        isSpinning = true;
+        const stage = document.getElementById("decideStageBox");
+        const disp = document.getElementById("decideRollerDisplay");
+        const againBtn = document.getElementById("decideSpinAgainBtn");
+        stage?.classList.remove("decide-win-glow");
+        if (disp) disp.className = "min-h-[72px] flex items-center justify-center text-2xl sm:text-4xl font-extrabold font-mono text-cyan-300 tracking-tight px-3";
+
+        let step = 0;
+        const totalSteps = 22;
+        const winner = decideOptions[Math.floor(Math.random() * decideOptions.length)];
+
+        function tick() {
+          step++;
+          if (step < totalSteps) {
+            const temp = decideOptions[step % decideOptions.length];
+            if (disp) disp.textContent = `> ${temp} <`;
+            setTimeout(tick, 45 + Math.pow(step, 1.55) * 4);
+          } else {
+            isSpinning = false;
+            if (disp) {
+              disp.textContent = winner;
+              disp.className = "min-h-[72px] flex items-center justify-center text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400 tracking-tight px-3 drop-shadow-[0_0_16px_rgba(16,185,129,0.75)]";
+            }
+            stage?.classList.add("decide-win-glow");
+            againBtn?.classList.remove("hidden");
+            const hist = safeRead(DECIDE_HIST_LS, []);
+            const now = new Date();
+            const t = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+            hist.unshift({ result: winner, time: t });
+            safeWrite(DECIDE_HIST_LS, hist.slice(0, 15));
+            renderDecideHistory();
+          }
+        }
+        tick();
+      }
+
+      document.getElementById("decidePageView")?.addEventListener("click", (e) => {
+        const preset = e.target.closest("[data-dpreset]");
+        if (preset) { decideOptions = [...(DECIDE_PRESETS[preset.dataset.dpreset] || [])]; renderDecideOptions(); return; }
+        const rm = e.target.closest("[data-rmdopt]");
+        if (rm) { decideOptions.splice(Number(rm.dataset.rmdopt), 1); renderDecideOptions(); }
+      });
+      document.getElementById("decideAddForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("decideOptionInput");
+        const val = inp?.value.trim();
+        if (!val) return;
+        decideOptions.push(val);
+        inp.value = "";
+        renderDecideOptions();
+      });
+      document.getElementById("decideSpinBtn")?.addEventListener("click", spinDecide);
+      document.getElementById("decideSpinAgainBtn")?.addEventListener("click", spinDecide);
+      document.getElementById("decideClearHistBtn")?.addEventListener("click", () => { safeWrite(DECIDE_HIST_LS, []); renderDecideHistory(); });
+      renderDecideOptions();
+      renderDecideHistory();
+
+      // ==================== 7. SOKOBAN ./sokoban.sh ====================
+      const SOKO_LEVELS = [
+        { name: "第 1 关 · 初试身手", map: ["######", "#    #", "# $@.#", "#  $.#", "#    #", "######"] },
+        { name: "第 2 关 · 双箱联动", map: ["#######", "#  .  #", "# .$$ #", "#  @  #", "#     #", "#######"] },
+        { name: "第 3 关 · 拐角腾挪", map: ["#######", "# .   #", "# .$$ #", "#  #@ #", "#     #", "#######"] },
+        { name: "第 4 关 · 三箱矩阵", map: ["########", "#   .  #", "# .$$$ #", "#  .@  #", "#      #", "########"] },
+        { name: "第 5 关 · 走廊调度", map: ["########", "# .  . #", "#  $$  #", "# #$@# #", "#  . $ #", "#      #", "########"] },
+        { name: "第 6 关 · 终极仓库", map: ["#########", "#  . .  #", "# $ # $ #", "#  .@.  #", "# $ # $ #", "#  . .  #", "#########"] }
+      ];
+      let curLevelIdx = 0, grid = [], targets = new Set(), player = { r: 0, c: 0 }, moves = 0, pushes = 0, undoStack = [], won = false;
+
+      function initSokobanLevel(idx) {
+        curLevelIdx = idx;
+        const raw = SOKO_LEVELS[idx].map;
+        grid = []; targets = new Set(); moves = 0; pushes = 0; undoStack = []; won = false;
+        for (let r = 0; r < raw.length; r++) {
+          const row = [];
+          for (let c = 0; c < raw[r].length; c++) {
+            const ch = raw[r][c];
+            if (ch === "." || ch === "*" || ch === "+") targets.add(`${r},${c}`);
+            if (ch === "@" || ch === "+") { player = { r, c }; row.push(" "); }
+            else if (ch === "*") row.push("$");
+            else if (ch === ".") row.push(" ");
+            else row.push(ch);
+          }
+          grid.push(row);
+        }
+        document.getElementById("sokobanWinBanner")?.classList.add("hidden");
+        renderSokoban();
+      }
+
+      function renderSokoban() {
+        const board = document.getElementById("sokobanBoard");
+        if (!board) return;
+        const cols = grid[0]?.length || 6;
+        board.style.display = "grid";
+        board.style.gridTemplateColumns = `repeat(${cols}, minmax(30px, 40px))`;
+        board.style.gap = "4px";
+        let htmlStr = "";
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const cell = grid[r][c];
+            const isTarget = targets.has(`${r},${c}`);
+            const isPlayer = player.r === r && player.c === c;
+            let cls = "w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center font-mono text-xs font-bold ";
+            let txt = "";
+            if (cell === "#") cls += "bg-zinc-800 border border-zinc-700 text-zinc-600";
+            else if (isPlayer) { cls += "bg-amber-500 text-zinc-950 shadow-[0_0_12px_rgba(245,158,11,0.6)]"; txt = "@"; }
+            else if (cell === "$") { cls += isTarget ? "bg-emerald-500 text-zinc-950 shadow-[0_0_12px_rgba(16,185,129,0.6)]" : "bg-orange-500 text-zinc-950"; txt = isTarget ? "✓" : "箱"; }
+            else if (isTarget) { cls += "bg-zinc-900 border-2 border-emerald-400/70 text-emerald-400"; txt = "·"; }
+            else cls += "bg-zinc-900/70 border border-zinc-800/60";
+            htmlStr += `<div class="${cls}">${txt}</div>`;
+          }
+        }
+        board.innerHTML = htmlStr;
+        const stepsEl = document.getElementById("sokobanStepsVal");
+        const pushesEl = document.getElementById("sokobanPushesVal");
+        const bestEl = document.getElementById("sokobanBestVal");
+        if (stepsEl) stepsEl.textContent = String(moves);
+        if (pushesEl) pushesEl.textContent = String(pushes);
+        const best = safeRead(SOKO_BEST_LS, {})[curLevelIdx];
+        if (bestEl) bestEl.textContent = best ? `${best}` : "--";
+      }
+
+      function moveSokoban(dr, dc) {
+        if (won) return;
+        const nr = player.r + dr, nc = player.c + dc;
+        if (!grid[nr] || grid[nr][nc] === undefined || grid[nr][nc] === "#") return;
+        const snap = { grid: grid.map(r => [...r]), player: { ...player }, moves, pushes };
+        if (grid[nr][nc] === "$") {
+          const br = nr + dr, bc = nc + dc;
+          if (!grid[br] || grid[br][bc] === undefined || grid[br][bc] === "#" || grid[br][bc] === "$") return;
+          grid[br][bc] = "$";
+          grid[nr][nc] = " ";
+          pushes++;
+        }
+        undoStack.push(snap);
+        player = { r: nr, c: nc };
+        moves++;
+        let allDone = targets.size > 0;
+        for (const t of targets) {
+          const [tr, tc] = t.split(",").map(Number);
+          if (grid[tr]?.[tc] !== "$") { allDone = false; break; }
+        }
+        if (allDone) {
+          won = true;
+          const m = safeRead(SOKO_BEST_LS, {});
+          if (!m[curLevelIdx] || moves < m[curLevelIdx]) { m[curLevelIdx] = moves; safeWrite(SOKO_BEST_LS, m); }
+          document.getElementById("sokobanWinBanner")?.classList.remove("hidden");
+        }
+        renderSokoban();
+      }
+
+      function undoSokoban() {
+        if (undoStack.length === 0 || won) return;
+        const prev = undoStack.pop();
+        grid = prev.grid; player = prev.player; moves = prev.moves; pushes = prev.pushes;
+        renderSokoban();
+      }
+
+      const levelSel = document.getElementById("sokobanLevelSelect");
+      if (levelSel && levelSel.options.length === 0) {
+        SOKO_LEVELS.forEach((lv, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = lv.name;
+          levelSel.appendChild(opt);
+        });
+        levelSel.addEventListener("change", () => initSokobanLevel(Number(levelSel.value)));
+      }
+      document.getElementById("sokobanUndoBtn")?.addEventListener("click", undoSokoban);
+      document.getElementById("sokobanResetBtn")?.addEventListener("click", () => initSokobanLevel(curLevelIdx));
+      document.getElementById("sokobanNextBtn")?.addEventListener("click", () => {
+        const next = (curLevelIdx + 1) % SOKO_LEVELS.length;
+        if (levelSel) levelSel.value = String(next);
+        initSokobanLevel(next);
+      });
+      document.getElementById("sokobanPageView")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-soko-dir]");
+        if (!btn) return;
+        const d = btn.dataset.sokoDir;
+        if (d === "up") moveSokoban(-1, 0);
+        if (d === "down") moveSokoban(1, 0);
+        if (d === "left") moveSokoban(0, -1);
+        if (d === "right") moveSokoban(0, 1);
+      });
+      document.addEventListener("keydown", (e) => {
+        const view = document.getElementById("sokobanPageView");
+        if (!view || view.classList.contains("hidden")) return;
+        const tag = (document.activeElement?.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        const k = e.key.toLowerCase();
+        if (k === "arrowup" || k === "w") { e.preventDefault(); moveSokoban(-1, 0); }
+        else if (k === "arrowdown" || k === "s") { e.preventDefault(); moveSokoban(1, 0); }
+        else if (k === "arrowleft" || k === "a") { e.preventDefault(); moveSokoban(0, -1); }
+        else if (k === "arrowright" || k === "d") { e.preventDefault(); moveSokoban(0, 1); }
+        else if (k === "z") { e.preventDefault(); undoSokoban(); }
+        else if (k === "r") { e.preventDefault(); initSokobanLevel(curLevelIdx); }
+      });
+      initSokobanLevel(0);
+
+      // ==================== 8. CASINO 6 (MINES) & 7 (HI-LO) ====================
+      let minesState = { active: false, bet: 0, mines: new Set(), revealed: new Set(), mult: 1 };
+      function calcMinesMult(minesCount, revealedCount) {
+        if (revealedCount === 0) return 1;
+        let prob = 1;
+        for (let i = 0; i < revealedCount; i++) prob *= (25 - minesCount - i) / (25 - i);
+        return Math.max(1.05, Number((0.97 / prob).toFixed(2)));
+      }
+      function renderMinesBoard(revealAll) {
+        const gridEl = document.getElementById("minesGrid");
+        if (!gridEl) return;
+        let htmlStr = "";
+        for (let i = 0; i < 25; i++) {
+          const isMine = minesState.mines.has(i);
+          const isRev = minesState.revealed.has(i) || revealAll;
+          let cls = "aspect-square rounded-xl border text-base font-bold flex items-center justify-center transition ";
+          let label = "?";
+          if (!isRev) cls += minesState.active ? "bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-500 cursor-pointer" : "bg-zinc-900/60 border-zinc-800 text-zinc-600 cursor-not-allowed";
+          else if (isMine) { cls += "bg-rose-600/30 border-rose-500 text-rose-400"; label = "💣"; }
+          else { cls += "bg-emerald-500/20 border-emerald-500/60 text-emerald-400"; label = "💎"; }
+          htmlStr += `<button type="button" data-mine-idx="${i}" class="${cls}">${label}</button>`;
+        }
+        gridEl.innerHTML = htmlStr;
+        const mEl = document.getElementById("minesMultEl");
+        const pEl = document.getElementById("minesPayoutEl");
+        if (mEl) mEl.textContent = minesState.mult.toFixed(2) + "x";
+        if (pEl) pEl.textContent = Math.round(minesState.bet * minesState.mult) + " VC";
+      }
+      document.getElementById("minesStartBtn")?.addEventListener("click", () => {
+        if (minesState.active) return;
+        const api = window.__webguysCasinoApi;
+        if (!api) return;
+        const bet = api.placeBet();
+        if (!bet) return;
+        const count = Number(document.getElementById("minesCountSelect")?.value || 5);
+        const mines = new Set();
+        while (mines.size < count) mines.add(Math.floor(Math.random() * 25));
+        minesState = { active: true, bet, mines, revealed: new Set(), mult: 1 };
+        document.getElementById("minesCashoutBtn").disabled = true;
+        document.getElementById("minesStatusMsg").textContent = `已下注 ${bet} VC，请翻开方块寻找钻石`;
+        renderMinesBoard(false);
+      });
+      document.getElementById("minesGrid")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mine-idx]");
+        if (!btn || !minesState.active) return;
+        const idx = Number(btn.dataset.mineIdx);
+        if (minesState.revealed.has(idx)) return;
+        if (minesState.mines.has(idx)) {
+          minesState.active = false;
+          document.getElementById("minesCashoutBtn").disabled = true;
+          document.getElementById("minesStatusMsg").textContent = "踩到地雷！本局筹码清零，可重新下注。";
+          renderMinesBoard(true);
+          return;
+        }
+        minesState.revealed.add(idx);
+        minesState.mult = calcMinesMult(minesState.mines.size, minesState.revealed.size);
+        document.getElementById("minesCashoutBtn").disabled = false;
+        document.getElementById("minesStatusMsg").textContent = `翻出钻石！当前倍率 ${minesState.mult.toFixed(2)}x，可继续翻或立即兑现。`;
+        renderMinesBoard(false);
+      });
+      document.getElementById("minesCashoutBtn")?.addEventListener("click", () => {
+        if (!minesState.active || minesState.revealed.size === 0) return;
+        const win = Math.round(minesState.bet * minesState.mult);
+        window.__webguysCasinoApi?.creditWin(win);
+        minesState.active = false;
+        document.getElementById("minesCashoutBtn").disabled = true;
+        document.getElementById("minesStatusMsg").textContent = `成功兑现！赢得 ${win} VC (${minesState.mult.toFixed(2)}x)`;
+        renderMinesBoard(true);
+      });
+      renderMinesBoard(false);
+
+      const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+      const SUITS = ["♠", "♥", "♣", "♦"];
+      let hiloState = { active: false, bet: 0, cardVal: 7, streak: 0, mult: 1 };
+      function drawRandomCard() {
+        const val = Math.floor(Math.random() * 13) + 1;
+        return { val, rank: RANKS[val - 1], suit: SUITS[Math.floor(Math.random() * 4)] };
+      }
+      function updateHiloUI(card) {
+        const rankEl = document.getElementById("hiloCardRank");
+        const suitEl = document.getElementById("hiloCardSuit");
+        const boxEl = document.getElementById("hiloCardBox");
+        if (card && rankEl && suitEl && boxEl) {
+          rankEl.textContent = card.rank;
+          suitEl.textContent = card.suit;
+          const isRed = card.suit === "♥" || card.suit === "♦";
+          boxEl.className = "w-28 h-40 rounded-2xl bg-white border-4 border-amber-400 shadow-2xl flex flex-col items-center justify-center font-mono " + (isRed ? "text-rose-600" : "text-zinc-900");
+        }
+        document.getElementById("hiloStreakEl").textContent = String(hiloState.streak);
+        document.getElementById("hiloMultEl").textContent = hiloState.mult.toFixed(2) + "x";
+        document.getElementById("hiloPayoutEl").textContent = Math.round(hiloState.bet * hiloState.mult) + " VC";
+        document.getElementById("hiloHigherBtn").disabled = !hiloState.active;
+        document.getElementById("hiloLowerBtn").disabled = !hiloState.active;
+        document.getElementById("hiloCashoutBtn").disabled = !hiloState.active || hiloState.streak === 0;
+      }
+      document.getElementById("hiloStartBtn")?.addEventListener("click", () => {
+        if (hiloState.active) return;
+        const api = window.__webguysCasinoApi;
+        if (!api) return;
+        const bet = api.placeBet();
+        if (!bet) return;
+        const card = drawRandomCard();
+        hiloState = { active: true, bet, cardVal: card.val, streak: 0, mult: 1 };
+        document.getElementById("hiloStatusMsg").textContent = `底牌为 ${card.rank}，请猜下一张更高还是更低`;
+        updateHiloUI(card);
+      });
+      function playHiloGuess(dir) {
+        if (!hiloState.active) return;
+        const next = drawRandomCard();
+        const win = dir === "high" ? next.val >= hiloState.cardVal : next.val <= hiloState.cardVal;
+        const winCount = dir === "high" ? (14 - hiloState.cardVal) : hiloState.cardVal;
+        const stepMult = Math.max(1.06, Number((12.5 / Math.max(1, winCount)).toFixed(2)));
+        if (win) {
+          hiloState.streak++;
+          hiloState.mult = Number((hiloState.mult * stepMult).toFixed(2));
+          hiloState.cardVal = next.val;
+          document.getElementById("hiloStatusMsg").textContent = `猜中！开出 ${next.rank}，当前连胜 ${hiloState.streak}，倍率升至 ${hiloState.mult.toFixed(2)}x`;
+          updateHiloUI(next);
+        } else {
+          hiloState.active = false;
+          document.getElementById("hiloStatusMsg").textContent = `猜错了！开出 ${next.rank}，本局筹码清零`;
+          updateHiloUI(next);
+        }
+      }
+      document.getElementById("hiloHigherBtn")?.addEventListener("click", () => playHiloGuess("high"));
+      document.getElementById("hiloLowerBtn")?.addEventListener("click", () => playHiloGuess("low"));
+      document.getElementById("hiloCashoutBtn")?.addEventListener("click", () => {
+        if (!hiloState.active || hiloState.streak === 0) return;
+        const win = Math.round(hiloState.bet * hiloState.mult);
+        window.__webguysCasinoApi?.creditWin(win);
+        hiloState.active = false;
+        document.getElementById("hiloStatusMsg").textContent = `成功兑现！带走 ${win} VC (${hiloState.mult.toFixed(2)}x)`;
+        updateHiloUI(null);
+      });
+    })();
+  </script>
+
 </body>
-</html><div class="rounded-2xl bg-[var(--tab-active)] border border-indigo-500/30 p-3.5 space-y-1">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-emerald-500/30 p-3.5 space-y-1">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-3.5 space-y-1">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono">v4.10 · 极简黑白双栏登录</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">登录页重构为极简黑白双栏设计，保留邮箱/注册/扫码/通行密钥四模式切换与右下角独立运维入口。</p>
-            </div>
-            <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono text-emerald-400">v4.9 · 登录四标签整合与游客折叠优化</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">将「通行密钥」整合进顶部四模式切换栏（邮箱登录 / 注册账号 / 扫码登录 / 通行密钥），游客登录精简为点击展开输入密码，整体界面更紧凑均衡。</p>
-            </div>
-            <div class="flex items-center justify-between text-xs font-bold">
-                <span class="font-mono text-indigo-400">v4.8 · 登录页横向双栏重构</span>
-                <span class="text-[var(--text-secondary)] font-mono">2026-12-16</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">加宽登录弹窗至横向双栏布局（左栏邮箱/注册/扫码，右栏游客密码/通行密钥/隐私确认/管理员入口），大幅压缩纵向高度。</p>
-            </div>
+</html>
