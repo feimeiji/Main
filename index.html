@@ -1096,7 +1096,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
   </div>
 
   <!-- Top Glass Navigation Bar -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--nav-bg)] backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--nav-bg)] backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Left: Drawer Trigger + Brand + Current Page -->
       <div class="flex items-center gap-2.5 min-w-0">
@@ -1332,7 +1332,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     </aside>
   </div>
 
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-7 sm:py-10 space-y-10">
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 py-7 sm:py-10 space-y-10">
     <!-- ==================== HOME PAGE VIEW ==================== -->
     <!-- ==================== GLOBAL ANNOUNCEMENT BAR ==================== -->
     <div id="globalAnnouncementBar" class="hidden space-y-2 mb-4"></div>
@@ -1417,18 +1417,19 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
 
     <div id="homePageView" class="hidden space-y-6">
       <!-- 00 // GLOBAL TERMINAL SEARCH ./search.sh -->
-      <div id="globalSearchWrapper" class="relative z-30">
-        <div class="rounded-2xl bg-zinc-950/95 border border-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.12)] px-3.5 py-2.5 flex items-center gap-2.5 font-mono">
+      <div id="globalSearchWrapper" class="relative z-20">
+        <label for="globalTerminalSearchInput" class="rounded-2xl bg-zinc-950/95 border border-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.12)] px-3.5 py-2 flex items-center gap-2 font-mono cursor-text">
           <div class="hidden sm:flex items-center gap-1 shrink-0 mr-0.5" aria-hidden="true">
             <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
             <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
             <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
           </div>
-          <span class="text-[11px] sm:text-xs text-emerald-400 shrink-0 select-none font-semibold">guest@webguys:~$ ./search.sh</span>
-          <input id="globalTerminalSearchInput" type="text" autocomplete="off" placeholder="搜索全站工具、恶搞站点、帖子、用户、收藏... (按 / 聚焦，回车直达)" class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none" />
-          <button id="globalTerminalSearchClearBtn" type="button" class="hidden px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300 cursor-pointer">清空</button>
-          <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 text-[10px] text-zinc-400">/</kbd>
-        </div>
+          <span class="text-[11px] sm:text-xs text-emerald-400 shrink-0 select-none font-semibold"><span class="hidden sm:inline">guest@webguys:~$ </span>./search.sh</span>
+          <input id="globalTerminalSearchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="输入关键词直接搜索工具、帖子、站点或全网..." class="flex-1 min-w-0 h-8 bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none" />
+          <button id="globalTerminalSearchClearBtn" type="button" class="hidden px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300 cursor-pointer shrink-0">清空</button>
+          <button id="globalTerminalSearchGoBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer shrink-0">搜索</button>
+          <kbd class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 text-[10px] text-zinc-400 shrink-0">/</kbd>
+        </label>
         <div id="globalTerminalSearchDropdown" class="hidden absolute left-0 right-0 mt-2 rounded-2xl bg-zinc-950/95 border border-emerald-500/35 shadow-2xl overflow-hidden backdrop-blur-md">
           <div id="globalTerminalSearchMeta" class="px-4 py-2 border-b border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-400">
             <span>// SEARCH_RESULTS</span>
@@ -1437,7 +1438,6 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <div id="globalTerminalSearchList" class="max-h-80 overflow-y-auto divide-y divide-zinc-800/60"></div>
         </div>
       </div>
-
       <!-- Compact Top Welcome & Quick Launch Strip -->
       <section class="glass-card hero-mesh rounded-[2rem] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-1.5">
@@ -19232,7 +19232,20 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         if (searchMeta) searchMeta.firstElementChild.textContent = `// MATCHED (${currentMatches.length})`;
 
         if (currentMatches.length === 0) {
-          searchList.innerHTML = `<div class="px-4 py-3 text-xs font-mono text-zinc-500">未找到与 "${esc(q)}" 匹配的结果</div>`;
+          const baiduUrl = "https://www.baidu.com/s?wd=" + encodeURIComponent(q);
+          const googleUrl = "https://www.google.com/search?q=" + encodeURIComponent(q);
+          currentMatches = [
+            { type: "WEB", title: `百度搜索 "${q}"`, desc: "在新标签页直接网页搜索", href: baiduUrl },
+            { type: "WEB", title: `Google 搜索 "${q}"`, desc: "在新标签页直接网页搜索", href: googleUrl }
+          ];
+          searchList.innerHTML = currentMatches.map((m, idx) => `
+            <button type="button" data-idx="${idx}" class="w-full px-4 py-2.5 text-left hover:bg-emerald-500/10 flex items-center gap-3 text-xs font-mono cursor-pointer">
+              <span class="text-emerald-400 shrink-0">0${idx + 1}</span>
+              <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-amber-300 text-[10px] shrink-0">WEB</span>
+              <span class="text-zinc-100 font-semibold truncate">${esc(m.title)}</span>
+              <span class="text-zinc-500 text-[11px] truncate ml-auto hidden sm:inline">${esc(m.desc)}</span>
+            </button>
+          `).join("");
         } else {
           searchList.innerHTML = currentMatches.map((m, idx) => `
             <button type="button" data-idx="${idx}" class="w-full px-4 py-2.5 text-left hover:bg-emerald-500/10 flex items-center gap-3 text-xs font-mono cursor-pointer">
@@ -19248,10 +19261,34 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
 
       searchInput?.addEventListener("focus", renderSearchDropdown);
       searchInput?.addEventListener("input", renderSearchDropdown);
+      function triggerDirectSearch() {
+        const q = searchInput?.value.trim() || "";
+        if (!q) {
+          renderSearchDropdown();
+          searchInput?.focus();
+          return;
+        }
+        renderSearchDropdown();
+        if (currentMatches.length > 0) {
+          openSearchItem(currentMatches[0], q);
+        } else {
+          let hist = safeRead(LS_SEARCH_HIST, []);
+          hist = [q, ...hist.filter(x => x !== q)].slice(0, 5);
+          safeWrite(LS_SEARCH_HIST, hist);
+          searchDropdown?.classList.add("hidden");
+          window.open("https://www.baidu.com/s?wd=" + encodeURIComponent(q), "_blank", "noopener");
+        }
+      }
+
+      document.getElementById("globalTerminalSearchGoBtn")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        triggerDirectSearch();
+      });
+
       searchInput?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && currentMatches.length > 0) {
+        if (e.key === "Enter") {
           e.preventDefault();
-          openSearchItem(currentMatches[0], searchInput.value.trim());
+          triggerDirectSearch();
         } else if (e.key === "Escape") {
           searchDropdown?.classList.add("hidden");
           searchInput.blur();
