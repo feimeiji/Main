@@ -745,6 +745,80 @@
       box-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
+  
+    /* V5.0.0 Theme: Christmas Red (圣诞红 + 雪花) */
+    html.theme-xmas {
+      --mica-bg: #3b0f14;
+      --nav-bg: rgba(70, 14, 21, 0.94);
+      --tab-active: #4c141b;
+      --border-subtle: rgba(251, 191, 36, 0.25);
+      --text-primary: #fef2f2;
+      --text-secondary: #fca5a5;
+      --card-bg: rgba(88, 18, 27, 0.90);
+      --card-border: rgba(251, 191, 36, 0.30);
+      --accent-blue: #ef4444;
+      background-color: #2b0a0e !important;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 20% 0%, rgba(239, 68, 68, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 35% at 85% 5%, rgba(251, 191, 36, 0.14), transparent 60%) !important;
+      background-size: 100% 100%, 100% 100% !important;
+    }
+    html.theme-xmas .glass-card {
+      background: rgba(76, 18, 25, 0.88) !important;
+      border-color: rgba(251, 191, 36, 0.28) !important;
+      color: #fef2f2;
+    }
+    html.theme-xmas .nav-pill.active,
+    html.theme-xmas .geek-primary-btn {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+    }
+
+    /* V5.0.0 Theme: Rainbow Light (炫彩 · 偏白彩虹渐变) */
+    html.theme-rainbow {
+      color-scheme: light !important;
+      --mica-bg: #fbfaff;
+      --nav-bg: rgba(255, 255, 255, 0.90);
+      --tab-active: #ffffff;
+      --border-subtle: rgba(139, 92, 246, 0.16);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(168, 85, 247, 0.22);
+      --accent-blue: #8b5cf6;
+      background-color: #fcfbff !important;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 0% 0%, rgba(255, 182, 193, 0.38), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 100% 0%, rgba(147, 197, 253, 0.38), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(167, 243, 208, 0.35), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 80% 70%, rgba(253, 230, 138, 0.35), transparent 60%) !important;
+      background-size: 100% 100% !important;
+    }
+    html.theme-rainbow .glass-card {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(168, 85, 247, 0.20) !important;
+      box-shadow: 0 10px 30px -12px rgba(139, 92, 246, 0.18), inset 0 1px 0 #ffffff !important;
+      color: #18181b;
+    }
+    html.theme-rainbow .geek-primary-btn {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6) !important;
+      color: #ffffff !important;
+    }
+
+    /* Falling Snow Canvas Overlay (only visible in theme-xmas) */
+    #xmasSnowCanvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+    html.theme-xmas #xmasSnowCanvas {
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -918,72 +992,78 @@
 
   <div id="loginGateModal" style="background: var(--mica-bg); overscroll-behavior: contain;" class="fixed inset-0 z-[55] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
     <div class="relative z-10 pointer-events-auto w-full max-w-2xl my-auto flex flex-col items-stretch">
-      <div class="w-full rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-xl p-5 sm:p-6 space-y-5 text-center">
-        <!-- Top Bar: Theme & Language (Minimal B&W) -->
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-          <div class="flex items-center gap-2.5 text-left">
-            <div class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-              </svg>
+      <div class="w-full rounded-3xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-xl p-5 sm:p-6 space-y-4">
+        <!-- Minimal Header -->
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)] flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
-            <div>
-              <h2 class="text-base font-semibold text-[var(--text-primary)] leading-tight">登录账户</h2>
-              <p class="text-[11px] text-[var(--text-secondary)]">WebGuys</p>
-            </div>
+            <h2 class="text-base font-semibold text-[var(--text-primary)]" data-i18n="login_title">登录账户</h2>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <div class="palette-switcher-group inline-flex items-center p-0.5 rounded-lg bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-medium" role="group" aria-label="Theme Palette">
-              <button type="button" data-palette-btn="geek" class="px-2 py-0.5 rounded-md transition cursor-pointer">极客黑</button>
-              <button type="button" data-palette-btn="classic" class="px-2 py-0.5 rounded-md transition cursor-pointer">经典蓝</button>
+            <div class="palette-switcher-group inline-flex items-center p-0.5 rounded-lg bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[10px] font-medium" role="group" aria-label="Theme Palette">
+              <button type="button" data-palette-btn="geek" class="px-2 py-0.5 rounded-md cursor-pointer">黑</button>
+              <button type="button" data-palette-btn="classic" class="px-2 py-0.5 rounded-md cursor-pointer">蓝</button>
+              <button type="button" data-palette-btn="xmas" class="px-2 py-0.5 rounded-md cursor-pointer">圣诞红</button>
+              <button type="button" data-palette-btn="rainbow" class="px-2 py-0.5 rounded-md cursor-pointer">炫彩</button>
             </div>
-            <div class="lang-switcher-group inline-flex items-center p-0.5 rounded-lg bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-medium" role="group" aria-label="Language">
-              <button type="button" data-lang-btn="zh-cn" class="px-2 py-0.5 rounded-md transition cursor-pointer">简</button>
-              <button type="button" data-lang-btn="zh-tw" class="px-2 py-0.5 rounded-md transition cursor-pointer">繁</button>
-              <button type="button" data-lang-btn="en-us" class="px-2 py-0.5 rounded-md transition cursor-pointer">EN</button>
+            <div class="lang-switcher-group inline-flex items-center p-0.5 rounded-lg bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[10px] font-medium" role="group" aria-label="Language">
+              <button type="button" data-lang-btn="zh-cn" class="px-2 py-0.5 rounded-md cursor-pointer">简</button>
+              <button type="button" data-lang-btn="zh-tw" class="px-2 py-0.5 rounded-md cursor-pointer">繁</button>
+              <button type="button" data-lang-btn="en-us" class="px-2 py-0.5 rounded-md cursor-pointer">EN</button>
             </div>
           </div>
         </div>
 
-        <!-- Clean 2-Column Main Body -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-          <!-- Left Column: 4-Mode Tabs & Auth Panels -->
-          <div class="space-y-3">
-            <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black/5 dark:bg-white/10 text-[11px] font-medium">
-              <button id="authTabLogin" type="button" class="py-1.5 rounded-lg bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer">
-                邮箱
-              </button>
-              <button id="authTabRegister" type="button" class="py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
-                注册
-              </button>
-              <button id="authTabQr" type="button" class="py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
-                扫码
-              </button>
-              <button id="authTabPasskey" type="button" class="py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
-                密钥
-              </button>
+        <!-- 2-Column Body -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Left Column (5 cols): Mode selector + White-bg/Black-text Privacy & Terms -->
+          <div class="md:col-span-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5 p-1.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs font-medium">
+              <button id="authTabLogin" type="button" class="w-full py-2 px-3 text-left rounded-xl bg-[var(--tab-active)] text-[var(--text-primary)] shadow-sm transition cursor-pointer" data-i18n="tab_login">登录</button>
+              <button id="authTabRegister" type="button" class="w-full py-2 px-3 text-left rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer" data-i18n="tab_register">注册</button>
+              <button id="authTabQr" type="button" class="w-full py-2 px-3 text-left rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer" data-i18n="tab_qr">扫码</button>
+              <button id="authTabPasskey" type="button" class="w-full py-2 px-3 text-left rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer" data-i18n="tab_passkey">密钥</button>
             </div>
 
+            <!-- White Background / Black Text Privacy & User Agreement Box -->
+            <div id="privacyConsentBox" class="p-3 rounded-xl bg-white text-zinc-900 border border-zinc-300 text-left space-y-1.5 shadow-sm">
+              <label class="flex items-start gap-2 text-[11px] text-zinc-900 cursor-pointer select-none">
+                <input id="privacyAgreeCheckbox" type="checkbox" class="mt-0.5 rounded accent-zinc-900 cursor-pointer shrink-0" />
+                <span class="leading-relaxed">
+                  <span data-i18n="agree_prefix">已阅读并同意</span>
+                  <button id="openPrivacyPolicyBtn" type="button" class="text-zinc-900 underline underline-offset-2 font-bold cursor-pointer" data-i18n="privacy_link">《隐私条款》</button>
+                  <span data-i18n="agree_and">和</span>
+                  <button id="openUserTermsBtn" type="button" class="text-zinc-900 underline underline-offset-2 font-bold cursor-pointer" data-i18n="terms_link">《用户协议》</button>
+                </span>
+              </label>
+              <div id="privacyAgreeErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold" data-i18n="agree_err">请先勾选同意协议</div>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Active Auth Panel -->
+          <div class="md:col-span-7 flex flex-col justify-center">
             <!-- Panel A: Email Login / Register -->
-            <form id="supabaseAuthForm" novalidate class="space-y-2.5 text-left">
+            <form id="supabaseAuthForm" novalidate class="space-y-3 text-left">
               <div>
-                <label for="authEmailInput" class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">邮箱</label>
-                <input id="authEmailInput" type="email" required placeholder="name@example.com" class="w-full h-9 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500 transition" />
+                <label for="authEmailInput" class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1" data-i18n="lbl_email">邮箱</label>
+                <input id="authEmailInput" type="email" required placeholder="name@example.com" class="w-full h-10 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500 transition" />
               </div>
               <div>
-                <label for="authPasswordInput" class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">密码</label>
-                <input id="authPasswordInput" type="password" required minlength="6" placeholder="至少 6 位" class="w-full h-9 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500 transition" />
+                <label for="authPasswordInput" class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1" data-i18n="lbl_password">密码</label>
+                <input id="authPasswordInput" type="password" required minlength="6" placeholder="至少 6 位" class="w-full h-10 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500 transition" />
               </div>
               <div id="authStatusMsg" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
-              <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold transition cursor-pointer">
+              <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold transition cursor-pointer" data-i18n="btn_login_submit">
                 登录已有账户
               </button>
             </form>
 
             <!-- Panel B: QR Code Login -->
             <div id="qrLoginPanel" class="hidden space-y-2.5 text-center">
-              <div class="mx-auto w-36 h-36 rounded-xl bg-white p-2 border border-[var(--border-subtle)] flex items-center justify-center relative overflow-hidden">
+              <div class="mx-auto w-36 h-36 rounded-xl bg-white p-2 border border-zinc-300 flex items-center justify-center relative overflow-hidden">
                 <div id="qrLoginBox" class="flex items-center justify-center"></div>
                 <div id="qrExpiredMask" class="hidden absolute inset-0 bg-white/90 flex flex-col items-center justify-center gap-2 p-3">
                   <span class="text-xs font-medium text-zinc-800">二维码已过期</span>
@@ -991,105 +1071,54 @@
                 </div>
               </div>
               <div id="qrLoginStatusText" class="text-[11px] font-mono text-[var(--text-secondary)]">等待扫码（<span id="qrExpireTimer">60</span>s）</div>
-              <button id="qrRefreshBtn" type="button" class="w-full py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-medium transition cursor-pointer">
-                刷新二维码
-              </button>
-              <div class="text-left">
-                <button id="qrSqlToggleBtn" type="button" class="w-full text-center text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer">
-                  查看扫码建表 SQL
-                </button>
-                <div id="qrSqlPanel" class="hidden mt-2 p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-1.5">
-                  <pre id="qrSqlCode" class="text-[10px] font-mono text-[var(--text-secondary)] overflow-x-auto whitespace-pre-wrap leading-relaxed">create table if not exists qr_login_sessions (
-  id text primary key,
-  status text default 'pending',
-  user_email text,
-  expires_at timestamptz default (now() + interval '2 minutes')
-);
-alter table qr_login_sessions enable row level security;
-create policy "allow_all_qr" on qr_login_sessions for all using (true) with check (true);</pre>
-                  <button id="copyQrSqlBtn" type="button" class="w-full py-1 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-[11px] font-mono cursor-pointer">复制 SQL</button>
-                </div>
+              <button id="qrRefreshBtn" type="button" class="px-4 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-medium transition cursor-pointer">刷新二维码</button>
+              <button id="qrSqlToggleBtn" type="button" class="block mx-auto text-[10px] text-[var(--text-secondary)] underline cursor-pointer">查看 SQL</button>
+              <div id="qrSqlPanel" class="hidden p-2 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-left space-y-1">
+                <pre id="qrSqlCode" class="text-[10px] font-mono text-[var(--text-secondary)] overflow-x-auto whitespace-pre-wrap">create table if not exists qr_login_sessions (id text primary key, status text default 'pending', user_email text, expires_at timestamptz default (now() + interval '2 minutes'));</pre>
+                <button id="copyQrSqlBtn" type="button" class="px-2 py-0.5 rounded bg-zinc-900 text-white text-[10px] cursor-pointer">复制</button>
               </div>
             </div>
 
             <!-- Panel C: 6-Char Passkey Login -->
-            <div id="passkeyLoginPanel" class="hidden space-y-2.5 text-left p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)]">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[var(--text-primary)]">6 位通行密钥</span>
-                <span class="font-mono text-[10px] text-[var(--text-secondary)]">PASSKEY</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)]">在已登录设备主页生成 6 位字符并输入此处。</p>
+            <div id="passkeyLoginPanel" class="hidden space-y-3 text-left p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)]">
+              <div class="text-xs font-semibold text-[var(--text-primary)]" data-i18n="pk_title">6 位通行密钥</div>
               <div class="flex items-center gap-2">
-                <input id="passkeyCodeInput" type="text" maxlength="6" placeholder="A7K9P2" class="flex-1 h-9 px-3 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] outline-none focus:border-zinc-500" />
-                <button id="passkeyVerifyBtn" type="button" class="px-4 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold shrink-0 transition cursor-pointer">
-                  登录
-                </button>
+                <input id="passkeyCodeInput" type="text" maxlength="6" placeholder="A7K9P2" class="flex-1 h-10 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs font-mono uppercase tracking-widest text-[var(--text-primary)] outline-none focus:border-zinc-500" />
+                <button id="passkeyVerifyBtn" type="button" class="px-4 h-10 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold shrink-0 transition cursor-pointer" data-i18n="btn_go">登录</button>
               </div>
               <div id="passkeyLoginErrorMsg" class="hidden text-[11px] text-rose-500 font-medium"></div>
             </div>
-          </div>
 
-          <!-- Right Column: Collapsible Guest, Privacy & Supabase Config -->
-          <div class="space-y-2.5 text-left">
-
-            <!-- Compact Collapsible Guest Login (B&W) -->
-            <div class="rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] overflow-hidden">
-              <button id="guestToggleBtn" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-6 h-6 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-mono flex items-center justify-center font-semibold text-[10px] shrink-0">游</span>
-                  <span class="font-medium text-[var(--text-primary)]">游客登录</span>
-                </div>
-                <span id="guestToggleArrow" class="text-[11px] text-[var(--text-secondary)]">点击输入密码 ▾</span>
-              </button>
-              <div id="guestLoginExpandBox" class="hidden px-3.5 pb-3 pt-2 space-y-2 border-t border-[var(--border-subtle)]">
-                <div class="flex items-center gap-2">
-                  <input id="guestPasswordInput" type="password" placeholder="输入游客密码" class="flex-1 h-9 px-3 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500" />
-                  <button id="defaultAccountLoginBtn" type="button" class="px-4 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold shrink-0 transition cursor-pointer">
-                    进入
-                  </button>
-                </div>
-                <div id="guestLoginErrorMsg" class="hidden text-[11px] text-rose-500 font-medium"></div>
+            <!-- Collapsible Guest Password Box (shown when bottom-right Guest button clicked) -->
+            <div id="guestLoginExpandBox" class="hidden mt-3 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-2 text-left">
+              <div class="text-[11px] font-medium text-[var(--text-secondary)]">游客密码</div>
+              <div class="flex items-center gap-2">
+                <input id="guestPasswordInput" type="password" placeholder="输入游客密码" class="flex-1 h-9 px-3 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500" />
+                <button id="defaultAccountLoginBtn" type="button" class="px-4 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold shrink-0 transition cursor-pointer">进入</button>
               </div>
+              <div id="guestLoginErrorMsg" class="hidden text-[11px] text-rose-500 font-medium"></div>
             </div>
 
-            <!-- Privacy Policy Consent -->
-            <div id="privacyConsentBox" class="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] text-left space-y-1.5">
-              <label class="flex items-start gap-2 text-[11px] text-[var(--text-secondary)] cursor-pointer select-none">
-                <input id="privacyAgreeCheckbox" type="checkbox" class="mt-0.5 rounded accent-zinc-900 dark:accent-white cursor-pointer shrink-0" />
-                <span class="leading-relaxed">
-                  登录即代表同意
-                  <button id="openPrivacyPolicyBtn" type="button" class="text-[var(--text-primary)] underline underline-offset-2 font-semibold cursor-pointer">《WebGuys 隐私政策》</button>
-                </span>
-              </label>
-              <div id="privacyAgreeErrorMsg" class="hidden text-[11px] text-rose-500 font-medium">请先勾选同意《WebGuys 隐私政策》</div>
-            </div>
-
-            <!-- Supabase Config -->
-            <div class="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)]">
-              <button id="supabaseConfigToggle" type="button" class="w-full flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
-                <span class="inline-flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                  <span>Supabase 配置</span>
-                </span>
-                <span id="supabaseConfigStatus" class="text-[11px] font-mono text-[var(--text-secondary)]">已连接</span>
-              </button>
-              <div id="supabaseConfigPanel" class="hidden mt-2.5 pt-2.5 border-t border-[var(--border-subtle)] space-y-2">
-                <input id="supabaseUrlInput" type="url" placeholder="https://your-project.supabase.co" class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500" />
-                <input id="supabaseKeyInput" type="text" placeholder="Publishable / Anon Key" class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none focus:border-zinc-500" />
-                <button id="saveSupabaseConfigBtn" type="button" class="w-full py-1.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium transition cursor-pointer">
-                  保存配置
-                </button>
+            <!-- Minimal Supabase Config toggle -->
+            <div class="mt-3 text-right">
+              <button id="supabaseConfigToggle" type="button" class="text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">Supabase <span id="supabaseConfigStatus" class="font-mono">已连接</span></button>
+              <div id="supabaseConfigPanel" class="hidden mt-2 p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] space-y-1.5 text-left">
+                <input id="supabaseUrlInput" type="url" placeholder="https://your-project.supabase.co" class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none" />
+                <input id="supabaseKeyInput" type="text" placeholder="Publishable / Anon Key" class="w-full h-8 px-2.5 rounded-lg bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] outline-none" />
+                <button id="saveSupabaseConfigBtn" type="button" class="w-full py-1 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium cursor-pointer">保存</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Separated Admin Entry at Bottom Right (Minimal B&W) -->
-      <div class="mt-2.5 flex items-center justify-end">
-        <button id="loginOpenAdminBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-zinc-500 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-sm transition cursor-pointer">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>运维管理</span>
+      <!-- Bottom-Right Separated Controls: Guest Login + Admin Panel -->
+      <div class="mt-2.5 flex items-center justify-end gap-2">
+        <button id="guestToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-zinc-500 text-[11px] font-medium text-[var(--text-primary)] shadow-sm transition cursor-pointer" data-i18n="btn_guest">
+          游客登录
+        </button>
+        <button id="loginOpenAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] hover:border-zinc-500 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-sm transition cursor-pointer" data-i18n="btn_admin">
+          管理员面板
         </button>
       </div>
     </div>
@@ -1125,9 +1154,15 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           ← 主页
         </button>
 
-        <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900/15 text-zinc-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold flex items-center gap-1.5 transition cursor-pointer" title="账户中心（修改名称与密码）">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="accountDisplayLabel" class="hidden sm:inline max-w-[110px] truncate">未登录</span>
+        <button id="headerMsgBtn" type="button" class="relative h-9 px-2.5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-[var(--border-subtle)] text-xs font-medium flex items-center gap-1.5 transition cursor-pointer shrink-0" title="消息中心">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="hidden sm:inline" data-i18n="nav_msg">消息</span>
+          <span id="headerMsgBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold inline-flex items-center justify-center leading-none">0</span>
+        </button>
+
+        <button id="accountCenterBtn" type="button" class="h-9 px-3 rounded-2xl bg-zinc-900/8 hover:bg-zinc-900/15 text-zinc-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-zinc-200 border border-zinc-900/12 dark:border-white/10 text-xs font-mono font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0" title="个人界面">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="accountDisplayLabel" class="max-w-[90px] sm:max-w-[120px] truncate">未登录</span>
         </button>
 
         <div id="langSwitcherGroup" class="lang-switcher-group inline-flex items-center p-0.5 rounded-2xl bg-black/5 dark:bg-white/10 border border-[var(--border-subtle)] text-[11px] font-semibold shrink-0" role="group" aria-label="Language">
@@ -1136,7 +1171,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
           <button type="button" data-lang-btn="en-us" class="px-2 py-1 rounded-xl transition cursor-pointer">EN</button>
         </div>
 
-        <button id="paletteQuickBtn" type="button" class="hidden sm:inline-flex h-9 px-2.5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-[var(--border-subtle)] text-[11px] font-semibold items-center gap-1.5 transition cursor-pointer" title="切换极客黑 / 经典蓝">
+        <button id="paletteQuickBtn" type="button" class="inline-flex h-9 px-2.5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-[var(--border-subtle)] text-[11px] font-semibold items-center gap-1.5 transition cursor-pointer" title="切换极客黑 / 经典蓝">
           <span id="paletteQuickDot" class="w-2 h-2 rounded-full bg-zinc-900"></span>
           <span id="paletteQuickLabel">极客黑</span>
         </button>
@@ -1297,6 +1332,14 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
             <button id="navSokobanBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>推箱子小游戏 ./sokoban.sh</span>
               <span class="text-[10px] font-mono text-amber-400">SH</span>
+            </button>
+            <button id="navTierlistBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span data-i18n="nav_tierlist">从夯到拉排行榜 ./tierlist.sh</span>
+              <span class="text-[10px] font-mono text-rose-400">NEW</span>
+            </button>
+            <button id="navGuideBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span data-i18n="nav_guide">使用指南 ./guide.sh</span>
+              <span class="text-[10px] font-mono text-emerald-400">DOC</span>
             </button>
 
           </div>
@@ -2256,129 +2299,7 @@ create policy "allow_all_qr" on qr_login_sessions for all using (true) with chec
     </div>
 
     <!-- ==================== EXTRA PAGE: ADMIN CONTROL PANEL ==================== -->
-    <div id="adminPageView" class="hidden space-y-6">
-      <div class="glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
-              <span>ADMIN CONSOLE · 站长管理后台</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 管理员页面</h2>
-            <p class="text-xs text-[var(--text-secondary)]">管理全站公告、审核删除论坛帖子，以及暂时开放或关闭指定功能模块。</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="adminLockBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">锁定退出</button>
-            <button id="backHomeFromAdminBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
-          </div>
-        </div>
-
-        <!-- Password Gate -->
-        <form id="adminAuthBox" class="max-w-sm mx-auto py-8 space-y-4 text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-mono font-bold">ADMIN</div>
-          <div class="space-y-1">
-            <h3 class="text-base font-bold">请输入管理员密码</h3>
-            <p class="text-xs text-[var(--text-secondary)]">验证通过后可管理公告、帖子及全站功能开关</p>
-          </div>
-          <div class="flex gap-2">
-            <input id="adminPasswordInput" type="password" placeholder="输入管理员密码..." class="flex-1 px-4 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
-            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">解锁</button>
-          </div>
-          <p id="adminAuthError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium">密码错误，请重试。</p>
-        </form>
-
-        <!-- Admin Dashboard (Unlocked) -->
-        <div id="adminDashboard" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs">
-            <span id="adminCloudStatusBadge" class="font-mono text-[11px] text-[var(--text-secondary)]">正在检测 Supabase 全站同步...</span>
-            <div class="flex items-center gap-2">
-              <button id="adminSaveApplyNowBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">保存并立即生效</button>
-              <button id="adminToggleSqlBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold cursor-pointer">全站同步 SQL</button>
-            </div>
-          </div>
-          <div id="adminSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-emerald-300">在 Supabase SQL Editor 运行以下语句后，公告与功能开关将实时同步到所有访问者的网站：</span>
-              <button id="adminCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
-            </div>
-            <pre id="adminSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.site_admin_config (
-  id TEXT PRIMARY KEY,
-  announcements JSONB NOT NULL DEFAULT '[]'::jsonb,
-  feature_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-ALTER TABLE public.site_admin_config ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "site_admin_config_all" ON public.site_admin_config;
-CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING (true) WITH CHECK (true);</pre>
-          </div>
-          <div id="adminSubTabs" class="flex flex-wrap gap-2">
-            <button type="button" data-atab="ann" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">公告管理</button>
-            <button type="button" data-atab="posts" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">帖子管理</button>
-            <button type="button" data-atab="flags" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">功能开关</button>
-            <button type="button" data-atab="dev" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">开发者模式</button>
-          </div>
-
-          <!-- Panel 1: Announcements -->
-          <div id="adminPanelAnn" class="space-y-4">
-            <form id="adminAddAnnForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <input id="adminAnnTitleInput" type="text" maxlength="60" placeholder="公告标题（如：系统维护通知）" class="sm:col-span-8 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
-                <select id="adminAnnLevelInput" class="sm:col-span-4 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
-                  <option value="info">普通公告</option>
-                  <option value="warn">重要提醒</option>
-                  <option value="ok">新功能上线</option>
-                </select>
-              </div>
-              <textarea id="adminAnnBodyInput" rows="2" maxlength="300" placeholder="公告正文内容..." class="w-full px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required></textarea>
-              <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">+ 发布公告</button>
-              </div>
-            </form>
-            <div id="adminAnnList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Panel 2: Forum Posts Moderation -->
-          <div id="adminPanelPosts" class="hidden space-y-3">
-            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-              <span>当前论坛共有 <b id="adminPostTotal">0</b> 篇帖子</span>
-              <button id="adminRefreshPostsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">刷新列表</button>
-            </div>
-            <div id="adminPostsList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Panel 3: Feature Toggles -->
-          <div id="adminPanelFlags" class="hidden space-y-3">
-            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-              <span>关闭后用户点击对应入口将提示「功能暂未开放 / 维护中」</span>
-              <button id="adminEnableAllFlagsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">全部恢复开放</button>
-            </div>
-            <div id="adminFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-
-          <!-- Panel 4: Developer Mode & Diagnostics -->
-          <div id="adminPanelDev" class="hidden space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h4 class="text-xs font-bold">Supabase 数据表连通性自检</h4>
-                  <button id="devRunDbCheckBtn" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">一键检测</button>
-                </div>
-                <div id="devDbCheckList" class="space-y-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
-                  <div>点击「一键检测」查看各表连接状态</div>
-                </div>
-              </div>
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
-                <h4 class="text-xs font-bold">开发者调试与缓存管理</h4>
-                <div class="flex flex-wrap gap-2">
-                  <button id="devToggleHudBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer">切换底部调试条</button>
-                  <button id="devResetLocalForumBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">重置本地论坛缓存</button>
-                </div>
-                <p id="devEnvSummary" class="text-[11px] text-[var(--text-secondary)] font-mono">UA / 视口 / 存储状态检测就绪</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
 
     <!-- ==================== EXTRA PAGE: WORKBENCH ./workbench.sh ==================== -->
     <div id="workbenchPageView" class="hidden space-y-5">
@@ -2450,9 +2371,16 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
               <button id="wbSaveNicknameBtn" type="button" class="px-4 h-10 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer shrink-0">保存昵称</button>
             </div>
           </div>
+          <div class="pt-2 border-t border-[var(--border-subtle)] space-y-2">
+            <label for="wbNewPasswordInput" class="block text-xs font-medium text-[var(--text-secondary)]">修改登录密码（至少 6 位）</label>
+            <div class="flex gap-2">
+              <input id="wbNewPasswordInput" type="password" minlength="6" placeholder="输入新密码..." class="flex-1 h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" />
+              <button id="wbSavePasswordBtn" type="button" class="px-4 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold cursor-pointer shrink-0">更新密码</button>
+            </div>
+          </div>
           <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-            <span class="text-xs text-[var(--text-secondary)]">退出当前账号并返回登录终端</span>
-            <button id="wbLogoutBtn" type="button" class="px-4 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-semibold cursor-pointer">退出登录</button>
+            <button id="wbOpenGuideBtn" type="button" class="px-3.5 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">使用指南</button>
+            <button id="wbLogoutBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs font-semibold cursor-pointer">退出登录</button>
           </div>
         </section>
       </div>
@@ -2684,6 +2612,80 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: USER GUIDE ./guide.sh ==================== -->
+    <div id="guidePageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4 border border-[var(--border-subtle)]">
+        <div>
+          <div class="text-[11px] font-mono text-emerald-500">// GUIDE · ./guide.sh</div>
+          <h2 class="text-xl font-bold tracking-tight" data-i18n="nav_guide">使用指南</h2>
+        </div>
+        <button id="guideBackHomeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">返回主页</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="font-mono font-bold text-[var(--text-primary)]">01 // 搜索与导航</div>
+          <p class="text-[var(--text-secondary)]">按 <code>/</code> 聚焦首页终端搜索，支持全站工具、帖子、用户检索及百度/Google 兜底。</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="font-mono font-bold text-[var(--text-primary)]">02 // 个人界面与安全</div>
+          <p class="text-[var(--text-secondary)]">点击顶栏绿点+账户名进入个人界面，可修改昵称、密码、管理收藏与查看本人帖子。</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="font-mono font-bold text-[var(--text-primary)]">03 // 消息与通知</div>
+          <p class="text-[var(--text-secondary)]">顶栏固定「消息」图标，有未读消息时显示蓝色圆点与数量，登录后自动弹出通知。</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="font-mono font-bold text-[var(--text-primary)]">04 // 主题与效率工具</div>
+          <p class="text-[var(--text-secondary)]">支持极客黑 / 经典蓝 / 圣诞红（飘雪） / 炫彩（彩虹渐变）四主题；推箱子支持 WASD / 方向键。</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1.5 md:col-span-2">
+          <div class="font-mono font-bold text-[var(--text-primary)]">05 // 从夯到拉排行榜模板</div>
+          <p class="text-[var(--text-secondary)]">上传本地图片并输入名称，可开启「逐个出场」模式拍视频，点击等级行即可归位、调序或重置。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXTRA PAGE: TIER LIST (从夯到拉) ./tierlist.sh ==================== -->
+    <div id="tierlistPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 border border-[var(--border-subtle)]">
+        <div>
+          <div class="text-[11px] font-mono text-rose-500">// TIER_LIST · ./tierlist.sh</div>
+          <h2 class="text-xl font-bold tracking-tight">从「夯」到「拉」排行榜模板</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tierToggleCleanBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">纯净录屏模式</button>
+          <button id="tierResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-semibold cursor-pointer">重置</button>
+          <button id="tierBackHomeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">返回主页</button>
+        </div>
+      </div>
+
+      <!-- Creator Controls -->
+      <div id="tierControlsBar" class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <input id="tierItemNameInput" type="text" maxlength="20" placeholder="输入名称（如：某部电影 / 某道菜）" class="flex-1 h-9 px-3 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none" />
+        <label class="px-3.5 h-9 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold inline-flex items-center justify-center cursor-pointer shrink-0">
+          <span>上传图片</span>
+          <input id="tierItemFileInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button id="tierAddItemBtn" type="button" class="px-4 h-9 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold cursor-pointer shrink-0">添加到待排</button>
+        <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer shrink-0">
+          <input id="tierOneByOneToggle" type="checkbox" checked class="rounded accent-zinc-900" />
+          <span>逐个出场</span>
+        </label>
+      </div>
+
+      <!-- Current Queue Spotlight -->
+      <div id="tierQueueBox" class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span>待排队列 (<span id="tierQueueCount">0</span>)</span>
+          <span class="text-[var(--text-secondary)]">点击下方等级按钮归入对应位置</span>
+        </div>
+        <div id="tierQueueList" class="flex flex-wrap items-center gap-3 min-h-[56px]"></div>
+      </div>
+
+      <!-- Tier Rows (夯 -> 拉) -->
+      <div id="tierRowsContainer" class="space-y-2"></div>
     </div>
 
     <!-- ==================== EXTRA PAGE: MINIMALIST FORUM ==================== -->
@@ -6835,12 +6837,14 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       let currentPalette = "geek";
       try {
         const savedPal = localStorage.getItem(PALETTE_KEY);
-        if (savedPal === "classic" || savedPal === "geek") currentPalette = savedPal;
+        if (["classic", "geek", "xmas", "rainbow"].includes(savedPal)) currentPalette = savedPal;
       } catch (_) {}
 
       function applyPalette(pal) {
-        currentPalette = pal === "classic" ? "classic" : "geek";
+        currentPalette = ["classic", "geek", "xmas", "rainbow"].includes(pal) ? pal : "geek";
         document.documentElement.classList.toggle("theme-classic", currentPalette === "classic");
+        document.documentElement.classList.toggle("theme-xmas", currentPalette === "xmas");
+        document.documentElement.classList.toggle("theme-rainbow", currentPalette === "rainbow");
         try { localStorage.setItem(PALETTE_KEY, currentPalette); } catch (_) {}
 
         document.querySelectorAll("[data-palette-btn]").forEach((btn) => {
@@ -6870,7 +6874,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       const paletteQuickBtn = document.getElementById("paletteQuickBtn");
       if (paletteQuickBtn) {
         paletteQuickBtn.addEventListener("click", () => {
-          applyPalette(currentPalette === "classic" ? "geek" : "classic");
+          const order = ["geek", "classic", "xmas", "rainbow"]; applyPalette(order[(order.indexOf(currentPalette) + 1) % order.length]);
         });
       }
       applyPalette(currentPalette);
@@ -6901,6 +6905,8 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         textkit: document.getElementById("textkitPageView"),
         decide: document.getElementById("decidePageView"),
         sokoban: document.getElementById("sokobanPageView"),
+        tierlist: document.getElementById("tierlistPageView"),
+        guide: document.getElementById("guidePageView"),
         checkin: document.getElementById("checkinPageView"),
         muskgame: document.getElementById("muskGamePageView"),
         mbti: document.getElementById("mbtiPageView"),
@@ -6950,6 +6956,8 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         textkit: document.getElementById("navTextkitBtn"),
         decide: document.getElementById("navDecideBtn"),
         sokoban: document.getElementById("navSokobanBtn"),
+        tierlist: document.getElementById("navTierlistBtn"),
+        guide: document.getElementById("navGuideBtn"),
         games: navGamesBtn,
         qr: navQrBtn,
         chem: navChemBtn,
@@ -7027,6 +7035,8 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         textkit: "文本处理工具箱",
         decide: "随机决策器",
         sokoban: "推箱子小游戏",
+        tierlist: "从夯到拉排行榜",
+        guide: "使用指南",
         mbti: "MBTI 人格测试",
         muskgame: "花光马斯克的钱",
         checkin: "每日签到 · 抽签",
@@ -18231,23 +18241,27 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
         });
 
         let openedFromLogin = false;
+        const adminOverlay = document.getElementById("adminPageView");
+        const backAdminBtn = document.getElementById("backHomeFromAdminBtn");
+
         document.getElementById("loginOpenAdminBtn")?.addEventListener("click", () => {
           openedFromLogin = true;
-          const gate = document.getElementById("loginGateModal");
-          gate?.classList.add("hidden");
-          gate?.classList.remove("flex");
-          if (typeof window.__webguysSwitchPage === "function") window.__webguysSwitchPage("admin");
+          if (backAdminBtn) backAdminBtn.textContent = "← 返回登录";
+          adminOverlay?.classList.remove("hidden");
+          adminOverlay?.scrollTo(0, 0);
         });
-        document.getElementById("backHomeFromAdminBtn")?.addEventListener("click", () => {
-          if (openedFromLogin) {
+
+        backAdminBtn?.addEventListener("click", () => {
+          adminOverlay?.classList.add("hidden");
+          const sess = window.__webguysGetSession?.();
+          const hasValidSession = Boolean(sess && sess.email && sess.email !== "未登录");
+          if (openedFromLogin || !hasValidSession) {
             openedFromLogin = false;
             const gate = document.getElementById("loginGateModal");
             gate?.classList.remove("hidden");
             gate?.classList.add("flex");
           } else if (typeof window.__webguysSwitchPage === "function") {
             window.__webguysSwitchPage("home");
-          } else {
-            document.getElementById("navHomeBtn")?.click();
           }
         });
 
@@ -18258,7 +18272,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
           const list = document.getElementById("devDbCheckList");
           if (!list) return;
           list.innerHTML = "<div>正在检测 Supabase 各表连通性...</div>";
-          const tables = ["site_admin_config", "forum_posts", "passkey_login_sessions", "ephemeral_messages"];
+          const tables = ["site_admin_config", "forum_posts", "passkey_login_sessions", "ephemeral_messages", "chat_friends", "qr_login_sessions", "memorial_counters"];
           const results = await Promise.all(tables.map(async t => {
             try {
               const r = await fetch(`${SUPA_URL}/rest/v1/${t}?select=*&limit=1`, {
@@ -20151,5 +20165,521 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
     })();
   </script>
 
+
+  <canvas id="xmasSnowCanvas" aria-hidden="true"></canvas>
+
+  <!-- User Agreement Modal (White BG / Black Text) -->
+  <div id="userTermsModal" class="hidden fixed inset-0 z-[75] bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white text-zinc-900 border border-zinc-300 shadow-2xl p-6 space-y-4 text-left">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-2.5">
+        <h3 class="text-base font-bold">WebGuys 用户协议</h3>
+        <button id="closeUserTermsTopBtn" type="button" class="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs leading-relaxed text-zinc-700 max-h-[50vh] overflow-y-auto pr-1">
+        <p><strong>1. 娱乐声明：</strong>站内虚拟赌场、花光马斯克的钱、抽签等均为纯娱乐模拟，不涉及任何真实货币与交易。</p>
+        <p><strong>2. 内容规范：</strong>使用极简论坛与即时消息功能时，请友善交流，禁止发布违法、侵权或恶意骚扰内容。</p>
+        <p><strong>3. 数据说明：</strong>本地效率工具数据存储于浏览器 LocalStorage，跨设备同步功能通过 Supabase 加密传输。</p>
+        <p><strong>4. 账号安全：</strong>请妥善保管账号密码及 6 位通行密钥，勿轻易分享给他人。</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200">
+        <button id="closeUserTermsBtn" type="button" class="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold cursor-pointer">关闭</button>
+        <button id="acceptUserTermsBtn" type="button" class="px-4 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-semibold cursor-pointer">已阅读并同意</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unread Message Notification Popup -->
+  <div id="unreadMsgNotifyModal" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] shadow-2xl p-5 space-y-3 text-left">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+          <h3 class="text-sm font-bold text-[var(--text-primary)]">未读消息提醒</h3>
+        </div>
+        <button id="closeUnreadNotifyBtn" type="button" class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 text-xs cursor-pointer">✕</button>
+      </div>
+      <p id="unreadNotifySummary" class="text-xs text-[var(--text-secondary)]">你有新的未读阅后即焚消息。</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="laterUnreadNotifyBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">稍后查看</button>
+        <button id="openChatFromNotifyBtn" type="button" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">立即查看</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script id="webguysV5MasterScript">
+    (function () {
+      // --- Nav clicks ---
+      document.getElementById("navTierlistBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("tierlist"));
+      document.getElementById("navGuideBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("guide"));
+      document.getElementById("guideBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("tierBackHomeBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("home"));
+      document.getElementById("wbOpenGuideBtn")?.addEventListener("click", () => window.__webguysSwitchPage?.("guide"));
+      document.getElementById("headerMsgBtn")?.addEventListener("click", () => {
+        window.__webguysSwitchPage?.("chat");
+        window.dispatchEvent(new CustomEvent("webguys-chat-opened"));
+      });
+      document.getElementById("accountCenterBtn")?.addEventListener("click", (e) => {
+        // Jump straight to upgraded personal workbench
+        if (document.getElementById("workbenchPageView")) {
+          e.stopPropagation();
+          e.preventDefault();
+          window.__webguysSwitchPage?.("workbench");
+        }
+      }, true);
+
+      // --- Password update inside Personal Workbench ---
+      document.getElementById("wbSavePasswordBtn")?.addEventListener("click", () => {
+        const val = document.getElementById("wbNewPasswordInput")?.value.trim();
+        if (!val || val.length < 6) { window.showToast?.("密码长度至少 6 位"); return; }
+        const pwdEl = document.getElementById("newPasswordInput");
+        const saveBtn = document.getElementById("savePasswordBtn");
+        if (pwdEl && saveBtn) {
+          pwdEl.value = val;
+          saveBtn.click();
+          document.getElementById("wbNewPasswordInput").value = "";
+        } else {
+          window.showToast?.("已提交密码更新");
+        }
+      });
+
+      // --- User Terms Modal ---
+      const termsModal = document.getElementById("userTermsModal");
+      const openTerms = () => { termsModal?.classList.remove("hidden"); termsModal?.classList.add("flex"); };
+      const closeTerms = () => { termsModal?.classList.add("hidden"); termsModal?.classList.remove("flex"); };
+      document.getElementById("openUserTermsBtn")?.addEventListener("click", (e) => { e.preventDefault(); openTerms(); });
+      document.getElementById("closeUserTermsTopBtn")?.addEventListener("click", closeTerms);
+      document.getElementById("closeUserTermsBtn")?.addEventListener("click", closeTerms);
+      document.getElementById("acceptUserTermsBtn")?.addEventListener("click", () => {
+        const cb = document.getElementById("privacyAgreeCheckbox");
+        if (cb) cb.checked = true;
+        document.getElementById("privacyAgreeErrorMsg")?.classList.add("hidden");
+        closeTerms();
+      });
+
+      // --- Palette label sync for xmas / rainbow ---
+      function syncPaletteLabel() {
+        const lbl = document.getElementById("paletteQuickLabel");
+        const dot = document.getElementById("paletteQuickDot");
+        if (!lbl) return;
+        const cl = document.documentElement.classList;
+        if (cl.contains("theme-xmas")) { lbl.textContent = "圣诞红"; if (dot) dot.className = "w-2 h-2 rounded-full bg-red-500"; }
+        else if (cl.contains("theme-rainbow")) { lbl.textContent = "炫彩"; if (dot) dot.className = "w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-blue-500"; }
+        else if (cl.contains("theme-classic")) { lbl.textContent = "经典蓝"; if (dot) dot.className = "w-2 h-2 rounded-full bg-blue-600"; }
+        else { lbl.textContent = "极客黑"; if (dot) dot.className = "w-2 h-2 rounded-full bg-zinc-900 dark:bg-emerald-400"; }
+      }
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("[data-palette-btn], #paletteQuickBtn")) setTimeout(syncPaletteLabel, 30);
+      });
+      syncPaletteLabel();
+
+      // --- Falling Snow Canvas (only active in theme-xmas) ---
+      const snowCanvas = document.getElementById("xmasSnowCanvas");
+      if (snowCanvas) {
+        const ctx = snowCanvas.getContext("2d");
+        let flakes = [];
+        function resizeSnow() {
+          snowCanvas.width = window.innerWidth;
+          snowCanvas.height = window.innerHeight;
+          flakes = Array.from({ length: 48 }, () => ({
+            x: Math.random() * snowCanvas.width,
+            y: Math.random() * snowCanvas.height,
+            r: 1.5 + Math.random() * 2.8,
+            s: 0.6 + Math.random() * 1.4,
+            d: (Math.random() - 0.5) * 0.6
+          }));
+        }
+        window.addEventListener("resize", resizeSnow);
+        resizeSnow();
+        function drawSnow() {
+          if (document.documentElement.classList.contains("theme-xmas")) {
+            ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            ctx.fillStyle = "rgba(255,255,255,0.82)";
+            ctx.beginPath();
+            for (const f of flakes) {
+              ctx.moveTo(f.x, f.y);
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              f.y += f.s;
+              f.x += f.d;
+              if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+              if (f.x > snowCanvas.width) f.x = 0;
+              if (f.x < 0) f.x = snowCanvas.width;
+            }
+            ctx.fill();
+          }
+          requestAnimationFrame(drawSnow);
+        }
+        requestAnimationFrame(drawSnow);
+      }
+
+      // --- Unread Message Badge & Login Notification Popup ---
+      let notifiedOnce = false;
+      function countUnreadFromDOMOrCloud() {
+        const inbox = document.getElementById("chatInboxList");
+        if (!inbox) return 0;
+        const cards = inbox.querySelectorAll("[data-msg-id], .border-emerald-500\/30");
+        const count = cards.length;
+        const badge = document.getElementById("headerMsgBadge");
+        if (badge) {
+          badge.textContent = String(count);
+          badge.classList.toggle("hidden", count === 0);
+        }
+        if (count > 0 && !notifiedOnce) {
+          const gate = document.getElementById("loginGateModal");
+          if (gate && gate.classList.contains("hidden")) {
+            notifiedOnce = true;
+            const modal = document.getElementById("unreadMsgNotifyModal");
+            const sum = document.getElementById("unreadNotifySummary");
+            if (sum) sum.textContent = `你有 ${count} 条未读阅后即焚消息，点击立即查看。`;
+            modal?.classList.remove("hidden");
+            modal?.classList.add("flex");
+          }
+        }
+        return count;
+      }
+      setInterval(countUnreadFromDOMOrCloud, 4000);
+      document.getElementById("closeUnreadNotifyBtn")?.addEventListener("click", () => {
+        document.getElementById("unreadMsgNotifyModal")?.classList.add("hidden");
+      });
+      document.getElementById("laterUnreadNotifyBtn")?.addEventListener("click", () => {
+        document.getElementById("unreadMsgNotifyModal")?.classList.add("hidden");
+      });
+      document.getElementById("openChatFromNotifyBtn")?.addEventListener("click", () => {
+        document.getElementById("unreadMsgNotifyModal")?.classList.add("hidden");
+        window.__webguysSwitchPage?.("chat");
+        window.dispatchEvent(new CustomEvent("webguys-chat-opened"));
+      });
+
+      // --- 3-Language UI Dictionary (zh-cn / zh-tw / en-us) ---
+      const I18N_V5 = {
+        "zh-cn": {
+          nav_msg: "消息", login_title: "登录账户", tab_login: "登录", tab_register: "注册", tab_qr: "扫码", tab_passkey: "密钥",
+          agree_prefix: "已阅读并同意", privacy_link: "《隐私条款》", agree_and: "和", terms_link: "《用户协议》", agree_err: "请先勾选同意协议",
+          lbl_email: "邮箱", lbl_password: "密码", btn_login_submit: "登录已有账户", pk_title: "6 位通行密钥", btn_go: "登录",
+          btn_guest: "游客登录", btn_admin: "管理员面板", nav_tierlist: "从夯到拉排行榜 ./tierlist.sh", nav_guide: "使用指南 ./guide.sh"
+        },
+        "zh-tw": {
+          nav_msg: "訊息", login_title: "登入帳戶", tab_login: "登入", tab_register: "註冊", tab_qr: "掃碼", tab_passkey: "金鑰",
+          agree_prefix: "已閱讀並同意", privacy_link: "《隱私條款》", agree_and: "和", terms_link: "《用戶協議》", agree_err: "請先勾選同意協議",
+          lbl_email: "信箱", lbl_password: "密碼", btn_login_submit: "登入現有帳戶", pk_title: "6 位通行金鑰", btn_go: "登入",
+          btn_guest: "訪客登入", btn_admin: "管理員面板", nav_tierlist: "從夯到拉排行榜 ./tierlist.sh", nav_guide: "使用指南 ./guide.sh"
+        },
+        "en-us": {
+          nav_msg: "Msgs", login_title: "Sign In", tab_login: "Login", tab_register: "Sign Up", tab_qr: "QR Code", tab_passkey: "Passkey",
+          agree_prefix: "I agree to", privacy_link: "Privacy Policy", agree_and: "&", terms_link: "Terms", agree_err: "Please accept the terms first",
+          lbl_email: "Email", lbl_password: "Password", btn_login_submit: "Sign In", pk_title: "6-Char Passkey", btn_go: "Sign In",
+          btn_guest: "Guest Login", btn_admin: "Admin Panel", nav_tierlist: "Tier List ./tierlist.sh", nav_guide: "Guide ./guide.sh"
+        }
+      };
+      function applyV5Lang(lang) {
+        const dict = I18N_V5[lang] || I18N_V5["zh-cn"];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lang-btn]");
+        if (btn) applyV5Lang(btn.getAttribute("data-lang-btn"));
+      });
+
+      // ==================== TIER LIST (从夯到拉) ./tierlist.sh ====================
+      const TIER_LS = "webguys_tierlist_v1";
+      const TIERS = [
+        { key: "S", label: "夯", bg: "bg-red-600 text-white" },
+        { key: "A", label: "顶级", bg: "bg-orange-500 text-white" },
+        { key: "B", label: "人上人", bg: "bg-amber-400 text-zinc-950" },
+        { key: "C", label: "NPC", bg: "bg-lime-400 text-zinc-950" },
+        { key: "D", label: "拉完了", bg: "bg-zinc-600 text-white" }
+      ];
+      let tierData = { queue: [], rows: { S: [], A: [], B: [], C: [], D: [] } };
+      let pendingImgDataUrl = "";
+      try {
+        const saved = JSON.parse(localStorage.getItem(TIER_LS) || "null");
+        if (saved && saved.rows) tierData = saved;
+      } catch (_) {}
+
+      function saveTier() {
+        try { localStorage.setItem(TIER_LS, JSON.stringify(tierData)); } catch (_) {}
+      }
+      function escT(s) {
+        return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+
+      function renderTier() {
+        const qList = document.getElementById("tierQueueList");
+        const qCount = document.getElementById("tierQueueCount");
+        const rCont = document.getElementById("tierRowsContainer");
+        const oneByOne = Boolean(document.getElementById("tierOneByOneToggle")?.checked);
+        if (qCount) qCount.textContent = String(tierData.queue.length);
+
+        if (qList) {
+          const shown = oneByOne ? tierData.queue.slice(0, 1) : tierData.queue;
+          if (shown.length === 0) {
+            qList.innerHTML = '<span class="text-xs text-[var(--text-secondary)]">暂无待排项目，在上方输入名称并上传图片添加</span>';
+          } else {
+            qList.innerHTML = shown.map(item => `
+              <div class="flex flex-wrap items-center gap-3 p-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)]">
+                ${item.img ? `<img src="${item.img}" alt="" class="w-12 h-12 rounded-xl object-cover border border-[var(--border-subtle)]" />` : `<div class="w-12 h-12 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-xs font-bold">${escT(item.name.slice(0,2))}</div>`}
+                <span class="text-xs font-bold pr-1">${escT(item.name)}</span>
+                <div class="flex items-center gap-1">
+                  ${TIERS.map(t => `<button type="button" data-tier-put="${item.id}" data-tier-to="${t.key}" class="px-2 py-1 rounded-lg text-[10px] font-bold ${t.bg} cursor-pointer">${t.label}</button>`).join("")}
+                  <button type="button" data-tier-delq="${item.id}" class="px-2 py-1 rounded-lg bg-black/10 text-rose-500 text-[10px] cursor-pointer">删</button>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+
+        if (rCont) {
+          rCont.innerHTML = TIERS.map(t => {
+            const items = tierData.rows[t.key] || [];
+            return `
+              <div class="flex items-stretch rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--tab-active)] min-h-[76px]">
+                <div class="w-20 sm:w-24 shrink-0 flex items-center justify-center font-black text-sm sm:text-base ${t.bg}">${t.label}</div>
+                <div class="flex-1 p-2 flex flex-wrap items-center gap-2">
+                  ${items.map((it, idx) => `
+                    <div class="group relative flex flex-col items-center gap-0.5 p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)]">
+                      ${it.img ? `<img src="${it.img}" alt="" class="w-14 h-14 rounded-lg object-cover" />` : `<div class="w-14 h-14 rounded-lg bg-zinc-900 text-white flex items-center justify-center text-xs font-bold">${escT(it.name.slice(0,2))}</div>`}
+                      <span class="text-[10px] font-semibold max-w-[60px] truncate">${escT(it.name)}</span>
+                      <div class="hidden group-hover:flex absolute -top-2 -right-2 gap-0.5">
+                        ${idx > 0 ? `<button type="button" data-tier-mv="${t.key}:${idx}:-1" class="w-5 h-5 rounded-full bg-zinc-900 text-white text-[9px] cursor-pointer">←</button>` : ""}
+                        <button type="button" data-tier-rm="${t.key}:${idx}" class="w-5 h-5 rounded-full bg-rose-600 text-white text-[9px] cursor-pointer">×</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      document.getElementById("tierItemFileInput")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { pendingImgDataUrl = String(reader.result || ""); window.showToast?.("图片已就绪，点击添加到待排"); };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("tierAddItemBtn")?.addEventListener("click", () => {
+        const inp = document.getElementById("tierItemNameInput");
+        const name = inp?.value.trim();
+        if (!name && !pendingImgDataUrl) { window.showToast?.("请输入名称或上传图片"); return; }
+        tierData.queue.push({ id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2,5), name: name || "未命名", img: pendingImgDataUrl });
+        pendingImgDataUrl = "";
+        if (inp) inp.value = "";
+        const fi = document.getElementById("tierItemFileInput");
+        if (fi) fi.value = "";
+        saveTier();
+        renderTier();
+      });
+      document.getElementById("tierOneByOneToggle")?.addEventListener("change", renderTier);
+      document.getElementById("tierResetBtn")?.addEventListener("click", () => {
+        if (!confirm("确定清空所有排行榜数据吗？")) return;
+        tierData = { queue: [], rows: { S: [], A: [], B: [], C: [], D: [] } };
+        saveTier();
+        renderTier();
+      });
+      document.getElementById("tierToggleCleanBtn")?.addEventListener("click", () => {
+        document.getElementById("tierControlsBar")?.classList.toggle("hidden");
+      });
+      document.getElementById("tierlistPageView")?.addEventListener("click", (e) => {
+        const putBtn = e.target.closest("[data-tier-put]");
+        if (putBtn) {
+          const id = putBtn.dataset.tierPut;
+          const to = putBtn.dataset.tierTo;
+          const idx = tierData.queue.findIndex(x => x.id === id);
+          if (idx >= 0) {
+            const [item] = tierData.queue.splice(idx, 1);
+            tierData.rows[to].push(item);
+            saveTier(); renderTier();
+          }
+          return;
+        }
+        const delq = e.target.closest("[data-tier-delq]");
+        if (delq) {
+          tierData.queue = tierData.queue.filter(x => x.id !== delq.dataset.tierDelq);
+          saveTier(); renderTier();
+          return;
+        }
+        const mv = e.target.closest("[data-tier-mv]");
+        if (mv) {
+          const [rk, idxStr, dirStr] = mv.dataset.tierMv.split(":");
+          const i = Number(idxStr), d = Number(dirStr);
+          const arr = tierData.rows[rk];
+          if (arr && i + d >= 0 && i + d < arr.length) {
+            const tmp = arr[i]; arr[i] = arr[i + d]; arr[i + d] = tmp;
+            saveTier(); renderTier();
+          }
+          return;
+        }
+        const rm = e.target.closest("[data-tier-rm]");
+        if (rm) {
+          const [rk, idxStr] = rm.dataset.tierRm.split(":");
+          const i = Number(idxStr);
+          const [it] = tierData.rows[rk].splice(i, 1);
+          if (it) tierData.queue.unshift(it);
+          saveTier(); renderTier();
+        }
+      });
+      renderTier();
+    })();
+  </script>
+
+
+  <script id="webguysSessionSyncGuard">
+    (function () {
+      function forceRefreshAccountLabel() {
+        const lbl = document.getElementById("accountDisplayLabel");
+        const hero = document.getElementById("heroUserName");
+        try {
+          const sess = window.__webguysGetSession?.();
+          let name = sess?.name;
+          let email = sess?.email;
+          if (!email || email === "未登录") {
+            const raw = JSON.parse(localStorage.getItem("webguys_supabase_session") || "null");
+            if (raw && raw.email) {
+              email = raw.email;
+              name = localStorage.getItem("webguys_name_" + email) || (email.includes("guest") || email.includes("default") ? "游客" : email.split("@")[0]);
+            }
+          }
+          if (name && name !== "未登录") {
+            if (lbl) lbl.textContent = name;
+            if (hero) hero.textContent = name;
+          }
+        } catch (_) {}
+      }
+      window.addEventListener("webguys-page-changed", forceRefreshAccountLabel);
+      setInterval(forceRefreshAccountLabel, 1500);
+      forceRefreshAccountLabel();
+    })();
+  </script>
+
+
+  <!-- INDEPENDENT ADMIN OVERLAY (TOP-LEVEL STACKING CONTEXT) -->
+  <div id="adminPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[65] overflow-y-auto p-4 sm:p-8">
+      <div class="max-w-5xl mx-auto my-4 glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
+              <span>ADMIN CONSOLE · 站长管理后台</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 管理员页面</h2>
+            <p class="text-xs text-[var(--text-secondary)]">管理全站公告、审核删除论坛帖子，以及暂时开放或关闭指定功能模块。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="adminLockBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">锁定退出</button>
+            <button id="backHomeFromAdminBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Password Gate -->
+        <form id="adminAuthBox" class="max-w-sm mx-auto py-8 space-y-4 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-mono font-bold">ADMIN</div>
+          <div class="space-y-1">
+            <h3 class="text-base font-bold">请输入管理员密码</h3>
+            <p class="text-xs text-[var(--text-secondary)]">验证通过后可管理公告、帖子及全站功能开关</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="adminPasswordInput" type="password" placeholder="输入管理员密码..." class="flex-1 px-4 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">解锁</button>
+          </div>
+          <p id="adminAuthError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium">密码错误，请重试。</p>
+        </form>
+
+        <!-- Admin Dashboard (Unlocked) -->
+        <div id="adminDashboard" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs">
+            <span id="adminCloudStatusBadge" class="font-mono text-[11px] text-[var(--text-secondary)]">正在检测 Supabase 全站同步...</span>
+            <div class="flex items-center gap-2">
+              <button id="adminSaveApplyNowBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">保存并立即生效</button>
+              <button id="adminToggleSqlBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold cursor-pointer">全站同步 SQL</button>
+            </div>
+          </div>
+          <div id="adminSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-emerald-300">在 Supabase SQL Editor 运行以下语句后，公告与功能开关将实时同步到所有访问者的网站：</span>
+              <button id="adminCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
+            </div>
+            <pre id="adminSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.site_admin_config (
+  id TEXT PRIMARY KEY,
+  announcements JSONB NOT NULL DEFAULT '[]'::jsonb,
+  feature_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE public.site_admin_config ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "site_admin_config_all" ON public.site_admin_config;
+CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING (true) WITH CHECK (true);</pre>
+          </div>
+          <div id="adminSubTabs" class="flex flex-wrap gap-2">
+            <button type="button" data-atab="ann" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">公告管理</button>
+            <button type="button" data-atab="posts" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">帖子管理</button>
+            <button type="button" data-atab="flags" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">功能开关</button>
+            <button type="button" data-atab="dev" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">开发者模式</button>
+          </div>
+
+          <!-- Panel 1: Announcements -->
+          <div id="adminPanelAnn" class="space-y-4">
+            <form id="adminAddAnnForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <input id="adminAnnTitleInput" type="text" maxlength="60" placeholder="公告标题（如：系统维护通知）" class="sm:col-span-8 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+                <select id="adminAnnLevelInput" class="sm:col-span-4 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
+                  <option value="info">普通公告</option>
+                  <option value="warn">重要提醒</option>
+                  <option value="ok">新功能上线</option>
+                </select>
+              </div>
+              <textarea id="adminAnnBodyInput" rows="2" maxlength="300" placeholder="公告正文内容..." class="w-full px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">+ 发布公告</button>
+              </div>
+            </form>
+            <div id="adminAnnList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 2: Forum Posts Moderation -->
+          <div id="adminPanelPosts" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>当前论坛共有 <b id="adminPostTotal">0</b> 篇帖子</span>
+              <button id="adminRefreshPostsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">刷新列表</button>
+            </div>
+            <div id="adminPostsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 3: Feature Toggles -->
+          <div id="adminPanelFlags" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>关闭后用户点击对应入口将提示「功能暂未开放 / 维护中」</span>
+              <button id="adminEnableAllFlagsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">全部恢复开放</button>
+            </div>
+            <div id="adminFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Panel 4: Developer Mode & Diagnostics -->
+          <div id="adminPanelDev" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold">Supabase 数据表连通性自检</h4>
+                  <button id="devRunDbCheckBtn" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">一键检测</button>
+                </div>
+                <div id="devDbCheckList" class="space-y-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
+                  <div>点击「一键检测」查看各表连接状态</div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <h4 class="text-xs font-bold">开发者调试与缓存管理</h4>
+                <div class="flex flex-wrap gap-2">
+                  <button id="devToggleHudBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer">切换底部调试条</button>
+                  <button id="devResetLocalForumBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">重置本地论坛缓存</button>
+                </div>
+                <p id="devEnvSummary" class="text-[11px] text-[var(--text-secondary)] font-mono">UA / 视口 / 存储状态检测就绪</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 </body>
 </html>
