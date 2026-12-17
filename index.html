@@ -4762,6 +4762,133 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
     </div>
 </main>
 
+  <!-- INDEPENDENT ADMIN OVERLAY (TOP-LEVEL STACKING CONTEXT) -->
+  <div id="adminPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[65] overflow-y-auto p-4 sm:p-8">
+      <div class="max-w-5xl mx-auto my-4 glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
+              <span>ADMIN CONSOLE · 站长管理后台</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 管理员页面</h2>
+            <p class="text-xs text-[var(--text-secondary)]">管理全站公告、审核删除论坛帖子，以及暂时开放或关闭指定功能模块。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="adminLockBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">锁定退出</button>
+            <button id="backHomeFromAdminBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
+          </div>
+        </div>
+
+        <!-- Password Gate -->
+        <form id="adminAuthBox" class="max-w-sm mx-auto py-8 space-y-4 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-mono font-bold">ADMIN</div>
+          <div class="space-y-1">
+            <h3 class="text-base font-bold">请输入管理员密码</h3>
+            <p class="text-xs text-[var(--text-secondary)]">验证通过后可管理公告、帖子及全站功能开关</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="adminPasswordInput" type="password" placeholder="输入管理员密码..." class="flex-1 px-4 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">解锁</button>
+          </div>
+          <p id="adminAuthError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium">密码错误，请重试。</p>
+        </form>
+
+        <!-- Admin Dashboard (Unlocked) -->
+        <div id="adminDashboard" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs">
+            <span id="adminCloudStatusBadge" class="font-mono text-[11px] text-[var(--text-secondary)]">正在检测 Supabase 全站同步...</span>
+            <div class="flex items-center gap-2">
+              <button id="adminSaveApplyNowBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">保存并立即生效</button>
+              <button id="adminToggleSqlBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold cursor-pointer">全站同步 SQL</button>
+            </div>
+          </div>
+          <div id="adminSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-emerald-300">在 Supabase SQL Editor 运行以下语句后，公告与功能开关将实时同步到所有访问者的网站：</span>
+              <button id="adminCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
+            </div>
+            <pre id="adminSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.site_admin_config (
+  id TEXT PRIMARY KEY,
+  announcements JSONB NOT NULL DEFAULT '[]'::jsonb,
+  feature_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE public.site_admin_config ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "site_admin_config_all" ON public.site_admin_config;
+CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING (true) WITH CHECK (true);</pre>
+          </div>
+          <div id="adminSubTabs" class="flex flex-wrap gap-2">
+            <button type="button" data-atab="ann" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">公告管理</button>
+            <button type="button" data-atab="posts" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">帖子管理</button>
+            <button type="button" data-atab="flags" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">功能开关</button>
+            <button type="button" data-atab="dev" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">开发者模式</button>
+          </div>
+
+          <!-- Panel 1: Announcements -->
+          <div id="adminPanelAnn" class="space-y-4">
+            <form id="adminAddAnnForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <input id="adminAnnTitleInput" type="text" maxlength="60" placeholder="公告标题（如：系统维护通知）" class="sm:col-span-8 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
+                <select id="adminAnnLevelInput" class="sm:col-span-4 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
+                  <option value="info">普通公告</option>
+                  <option value="warn">重要提醒</option>
+                  <option value="ok">新功能上线</option>
+                </select>
+              </div>
+              <textarea id="adminAnnBodyInput" rows="2" maxlength="300" placeholder="公告正文内容..." class="w-full px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">+ 发布公告</button>
+              </div>
+            </form>
+            <div id="adminAnnList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 2: Forum Posts Moderation -->
+          <div id="adminPanelPosts" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>当前论坛共有 <b id="adminPostTotal">0</b> 篇帖子</span>
+              <button id="adminRefreshPostsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">刷新列表</button>
+            </div>
+            <div id="adminPostsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Panel 3: Feature Toggles -->
+          <div id="adminPanelFlags" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>关闭后用户点击对应入口将提示「功能暂未开放 / 维护中」</span>
+              <button id="adminEnableAllFlagsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">全部恢复开放</button>
+            </div>
+            <div id="adminFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Panel 4: Developer Mode & Diagnostics -->
+          <div id="adminPanelDev" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold">Supabase 数据表连通性自检</h4>
+                  <button id="devRunDbCheckBtn" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">一键检测</button>
+                </div>
+                <div id="devDbCheckList" class="space-y-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
+                  <div>点击「一键检测」查看各表连接状态</div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                <h4 class="text-xs font-bold">开发者调试与缓存管理</h4>
+                <div class="flex flex-wrap gap-2">
+                  <button id="devToggleHudBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer">切换底部调试条</button>
+                  <button id="devResetLocalForumBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">重置本地论坛缓存</button>
+                </div>
+                <p id="devEnvSummary" class="text-[11px] text-[var(--text-secondary)] font-mono">UA / 视口 / 存储状态检测就绪</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
   <!-- ==================== MODALS & GATES ==================== -->
     <!-- Full-Screen Region Selection Page (16 Asian Regions Sorted A-Z) -->
 
@@ -15092,9 +15219,10 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
             allMsgs = await res.json();
             useCloud = true;
             if (syncModeBadge) syncModeBadge.textContent = "🟢 Supabase 云端实时同步";
-          } catch (_) {
+          } catch (err) {
             useCloud = false;
-            if (syncModeBadge) syncModeBadge.textContent = "🟡 本地离线模式（跨设备需建表）";
+            const reason = (err && err.message && err.message.startsWith("HTTP ")) ? (" · " + err.message) : "";
+            if (syncModeBadge) syncModeBadge.textContent = "🟡 本地离线模式（跨设备需建表" + reason + "）";
             allMsgs = loadLocalMsgs().filter((m) => normEmail(m.recipient_email) === myEmail || normEmail(m.sender_email) === myEmail);
             allMsgs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
           }
@@ -15117,7 +15245,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
             return;
           }
           inboxListEl.innerHTML = list.map((m) => `
-            <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 shadow-sm">
+            <div data-msg-id="${escHtml(m.id)}" class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 space-y-2.5 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
                 <span>来自：<strong class="text-[var(--text-primary)]">${escHtml(m.sender_email)}</strong></span>
                 <span>${fmtTime(m.created_at)}</span>
@@ -18246,13 +18374,23 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
 
         document.getElementById("loginOpenAdminBtn")?.addEventListener("click", () => {
           openedFromLogin = true;
-          if (backAdminBtn) backAdminBtn.textContent = "← 返回登录";
-          adminOverlay?.classList.remove("hidden");
-          adminOverlay?.scrollTo(0, 0);
+          const overlay = document.getElementById("adminPageView");
+          const backBtn = document.getElementById("backHomeFromAdminBtn");
+          if (backBtn) backBtn.textContent = "← 返回登录";
+          if (overlay) {
+            overlay.classList.remove("hidden");
+            overlay.style.display = "block";
+            overlay.scrollTo(0, 0);
+          }
+          document.getElementById("adminPasswordInput")?.focus();
         });
 
         backAdminBtn?.addEventListener("click", () => {
-          adminOverlay?.classList.add("hidden");
+          const overlay = document.getElementById("adminPageView");
+          if (overlay) {
+            overlay.classList.add("hidden");
+            overlay.style.display = "";
+          }
           const sess = window.__webguysGetSession?.();
           const hasValidSession = Boolean(sess && sess.email && sess.email !== "未登录");
           if (openedFromLogin || !hasValidSession) {
@@ -20317,7 +20455,7 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       function countUnreadFromDOMOrCloud() {
         const inbox = document.getElementById("chatInboxList");
         if (!inbox) return 0;
-        const cards = inbox.querySelectorAll("[data-msg-id], .border-emerald-500\/30");
+        const cards = inbox.querySelectorAll("[data-msg-id]");
         const count = cards.length;
         const badge = document.getElementById("headerMsgBadge");
         if (badge) {
@@ -20557,129 +20695,5 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
   </script>
 
 
-  <!-- INDEPENDENT ADMIN OVERLAY (TOP-LEVEL STACKING CONTEXT) -->
-  <div id="adminPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[65] overflow-y-auto p-4 sm:p-8">
-      <div class="max-w-5xl mx-auto my-4 glass-card rounded-[2rem] p-5 sm:p-7 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold">
-              <span>ADMIN CONSOLE · 站长管理后台</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">WebGuys 管理员页面</h2>
-            <p class="text-xs text-[var(--text-secondary)]">管理全站公告、审核删除论坛帖子，以及暂时开放或关闭指定功能模块。</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="adminLockBtn" type="button" class="hidden px-3.5 py-2 rounded-2xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-xs font-semibold transition cursor-pointer">锁定退出</button>
-            <button id="backHomeFromAdminBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-medium transition cursor-pointer">← 返回主页</button>
-          </div>
-        </div>
-
-        <!-- Password Gate -->
-        <form id="adminAuthBox" class="max-w-sm mx-auto py-8 space-y-4 text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-mono font-bold">ADMIN</div>
-          <div class="space-y-1">
-            <h3 class="text-base font-bold">请输入管理员密码</h3>
-            <p class="text-xs text-[var(--text-secondary)]">验证通过后可管理公告、帖子及全站功能开关</p>
-          </div>
-          <div class="flex gap-2">
-            <input id="adminPasswordInput" type="password" placeholder="输入管理员密码..." class="flex-1 px-4 py-2.5 rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
-            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">解锁</button>
-          </div>
-          <p id="adminAuthError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium">密码错误，请重试。</p>
-        </form>
-
-        <!-- Admin Dashboard (Unlocked) -->
-        <div id="adminDashboard" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs">
-            <span id="adminCloudStatusBadge" class="font-mono text-[11px] text-[var(--text-secondary)]">正在检测 Supabase 全站同步...</span>
-            <div class="flex items-center gap-2">
-              <button id="adminSaveApplyNowBtn" type="button" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">保存并立即生效</button>
-              <button id="adminToggleSqlBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 dark:text-rose-300 text-[11px] font-semibold cursor-pointer">全站同步 SQL</button>
-            </div>
-          </div>
-          <div id="adminSqlPanel" class="hidden rounded-2xl bg-zinc-950 text-zinc-200 border border-zinc-800 p-4 space-y-2 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-emerald-300">在 Supabase SQL Editor 运行以下语句后，公告与功能开关将实时同步到所有访问者的网站：</span>
-              <button id="adminCopySqlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">复制 SQL</button>
-            </div>
-            <pre id="adminSqlCode" class="overflow-x-auto font-mono text-[11px] leading-relaxed text-zinc-300 p-2 rounded-xl bg-black/40">CREATE TABLE IF NOT EXISTS public.site_admin_config (
-  id TEXT PRIMARY KEY,
-  announcements JSONB NOT NULL DEFAULT '[]'::jsonb,
-  feature_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-ALTER TABLE public.site_admin_config ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "site_admin_config_all" ON public.site_admin_config;
-CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING (true) WITH CHECK (true);</pre>
-          </div>
-          <div id="adminSubTabs" class="flex flex-wrap gap-2">
-            <button type="button" data-atab="ann" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-rose-600 text-white cursor-pointer">公告管理</button>
-            <button type="button" data-atab="posts" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">帖子管理</button>
-            <button type="button" data-atab="flags" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">功能开关</button>
-            <button type="button" data-atab="dev" class="admin-tab-btn px-4 py-2 rounded-2xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] cursor-pointer">开发者模式</button>
-          </div>
-
-          <!-- Panel 1: Announcements -->
-          <div id="adminPanelAnn" class="space-y-4">
-            <form id="adminAddAnnForm" class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <input id="adminAnnTitleInput" type="text" maxlength="60" placeholder="公告标题（如：系统维护通知）" class="sm:col-span-8 px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required>
-                <select id="adminAnnLevelInput" class="sm:col-span-4 px-3 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none cursor-pointer">
-                  <option value="info">普通公告</option>
-                  <option value="warn">重要提醒</option>
-                  <option value="ok">新功能上线</option>
-                </select>
-              </div>
-              <textarea id="adminAnnBodyInput" rows="2" maxlength="300" placeholder="公告正文内容..." class="w-full px-3.5 py-2 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none focus:border-rose-500" required></textarea>
-              <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">+ 发布公告</button>
-              </div>
-            </form>
-            <div id="adminAnnList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Panel 2: Forum Posts Moderation -->
-          <div id="adminPanelPosts" class="hidden space-y-3">
-            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-              <span>当前论坛共有 <b id="adminPostTotal">0</b> 篇帖子</span>
-              <button id="adminRefreshPostsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">刷新列表</button>
-            </div>
-            <div id="adminPostsList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Panel 3: Feature Toggles -->
-          <div id="adminPanelFlags" class="hidden space-y-3">
-            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-              <span>关闭后用户点击对应入口将提示「功能暂未开放 / 维护中」</span>
-              <button id="adminEnableAllFlagsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold cursor-pointer">全部恢复开放</button>
-            </div>
-            <div id="adminFlagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-
-          <!-- Panel 4: Developer Mode & Diagnostics -->
-          <div id="adminPanelDev" class="hidden space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h4 class="text-xs font-bold">Supabase 数据表连通性自检</h4>
-                  <button id="devRunDbCheckBtn" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">一键检测</button>
-                </div>
-                <div id="devDbCheckList" class="space-y-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
-                  <div>点击「一键检测」查看各表连接状态</div>
-                </div>
-              </div>
-              <div class="rounded-2xl bg-[var(--tab-active)] border border-[var(--border-subtle)] p-4 space-y-2.5">
-                <h4 class="text-xs font-bold">开发者调试与缓存管理</h4>
-                <div class="flex flex-wrap gap-2">
-                  <button id="devToggleHudBtn" type="button" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 text-xs font-semibold cursor-pointer">切换底部调试条</button>
-                  <button id="devResetLocalForumBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer">重置本地论坛缓存</button>
-                </div>
-                <p id="devEnvSummary" class="text-[11px] text-[var(--text-secondary)] font-mono">UA / 视口 / 存储状态检测就绪</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 </body>
 </html>
