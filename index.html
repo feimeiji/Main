@@ -7,7 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%B5%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>if (window.tailwind) { tailwind.config = { darkMode: "class" }; }</script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';document.head.appendChild(s);"></script>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="dns-prefetch" href="https://huisjkfphwnjbothyzqo.supabase.co" />
+  <script defer src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
       color-scheme: light;
@@ -819,9 +821,196 @@
       display: block;
     }
 
+  
+    /* ==================== PURE-CSS 2D MONOCHROME BOOT LOADER ==================== */
+    #webguysBootLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #111111;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    @media (prefers-color-scheme: light) {
+      #webguysBootLoader {
+        background: #f5f5f5;
+        color: #111111;
+      }
+      .wg-loader-mark {
+        border-color: #111111;
+        color: #111111;
+      }
+      .wg-loader-bar {
+        background: #d4d4d4;
+      }
+      .wg-loader-bar-fill {
+        background: #111111;
+      }
+      .wg-loader-status {
+        color: #525252;
+      }
+      .wg-loader-skip {
+        border-color: #a3a3a3;
+        color: #262626;
+        background: transparent;
+      }
+      .wg-loader-skip:hover {
+        background: #e5e5e5;
+      }
+    }
+    #webguysBootLoader.wg-loader-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .wg-loader-mark {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .wg-loader-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .wg-loader-bar {
+      width: 168px;
+      height: 2px;
+      background: #2e2e2e;
+      overflow: hidden;
+    }
+    .wg-loader-bar-fill {
+      height: 100%;
+      width: 36%;
+      background: #f5f5f5;
+      animation: wgProgress 1.1s linear infinite;
+    }
+    .wg-loader-status {
+      font-size: 11px;
+      color: #8c8c8c;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .wg-loader-skip {
+      margin-top: 2px;
+      padding: 5px 14px;
+      border: 1px solid #404040;
+      background: transparent;
+      color: #d4d4d4;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, background 0.15s ease;
+    }
+    .wg-loader-skip.wg-show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .wg-loader-skip:hover {
+      background: #262626;
+    }
+    @keyframes wgProgress {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(300%); }
+    }
+    /* Defer layout/paint for heavy hidden pages */
+    #ephemeralChatPageView.hidden,
+    #cangshugePageView.hidden,
+    #antiAsianPageView.hidden,
+    #adminPageView.hidden,
+    #forumPageView.hidden,
+    #drugPageView.hidden,
+    #classicalPageView.hidden,
+    #mapPageView.hidden {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 600px;
+    }
+
+  
+    /* ==================== EXTRA 9 TERMINAL MODULES ==================== */
+    @keyframes wgDiceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.08); }
+      50% { transform: rotate(18deg) scale(1.08); }
+      75% { transform: rotate(-10deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes wgCoinFlip {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(720deg); }
+    }
+    .wg-anim-dice { animation: wgDiceShake 0.42s ease; }
+    .wg-anim-coin { animation: wgCoinFlip 0.55s ease; }
+    .wg-diff-same { opacity: 0.72; }
+    .wg-diff-add { background: rgba(16, 185, 129, 0.22); color: #34d399; padding: 1px 4px; border-radius: 4px; }
+    .wg-diff-del { background: rgba(244, 63, 94, 0.22); color: #fb7185; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
+    #stopwatchPageView.hidden,#convertPageView.hidden,#passPageView.hidden,#typetestPageView.hidden,
+    #bigClockPageView.hidden,#dicePageView.hidden,#basePageView.hidden,#diffPageView.hidden,#colornamePageView.hidden {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 420px;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Instant Pure-CSS Boot Loading Screen -->
+  <div id="webguysBootLoader" role="status" aria-live="polite">
+    <div class="wg-loader-mark">W</div>
+    <div class="wg-loader-title">WebGuys</div>
+    <div class="wg-loader-bar"><div class="wg-loader-bar-fill"></div></div>
+    <div id="wgLoaderStatus" class="wg-loader-status">LOADING</div>
+    <button id="wgLoaderSkipBtn" type="button" class="wg-loader-skip">立即进入</button>
+  </div>
+  <script>
+    (function () {
+      var dismissed = false;
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        window.__webguysBootDone = true;
+        var el = document.getElementById("webguysBootLoader");
+        if (el) {
+          el.classList.add("wg-loader-done");
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 400);
+        }
+      }
+      window.__webguysHideBootLoader = dismiss;
+      var statusEl = document.getElementById("wgLoaderStatus");
+      var skipBtn = document.getElementById("wgLoaderSkipBtn");
+      if (skipBtn) skipBtn.addEventListener("click", dismiss);
+      setTimeout(function () {
+        if (!dismissed && skipBtn) skipBtn.classList.add("wg-show");
+        if (!dismissed && statusEl) statusEl.textContent = "部分外部资源加载较慢，可点击立即进入";
+      }, 2200);
+      // Hard safety guarantee: never block user interaction more than 4.5s
+      setTimeout(dismiss, 4500);
+      if (document.readyState === "interactive" || document.readyState === "complete") {
+        requestAnimationFrame(function () { setTimeout(dismiss, 180); });
+      } else {
+        document.addEventListener("DOMContentLoaded", function () {
+          if (statusEl) statusEl.textContent = "加载完成，正在进入...";
+          requestAnimationFrame(function () { setTimeout(dismiss, 180); });
+        }, { once: true });
+      }
+    })();
+  </script>
+
 
   <!-- ==================== PRE-ENTRY 4-CARD GEEK GATEWAY ==================== -->
   <div id="entryGatewayModal" class="geek-gateway-grid-bg fixed inset-0 z-[65] hidden flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto text-zinc-100" style="overscroll-behavior: contain;">
@@ -1337,6 +1526,35 @@
               <span data-i18n="nav_tierlist">从夯到拉排行榜 ./tierlist.sh</span>
               <span class="text-[10px] font-mono text-rose-400">NEW</span>
             </button>
+
+            <button id="navStopwatchBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 16 秒表计时器 ./stopwatch.sh</span><span class="text-[10px] font-mono text-emerald-400">SH</span>
+            </button>
+            <button id="navConvertBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 17 单位换算 ./convert.sh</span><span class="text-[10px] font-mono text-sky-400">SH</span>
+            </button>
+            <button id="navPassBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 18 密码生成器 ./pass.sh</span><span class="text-[10px] font-mono text-lime-400">SH</span>
+            </button>
+            <button id="navTypetestBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 19 打字测速 ./typetest.sh</span><span class="text-[10px] font-mono text-violet-400">SH</span>
+            </button>
+            <button id="navBigClockBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 21 全屏时钟 ./clock.sh</span><span class="text-[10px] font-mono text-zinc-400">SH</span>
+            </button>
+            <button id="navDiceBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 22 骰子/抛硬币 ./dice.sh</span><span class="text-[10px] font-mono text-amber-400">SH</span>
+            </button>
+            <button id="navBaseBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 23 数字进制转换 ./base.sh</span><span class="text-[10px] font-mono text-teal-400">SH</span>
+            </button>
+            <button id="navDiffBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 24 文本对比 ./diff.sh</span><span class="text-[10px] font-mono text-rose-400">SH</span>
+            </button>
+            <button id="navColornameBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 25 随机颜色名字 ./colorname.sh</span><span class="text-[10px] font-mono text-fuchsia-400">SH</span>
+            </button>
+
             <button id="navGuideBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span data-i18n="nav_guide">使用指南 ./guide.sh</span>
               <span class="text-[10px] font-mono text-emerald-400">DOC</span>
@@ -2079,6 +2297,106 @@
                   <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">自动保存彩色便签 · 置顶 · 今日待办提醒</p>
                 </div>
               </button>
+
+              <button id="homeGoStopwatchCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-emerald-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-emerald-400 font-mono text-[10px] border border-emerald-500/30">// 16 · ./stopwatch.sh</span>
+                  <span class="text-xs font-medium text-emerald-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">秒表计时器</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">开始 / 暂停 / 归零 / 计次 · 终端毫秒跳动</p>
+                </div>
+              </button>
+
+              <button id="homeGoConvertCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-sky-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-sky-400 font-mono text-[10px] border border-sky-500/30">// 17 · ./convert.sh</span>
+                  <span class="text-xs font-medium text-sky-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">单位换算</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">长度 / 重量 / 温度实时互转 · 一键互换单位</p>
+                </div>
+              </button>
+
+              <button id="homeGoPassCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-lime-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-lime-400 font-mono text-[10px] border border-lime-500/30">// 18 · ./pass.sh</span>
+                  <span class="text-xs font-medium text-lime-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">密码生成器</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">自定义长度与字符集 · 一键生成与复制</p>
+                </div>
+              </button>
+
+              <button id="homeGoTypetestCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-violet-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-violet-400 font-mono text-[10px] border border-violet-500/30">// 19 · ./typetest.sh</span>
+                  <span class="text-xs font-medium text-violet-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">打字测速</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">随机文案 · 用时 / 错误 / 每分钟字数终端报告</p>
+                </div>
+              </button>
+
+              <button id="homeGoBigClockCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-zinc-500/40">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-zinc-200 font-mono text-[10px] border border-zinc-600/50">// 21 · ./clock.sh</span>
+                  <span class="text-xs font-medium text-zinc-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">全屏时钟</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">大号实时时间 · 12/24 小时制 · 手机横屏适配</p>
+                </div>
+              </button>
+
+              <button id="homeGoDiceCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-amber-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-amber-400 font-mono text-[10px] border border-amber-500/30">// 22 · ./dice.sh</span>
+                  <span class="text-xs font-medium text-amber-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">骰子 / 抛硬币</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">1～6 点与正反面 · 滚动动画 · 最近记录</p>
+                </div>
+              </button>
+
+              <button id="homeGoBaseCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-teal-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-teal-400 font-mono text-[10px] border border-teal-500/30">// 23 · ./base.sh</span>
+                  <span class="text-xs font-medium text-teal-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">数字进制转换</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">二进制 / 八进制 / 十进制 / 十六进制实时互转</p>
+                </div>
+              </button>
+
+              <button id="homeGoDiffCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-rose-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-rose-400 font-mono text-[10px] border border-rose-500/30">// 24 · ./diff.sh</span>
+                  <span class="text-xs font-medium text-rose-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">文本对比</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">粘贴两段文字高亮差异 · 改文案查重复纯本地</p>
+                </div>
+              </button>
+
+              <button id="homeGoColornameCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-fuchsia-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-fuchsia-400 font-mono text-[10px] border border-fuchsia-500/30">// 25 · ./colorname.sh</span>
+                  <span class="text-xs font-medium text-fuchsia-500">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">随机颜色名字</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">HEX / RGB / 趣味色名 · 一键复制与收藏记录</p>
+                </div>
+              </button>
+
 
               <button id="homeGoChatCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
                 <div class="flex items-center justify-between">
@@ -4760,7 +5078,241 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       </div>
 
     </div>
-</main>
+
+    <!-- ==================== // 16 STOPWATCH ./stopwatch.sh ==================== -->
+    <div id="stopwatchPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-emerald-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-emerald-400 font-mono text-[11px] border border-emerald-500/30">// 16 · ./stopwatch.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">秒表计时器</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="rounded-2xl bg-zinc-950 border border-emerald-500/30 p-6 sm:p-10 text-center">
+          <div id="swDisplay" class="font-mono text-4xl sm:text-6xl font-bold tracking-wider text-emerald-400 tabular-nums">00:00<span class="text-2xl sm:text-3xl text-emerald-500/75">.000</span></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="swStartBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">开始</button>
+          <button id="swPauseBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold cursor-pointer">暂停</button>
+          <button id="swLapBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-sm font-semibold cursor-pointer">计次</button>
+          <button id="swResetBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-black/10 dark:bg-white/10 text-sm font-semibold cursor-pointer">归零</button>
+        </div>
+        <div id="swLapsList" class="space-y-1.5 max-h-48 overflow-y-auto font-mono text-xs"></div>
+      </div>
+    </div>
+
+    <!-- ==================== // 17 UNIT CONVERTER ./convert.sh ==================== -->
+    <div id="convertPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-sky-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-sky-400 font-mono text-[11px] border border-sky-500/30">// 17 · ./convert.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">单位换算</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div id="cvCatTabs" class="flex flex-wrap gap-2">
+          <button type="button" data-cvcat="len" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-semibold cursor-pointer">长度</button>
+          <button type="button" data-cvcat="mass" class="px-4 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">重量</button>
+          <button type="button" data-cvcat="temp" class="px-4 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold cursor-pointer">温度</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
+          <div class="space-y-1.5">
+            <select id="cvFromUnit" class="w-full h-10 px-3 rounded-xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs"></select>
+            <input id="cvInputVal" type="number" value="1" step="any" class="w-full h-12 px-4 rounded-xl bg-zinc-950 text-sky-300 font-mono text-lg border border-sky-500/30 outline-none" />
+          </div>
+          <button id="cvSwapBtn" type="button" class="h-12 px-4 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-400 font-mono text-sm font-bold cursor-pointer">⇄ 互换</button>
+          <div class="space-y-1.5">
+            <select id="cvToUnit" class="w-full h-10 px-3 rounded-xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs"></select>
+            <div id="cvResultVal" class="w-full h-12 px-4 rounded-xl bg-zinc-950 text-emerald-400 font-mono text-lg border border-emerald-500/30 flex items-center overflow-x-auto">100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 18 PASSWORD GENERATOR ./pass.sh ==================== -->
+    <div id="passPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-lime-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-lime-400 font-mono text-[11px] border border-lime-500/30">// 18 · ./pass.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">密码生成器</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="rounded-2xl bg-zinc-950 border border-lime-500/30 p-4 flex items-center justify-between gap-3">
+          <div id="pwOutput" class="font-mono text-base sm:text-xl text-lime-400 break-all select-all">点击生成</div>
+          <button id="pwCopyBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-lime-600 hover:bg-lime-500 text-white text-xs font-semibold cursor-pointer">复制</button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span>长度：<strong id="pwLenLabel" class="font-mono">16</strong></span>
+            <input id="pwLenSlider" type="range" min="6" max="48" value="16" class="w-48 sm:w-64 accent-lime-500" />
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="pwOptUpper" type="checkbox" checked /> 大写字母</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="pwOptLower" type="checkbox" checked /> 小写字母</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="pwOptNum" type="checkbox" checked /> 数字</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="pwOptSym" type="checkbox" checked /> 符号</label>
+          </div>
+        </div>
+        <button id="pwGenBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-lime-600 hover:bg-lime-500 text-white text-sm font-semibold cursor-pointer">一键生成随机密码</button>
+        <div id="pwHistory" class="space-y-1.5 font-mono text-[11px] text-[var(--text-secondary)]"></div>
+      </div>
+    </div>
+
+    <!-- ==================== // 19 TYPING TEST ./typetest.sh ==================== -->
+    <div id="typetestPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-violet-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-violet-400 font-mono text-[11px] border border-violet-500/30">// 19 · ./typetest.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">打字测速</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div id="ttPromptBox" class="rounded-2xl bg-zinc-950 border border-violet-500/30 p-4 font-mono text-sm sm:text-base leading-relaxed text-zinc-200 select-none"></div>
+        <textarea id="ttInput" rows="3" placeholder="在这里照着上方文字开始输入，自动开始计时..." class="w-full p-3.5 rounded-2xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] font-mono text-sm outline-none focus:border-violet-500"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+          <div class="flex flex-wrap gap-3">
+            <span>用时：<strong id="ttTime" class="text-violet-400">0.0s</strong></span>
+            <span>打错：<strong id="ttErr" class="text-rose-400">0</strong></span>
+            <span>速度：<strong id="ttCpm" class="text-emerald-400">0</strong> 字/分</span>
+          </div>
+          <button id="ttNewBtn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold cursor-pointer">换一段重测</button>
+        </div>
+        <div id="ttResultBox" class="hidden rounded-2xl bg-zinc-950 border border-emerald-500/35 p-4 font-mono text-xs text-emerald-400"></div>
+      </div>
+    </div>
+
+    <!-- ==================== // 21 FULLSCREEN CLOCK ./clock.sh ==================== -->
+    <div id="bigClockPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-zinc-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-zinc-200 font-mono text-[11px] border border-zinc-600/50">// 21 · ./clock.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">全屏时钟</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="bcFmtBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-mono font-semibold cursor-pointer">24H</button>
+            <button id="bcFullBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold cursor-pointer">全屏</button>
+            <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回</button>
+          </div>
+        </div>
+        <div id="bcStage" class="rounded-3xl bg-zinc-950 border border-zinc-800 px-4 py-12 sm:py-20 text-center flex flex-col items-center justify-center gap-3 min-h-[260px]">
+          <div id="bcTime" class="font-mono font-bold tracking-wider text-zinc-100 tabular-nums" style="font-size: clamp(2.8rem, 13vw, 7.5rem); line-height: 1.05;">00:00:00</div>
+          <div id="bcDate" class="font-mono text-sm sm:text-lg text-zinc-400 tracking-widest">----/--/-- 星期-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 22 DICE & COIN ./dice.sh ==================== -->
+    <div id="dicePageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-amber-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-amber-400 font-mono text-[11px] border border-amber-500/30">// 22 · ./dice.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">骰子 / 抛硬币</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-zinc-950 border border-amber-500/30 p-6 flex flex-col items-center gap-4">
+            <div id="dcDieBox" class="w-20 h-20 rounded-2xl border-2 border-amber-400 text-amber-300 font-mono text-4xl font-bold flex items-center justify-center">6</div>
+            <button id="dcRollBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold cursor-pointer">掷骰子 (1~6)</button>
+          </div>
+          <div class="rounded-2xl bg-zinc-950 border border-zinc-600/40 p-6 flex flex-col items-center gap-4">
+            <div id="dcCoinBox" class="w-20 h-20 rounded-full border-2 border-zinc-300 text-zinc-100 font-mono text-lg font-bold flex items-center justify-center">正面</div>
+            <button id="dcFlipBtn" type="button" class="px-5 py-2 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-semibold cursor-pointer">抛硬币</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+            <span>最近记录</span>
+            <button id="dcClearBtn" type="button" class="text-[11px] hover:underline cursor-pointer">清空</button>
+          </div>
+          <div id="dcHistory" class="flex flex-wrap gap-1.5 font-mono text-[11px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 23 BASE CONVERTER ./base.sh ==================== -->
+    <div id="basePageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-teal-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-teal-400 font-mono text-[11px] border border-teal-500/30">// 23 · ./base.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">数字进制转换</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <select id="bsFromBase" class="h-11 px-3 rounded-xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs font-mono">
+            <option value="10" selected>十进制 (DEC)</option>
+            <option value="2">二进制 (BIN)</option>
+            <option value="8">八进制 (OCT)</option>
+            <option value="16">十六进制 (HEX)</option>
+          </select>
+          <input id="bsInput" type="text" value="255" placeholder="输入整数..." class="flex-1 h-11 px-4 rounded-xl bg-zinc-950 text-teal-300 font-mono text-base border border-teal-500/30 outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-2"><div><div class="text-zinc-500 text-[10px]">BIN (2)</div><div id="bsOut2" class="text-teal-300 break-all">11111111</div></div><button type="button" data-bs-copy="bsOut2" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer">复制</button></div>
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-2"><div><div class="text-zinc-500 text-[10px]">OCT (8)</div><div id="bsOut8" class="text-teal-300 break-all">377</div></div><button type="button" data-bs-copy="bsOut8" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer">复制</button></div>
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-2"><div><div class="text-zinc-500 text-[10px]">DEC (10)</div><div id="bsOut10" class="text-teal-300 break-all">255</div></div><button type="button" data-bs-copy="bsOut10" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer">复制</button></div>
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-2"><div><div class="text-zinc-500 text-[10px]">HEX (16)</div><div id="bsOut16" class="text-teal-300 break-all">FF</div></div><button type="button" data-bs-copy="bsOut16" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer">复制</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 24 TEXT DIFF ./diff.sh ==================== -->
+    <div id="diffPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-rose-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-rose-400 font-mono text-[11px] border border-rose-500/30">// 24 · ./diff.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">文本对比</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <textarea id="dfLeft" rows="5" placeholder="粘贴原文 A..." class="w-full p-3 rounded-2xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs font-mono outline-none"></textarea>
+          <textarea id="dfRight" rows="5" placeholder="粘贴新文 B..." class="w-full p-3 rounded-2xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs font-mono outline-none"></textarea>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="dfRunBtn" type="button" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer">开始对比差异</button>
+          <button id="dfClearBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs cursor-pointer">清空</button>
+          <span id="dfStat" class="text-[11px] font-mono text-[var(--text-secondary)]"></span>
+        </div>
+        <div id="dfOutput" class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 font-mono text-xs leading-relaxed text-zinc-200 whitespace-pre-wrap break-words min-h-[72px]">输入两段文字后点击对比。</div>
+      </div>
+    </div>
+
+    <!-- ==================== // 25 RANDOM COLOR NAME ./colorname.sh ==================== -->
+    <div id="colornamePageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-fuchsia-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-fuchsia-400 font-mono text-[11px] border border-fuchsia-500/30">// 25 · ./colorname.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">随机颜色名字</h1>
+          </div>
+          <button type="button" data-wg9-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div id="cnSwatch" class="rounded-3xl h-36 sm:h-44 border border-white/15 flex flex-col items-center justify-center gap-1 p-4 transition-colors duration-200" style="background:#3b82f6;">
+          <div id="cnName" class="text-lg sm:text-2xl font-bold px-3 py-1 rounded-xl bg-black/35 text-white">午夜电光蓝</div>
+          <div id="cnCodes" class="font-mono text-xs px-2.5 py-0.5 rounded-lg bg-black/35 text-zinc-100">#3B82F6 · rgb(59, 130, 246)</div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="cnGenBtn" type="button" class="px-5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-semibold cursor-pointer">随机生成</button>
+          <button id="cnCopyHexBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-mono cursor-pointer">复制 HEX</button>
+          <button id="cnCopyRgbBtn" type="button" class="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-mono cursor-pointer">复制 RGB</button>
+          <button id="cnSaveBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600/20 text-emerald-500 text-xs font-semibold cursor-pointer">保存到最近</button>
+        </div>
+        <div id="cnHistory" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+    </div>
+
+  </main>
 
   <!-- INDEPENDENT ADMIN OVERLAY (TOP-LEVEL STACKING CONTEXT) -->
   <div id="adminPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[65] overflow-y-auto p-4 sm:p-8">
@@ -6313,7 +6865,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
             </div>
           </div>
           <div class="rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-slate-100 dark:bg-slate-900">
-            <iframe id="mapEmbedFrame" title="高德实时地图" class="w-full h-[500px] border-0" loading="lazy" src="https://m.amap.com/"></iframe>
+            <iframe id="mapEmbedFrame" title="高德实时地图" class="w-full h-[500px] border-0" loading="lazy" data-src="https://m.amap.com/"></iframe>
           </div>
         </div>
       </div>
@@ -7032,6 +7584,15 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         textkit: document.getElementById("textkitPageView"),
         decide: document.getElementById("decidePageView"),
         sokoban: document.getElementById("sokobanPageView"),
+        stopwatch: document.getElementById("stopwatchPageView"),
+        convert: document.getElementById("convertPageView"),
+        pass: document.getElementById("passPageView"),
+        typetest: document.getElementById("typetestPageView"),
+        bigclock: document.getElementById("bigClockPageView"),
+        dice: document.getElementById("dicePageView"),
+        base: document.getElementById("basePageView"),
+        diff: document.getElementById("diffPageView"),
+        colorname: document.getElementById("colornamePageView"),
         tierlist: document.getElementById("tierlistPageView"),
         guide: document.getElementById("guidePageView"),
         checkin: document.getElementById("checkinPageView"),
@@ -7083,6 +7644,15 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         textkit: document.getElementById("navTextkitBtn"),
         decide: document.getElementById("navDecideBtn"),
         sokoban: document.getElementById("navSokobanBtn"),
+        stopwatch: document.getElementById("navStopwatchBtn"),
+        convert: document.getElementById("navConvertBtn"),
+        pass: document.getElementById("navPassBtn"),
+        typetest: document.getElementById("navTypetestBtn"),
+        bigclock: document.getElementById("navBigClockBtn"),
+        dice: document.getElementById("navDiceBtn"),
+        base: document.getElementById("navBaseBtn"),
+        diff: document.getElementById("navDiffBtn"),
+        colorname: document.getElementById("navColornameBtn"),
         tierlist: document.getElementById("navTierlistBtn"),
         guide: document.getElementById("navGuideBtn"),
         games: navGamesBtn,
@@ -7162,6 +7732,15 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         textkit: "文本处理工具箱",
         decide: "随机决策器",
         sokoban: "推箱子小游戏",
+        stopwatch: "秒表计时器",
+        convert: "单位换算",
+        pass: "密码生成器",
+        typetest: "打字测速",
+        bigclock: "全屏时钟",
+        dice: "骰子 / 抛硬币",
+        base: "数字进制转换",
+        diff: "文本对比",
+        colorname: "随机颜色名字",
         tierlist: "从夯到拉排行榜",
         guide: "使用指南",
         mbti: "MBTI 人格测试",
@@ -14297,11 +14876,17 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         });
 
         const observer = new MutationObserver(() => {
-          if (isApplying || currentLang === "zh-cn") return;
+          if (isApplying || currentLang === "zh-cn" || !window.__webguysBootDone || document.hidden) return;
           clearTimeout(moTimer);
-          moTimer = setTimeout(() => applyLanguage(currentLang), 120);
+          moTimer = setTimeout(() => applyLanguage(currentLang), 650);
         });
         observer.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener("webguys-page-changed", () => {
+          if (currentLang !== "zh-cn") {
+            clearTimeout(moTimer);
+            moTimer = setTimeout(() => applyLanguage(currentLang), 120);
+          }
+        });
 
         updateLangButtons();
         if (currentLang !== "zh-cn") {
@@ -15404,7 +15989,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         function ensurePolling() {
           clearInterval(pollTimer);
           pollTimer = setInterval(() => {
-            if (chatView && !chatView.classList.contains("hidden")) {
+            if (chatView && !chatView.classList.contains("hidden") && !document.hidden) {
               fetchMessages();
             }
           }, 3000);
@@ -20429,25 +21014,38 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         }
         window.addEventListener("resize", resizeSnow);
         resizeSnow();
+        let snowRaf = null;
         function drawSnow() {
-          if (document.documentElement.classList.contains("theme-xmas")) {
+          if (!document.documentElement.classList.contains("theme-xmas") || document.hidden) {
+            snowRaf = null;
             ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            ctx.fillStyle = "rgba(255,255,255,0.82)";
-            ctx.beginPath();
-            for (const f of flakes) {
-              ctx.moveTo(f.x, f.y);
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              f.y += f.s;
-              f.x += f.d;
-              if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-              if (f.x > snowCanvas.width) f.x = 0;
-              if (f.x < 0) f.x = snowCanvas.width;
-            }
-            ctx.fill();
+            return;
           }
-          requestAnimationFrame(drawSnow);
+          ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+          ctx.fillStyle = "rgba(255,255,255,0.82)";
+          ctx.beginPath();
+          for (const f of flakes) {
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.s;
+            f.x += f.d;
+            if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+            if (f.x > snowCanvas.width) f.x = 0;
+            if (f.x < 0) f.x = snowCanvas.width;
+          }
+          ctx.fill();
+          snowRaf = requestAnimationFrame(drawSnow);
         }
-        requestAnimationFrame(drawSnow);
+        function ensureSnowLoop() {
+          if (document.documentElement.classList.contains("theme-xmas") && !snowRaf && !document.hidden) {
+            snowRaf = requestAnimationFrame(drawSnow);
+          }
+        }
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("[data-palette-btn], #paletteQuickBtn")) setTimeout(ensureSnowLoop, 60);
+        });
+        document.addEventListener("visibilitychange", ensureSnowLoop);
+        ensureSnowLoop();
       }
 
       // --- Unread Message Badge & Login Notification Popup ---
@@ -20475,7 +21073,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         }
         return count;
       }
-      setInterval(countUnreadFromDOMOrCloud, 4000);
+      setInterval(() => { if (!document.hidden) countUnreadFromDOMOrCloud(); }, 8000);
       document.getElementById("closeUnreadNotifyBtn")?.addEventListener("click", () => {
         document.getElementById("unreadMsgNotifyModal")?.classList.add("hidden");
       });
@@ -20689,11 +21287,358 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         } catch (_) {}
       }
       window.addEventListener("webguys-page-changed", forceRefreshAccountLabel);
-      setInterval(forceRefreshAccountLabel, 1500);
+      window.addEventListener("webguys-auth-changed", forceRefreshAccountLabel); window.addEventListener("storage", forceRefreshAccountLabel); setInterval(() => { if (!document.hidden) forceRefreshAccountLabel(); }, 15000);
       forceRefreshAccountLabel();
     })();
   </script>
 
+
+
+  <script id="webguysPerfHelper">
+    (function () {
+      window.addEventListener("webguys-page-changed", function (e) {
+        if (e && e.detail && e.detail.page === "map") {
+          var f = document.getElementById("mapEmbedFrame");
+          if (f && !f.getAttribute("src") && f.getAttribute("data-src")) {
+            f.setAttribute("src", f.getAttribute("data-src"));
+          }
+        }
+      });
+      if (typeof window.__webguysHideBootLoader === "function") {
+        var st = document.getElementById("wgLoaderStatus");
+        if (st) st.textContent = "加载完成，正在进入...";
+        setTimeout(window.__webguysHideBootLoader, 120);
+      }
+    })();
+  </script>
+
+
+  <script id="webguysExtra9ModulesScript">
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const toast = (m) => { if (typeof window.showToast === "function") window.showToast(m); };
+      const copyText = (txt, label) => {
+        navigator.clipboard?.writeText(txt).then(() => toast("已复制 " + (label || txt))).catch(() => toast("复制失败"));
+      };
+      const bindOpen = (ids, page) => {
+        ids.forEach((id) => $(id)?.addEventListener("click", () => window.__webguysSwitchPage?.(page)));
+      };
+
+      bindOpen(["homeGoStopwatchCardBtn", "navStopwatchBtn"], "stopwatch");
+      bindOpen(["homeGoConvertCardBtn", "navConvertBtn"], "convert");
+      bindOpen(["homeGoPassCardBtn", "navPassBtn"], "pass");
+      bindOpen(["homeGoTypetestCardBtn", "navTypetestBtn"], "typetest");
+      bindOpen(["homeGoBigClockCardBtn", "navBigClockBtn"], "bigclock");
+      bindOpen(["homeGoDiceCardBtn", "navDiceBtn"], "dice");
+      bindOpen(["homeGoBaseCardBtn", "navBaseBtn"], "base");
+      bindOpen(["homeGoDiffCardBtn", "navDiffBtn"], "diff");
+      bindOpen(["homeGoColornameCardBtn", "navColornameBtn"], "colorname");
+      document.querySelectorAll("[data-wg9-home]").forEach((b) => b.addEventListener("click", () => window.__webguysSwitchPage?.("home")));
+
+      // 16. Stopwatch
+      let swRunning = false, swElapsed = 0, swStart = 0, swRaf = null, swLaps = [];
+      const fmtSw = (ms) => {
+        const t = Math.floor(ms);
+        const m = String(Math.floor(t / 60000)).padStart(2, "0");
+        const s = String(Math.floor((t % 60000) / 1000)).padStart(2, "0");
+        const r = String(t % 1000).padStart(3, "0");
+        return { main: m + ":" + s, ms: "." + r };
+      };
+      function paintSw() {
+        const d = fmtSw(swRunning ? swElapsed + (performance.now() - swStart) : swElapsed);
+        const el = $("swDisplay");
+        if (el) el.innerHTML = d.main + '<span class="text-2xl sm:text-3xl text-emerald-500/75">' + d.ms + "</span>";
+        if (swRunning) swRaf = requestAnimationFrame(paintSw);
+      }
+      $("swStartBtn")?.addEventListener("click", () => {
+        if (swRunning) return;
+        swRunning = true; swStart = performance.now(); paintSw();
+      });
+      $("swPauseBtn")?.addEventListener("click", () => {
+        if (!swRunning) return;
+        swElapsed += performance.now() - swStart; swRunning = false;
+        if (swRaf) cancelAnimationFrame(swRaf);
+        paintSw();
+      });
+      $("swResetBtn")?.addEventListener("click", () => {
+        swRunning = false; swElapsed = 0; swLaps = [];
+        if (swRaf) cancelAnimationFrame(swRaf);
+        paintSw();
+        if ($("swLapsList")) $("swLapsList").innerHTML = "";
+      });
+      $("swLapBtn")?.addEventListener("click", () => {
+        const cur = swRunning ? swElapsed + (performance.now() - swStart) : swElapsed;
+        if (cur <= 0) return;
+        const d = fmtSw(cur);
+        swLaps.unshift("#" + (swLaps.length + 1) + "  " + d.main + d.ms);
+        const box = $("swLapsList");
+        if (box) box.innerHTML = swLaps.slice(0, 20).map((x) => '<div class="px-3 py-1.5 rounded-lg bg-zinc-950/70 border border-zinc-800 text-emerald-300">' + x + "</div>").join("");
+      });
+
+      // 17. Unit Converter
+      const CV_UNITS = {
+        len: { m: ["米 (m)", 1], km: ["千米 (km)", 1000], cm: ["厘米 (cm)", 0.01], mm: ["毫米 (mm)", 0.001], in: ["英寸 (in)", 0.0254], ft: ["英尺 (ft)", 0.3048], mi: ["英里 (mi)", 1609.344] },
+        mass: { kg: ["千克 (kg)", 1], g: ["克 (g)", 0.001], mg: ["毫克 (mg)", 1e-6], jin: ["斤", 0.5], lb: ["磅 (lb)", 0.45359237], oz: ["盎司 (oz)", 0.028349523125] },
+        temp: { C: ["摄氏度 (°C)", 1], F: ["华氏度 (°F)", 1], K: ["开尔文 (K)", 1] }
+      };
+      let cvCat = "len";
+      function populateCv(cat) {
+        cvCat = cat;
+        const keys = Object.keys(CV_UNITS[cat]);
+        const opts = keys.map((k) => '<option value="' + k + '">' + CV_UNITS[cat][k][0] + "</option>").join("");
+        if ($("cvFromUnit")) { $("cvFromUnit").innerHTML = opts; $("cvFromUnit").value = keys[0]; }
+        if ($("cvToUnit")) { $("cvToUnit").innerHTML = opts; $("cvToUnit").value = keys[1] || keys[0]; }
+        document.querySelectorAll("#cvCatTabs [data-cvcat]").forEach((b) => {
+          b.className = "px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer " + (b.dataset.cvcat === cat ? "bg-sky-600 text-white" : "bg-black/5 dark:bg-white/10");
+        });
+        calcCv();
+      }
+      function calcCv() {
+        const v = parseFloat($("cvInputVal")?.value);
+        const f = $("cvFromUnit")?.value, t = $("cvToUnit")?.value;
+        const out = $("cvResultVal");
+        if (!out || isNaN(v)) { if (out) out.textContent = "-"; return; }
+        let res = v;
+        if (cvCat === "temp") {
+          let c = f === "C" ? v : f === "F" ? (v - 32) * 5 / 9 : v - 273.15;
+          res = t === "C" ? c : t === "F" ? c * 9 / 5 + 32 : c + 273.15;
+        } else {
+          res = v * CV_UNITS[cvCat][f][1] / CV_UNITS[cvCat][t][1];
+        }
+        out.textContent = Number.isInteger(res) ? String(res) : Number(res.toFixed(6)).toString();
+      }
+      $("cvCatTabs")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-cvcat]");
+        if (b) populateCv(b.dataset.cvcat);
+      });
+      ["cvInputVal", "cvFromUnit", "cvToUnit"].forEach((id) => $(id)?.addEventListener("input", calcCv));
+      $("cvSwapBtn")?.addEventListener("click", () => {
+        const f = $("cvFromUnit"), t = $("cvToUnit");
+        if (f && t) { const tmp = f.value; f.value = t.value; t.value = tmp; calcCv(); }
+      });
+      populateCv("len");
+
+      // 18. Password Generator
+      const PW_HIST_KEY = "webguys_pw_hist_v1";
+      let pwHist = [];
+      try { pwHist = JSON.parse(localStorage.getItem(PW_HIST_KEY) || "[]"); } catch (_) {}
+      function renderPwHist() {
+        if ($("pwHistory")) $("pwHistory").innerHTML = pwHist.slice(0, 5).map((p) => '<div class="px-3 py-1.5 rounded-lg bg-zinc-950/60 border border-zinc-800 truncate">' + p + "</div>").join("");
+      }
+      function genPass() {
+        const len = parseInt($("pwLenSlider")?.value || "16", 10);
+        let pool = "";
+        if ($("pwOptUpper")?.checked) pool += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        if ($("pwOptLower")?.checked) pool += "abcdefghijkmnopqrstuvwxyz";
+        if ($("pwOptNum")?.checked) pool += "23456789";
+        if ($("pwOptSym")?.checked) pool += "!@#$%^&*_-+=?";
+        if (!pool) { toast("请至少勾选一种字符类型"); return; }
+        const arr = new Uint32Array(len);
+        (window.crypto || window.msCrypto).getRandomValues(arr);
+        let out = "";
+        for (let i = 0; i < len; i++) out += pool[arr[i] % pool.length];
+        if ($("pwOutput")) $("pwOutput").textContent = out;
+        pwHist.unshift(out);
+        pwHist = pwHist.slice(0, 5);
+        try { localStorage.setItem(PW_HIST_KEY, JSON.stringify(pwHist)); } catch (_) {}
+        renderPwHist();
+      }
+      $("pwLenSlider")?.addEventListener("input", () => { if ($("pwLenLabel")) $("pwLenLabel").textContent = $("pwLenSlider").value; });
+      $("pwGenBtn")?.addEventListener("click", genPass);
+      $("pwCopyBtn")?.addEventListener("click", () => copyText($("pwOutput")?.textContent || "", "密码"));
+      renderPwHist(); genPass();
+
+      // 19. Typing Test
+      const TT_SAMPLES = [
+        "代码就像幽默，如果你需要解释它，那它可能就不太好笑。",
+        "先把功能跑起来，再把界面磨得顺手，最后删掉一半多余的字。",
+        "键盘敲击声是凌晨两点最诚实的背景音乐，记得顺手保存文件。",
+        "Simple tools built for speed always outlast bloated dashboards.",
+        "Stay curious, ship small experiments, and keep your workspace clean."
+      ];
+      let ttTarget = "", ttStartAt = 0, ttTimer = null;
+      function loadTt() {
+        ttTarget = TT_SAMPLES[Math.floor(Math.random() * TT_SAMPLES.length)];
+        ttStartAt = 0; clearInterval(ttTimer);
+        if ($("ttPromptBox")) $("ttPromptBox").textContent = ttTarget;
+        if ($("ttInput")) { $("ttInput").value = ""; $("ttInput").disabled = false; }
+        if ($("ttTime")) $("ttTime").textContent = "0.0s";
+        if ($("ttErr")) $("ttErr").textContent = "0";
+        if ($("ttCpm")) $("ttCpm").textContent = "0";
+        $("ttResultBox")?.classList.add("hidden");
+      }
+      function updateTt() {
+        const val = $("ttInput")?.value || "";
+        if (!ttStartAt && val.length > 0) {
+          ttStartAt = performance.now();
+          ttTimer = setInterval(updateTt, 150);
+        }
+        if (!ttStartAt) return;
+        const sec = Math.max(0.1, (performance.now() - ttStartAt) / 1000);
+        let errs = 0;
+        for (let i = 0; i < val.length; i++) if (val[i] !== ttTarget[i]) errs++;
+        const cpm = Math.round((val.length / sec) * 60);
+        if ($("ttTime")) $("ttTime").textContent = sec.toFixed(1) + "s";
+        if ($("ttErr")) $("ttErr").textContent = String(errs);
+        if ($("ttCpm")) $("ttCpm").textContent = String(cpm);
+        if (val.length >= ttTarget.length) {
+          clearInterval(ttTimer);
+          const acc = Math.max(0, Math.round(((ttTarget.length - errs) / ttTarget.length) * 100));
+          const rb = $("ttResultBox");
+          if (rb) {
+            rb.textContent = "> 完成！用时 " + sec.toFixed(1) + "s · 速度 " + cpm + " 字/分 · 错误 " + errs + " · 准确率 " + acc + "%";
+            rb.classList.remove("hidden");
+          }
+          if ($("ttInput")) $("ttInput").disabled = true;
+        }
+      }
+      $("ttInput")?.addEventListener("input", updateTt);
+      $("ttNewBtn")?.addEventListener("click", loadTt);
+      loadTt();
+
+      // 21. Fullscreen Big Clock
+      let bc24 = true, bcIv = null;
+      const DAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      function tickBc() {
+        const view = $("bigClockPageView");
+        if (!view || view.classList.contains("hidden")) return;
+        const d = new Date();
+        let h = d.getHours(), suffix = "";
+        if (!bc24) { suffix = h >= 12 ? " PM" : " AM"; h = h % 12 || 12; }
+        const t = String(h).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0") + suffix;
+        if ($("bcTime")) $("bcTime").textContent = t;
+        if ($("bcDate")) $("bcDate").textContent = d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") + "  " + DAYS[d.getDay()];
+      }
+      $("bcFmtBtn")?.addEventListener("click", () => {
+        bc24 = !bc24;
+        if ($("bcFmtBtn")) $("bcFmtBtn").textContent = bc24 ? "24H" : "12H";
+        tickBc();
+      });
+      $("bcFullBtn")?.addEventListener("click", () => {
+        const st = $("bcStage");
+        if (!document.fullscreenElement) st?.requestFullscreen?.().catch(() => toast("当前环境不支持全屏"));
+        else document.exitFullscreen?.();
+      });
+      window.addEventListener("webguys-page-changed", (e) => {
+        if (e?.detail?.page === "bigclock") { tickBc(); clearInterval(bcIv); bcIv = setInterval(tickBc, 1000); }
+        else clearInterval(bcIv);
+      });
+
+      // 22. Dice / Coin
+      const DC_KEY = "webguys_dice_hist_v1";
+      let dcHist = [];
+      try { dcHist = JSON.parse(localStorage.getItem(DC_KEY) || "[]"); } catch (_) {}
+      function renderDc() {
+        if ($("dcHistory")) $("dcHistory").innerHTML = dcHist.slice(0, 12).map((x) => '<span class="px-2 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">' + x + "</span>").join("");
+      }
+      function pushDc(val) {
+        dcHist.unshift(val); dcHist = dcHist.slice(0, 12);
+        try { localStorage.setItem(DC_KEY, JSON.stringify(dcHist)); } catch (_) {}
+        renderDc();
+      }
+      $("dcRollBtn")?.addEventListener("click", () => {
+        const box = $("dcDieBox");
+        if (!box) return;
+        box.classList.remove("wg-anim-dice"); void box.offsetWidth; box.classList.add("wg-anim-dice");
+        const n = 1 + Math.floor(Math.random() * 6);
+        box.textContent = String(n);
+        pushDc("骰子 " + n);
+      });
+      $("dcFlipBtn")?.addEventListener("click", () => {
+        const box = $("dcCoinBox");
+        if (!box) return;
+        box.classList.remove("wg-anim-coin"); void box.offsetWidth; box.classList.add("wg-anim-coin");
+        const r = Math.random() < 0.5 ? "正面" : "反面";
+        box.textContent = r;
+        pushDc("硬币 " + r);
+      });
+      $("dcClearBtn")?.addEventListener("click", () => {
+        dcHist = []; try { localStorage.removeItem(DC_KEY); } catch (_) {} renderDc();
+      });
+      renderDc();
+
+      // 23. Base Converter
+      function calcBase() {
+        const raw = ($("bsInput")?.value || "").trim();
+        const from = parseInt($("bsFromBase")?.value || "10", 10);
+        if (!raw) { ["bsOut2","bsOut8","bsOut10","bsOut16"].forEach((id) => { if ($(id)) $(id).textContent = "-"; }); return; }
+        const n = parseInt(raw, from);
+        if (isNaN(n)) { ["bsOut2","bsOut8","bsOut10","bsOut16"].forEach((id) => { if ($(id)) $(id).textContent = "无效输入"; }); return; }
+        if ($("bsOut2")) $("bsOut2").textContent = n.toString(2);
+        if ($("bsOut8")) $("bsOut8").textContent = n.toString(8);
+        if ($("bsOut10")) $("bsOut10").textContent = n.toString(10);
+        if ($("bsOut16")) $("bsOut16").textContent = n.toString(16).toUpperCase();
+      }
+      $("bsInput")?.addEventListener("input", calcBase);
+      $("bsFromBase")?.addEventListener("change", calcBase);
+      document.querySelectorAll("[data-bs-copy]").forEach((b) => b.addEventListener("click", () => copyText($(b.dataset.bsCopy)?.textContent || "", "进制结果")));
+      calcBase();
+
+      // 24. Text Diff (lightweight line diff)
+      const escHtml = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      $("dfRunBtn")?.addEventListener("click", () => {
+        const a = ($("dfLeft")?.value || "").split("\n");
+        const b = ($("dfRight")?.value || "").split("\n");
+        const max = Math.max(a.length, b.length);
+        let diffs = 0, html = [];
+        for (let i = 0; i < max; i++) {
+          const la = a[i] !== undefined ? a[i] : "";
+          const lb = b[i] !== undefined ? b[i] : "";
+          if (la === lb) {
+            html.push('<div class="wg-diff-same">' + (i + 1) + "  " + escHtml(la) + "</div>");
+          } else {
+            diffs++;
+            if (la !== "") html.push('<div><span class="text-zinc-500">' + (i + 1) + ' -</span> <span class="wg-diff-del">' + escHtml(la) + "</span></div>");
+            if (lb !== "") html.push('<div><span class="text-zinc-500">' + (i + 1) + ' +</span> <span class="wg-diff-add">' + escHtml(lb) + "</span></div>");
+          }
+        }
+        if ($("dfOutput")) $("dfOutput").innerHTML = html.join("") || "两段文字完全一致";
+        if ($("dfStat")) $("dfStat").textContent = diffs ? ("发现 " + diffs + " 行差异") : "完全一致";
+      });
+      $("dfClearBtn")?.addEventListener("click", () => {
+        if ($("dfLeft")) $("dfLeft").value = "";
+        if ($("dfRight")) $("dfRight").value = "";
+        if ($("dfOutput")) $("dfOutput").textContent = "输入两段文字后点击对比。";
+        if ($("dfStat")) $("dfStat").textContent = "";
+      });
+
+      // 25. Random Color Name
+      const CN_KEY = "webguys_colorname_hist_v1";
+      const CN_ADJ = ["凌晨","赛博","冰镇","微醺","日落","霓虹","雾霾","复古","失眠","极光","盐系","焦糖","深海","奶油","太空","薄荷"];
+      const CN_NOUN = ["终端绿","电光蓝","汽水粉","旧书灰","抹茶色","橘子海","葡萄紫","黑胡椒","奶酪黄","珊瑚红","青柠绿","松露棕","银河白","陨石黑"];
+      let curColor = { hex: "#3B82F6", rgb: "rgb(59, 130, 246)", name: "午夜电光蓝" };
+      let cnHist = [];
+      try { cnHist = JSON.parse(localStorage.getItem(CN_KEY) || "[]"); } catch (_) {}
+      function renderCnHist() {
+        if (!$("cnHistory")) return;
+        $("cnHistory").innerHTML = cnHist.slice(0, 8).map((c) =>
+          '<button type="button" data-cn-pick="' + c.hex + '" class="rounded-xl overflow-hidden border border-[var(--border-subtle)] text-left cursor-pointer">' +
+          '<div class="h-10" style="background:' + c.hex + '"></div>' +
+          '<div class="p-2 text-[10px] font-mono truncate"><div class="font-bold truncate">' + escHtml(c.name) + '</div><div class="opacity-70">' + c.hex + "</div></div></button>"
+        ).join("");
+        $("cnHistory").querySelectorAll("[data-cn-pick]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.cnPick, "色值")));
+      }
+      function genColor() {
+        const r = Math.floor(Math.random() * 256), g = Math.floor(Math.random() * 256), b = Math.floor(Math.random() * 256);
+        const hex = "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+        const name = CN_ADJ[Math.floor(Math.random() * CN_ADJ.length)] + CN_NOUN[Math.floor(Math.random() * CN_NOUN.length)];
+        curColor = { hex, rgb: "rgb(" + r + ", " + g + ", " + b + ")", name };
+        if ($("cnSwatch")) $("cnSwatch").style.background = hex;
+        if ($("cnName")) $("cnName").textContent = name;
+        if ($("cnCodes")) $("cnCodes").textContent = hex + " · " + curColor.rgb;
+      }
+      $("cnGenBtn")?.addEventListener("click", genColor);
+      $("cnCopyHexBtn")?.addEventListener("click", () => copyText(curColor.hex, "HEX"));
+      $("cnCopyRgbBtn")?.addEventListener("click", () => copyText(curColor.rgb, "RGB"));
+      $("cnSaveBtn")?.addEventListener("click", () => {
+        cnHist = [curColor, ...cnHist.filter((x) => x.hex !== curColor.hex)].slice(0, 8);
+        try { localStorage.setItem(CN_KEY, JSON.stringify(cnHist)); } catch (_) {}
+        renderCnHist();
+        toast("已保存 " + curColor.name);
+      });
+      renderCnHist();
+    })();
+  </script>
 
 </body>
 </html>
