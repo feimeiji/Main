@@ -822,112 +822,6 @@
     }
 
   
-    /* ==================== PURE-CSS 2D MONOCHROME BOOT LOADER ==================== */
-    #webguysBootLoader {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      background: #111111;
-      color: #f5f5f5;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
-    }
-    @media (prefers-color-scheme: light) {
-      #webguysBootLoader {
-        background: #f5f5f5;
-        color: #111111;
-      }
-      .wg-loader-mark {
-        border-color: #111111;
-        color: #111111;
-      }
-      .wg-loader-bar {
-        background: #d4d4d4;
-      }
-      .wg-loader-bar-fill {
-        background: #111111;
-      }
-      .wg-loader-status {
-        color: #525252;
-      }
-      .wg-loader-skip {
-        border-color: #a3a3a3;
-        color: #262626;
-        background: transparent;
-      }
-      .wg-loader-skip:hover {
-        background: #e5e5e5;
-      }
-    }
-    #webguysBootLoader.wg-loader-done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .wg-loader-mark {
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid #f5f5f5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .wg-loader-title {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .wg-loader-bar {
-      width: 168px;
-      height: 2px;
-      background: #2e2e2e;
-      overflow: hidden;
-    }
-    .wg-loader-bar-fill {
-      height: 100%;
-      width: 36%;
-      background: #f5f5f5;
-      animation: wgProgress 1.1s linear infinite;
-    }
-    .wg-loader-status {
-      font-size: 11px;
-      color: #8c8c8c;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .wg-loader-skip {
-      margin-top: 2px;
-      padding: 5px 14px;
-      border: 1px solid #404040;
-      background: transparent;
-      color: #d4d4d4;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, background 0.15s ease;
-    }
-    .wg-loader-skip.wg-show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .wg-loader-skip:hover {
-      background: #262626;
-    }
-    @keyframes wgProgress {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(300%); }
-    }
     /* Defer layout/paint for heavy hidden pages */
     #ephemeralChatPageView.hidden,
     #cangshugePageView.hidden,
@@ -965,51 +859,39 @@
       contain-intrinsic-size: 0 420px;
     }
 
+  
+    /* ==================== PLATFORM SYSTEM V5.1.0 ==================== */
+    html.wg-motion-lite *, html.wg-motion-lite *::before, html.wg-motion-lite *::after {
+      transition-duration: 0.08s !important;
+      animation-duration: 0.12s !important;
+    }
+    html.wg-motion-off *, html.wg-motion-off *::before, html.wg-motion-off *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    mark.wg-hl {
+      background: rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    #authPageView.hidden,#profilePageView.hidden,#notifyPageView.hidden,#siteSearchPageView.hidden,
+    #publishPageView.hidden,#settingsPageView.hidden,#helpPageView.hidden,#systemPageView.hidden {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 460px;
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- Instant Pure-CSS Boot Loading Screen -->
-  <div id="webguysBootLoader" role="status" aria-live="polite">
-    <div class="wg-loader-mark">W</div>
-    <div class="wg-loader-title">WebGuys</div>
-    <div class="wg-loader-bar"><div class="wg-loader-bar-fill"></div></div>
-    <div id="wgLoaderStatus" class="wg-loader-status">LOADING</div>
-    <button id="wgLoaderSkipBtn" type="button" class="wg-loader-skip">立即进入</button>
+  <div id="wgOfflineBanner" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-[9000] px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-mono shadow-xl flex items-center gap-2">
+    <span>⚠ 当前已断网，已自动切换本地模式</span>
+    <button id="wgOfflineRetryBtn" type="button" class="px-2 py-0.5 rounded-full bg-white/20 hover:bg-white/30 cursor-pointer">重试</button>
   </div>
-  <script>
-    (function () {
-      var dismissed = false;
-      function dismiss() {
-        if (dismissed) return;
-        dismissed = true;
-        window.__webguysBootDone = true;
-        var el = document.getElementById("webguysBootLoader");
-        if (el) {
-          el.classList.add("wg-loader-done");
-          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 400);
-        }
-      }
-      window.__webguysHideBootLoader = dismiss;
-      var statusEl = document.getElementById("wgLoaderStatus");
-      var skipBtn = document.getElementById("wgLoaderSkipBtn");
-      if (skipBtn) skipBtn.addEventListener("click", dismiss);
-      setTimeout(function () {
-        if (!dismissed && skipBtn) skipBtn.classList.add("wg-show");
-        if (!dismissed && statusEl) statusEl.textContent = "部分外部资源加载较慢，可点击立即进入";
-      }, 2200);
-      // Hard safety guarantee: never block user interaction more than 4.5s
-      setTimeout(dismiss, 4500);
-      if (document.readyState === "interactive" || document.readyState === "complete") {
-        requestAnimationFrame(function () { setTimeout(dismiss, 180); });
-      } else {
-        document.addEventListener("DOMContentLoaded", function () {
-          if (statusEl) statusEl.textContent = "加载完成，正在进入...";
-          requestAnimationFrame(function () { setTimeout(dismiss, 180); });
-        }, { once: true });
-      }
-    })();
-  </script>
+
+
+
 
 
   <!-- ==================== PRE-ENTRY 4-CARD GEEK GATEWAY ==================== -->
@@ -1554,6 +1436,32 @@
             <button id="navColornameBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span>// 25 随机颜色名字 ./colorname.sh</span><span class="text-[10px] font-mono text-fuchsia-400">SH</span>
             </button>
+
+            <button id="navAuthBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 01 权限中心 ./auth.sh</span><span class="text-[10px] font-mono text-emerald-400">SYS</span>
+            </button>
+            <button id="navProfileBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 02 个人主页 ./profile.sh</span><span class="text-[10px] font-mono text-sky-400">SYS</span>
+            </button>
+            <button id="navNotifyBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 03 通知中心 ./notify.sh</span><span id="navNotifyUnreadBadge" class="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-mono">0</span>
+            </button>
+            <button id="navSiteSearchBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 04 站内搜索 ./search.sh</span><span class="text-[10px] font-mono text-cyan-400">SYS</span>
+            </button>
+            <button id="navPublishBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 05 发布中心 ./publish.sh</span><span class="text-[10px] font-mono text-amber-400">SYS</span>
+            </button>
+            <button id="navSettingsBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 10 全站设置 ./settings.sh</span><span class="text-[10px] font-mono text-violet-400">SYS</span>
+            </button>
+            <button id="navHelpBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 11 帮助反馈 ./help.sh</span><span class="text-[10px] font-mono text-pink-400">SYS</span>
+            </button>
+            <button id="navSystemBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
+              <span>// 12 系统状态 ./system.sh</span><span class="text-[10px] font-mono text-zinc-400">SYS</span>
+            </button>
+
 
             <button id="navGuideBtn" type="button" class="drawer-item w-full px-3 py-2.5 rounded-2xl text-sm font-medium text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-between transition cursor-pointer">
               <span data-i18n="nav_guide">使用指南 ./guide.sh</span>
@@ -2396,6 +2304,95 @@
                   <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">HEX / RGB / 趣味色名 · 一键复制与收藏记录</p>
                 </div>
               </button>
+
+              <button id="homeGoAuthCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-emerald-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-emerald-400 font-mono text-[10px] border border-emerald-500/30">// 01 · ./auth.sh</span>
+                  <span id="homeAuthRoleBadge" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">权限</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">登录与游客权限</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">游客 / 登录用户 / 管理员分级权限与快捷入口</p>
+                </div>
+              </button>
+
+              <button id="homeGoProfileCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-sky-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-sky-400 font-mono text-[10px] border border-sky-500/30">// 02 · ./profile.sh</span>
+                  <span class="text-xs font-medium text-sky-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">个人主页</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">头像 / 昵称 / 简介 / 发帖收藏签到成就总览</p>
+                </div>
+              </button>
+
+              <button id="homeGoNotifyCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-blue-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-blue-400 font-mono text-[10px] border border-blue-500/30">// 03 · ./notify.sh</span>
+                  <span id="homeNotifyUnreadBadge" class="whitespace-nowrap px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-bold">0</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">通知中心</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">论坛回复 / 消息 / 公告 / 成就汇总与分类已读</p>
+                </div>
+              </button>
+
+              <button id="homeGoSearchPageCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-cyan-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-cyan-400 font-mono text-[10px] border border-cyan-500/30">// 04 · ./search.sh</span>
+                  <span class="text-xs font-medium text-cyan-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">全局站内搜索</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">工具 / 恶搞站 / 帖子 / 用户 / 帮助 · 高亮与历史</p>
+                </div>
+              </button>
+
+              <button id="homeGoPublishCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-amber-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-amber-400 font-mono text-[10px] border border-amber-500/30">// 05 · ./publish.sh</span>
+                  <span class="text-xs font-medium text-amber-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">内容发布中心</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">发帖 / 建议 / 工具推荐 / 站点投稿 · 预览管理</p>
+                </div>
+              </button>
+
+              <button id="homeGoSettingsCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-violet-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-violet-400 font-mono text-[10px] border border-violet-500/30">// 10 · ./settings.sh</span>
+                  <span class="text-xs font-medium text-violet-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">全站设置</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">语言 / 时制 / 动效 / 主题 / 提示音 / 数据清理</p>
+                </div>
+              </button>
+
+              <button id="homeGoHelpCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-pink-500/30">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-pink-400 font-mono text-[10px] border border-pink-500/30">// 11 · ./help.sh</span>
+                  <span class="text-xs font-medium text-pink-400">→</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">帮助与反馈</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">说明 / FAQ / 快捷键 / 日志 / 截图反馈</p>
+                </div>
+              </button>
+
+              <button id="homeGoSystemCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer border border-zinc-500/40">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-zinc-200 font-mono text-[10px] border border-zinc-600/50">// 12 · ./system.sh</span>
+                  <span class="text-xs font-medium text-zinc-400">V5.1.0</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">站点状态与数据安全</div>
+                  <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">404 / 断网重试 / 版本 / 隐私说明 / 账号注销</p>
+                </div>
+              </button>
+
 
 
               <button id="homeGoChatCardBtn" type="button" class="sm:col-span-2 glass-card parody-card rounded-3xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer">
@@ -5312,7 +5309,449 @@ insert into memorial_counters (id, count) values ('jacky_flowers', 1204), ('peti
       </div>
     </div>
 
+  
+    <!-- ==================== // 01 AUTH & PERMISSIONS ./auth.sh ==================== -->
+    <div id="authPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-emerald-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-emerald-400 font-mono text-[11px] border border-emerald-500/30">// 01 · ./auth.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">登录与游客权限</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="rounded-2xl bg-zinc-950 border border-emerald-500/30 p-4 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+          <div class="space-y-1">
+            <div class="text-zinc-400">当前身份状态</div>
+            <div id="authCurRoleText" class="text-base font-bold text-emerald-400">游客模式（只读浏览）</div>
+            <div id="authCurEmailText" class="text-[11px] text-zinc-500">未绑定云端账号</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="authOpenLoginBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">登录 / 注册</button>
+            <button id="authOpenAdminBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600/20 text-rose-400 border border-rose-500/30 font-semibold cursor-pointer">管理员入口</button>
+            <button id="authLogoutBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-200 cursor-pointer">退出登录</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse font-mono">
+            <thead>
+              <tr class="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                <th class="text-left py-2 pr-3">功能模块</th>
+                <th class="text-center py-2 px-3">游客</th>
+                <th class="text-center py-2 px-3">登录用户</th>
+                <th class="text-center py-2 px-3">管理员</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-subtle)]">
+              <tr><td class="py-2.5 pr-3">浏览恶搞站 / 工具大全 / 每日一句</td><td class="text-center text-emerald-400">✓</td><td class="text-center text-emerald-400">✓</td><td class="text-center text-emerald-400">✓</td></tr>
+              <tr><td class="py-2.5 pr-3">收藏内容 / 修改个人资料</td><td class="text-center text-zinc-500">需登录</td><td class="text-center text-emerald-400">✓</td><td class="text-center text-emerald-400">✓</td></tr>
+              <tr><td class="py-2.5 pr-3">发帖 / 发布中心 / 签到 / 云端同步</td><td class="text-center text-zinc-500">需登录</td><td class="text-center text-emerald-400">✓</td><td class="text-center text-emerald-400">✓</td></tr>
+              <tr><td class="py-2.5 pr-3">阅后即焚跨设备消息</td><td class="text-center text-zinc-500">仅本地</td><td class="text-center text-emerald-400">✓</td><td class="text-center text-emerald-400">✓</td></tr>
+              <tr><td class="py-2.5 pr-3">全站公告 / 删帖 / 开关 / 数据库检测</td><td class="text-center text-zinc-500">-</td><td class="text-center text-zinc-500">-</td><td class="text-center text-rose-400">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 02 PROFILE ./profile.sh ==================== -->
+    <div id="profilePageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-sky-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-sky-400 font-mono text-[11px] border border-sky-500/30">// 02 · ./profile.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">个人主页</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-zinc-950 border border-sky-500/30 p-5">
+          <div class="flex items-center gap-4 min-w-0">
+            <div id="profAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-500 text-white text-2xl font-bold flex items-center justify-center shrink-0">W</div>
+            <div class="min-w-0 space-y-1">
+              <div id="profNickText" class="text-lg font-bold text-white truncate">游客</div>
+              <div id="profBioText" class="text-xs text-zinc-400">还没有填写简介，下方可随时编辑。</div>
+              <div id="profJoinText" class="text-[11px] font-mono text-zinc-500">加入时间：本地初始化</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-wgp-go="publish" class="px-3.5 py-2 rounded-xl bg-amber-600/20 text-amber-400 text-xs font-semibold cursor-pointer">发布内容</button>
+            <button type="button" data-wgp-go="workbench" class="px-3.5 py-2 rounded-xl bg-sky-600/20 text-sky-400 text-xs font-semibold cursor-pointer">工作台</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-center">
+          <div class="rounded-2xl bg-black/5 dark:bg-zinc-950 border border-[var(--border-subtle)] p-3"><div id="profStatPosts" class="text-xl font-bold text-amber-400">0</div><div class="text-[11px] text-[var(--text-secondary)]">发帖</div></div>
+          <div class="rounded-2xl bg-black/5 dark:bg-zinc-950 border border-[var(--border-subtle)] p-3"><div id="profStatReplies" class="text-xl font-bold text-sky-400">0</div><div class="text-[11px] text-[var(--text-secondary)]">回复</div></div>
+          <div class="rounded-2xl bg-black/5 dark:bg-zinc-950 border border-[var(--border-subtle)] p-3"><div id="profStatFavs" class="text-xl font-bold text-pink-400">0</div><div class="text-[11px] text-[var(--text-secondary)]">收藏</div></div>
+          <div class="rounded-2xl bg-black/5 dark:bg-zinc-950 border border-[var(--border-subtle)] p-3"><div id="profStatCheckin" class="text-xl font-bold text-emerald-400">0</div><div class="text-[11px] text-[var(--text-secondary)]">签到天</div></div>
+          <div class="rounded-2xl bg-black/5 dark:bg-zinc-950 border border-[var(--border-subtle)] p-3 col-span-2 sm:col-span-1"><div id="profStatAch" class="text-xl font-bold text-violet-400">0</div><div class="text-[11px] text-[var(--text-secondary)]">成就</div></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--text-secondary)]">已解锁成就</div>
+          <div id="profAchList" class="flex flex-wrap gap-2 text-xs font-mono"></div>
+        </div>
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-3">
+          <div class="text-xs font-bold">修改资料</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="profEditNick" type="text" maxlength="24" placeholder="昵称..." class="h-10 px-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none" />
+            <input id="profEditBio" type="text" maxlength="80" placeholder="一句话简介..." class="h-10 px-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none" />
+          </div>
+          <button id="profSaveBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer">保存资料</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 03 NOTIFY CENTER ./notify.sh ==================== -->
+    <div id="notifyPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-blue-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-blue-400 font-mono text-[11px] border border-blue-500/30">// 03 · ./notify.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">通知中心</h1>
+          </div>
+          <div class="flex gap-2">
+            <button id="ntReadAllBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">全部已读</button>
+            <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回</button>
+          </div>
+        </div>
+        <div id="ntFilterTabs" class="flex flex-wrap gap-2 text-xs font-mono">
+          <button type="button" data-ntcat="all" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white cursor-pointer">全部</button>
+          <button type="button" data-ntcat="msg" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">消息</button>
+          <button type="button" data-ntcat="forum" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">论坛</button>
+          <button type="button" data-ntcat="ann" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">公告</button>
+          <button type="button" data-ntcat="ach" class="px-3.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">成就</button>
+        </div>
+        <div id="ntList" class="space-y-2.5 min-h-[140px]"></div>
+      </div>
+    </div>
+
+    <!-- ==================== // 04 GLOBAL SEARCH ./search.sh ==================== -->
+    <div id="siteSearchPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-cyan-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-cyan-400 font-mono text-[11px] border border-cyan-500/30">// 04 · ./search.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">全局站内搜索</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="ssInput" type="search" placeholder="搜索工具、恶搞站、论坛帖子、用户、帮助文档..." class="flex-1 h-11 px-4 rounded-2xl bg-zinc-950 text-cyan-300 font-mono text-sm border border-cyan-500/35 outline-none" />
+          <button id="ssRunBtn" type="button" class="px-5 h-11 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">搜索</button>
+        </div>
+        <div id="ssCatTabs" class="flex flex-wrap gap-2 text-xs font-mono">
+          <button type="button" data-sscat="all" class="px-3 py-1 rounded-xl bg-cyan-600 text-white cursor-pointer">全部</button>
+          <button type="button" data-sscat="tool" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">工具</button>
+          <button type="button" data-sscat="parody" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">恶搞站</button>
+          <button type="button" data-sscat="forum" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">论坛</button>
+          <button type="button" data-sscat="user" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">用户</button>
+          <button type="button" data-sscat="help" class="px-3 py-1 rounded-xl bg-black/5 dark:bg-white/10 cursor-pointer">帮助</button>
+        </div>
+        <div id="ssHistoryWrap" class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono"></div>
+        <div id="ssResults" class="space-y-2.5 min-h-[120px]"></div>
+      </div>
+    </div>
+
+    <!-- ==================== // 05 PUBLISH CENTER ./publish.sh ==================== -->
+    <div id="publishPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-amber-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-amber-400 font-mono text-[11px] border border-amber-500/30">// 05 · ./publish.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">内容发布中心</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <select id="pbTypeSelect" class="w-full h-10 px-3 rounded-xl bg-black/5 dark:bg-zinc-900 border border-[var(--border-subtle)] text-xs">
+              <option value="论坛帖子">论坛帖子（同步至极简论坛）</option>
+              <option value="功能建议">功能建议</option>
+              <option value="工具推荐">工具推荐</option>
+              <option value="站点投稿">站点投稿</option>
+            </select>
+            <input id="pbTitleInput" type="text" maxlength="60" placeholder="标题..." class="w-full h-10 px-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none" />
+            <textarea id="pbBodyInput" rows="5" placeholder="正文内容..." class="w-full p-3.5 rounded-xl bg-[var(--tab-active)] border border-[var(--border-subtle)] text-xs outline-none"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button id="pbSaveDraftBtn" type="button" class="px-4 py-2 rounded-xl bg-black/10 dark:bg-white/10 text-xs font-semibold cursor-pointer">存为草稿</button>
+              <button id="pbSubmitBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold cursor-pointer">立即发布</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-zinc-950 border border-amber-500/25 p-4 space-y-2">
+            <div class="text-[11px] font-mono text-amber-400">LIVE PREVIEW · 实时预览</div>
+            <div id="pbPrevType" class="inline-block px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-mono">论坛帖子</div>
+            <div id="pbPrevTitle" class="text-base font-bold text-white">标题预览</div>
+            <div id="pbPrevBody" class="text-xs text-zinc-300 whitespace-pre-wrap leading-relaxed min-h-[80px]">正文将在这里实时显示...</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold">我的发布记录</div>
+          <div id="pbList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 10 SETTINGS ./settings.sh ==================== -->
+    <div id="settingsPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-violet-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-violet-400 font-mono text-[11px] border border-violet-500/30">// 10 · ./settings.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">全站设置</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2">
+            <div class="font-bold">语言</div>
+            <div class="flex gap-2">
+              <button type="button" data-st-lang="zh-cn" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">简体中文</button>
+              <button type="button" data-st-lang="zh-tw" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">繁體中文</button>
+              <button type="button" data-st-lang="en-us" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">EN</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2">
+            <div class="font-bold">时间格式</div>
+            <div class="flex gap-2">
+              <button type="button" data-st-time="24" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">24 小时制</button>
+              <button type="button" data-st-time="12" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">12 小时制</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2">
+            <div class="font-bold">动效强度</div>
+            <div class="flex gap-2">
+              <button type="button" data-st-motion="full" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">标准</button>
+              <button type="button" data-st-motion="lite" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">轻量</button>
+              <button type="button" data-st-motion="off" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-white cursor-pointer">关闭</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2">
+            <div class="font-bold">强调色 / 主题</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-st-theme="geek" class="px-3 py-1.5 rounded-xl bg-zinc-900 text-emerald-400 cursor-pointer">极客黑</button>
+              <button type="button" data-st-theme="classic" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white cursor-pointer">经典蓝</button>
+              <button type="button" data-st-theme="xmas" class="px-3 py-1.5 rounded-xl bg-red-600 text-white cursor-pointer">圣诞红</button>
+              <button type="button" data-st-theme="rainbow" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-blue-500 text-white cursor-pointer">炫彩</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 flex items-center justify-between">
+            <div><div class="font-bold">消息提醒弹窗</div><div class="text-[11px] text-[var(--text-secondary)]">登录或后台收到消息时提示</div></div>
+            <input id="stNotifyToggle" type="checkbox" checked class="w-5 h-5 accent-violet-500 cursor-pointer" />
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 flex flex-wrap items-center justify-between gap-2">
+            <button id="stClearCacheBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600/20 text-amber-400 font-semibold cursor-pointer">清除本地缓存</button>
+            <button id="stLogoutBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 11 HELP & FEEDBACK ./help.sh ==================== -->
+    <div id="helpPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-pink-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-pink-400 font-mono text-[11px] border border-pink-500/30">// 11 · ./help.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">帮助与反馈</h1>
+          </div>
+          <div class="flex gap-2">
+            <button id="hpOpenFeedbackBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">QQ群反馈 &amp; 分享卡</button>
+            <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2.5">
+            <div class="font-bold text-sm">常见问题 FAQ</div>
+            <details class="rounded-xl bg-[var(--tab-active)] p-3"><summary class="font-semibold cursor-pointer">游客和登录用户有什么区别？</summary><p class="mt-1.5 text-[var(--text-secondary)]">游客可直接浏览和体验本地工具；登录后可跨设备同步消息、发帖、签到及收藏。</p></details>
+            <details class="rounded-xl bg-[var(--tab-active)] p-3"><summary class="font-semibold cursor-pointer">为什么有的功能提示未建表？</summary><p class="mt-1.5 text-[var(--text-secondary)]">跨设备同步需在 Supabase SQL Editor 执行一次建表脚本；未建表时会自动回退本地模式。</p></details>
+            <details class="rounded-xl bg-[var(--tab-active)] p-3"><summary class="font-semibold cursor-pointer">手机端加载慢怎么办？</summary><p class="mt-1.5 text-[var(--text-secondary)]">可在 ./settings.sh 将动效切换为「轻量/关闭」，并点击加载页「立即进入」。</p></details>
+          </div>
+          <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2.5 font-mono">
+            <div class="font-bold text-sm font-sans">快捷键表 &amp; 更新日志</div>
+            <div class="flex justify-between py-1 border-b border-[var(--border-subtle)]"><span>聚焦全局搜索</span><kbd class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">/</kbd></div>
+            <div class="flex justify-between py-1 border-b border-[var(--border-subtle)]"><span>关闭当前弹窗 / 抽屉</span><kbd class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">Esc</kbd></div>
+            <div class="flex justify-between py-1 border-b border-[var(--border-subtle)]"><span>发送即时消息</span><kbd class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">Enter</kbd></div>
+            <div class="pt-2 flex flex-wrap gap-2 font-sans">
+              <button id="hpOpenChangelogBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-zinc-100 cursor-pointer">查看更新日志</button>
+              <button type="button" data-wgp-go="guide" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 text-emerald-400 cursor-pointer">打开使用指南</button>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-zinc-950 border border-pink-500/25 p-4 space-y-3 text-xs">
+          <div class="font-bold text-pink-400 font-mono">快速提交截图反馈（本地预览，不上传服务器）</div>
+          <input id="hpShotInput" type="file" accept="image/*" class="text-[11px]" />
+          <div id="hpShotPreviewWrap" class="hidden space-y-2">
+            <img id="hpShotPreview" alt="截图预览" class="max-h-48 rounded-xl border border-zinc-700" />
+            <div class="flex gap-2">
+              <button id="hpCopyFbTipBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-pink-600 text-white cursor-pointer">前往 QQ 群 1137407069 发送</button>
+              <button id="hpClearShotBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 text-zinc-200 cursor-pointer">移除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== // 12 SYSTEM STATUS & SAFETY ./system.sh ==================== -->
+    <div id="systemPageView" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-zinc-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-lg bg-zinc-900 text-zinc-200 font-mono text-[11px] border border-zinc-600/50">// 12 · ./system.sh</span>
+            <h1 class="text-xl sm:text-2xl font-bold mt-2">站点状态与数据安全</h1>
+          </div>
+          <button type="button" data-wgp-home class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-medium cursor-pointer">← 返回主页</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+          <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-1"><div class="text-zinc-500">网络状态</div><div id="sysNetStatus" class="text-base font-bold text-emerald-400">ONLINE</div></div>
+          <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-1"><div class="text-zinc-500">当前版本</div><div class="text-base font-bold text-white">V5.1.0</div></div>
+          <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-1"><div class="text-zinc-500">更新时间</div><div class="text-base font-bold text-sky-400">2026-12-18</div></div>
+        </div>
+        <div class="rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] p-4 space-y-2 text-xs">
+          <div class="font-bold">诊断与兜底</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="sysRetryBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 text-white cursor-pointer">重新检测并刷新页面</button>
+            <button id="sysPreview404Btn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-100 cursor-pointer">预览 404 页面</button>
+            <button id="sysPrivacyBtn" type="button" class="px-4 py-2 rounded-xl bg-black/10 dark:bg-white/10 cursor-pointer">隐私说明</button>
+          </div>
+          <div id="sys404Box" class="hidden rounded-2xl bg-zinc-950 border border-rose-500/35 p-6 text-center font-mono space-y-2 mt-2">
+            <div class="text-4xl font-bold text-rose-400">404</div>
+            <div class="text-xs text-zinc-400">请求的脚本路径不存在或已被移除</div>
+            <button type="button" data-wgp-home class="mt-2 px-4 py-1.5 rounded-xl bg-zinc-800 text-white text-xs cursor-pointer">返回主页</button>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-rose-500/10 border border-rose-500/30 p-4 space-y-2 text-xs">
+          <div class="font-bold text-rose-400">账号注销 / 彻底清空本地数据</div>
+          <p class="text-[var(--text-secondary)]">注销将清除本地保存的登录会话、收藏、草稿与个人资料；若需彻底删除云端账号请联系 QQ 群 1137407069。</p>
+          <button id="sysDeleteAccBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer">申请注销并清空数据</button>
+          <div id="sysDeleteConfirmBox" class="hidden pt-2 flex flex-wrap items-center gap-2">
+            <span class="text-rose-400 font-semibold">确定要清空所有本地数据并退出吗？</span>
+            <button id="sysDeleteYesBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-700 text-white cursor-pointer">确认清空</button>
+            <button id="sysDeleteNoBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 text-zinc-200 cursor-pointer">取消</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
+
+  <!-- ==================== FLOATING FEEDBACK BUTTON ==================== -->
+  <button id="feedbackFloatBtn" type="button" title="反馈 & 生成分享卡片" aria-label="反馈与分享"
+    class="fixed bottom-5 right-5 z-[48] h-12 px-4 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white border border-white/15 shadow-xl flex items-center gap-2 text-xs font-semibold transition active:scale-95 cursor-pointer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>反馈</span>
+  </button>
+
+  <!-- ==================== FEEDBACK & SHARE CARD OVERLAY ==================== -->
+  <div id="feedbackPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[62] overflow-y-auto p-4 sm:p-8">
+    <div class="max-w-5xl mx-auto my-2 sm:my-6 space-y-5">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-xl bg-blue-600/15 text-blue-600 dark:text-blue-400 font-mono text-[11px] font-semibold border border-blue-500/25">FEEDBACK & SHARE</span>
+          <span class="text-sm font-bold text-[var(--text-primary)]">反馈与分享中心</span>
+        </div>
+        <button id="fbCloseBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer">
+          ← 返回页面
+        </button>
+      </div>
+
+      <!-- Two-Column Layout matching screenshot -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: QQ Group Feedback -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 shadow-lg p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight">反馈进 QQ 群</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">欢迎加入官方交流反馈群</p>
+          </div>
+
+          <div class="rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] text-zinc-500 dark:text-zinc-400">官方 QQ 群号</div>
+              <div id="fbQqNum" class="text-2xl font-extrabold tracking-wide text-indigo-700 dark:text-indigo-300 font-mono mt-0.5">1137407069</div>
+            </div>
+            <button id="fbCopyQqBtn" type="button" class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
+              复制群号
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="fbTypeSelect" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300">反馈类型</label>
+            <select id="fbTypeSelect" class="w-full h-11 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm outline-none focus:border-indigo-500">
+              <option value="功能建议 / 新游戏点子">功能建议 / 新游戏点子</option>
+              <option value="Bug / 页面报错反馈">Bug / 页面报错反馈</option>
+              <option value="接口失效 / 加载慢反馈">接口失效 / 加载慢反馈</option>
+              <option value="文案 / 翻译修正">文案 / 翻译修正</option>
+              <option value="其他意见 / 合作交流">其他意见 / 合作交流</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="fbContentInput" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300">反馈内容</label>
+            <textarea id="fbContentInput" rows="4" placeholder="写下你的建议或遇到的问题，生成后可直接复制到 QQ 群 1137407069 发送..." class="w-full p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm leading-relaxed outline-none focus:border-indigo-500 resize-y"></textarea>
+          </div>
+
+          <button id="fbGenCopyBtn" type="button" class="w-full h-11 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+            生成反馈文案并复制（前往 QQ 群发送）
+          </button>
+
+          <div id="fbPreviewBox" class="hidden rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 space-y-1.5">
+            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">已生成反馈文案（已尝试复制，若未自动复制请长按全选）：</div>
+            <pre id="fbPreviewText" class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-words"></pre>
+          </div>
+        </div>
+
+        <!-- Right Column: Share Card Generator -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 shadow-lg p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold tracking-tight">转发 · 生成专属分享卡片</h2>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">自定义昵称与战绩，一键生成渐变卡片图片转发给好友</p>
+            </div>
+            <button id="fbDownloadCardBtn" type="button" class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
+              下载卡片图片 (PNG)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label for="fbNickInput" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300">你的昵称</label>
+              <input id="fbNickInput" type="text" maxlength="24" value="创意探索者" class="w-full h-10 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="fbCardPresetSelect" class="block text-xs font-bold text-zinc-700 dark:text-zinc-300">卡片展示内容</label>
+              <select id="fbCardPresetSelect" class="w-full h-10 px-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm outline-none focus:border-indigo-500">
+                <option value="webguys">WebGuys 恶搞之站推荐</option>
+                <option value="scorelab">ScoreLab Studio 官网推荐</option>
+                <option value="everystart">Everystart.asia 起始页推荐</option>
+                <option value="tools">我在 WebGuys 发现的宝藏工具</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Gradient Preview Frame -->
+          <div class="rounded-3xl p-4 sm:p-5 shadow-inner" style="background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 50%, #dbeafe 100%);">
+            <div class="rounded-2xl bg-white text-zinc-900 p-5 sm:p-6 shadow-sm space-y-3 border border-white/80">
+              <div id="fbCardTopTag" class="text-[11px] font-bold text-indigo-600 tracking-wide">WebGuys · ScoreLab Studio</div>
+              <div id="fbCardHeadline" class="text-lg sm:text-xl font-extrabold leading-snug text-zinc-900">创意探索者 推荐你访问 WebGuys 恶搞之站</div>
+              <div class="text-xs text-zinc-500 font-medium">团队成员：Minato Asaki &amp; 一圳</div>
+              <div class="rounded-xl bg-zinc-50 border border-zinc-200/80 p-3.5 space-y-1 text-[11px] sm:text-xs">
+                <div class="font-semibold text-zinc-700">网站矩阵：webguys.cc (主站) · everystart.asia (起始页) · scorelab.uno (官网)</div>
+                <div class="font-bold text-indigo-600">官方反馈交流 QQ 群：1137407069</div>
+              </div>
+            </div>
+          </div>
+
+          <canvas id="fbExportCanvas" class="hidden" width="1200" height="620"></canvas>
+        </div>
+      </div>
+
+      <!-- Footer credit strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-secondary)] px-1 pt-1">
+        <span>© 2026 ScoreLab Studio（Minato Asaki &amp; 一圳）· 独立开发和运营创意网站的初创工作室</span>
+        <span class="font-mono">webguys.cc · everystart.asia · <strong class="text-indigo-600 dark:text-indigo-400">QQ 群：1137407069</strong></span>
+      </div>
+    </div>
+  </div>
+
 
   <!-- INDEPENDENT ADMIN OVERLAY (TOP-LEVEL STACKING CONTEXT) -->
   <div id="adminPageView" style="background: var(--mica-bg);" class="hidden fixed inset-0 z-[65] overflow-y-auto p-4 sm:p-8">
@@ -7593,6 +8032,14 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         base: document.getElementById("basePageView"),
         diff: document.getElementById("diffPageView"),
         colorname: document.getElementById("colornamePageView"),
+        auth: document.getElementById("authPageView"),
+        profile: document.getElementById("profilePageView"),
+        notify: document.getElementById("notifyPageView"),
+        search: document.getElementById("siteSearchPageView"),
+        publish: document.getElementById("publishPageView"),
+        settings: document.getElementById("settingsPageView"),
+        help: document.getElementById("helpPageView"),
+        system: document.getElementById("systemPageView"),
         tierlist: document.getElementById("tierlistPageView"),
         guide: document.getElementById("guidePageView"),
         checkin: document.getElementById("checkinPageView"),
@@ -7653,6 +8100,14 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         base: document.getElementById("navBaseBtn"),
         diff: document.getElementById("navDiffBtn"),
         colorname: document.getElementById("navColornameBtn"),
+        auth: document.getElementById("navAuthBtn"),
+        profile: document.getElementById("navProfileBtn"),
+        notify: document.getElementById("navNotifyBtn"),
+        search: document.getElementById("navSiteSearchBtn"),
+        publish: document.getElementById("navPublishBtn"),
+        settings: document.getElementById("navSettingsBtn"),
+        help: document.getElementById("navHelpBtn"),
+        system: document.getElementById("navSystemBtn"),
         tierlist: document.getElementById("navTierlistBtn"),
         guide: document.getElementById("navGuideBtn"),
         games: navGamesBtn,
@@ -7741,6 +8196,14 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         base: "数字进制转换",
         diff: "文本对比",
         colorname: "随机颜色名字",
+        auth: "登录与游客权限",
+        profile: "个人主页",
+        notify: "通知中心",
+        search: "全局站内搜索",
+        publish: "内容发布中心",
+        settings: "全站设置",
+        help: "帮助与反馈",
+        system: "站点状态与数据安全",
         tierlist: "从夯到拉排行榜",
         guide: "使用指南",
         mbti: "MBTI 人格测试",
@@ -14876,7 +15339,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
         });
 
         const observer = new MutationObserver(() => {
-          if (isApplying || currentLang === "zh-cn" || !window.__webguysBootDone || document.hidden) return;
+          if (isApplying || currentLang === "zh-cn" || document.hidden) return;
           clearTimeout(moTimer);
           moTimer = setTimeout(() => applyLanguage(currentLang), 650);
         });
@@ -21304,11 +21767,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           }
         }
       });
-      if (typeof window.__webguysHideBootLoader === "function") {
-        var st = document.getElementById("wgLoaderStatus");
-        if (st) st.textContent = "加载完成，正在进入...";
-        setTimeout(window.__webguysHideBootLoader, 120);
-      }
+
     })();
   </script>
 
@@ -21639,6 +22098,582 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
       renderCnHist();
     })();
   </script>
+
+
+  <script id="webguysFeedbackModuleScript">
+    (function () {
+      const QQ_GROUP = "1137407069";
+      const $ = (id) => document.getElementById(id);
+      const overlay = $("feedbackPageView");
+      const toast = (m) => { if (typeof window.showToast === "function") window.showToast(m); };
+
+      const PRESETS = {
+        webguys: { tag: "WebGuys · ScoreLab Studio", title: "WebGuys 恶搞之站" },
+        scorelab: { tag: "ScoreLab Studio", title: "ScoreLab Studio 官网" },
+        everystart: { tag: "Everystart · WebGuys", title: "Everystart.asia 起始页" },
+        tools: { tag: "WebGuys 工具台", title: "WebGuys 全能实用工具箱" }
+      };
+
+      function getCardData() {
+        const nick = ($("fbNickInput")?.value || "").trim() || "创意探索者";
+        const key = $("fbCardPresetSelect")?.value || "webguys";
+        const p = PRESETS[key] || PRESETS.webguys;
+        return { nick, tag: p.tag, headline: nick + " 推荐你访问 " + p.title };
+      }
+
+      function updateCardPreview() {
+        const d = getCardData();
+        if ($("fbCardTopTag")) $("fbCardTopTag").textContent = d.tag;
+        if ($("fbCardHeadline")) $("fbCardHeadline").textContent = d.headline;
+      }
+
+      function openFeedback() {
+        if (!overlay) return;
+        // Pre-fill nickname from active account if available
+        try {
+          const sess = window.__webguysGetSession?.();
+          if (sess?.name && sess.name !== "未登录" && sess.name !== "游客" && $("fbNickInput") && $("fbNickInput").value === "创意探索者") {
+            $("fbNickInput").value = sess.name;
+          }
+        } catch (_) {}
+        updateCardPreview();
+        overlay.classList.remove("hidden");
+        overlay.style.display = "block";
+        overlay.scrollTo(0, 0);
+      }
+
+      function closeFeedback() {
+        if (!overlay) return;
+        overlay.classList.add("hidden");
+        overlay.style.display = "";
+      }
+
+      window.__webguysOpenFeedback = openFeedback;
+      $("feedbackFloatBtn")?.addEventListener("click", openFeedback);
+      $("fbCloseBtn")?.addEventListener("click", closeFeedback);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden")) closeFeedback();
+      });
+
+      $("fbCopyQqBtn")?.addEventListener("click", () => {
+        navigator.clipboard?.writeText(QQ_GROUP)
+          .then(() => toast("已复制官方 QQ 群号：" + QQ_GROUP))
+          .catch(() => toast("请手动复制群号：" + QQ_GROUP));
+      });
+
+      $("fbGenCopyBtn")?.addEventListener("click", () => {
+        const type = $("fbTypeSelect")?.value || "功能建议";
+        const content = ($("fbContentInput")?.value || "").trim();
+        if (!content) {
+          toast("请先填写反馈内容");
+          $("fbContentInput")?.focus();
+          return;
+        }
+        const curPage = $("currentPageBadge")?.textContent?.trim() || "主页";
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const timeStr = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+        const text = [
+          "【WebGuys 反馈 · " + type + "】",
+          "来源页面：" + curPage,
+          "反馈内容：" + content,
+          "提交时间：" + timeStr,
+          "官方 QQ 群：" + QQ_GROUP
+        ].join("\n");
+        if ($("fbPreviewText")) $("fbPreviewText").textContent = text;
+        $("fbPreviewBox")?.classList.remove("hidden");
+        navigator.clipboard?.writeText(text)
+          .then(() => toast("已生成并复制反馈文案，可前往 QQ 群发送"))
+          .catch(() => toast("已生成文案，请在下方长按复制"));
+      });
+
+      $("fbNickInput")?.addEventListener("input", updateCardPreview);
+      $("fbCardPresetSelect")?.addEventListener("change", updateCardPreview);
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      $("fbDownloadCardBtn")?.addEventListener("click", () => {
+        const canvas = $("fbExportCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = 1200, H = 620;
+        canvas.width = W; canvas.height = H;
+        const d = getCardData();
+
+        // Outer soft gradient frame
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#e0e7ff");
+        bg.addColorStop(0.5, "#ede9fe");
+        bg.addColorStop(1, "#dbeafe");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Inner white card
+        ctx.fillStyle = "#ffffff";
+        roundRect(ctx, 72, 68, W - 144, H - 136, 40);
+        ctx.fill();
+
+        const font = '"PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textBaseline = "top";
+
+        // Tag
+        ctx.fillStyle = "#4f46e5";
+        ctx.font = "700 28px " + font;
+        ctx.fillText(d.tag, 136, 136);
+
+        // Headline
+        ctx.fillStyle = "#18181b";
+        ctx.font = "800 48px " + font;
+        const head = d.headline.length > 26 ? d.headline.slice(0, 26) + "…" : d.headline;
+        ctx.fillText(head, 136, 200);
+
+        // Team line
+        ctx.fillStyle = "#71717a";
+        ctx.font = "500 28px " + font;
+        ctx.fillText("团队成员：Minato Asaki & 一圳", 136, 286);
+
+        // Matrix box
+        ctx.fillStyle = "#f4f4f5";
+        roundRect(ctx, 136, 368, W - 272, 126, 22);
+        ctx.fill();
+        ctx.strokeStyle = "#e4e4e7";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#3f3f46";
+        ctx.font = "600 24px " + font;
+        ctx.fillText("网站矩阵：webguys.cc (主站) · everystart.asia (起始页) · scorelab.uno (官网)", 168, 400);
+
+        ctx.fillStyle = "#4f46e5";
+        ctx.font = "700 25px " + font;
+        ctx.fillText("官方反馈交流 QQ 群：" + QQ_GROUP, 168, 444);
+
+        try {
+          const link = document.createElement("a");
+          link.download = "webguys-share-" + Date.now() + ".png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          toast("已生成并下载 PNG 分享卡片");
+        } catch (_) {
+          toast("图片导出失败，请重试");
+        }
+      });
+
+      updateCardPreview();
+    })();
+  </script>
+
+
+  <script id="webguysPlatformV51Script">
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const toast = (m) => { if (typeof window.showToast === "function") window.showToast(m); };
+      const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const readLS = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? def; } catch (_) { return def; } };
+      const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+      const PROF_KEY = "webguys_profile_v1";
+      const NOTIFY_READ_KEY = "webguys_notify_read_v1";
+      const PUB_KEY = "webguys_publish_items_v1";
+      const SET_KEY = "webguys_settings_v1";
+      const SS_HIST_KEY = "webguys_site_search_hist_v1";
+
+      function getRoleInfo() {
+        let sess = null;
+        try { sess = window.__webguysGetSession?.(); } catch (_) {}
+        if (!sess || !sess.email || sess.email === "未登录") {
+          const raw = readLS("webguys_supabase_session", null);
+          if (raw && raw.email) sess = raw;
+        }
+        const email = sess?.email || "";
+        const isGuest = !email || email === "未登录" || email.includes("guest") || email.includes("default@");
+        const isAdmin = localStorage.getItem("webguys_admin_unlocked") === "1" || sessionStorage.getItem("webguys_admin_auth") === "1";
+        const name = isGuest ? "游客" : (readLS(PROF_KEY, {}).nick || sess?.name || email.split("@")[0]);
+        return { email: email || "未登录", name, isGuest, isAdmin, role: isAdmin ? "admin" : (isGuest ? "guest" : "user") };
+      }
+
+      window.__webguysRequireAuth = function (actionLabel) {
+        const info = getRoleInfo();
+        if (info.isGuest) {
+          toast("请先登录后再" + (actionLabel || "使用此功能"));
+          window.__webguysOpenLogin?.();
+          return false;
+        }
+        return true;
+      };
+
+      // Navigation wiring
+      const bindOpen = (ids, page) => ids.forEach((id) => $(id)?.addEventListener("click", () => window.__webguysSwitchPage?.(page)));
+      bindOpen(["homeGoAuthCardBtn", "navAuthBtn"], "auth");
+      bindOpen(["homeGoProfileCardBtn", "navProfileBtn"], "profile");
+      bindOpen(["homeGoNotifyCardBtn", "navNotifyBtn"], "notify");
+      bindOpen(["homeGoSearchPageCardBtn", "navSiteSearchBtn"], "search");
+      bindOpen(["homeGoPublishCardBtn", "navPublishBtn"], "publish");
+      bindOpen(["homeGoSettingsCardBtn", "navSettingsBtn"], "settings");
+      bindOpen(["homeGoHelpCardBtn", "navHelpBtn"], "help");
+      bindOpen(["homeGoSystemCardBtn", "navSystemBtn"], "system");
+      document.querySelectorAll("[data-wgp-home]").forEach((b) => b.addEventListener("click", () => window.__webguysSwitchPage?.("home")));
+      document.querySelectorAll("[data-wgp-go]").forEach((b) => b.addEventListener("click", () => window.__webguysSwitchPage?.(b.dataset.wgpGo)));
+
+      // 01 Auth Page
+      function renderAuth() {
+        const info = getRoleInfo();
+        if ($("authCurRoleText")) $("authCurRoleText").textContent = info.isAdmin ? "管理员（全站管理权限）" : (info.isGuest ? "游客模式（只读浏览）" : "登录用户（完整使用权限）");
+        if ($("authCurEmailText")) $("authCurEmailText").textContent = info.isGuest ? "未绑定云端账号" : info.email;
+        if ($("homeAuthRoleBadge")) $("homeAuthRoleBadge").textContent = info.isAdmin ? "ADMIN" : (info.isGuest ? "GUEST" : "USER");
+      }
+      $("authOpenLoginBtn")?.addEventListener("click", () => window.__webguysOpenLogin?.());
+      $("authOpenAdminBtn")?.addEventListener("click", () => $("loginOpenAdminBtn")?.click());
+      $("authLogoutBtn")?.addEventListener("click", () => {
+        localStorage.removeItem("webguys_supabase_session");
+        window.dispatchEvent(new CustomEvent("webguys-auth-changed"));
+        toast("已退出登录，当前为游客模式");
+        renderAuth();
+      });
+
+      // 02 Profile Page
+      function getAchievements() {
+        const posts = readLS("webguys_forum_posts_v1", []);
+        const favs = readLS("webguys_favorites_v1", []);
+        const ck = readLS("webguys_checkin_v1", {});
+        const streak = Number(ck?.streak || ck?.days?.length || 0);
+        const list = [];
+        const info = getRoleInfo();
+        if (!info.isGuest) list.push("已入驻用户");
+        if (posts.length >= 1) list.push("首次发帖");
+        if (favs.length >= 1) list.push("收藏达人");
+        if (streak >= 3) list.push("连续签到 3 天");
+        if (readLS(PUB_KEY, []).length >= 1) list.push("内容创作者");
+        if (!list.length) list.push("萌新探索者");
+        return { list, posts: posts.length, favs: favs.length, streak };
+      }
+      function renderProfile() {
+        const info = getRoleInfo();
+        const saved = readLS(PROF_KEY, {});
+        const ach = getAchievements();
+        const postsArr = readLS("webguys_forum_posts_v1", []);
+        const replies = postsArr.reduce((acc, p) => acc + ((p.replies || []).length), 0);
+        if ($("profAvatar")) $("profAvatar").textContent = (info.name || "W").charAt(0).toUpperCase();
+        if ($("profNickText")) $("profNickText").textContent = info.name;
+        if ($("profBioText")) $("profBioText").textContent = saved.bio || "还没有填写简介，下方可随时编辑。";
+        if ($("profJoinText")) $("profJoinText").textContent = "账号：" + info.email + " · " + (saved.join || "2026-12");
+        if ($("profEditNick") && !$("profEditNick").value) $("profEditNick").value = info.name === "游客" ? "" : info.name;
+        if ($("profEditBio") && !$("profEditBio").value) $("profEditBio").value = saved.bio || "";
+        if ($("profStatPosts")) $("profStatPosts").textContent = String(ach.posts);
+        if ($("profStatReplies")) $("profStatReplies").textContent = String(replies);
+        if ($("profStatFavs")) $("profStatFavs").textContent = String(ach.favs);
+        if ($("profStatCheckin")) $("profStatCheckin").textContent = String(ach.streak);
+        if ($("profStatAch")) $("profStatAch").textContent = String(ach.list.length);
+        if ($("profAchList")) $("profAchList").innerHTML = ach.list.map((a) => '<span class="px-2.5 py-1 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/25">' + esc(a) + "</span>").join("");
+      }
+      $("profSaveBtn")?.addEventListener("click", () => {
+        if (!window.__webguysRequireAuth("修改个人资料")) return;
+        const nick = ($("profEditNick")?.value || "").trim() || getRoleInfo().name;
+        const bio = ($("profEditBio")?.value || "").trim();
+        const old = readLS(PROF_KEY, {});
+        writeLS(PROF_KEY, { ...old, nick, bio, join: old.join || new Date().toISOString().slice(0, 7) });
+        renderProfile();
+        toast("已保存个人资料");
+      });
+
+      // 03 Notify Center
+      let ntCat = "all";
+      function buildNotifications() {
+        const readSet = new Set(readLS(NOTIFY_READ_KEY, []));
+        const items = [];
+        const anns = readLS("webguys_announcements_v1", []);
+        anns.forEach((a) => items.push({ id: "ann_" + a.id, cat: "ann", title: a.title || "系统公告", body: a.body || "", time: a.time || "", read: readSet.has("ann_" + a.id) }));
+        const msgCount = document.querySelectorAll("#chatInboxList [data-msg-id]").length;
+        if (msgCount > 0) items.push({ id: "msg_inbox_" + msgCount, cat: "msg", title: "你有 " + msgCount + " 条未读阅后即焚消息", body: "点击进入即时通信查看并销毁。", time: "实时", read: readSet.has("msg_inbox_" + msgCount) });
+        const posts = readLS("webguys_forum_posts_v1", []);
+        posts.slice(0, 5).forEach((p) => {
+          const rc = (p.replies || []).length;
+          if (rc > 0 || (p.likes || 0) > 0) {
+            items.push({ id: "forum_" + p.id + "_" + rc + "_" + (p.likes || 0), cat: "forum", title: "帖子互动：" + (p.title || "无标题"), body: "获赞 " + (p.likes || 0) + " · 回复 " + rc, time: p.time || "", read: readSet.has("forum_" + p.id + "_" + rc + "_" + (p.likes || 0)) });
+          }
+        });
+        const ach = getAchievements();
+        ach.list.forEach((name, idx) => items.push({ id: "ach_" + idx + "_" + name, cat: "ach", title: "成就解锁：" + name, body: "继续探索 WebGuys 解锁更多勋章。", time: "本地", read: readSet.has("ach_" + idx + "_" + name) }));
+        return items;
+      }
+      function renderNotify() {
+        const all = buildNotifications();
+        const unread = all.filter((x) => !x.read).length;
+        if ($("homeNotifyUnreadBadge")) $("homeNotifyUnreadBadge").textContent = String(unread);
+        if ($("navNotifyUnreadBadge")) $("navNotifyUnreadBadge").textContent = String(unread);
+        const list = ntCat === "all" ? all : all.filter((x) => x.cat === ntCat);
+        const box = $("ntList");
+        if (!box) return;
+        if (!list.length) { box.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-8 text-center font-mono">当前分类暂无通知</div>'; return; }
+        box.innerHTML = list.map((n) => (
+          '<div class="rounded-2xl p-3.5 border flex items-start justify-between gap-3 ' + (n.read ? 'bg-black/5 dark:bg-white/5 border-[var(--border-subtle)] opacity-70' : 'bg-zinc-950 border-blue-500/40') + '">' +
+          '<div class="min-w-0 space-y-1"><div class="text-xs font-bold flex items-center gap-2">' + (!n.read ? '<span class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>' : '') + '<span>' + esc(n.title) + '</span></div>' +
+          '<div class="text-[11px] text-[var(--text-secondary)]">' + esc(n.body) + '</div></div>' +
+          (!n.read ? '<button type="button" data-nt-read="' + esc(n.id) + '" class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/20 text-blue-400 text-[11px] cursor-pointer">已读</button>' : '<span class="text-[10px] text-zinc-500 shrink-0">已读</span>') +
+          '</div>'
+        )).join("");
+        box.querySelectorAll("[data-nt-read]").forEach((b) => b.addEventListener("click", () => {
+          const rs = readLS(NOTIFY_READ_KEY, []);
+          if (!rs.includes(b.dataset.ntRead)) rs.push(b.dataset.ntRead);
+          writeLS(NOTIFY_READ_KEY, rs);
+          renderNotify();
+        }));
+      }
+      $("ntFilterTabs")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ntcat]");
+        if (!b) return;
+        ntCat = b.dataset.ntcat;
+        document.querySelectorAll("#ntFilterTabs [data-ntcat]").forEach((x) => {
+          x.className = "px-3.5 py-1.5 rounded-xl cursor-pointer " + (x.dataset.ntcat === ntCat ? "bg-blue-600 text-white" : "bg-black/5 dark:bg-white/10");
+        });
+        renderNotify();
+      });
+      $("ntReadAllBtn")?.addEventListener("click", () => {
+        writeLS(NOTIFY_READ_KEY, buildNotifications().map((x) => x.id));
+        renderNotify();
+        toast("已全部标记为已读");
+      });
+
+      // 04 Global Site Search
+      let ssCat = "all";
+      const STATIC_INDEX = [
+        { cat: "tool", title: "秒表计时器 ./stopwatch.sh", desc: "毫秒级计时与计次", page: "stopwatch" },
+        { cat: "tool", title: "单位换算 ./convert.sh", desc: "长度重量温度互转", page: "convert" },
+        { cat: "tool", title: "密码生成器 ./pass.sh", desc: "安全随机密码与复制", page: "pass" },
+        { cat: "tool", title: "打字测速 ./typetest.sh", desc: "用时错误与每分钟字数", page: "typetest" },
+        { cat: "tool", title: "全屏时钟 ./clock.sh", desc: "大号时间与12/24小时制", page: "bigclock" },
+        { cat: "tool", title: "骰子 / 抛硬币 ./dice.sh", desc: "随机摇点与记录", page: "dice" },
+        { cat: "tool", title: "数字进制转换 ./base.sh", desc: "二八十十六进制互转", page: "base" },
+        { cat: "tool", title: "文本对比 ./diff.sh", desc: "粘贴两段高亮差异", page: "diff" },
+        { cat: "tool", title: "随机颜色名字 ./colorname.sh", desc: "HEX RGB 趣味色名", page: "colorname" },
+        { cat: "tool", title: "即时通信 / 阅后即焚", desc: "加密消息与好友管理", page: "chat" },
+        { cat: "parody", title: "恶搞网站集合", desc: "Apple / 华为 / 小米 / DJI 等恶搞站", page: "home" },
+        { cat: "parody", title: "反应力测试挑战", desc: "5 轮平均毫秒测速", page: "reaction" },
+        { cat: "help", title: "使用指南 ./guide.sh", desc: "新手指引与模块说明", page: "guide" },
+        { cat: "help", title: "帮助与反馈 ./help.sh", desc: "FAQ 快捷键 截图反馈 QQ群", page: "help" },
+        { cat: "help", title: "站点状态与数据安全 ./system.sh", desc: "404 断网重试 隐私 注销", page: "system" }
+      ];
+      function hlText(txt, kw) {
+        const s = esc(txt);
+        if (!kw) return s;
+        const r = new RegExp("(" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+        return s.replace(r, '<mark class="wg-hl">$1</mark>');
+      }
+      function runSiteSearch() {
+        const kw = ($("ssInput")?.value || "").trim();
+        const box = $("ssResults");
+        if (!box) return;
+        const pool = [...STATIC_INDEX];
+        readLS("webguys_forum_posts_v1", []).forEach((p) => pool.push({ cat: "forum", title: p.title || "论坛帖子", desc: (p.author || "") + " · " + (p.content || "").slice(0, 60), page: "forum" }));
+        readLS("webguys_chat_friends_v1", []).forEach((f) => pool.push({ cat: "user", title: f.nickname || f.friend_email, desc: f.friend_email, page: "chat" }));
+        const res = pool.filter((it) => (ssCat === "all" || it.cat === ssCat) && (!kw || (it.title + " " + it.desc).toLowerCase().includes(kw.toLowerCase())));
+        if (kw) {
+          const hist = [kw, ...readLS(SS_HIST_KEY, []).filter((x) => x !== kw)].slice(0, 6);
+          writeLS(SS_HIST_KEY, hist);
+          renderSsHist();
+        }
+        if (!res.length) { box.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-8 text-center font-mono">没有找到匹配结果，换个关键词试试。</div>'; return; }
+        box.innerHTML = res.slice(0, 30).map((it) => (
+          '<button type="button" data-ss-go="' + it.page + '" class="w-full text-left rounded-2xl p-3.5 bg-zinc-950/80 border border-zinc-800 hover:border-cyan-500/40 flex items-center justify-between gap-3 cursor-pointer">' +
+          '<div class="min-w-0"><div class="text-xs font-bold text-white truncate">' + hlText(it.title, kw) + '</div><div class="text-[11px] text-zinc-400 truncate mt-0.5">' + hlText(it.desc, kw) + '</div></div>' +
+          '<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[10px] shrink-0">' + it.cat.toUpperCase() + '</span></button>'
+        )).join("");
+        box.querySelectorAll("[data-ss-go]").forEach((b) => b.addEventListener("click", () => window.__webguysSwitchPage?.(b.dataset.ssGo)));
+      }
+      function renderSsHist() {
+        const w = $("ssHistoryWrap");
+        if (!w) return;
+        const hist = readLS(SS_HIST_KEY, []);
+        w.innerHTML = hist.map((k) => '<button type="button" data-ss-hist="' + esc(k) + '" class="px-2 py-0.5 rounded-lg bg-black/5 dark:bg-white/10 cursor-pointer">' + esc(k) + '</button>').join("");
+        w.querySelectorAll("[data-ss-hist]").forEach((b) => b.addEventListener("click", () => { if ($("ssInput")) $("ssInput").value = b.dataset.ssHist; runSiteSearch(); }));
+      }
+      $("ssRunBtn")?.addEventListener("click", runSiteSearch);
+      $("ssInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") runSiteSearch(); });
+      $("ssCatTabs")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-sscat]");
+        if (!b) return;
+        ssCat = b.dataset.sscat;
+        document.querySelectorAll("#ssCatTabs [data-sscat]").forEach((x) => {
+          x.className = "px-3 py-1 rounded-xl cursor-pointer " + (x.dataset.sscat === ssCat ? "bg-cyan-600 text-white" : "bg-black/5 dark:bg-white/10");
+        });
+        runSiteSearch();
+      });
+
+      // 05 Publish Center
+      function updatePbPreview() {
+        if ($("pbPrevType")) $("pbPrevType").textContent = $("pbTypeSelect")?.value || "论坛帖子";
+        if ($("pbPrevTitle")) $("pbPrevTitle").textContent = ($("pbTitleInput")?.value || "").trim() || "标题预览";
+        if ($("pbPrevBody")) $("pbPrevBody").textContent = ($("pbBodyInput")?.value || "").trim() || "正文将在这里实时显示...";
+      }
+      function renderPbList() {
+        const box = $("pbList");
+        if (!box) return;
+        const items = readLS(PUB_KEY, []);
+        if (!items.length) { box.innerHTML = '<div class="text-xs text-[var(--text-secondary)] py-4 font-mono">暂无发布记录</div>'; return; }
+        box.innerHTML = items.map((it) => (
+          '<div class="rounded-2xl p-3 bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] flex items-start justify-between gap-3 text-xs">' +
+          '<div class="min-w-0 space-y-0.5"><div class="font-bold flex items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-mono text-[10px]">' + esc(it.status) + '</span><span class="truncate">' + esc(it.title) + '</span></div>' +
+          '<div class="text-[11px] text-[var(--text-secondary)]">' + esc(it.type) + ' · ' + esc(it.time) + '</div></div>' +
+          '<div class="flex gap-1.5 shrink-0"><button type="button" data-pb-edit="' + esc(it.id) + '" class="px-2 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer">编辑</button>' +
+          '<button type="button" data-pb-del="' + esc(it.id) + '" class="px-2 py-1 rounded-lg bg-rose-600/20 text-rose-400 cursor-pointer">删除</button></div></div>'
+        )).join("");
+        box.querySelectorAll("[data-pb-edit]").forEach((b) => b.addEventListener("click", () => {
+          const it = readLS(PUB_KEY, []).find((x) => x.id === b.dataset.pbEdit);
+          if (!it) return;
+          if ($("pbTypeSelect")) $("pbTypeSelect").value = it.type;
+          if ($("pbTitleInput")) $("pbTitleInput").value = it.title;
+          if ($("pbBodyInput")) $("pbBodyInput").value = it.body;
+          updatePbPreview();
+        }));
+        box.querySelectorAll("[data-pb-del]").forEach((b) => b.addEventListener("click", () => {
+          writeLS(PUB_KEY, readLS(PUB_KEY, []).filter((x) => x.id !== b.dataset.pbDel));
+          renderPbList();
+        }));
+      }
+      function savePb(status) {
+        if (status === "已发布" && !window.__webguysRequireAuth("发布内容")) return;
+        const type = $("pbTypeSelect")?.value || "论坛帖子";
+        const title = ($("pbTitleInput")?.value || "").trim();
+        const body = ($("pbBodyInput")?.value || "").trim();
+        if (!title || !body) { toast("请填写标题和正文"); return; }
+        const rec = { id: "pb_" + Date.now(), type, title, body, status, time: new Date().toLocaleString("zh-CN", { hour12: false }) };
+        writeLS(PUB_KEY, [rec, ...readLS(PUB_KEY, [])]);
+        if (status === "已发布" && type === "论坛帖子") {
+          const posts = readLS("webguys_forum_posts_v1", []);
+          posts.unshift({ id: rec.id, title, content: body, category: "综合交流", author: getRoleInfo().name, likes: 0, replies: [], time: rec.time });
+          writeLS("webguys_forum_posts_v1", posts);
+          const mine = readLS("webguys_forum_my_post_ids_v1", []);
+          mine.push(rec.id);
+          writeLS("webguys_forum_my_post_ids_v1", mine);
+        }
+        if ($("pbTitleInput")) $("pbTitleInput").value = "";
+        if ($("pbBodyInput")) $("pbBodyInput").value = "";
+        updatePbPreview();
+        renderPbList();
+        toast(status === "已发布" ? "发布成功" : "已存为草稿");
+      }
+      ["pbTypeSelect", "pbTitleInput", "pbBodyInput"].forEach((id) => $(id)?.addEventListener("input", updatePbPreview));
+      $("pbSaveDraftBtn")?.addEventListener("click", () => savePb("草稿"));
+      $("pbSubmitBtn")?.addEventListener("click", () => savePb("已发布"));
+
+      // 10 Settings
+      function applySettings() {
+        const s = readLS(SET_KEY, { motion: "full", notify: true, timeFmt: "24" });
+        const cl = document.documentElement.classList;
+        cl.toggle("wg-motion-lite", s.motion === "lite");
+        cl.toggle("wg-motion-off", s.motion === "off");
+        if ($("stNotifyToggle")) $("stNotifyToggle").checked = s.notify !== false;
+      }
+      document.querySelectorAll("[data-st-lang]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelector('[data-lang-btn="' + b.dataset.stLang + '"]')?.click();
+        toast("已切换语言");
+      }));
+      document.querySelectorAll("[data-st-time]").forEach((b) => b.addEventListener("click", () => {
+        const s = readLS(SET_KEY, {});
+        writeLS(SET_KEY, { ...s, timeFmt: b.dataset.stTime });
+        toast("已切换为 " + b.dataset.stTime + " 小时制");
+      }));
+      document.querySelectorAll("[data-st-motion]").forEach((b) => b.addEventListener("click", () => {
+        const s = readLS(SET_KEY, {});
+        writeLS(SET_KEY, { ...s, motion: b.dataset.stMotion });
+        applySettings();
+        toast("已更新动效设置");
+      }));
+      document.querySelectorAll("[data-st-theme]").forEach((b) => b.addEventListener("click", () => {
+        const cl = document.documentElement.classList;
+        cl.remove("theme-classic", "theme-xmas", "theme-rainbow");
+        if (b.dataset.stTheme !== "geek") cl.add("theme-" + b.dataset.stTheme);
+        toast("已切换主题");
+      }));
+      $("stNotifyToggle")?.addEventListener("change", () => {
+        const s = readLS(SET_KEY, {});
+        writeLS(SET_KEY, { ...s, notify: $("stNotifyToggle").checked });
+      });
+      $("stClearCacheBtn")?.addEventListener("click", () => {
+        ["webguys_search_history_v1", SS_HIST_KEY, NOTIFY_READ_KEY].forEach((k) => localStorage.removeItem(k));
+        toast("已清除本地缓存");
+      });
+      $("stLogoutBtn")?.addEventListener("click", () => $("authLogoutBtn")?.click());
+
+      // 11 Help & Screenshot Preview
+      $("hpOpenFeedbackBtn")?.addEventListener("click", () => window.__webguysOpenFeedback?.());
+      $("hpOpenChangelogBtn")?.addEventListener("click", () => {
+        const m = $("changelogModal");
+        if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+      });
+      $("hpShotInput")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          if ($("hpShotPreview")) $("hpShotPreview").src = r.result;
+          $("hpShotPreviewWrap")?.classList.remove("hidden");
+        };
+        r.readAsDataURL(file);
+      });
+      $("hpClearShotBtn")?.addEventListener("click", () => {
+        if ($("hpShotInput")) $("hpShotInput").value = "";
+        $("hpShotPreviewWrap")?.classList.add("hidden");
+      });
+      $("hpCopyFbTipBtn")?.addEventListener("click", () => window.__webguysOpenFeedback?.());
+
+      // 12 System Status, Offline Banner, 404 & Account Deletion
+      function updateNetStatus() {
+        const online = navigator.onLine;
+        const banner = $("wgOfflineBanner");
+        if (banner) banner.classList.toggle("hidden", online);
+        const st = $("sysNetStatus");
+        if (st) {
+          st.textContent = online ? "ONLINE" : "OFFLINE";
+          st.className = "text-base font-bold " + (online ? "text-emerald-400" : "text-rose-400");
+        }
+      }
+      window.addEventListener("online", updateNetStatus);
+      window.addEventListener("offline", updateNetStatus);
+      $("wgOfflineRetryBtn")?.addEventListener("click", () => location.reload());
+      $("sysRetryBtn")?.addEventListener("click", () => location.reload());
+      $("sysPreview404Btn")?.addEventListener("click", () => $("sys404Box")?.classList.toggle("hidden"));
+      $("sysPrivacyBtn")?.addEventListener("click", () => {
+        const m = $("privacyPolicyModal");
+        if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+      });
+      $("sysDeleteAccBtn")?.addEventListener("click", () => $("sysDeleteConfirmBox")?.classList.remove("hidden"));
+      $("sysDeleteNoBtn")?.addEventListener("click", () => $("sysDeleteConfirmBox")?.classList.add("hidden"));
+      $("sysDeleteYesBtn")?.addEventListener("click", () => {
+        localStorage.clear();
+        toast("已清空本地数据并退出账号");
+        setTimeout(() => location.reload(), 600);
+      });
+
+      // Refresh hooks on page switch & auth change
+      window.addEventListener("webguys-page-changed", (e) => {
+        const p = e?.detail?.page;
+        if (p === "auth") renderAuth();
+        if (p === "profile") renderProfile();
+        if (p === "notify") renderNotify();
+        if (p === "search") { renderSsHist(); runSiteSearch(); }
+        if (p === "publish") { updatePbPreview(); renderPbList(); }
+        if (p === "system") updateNetStatus();
+      });
+      window.addEventListener("webguys-auth-changed", () => { renderAuth(); renderProfile(); renderNotify(); });
+
+      applySettings();
+      updateNetStatus();
+      renderAuth();
+      renderNotify();
+    })();
+  </script>
+
+
+
 
 </body>
 </html>
