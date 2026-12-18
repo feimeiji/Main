@@ -16244,12 +16244,38 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           });
         }
 
-        function sbHeaders(token) {
-          return {
+        function isJwtFresh(tok) {
+          if (!tok || typeof tok !== "string" || tok.split(".").length !== 3) return false;
+          try {
+            const payload = JSON.parse(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+            if (payload && payload.exp) {
+              return (Date.now() / 1000) < (payload.exp - 30);
+            }
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function sbHeaders(token, forceAnon) {
+          const h = {
             "Content-Type": "application/json",
-            "apikey": SB_KEY,
-            "Authorization": "Bearer " + (token || SB_KEY)
+            "apikey": SB_KEY
           };
+          if (!forceAnon && isJwtFresh(token)) {
+            h["Authorization"] = "Bearer " + token;
+          }
+          return h;
+        }
+
+        async function sbFetchWithRetry(url, opts, token) {
+          let res = await fetch(url, { ...opts, headers: { ...sbHeaders(token, false), ...(opts && opts.extraHeaders) } });
+          if (res.status === 401 && !SB_KEY.startsWith("sb_publishable_")) {
+            res = await fetch(url, { ...opts, headers: { ...sbHeaders(null, false), "Authorization": "Bearer " + SB_KEY, ...(opts && opts.extraHeaders) } });
+          } else if (res.status === 401) {
+            res = await fetch(url, { ...opts, headers: { ...sbHeaders(null, true), ...(opts && opts.extraHeaders) } });
+          }
+          return res;
         }
 
         async function fetchMessages() {
@@ -16262,7 +16288,7 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           let allMsgs = [];
           try {
             const url = `${SB_URL}/rest/v1/ephemeral_messages?or=(recipient_email.eq.${encodeURIComponent(myEmail)},sender_email.eq.${encodeURIComponent(myEmail)})&order=created_at.desc&limit=100`;
-            const res = await fetch(url, { headers: sbHeaders(sess.token) });
+            const res = await sbFetchWithRetry(url, { method: "GET" }, sess.token);
             if (!res.ok) throw new Error("HTTP " + res.status);
             allMsgs = await res.json();
             useCloud = true;
@@ -16377,11 +16403,11 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
 
           try {
             if (useCloud) {
-              const res = await fetch(`${SB_URL}/rest/v1/ephemeral_messages`, {
+              const res = await sbFetchWithRetry(`${SB_URL}/rest/v1/ephemeral_messages`, {
                 method: "POST",
-                headers: { ...sbHeaders(sess.token), "Prefer": "return=representation" },
+                extraHeaders: { "Prefer": "return=representation" },
                 body: JSON.stringify(payload)
-              });
+              }, sess.token);
               if (!res.ok) throw new Error("HTTP " + res.status);
             } else {
               throw new Error("local_fallback");
@@ -16415,10 +16441,9 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
             return;
           }
           try {
-            const res = await fetch(`${SB_URL}/rest/v1/ephemeral_messages?id=eq.${encodeURIComponent(id)}`, {
-              method: "DELETE",
-              headers: sbHeaders(sess.token)
-            });
+            const res = await sbFetchWithRetry(`${SB_URL}/rest/v1/ephemeral_messages?id=eq.${encodeURIComponent(id)}`, {
+              method: "DELETE"
+            }, sess.token);
             if (!res.ok) throw new Error("HTTP " + res.status);
             toast(isRecall ? "🗑️ 已撤回并删除消息" : "🔥 已读！消息已从服务器永久删除");
           } catch (_) {
@@ -16518,9 +16543,9 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           const myEmail = normEmail(sess.email);
           let friends = [];
           try {
-            const res = await fetch(`${SB_URL}/rest/v1/chat_friends?owner_email=eq.${encodeURIComponent(myEmail)}&order=created_at.desc`, {
-              headers: sbHeaders(sess.token)
-            });
+            const res = await sbFetchWithRetry(`${SB_URL}/rest/v1/chat_friends?owner_email=eq.${encodeURIComponent(myEmail)}&order=created_at.desc`, {
+              method: "GET"
+            }, sess.token);
             if (!res.ok) throw new Error("HTTP " + res.status);
             friends = await res.json();
           } catch (_) {
@@ -16587,11 +16612,11 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
           }
           const payload = { owner_email: owner, friend_email: friend, nickname: nick };
           try {
-            const res = await fetch(`${SB_URL}/rest/v1/chat_friends`, {
+            const res = await sbFetchWithRetry(`${SB_URL}/rest/v1/chat_friends`, {
               method: "POST",
-              headers: { ...sbHeaders(sess.token), "Prefer": "return=representation" },
+              extraHeaders: { "Prefer": "return=representation" },
               body: JSON.stringify(payload)
-            });
+            }, sess.token);
             if (!res.ok) throw new Error("HTTP " + res.status);
           } catch (_) {
             const arr = loadLocalFriends().filter((f) => !(normEmail(f.owner_email) === owner && normEmail(f.friend_email) === friend));
@@ -16614,10 +16639,9 @@ CREATE POLICY "site_admin_config_all" ON public.site_admin_config FOR ALL USING 
             return;
           }
           try {
-            await fetch(`${SB_URL}/rest/v1/chat_friends?id=eq.${encodeURIComponent(id)}`, {
-              method: "DELETE",
-              headers: sbHeaders(sess.token)
-            });
+            await sbFetchWithRetry(`${SB_URL}/rest/v1/chat_friends?id=eq.${encodeURIComponent(id)}`, {
+              method: "DELETE"
+            }, sess.token);
           } catch (_) {}
           saveLocalFriends(loadLocalFriends().filter((f) => String(f.id) !== String(id)));
           toast("🗑️ 已删除好友");
